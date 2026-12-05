@@ -18,6 +18,7 @@ Roles: **P1** producto y pitch · **P2** núcleo del agente · **P3** sistemas r
 - [ ] [Danilo · gestion, fidelizacion] subir los dos módulos reciclados al proyecto `hackaton` de Dokploy
 
 ## Pendiente
+- [ ] [equipo] confirmar o descartar el pivote D-011 (KYC/KYB y scoring, `docs/problema-scoring.md`); si se confirma, rehacer idea, guion y casos
 - [ ] [? · plata] crear `modules/plata`: cobranza por WhatsApp, link de Payku, conciliación, sobres
 - [ ] [? · gestion→fidelizacion] cada venta emitida en gestión se manda a `/v1/ventas` (sella sola)
 - [ ] [? · fidelizacion] mandar el link de la tarjeta por WhatsApp en vez de correo
@@ -29,6 +30,7 @@ Roles: **P1** producto y pitch · **P2** núcleo del agente · **P3** sistemas r
 - [ ] [? · plata] grabar el aviso de pago de Payku en `demo/fixtures/` para `USE_MOCKS=1`
 
 ## Hecho
+- [x] [Kuro · docs] problema, validación con cifras y notas de la mentoría de Payku en `docs/problema-scoring.md`
 - [x] [Danilo · gestion] HiGestio copiado y andando en local: venta en el POS y 36/36 pruebas de emisión de boletas en modo simulado
 - [x] [Danilo · fidelizacion] LoyalGrowth copiado y andando en local: una venta suma un sello, repetida no suma, anulada lo devuelve
 - [x] [Danilo · docs] diagrama del sistema completo en `docs/arquitectura/` y en el Excalidraw del equipo

@@ -1,5 +1,7 @@
 # La idea
 
+> **Ojo (sáb 20:15):** tras la mentoría con Payku hay una propuesta de pivote a KYC/KYB y scoring de pymes para financistas (D-011, por confirmar). Ver `docs/problema-scoring.md`. Hasta que el equipo confirme, lo de abajo sigue vigente.
+
 Elegida el sábado 5 entre las 17:30 y las 18:40 (D-008). No se reabre salvo lo que diga "Si algo cambia" en el plan.
 
 ## Cómo se llegó

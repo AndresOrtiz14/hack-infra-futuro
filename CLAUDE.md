@@ -13,7 +13,7 @@ Así Claude Code sabe en qué módulo puede trabajar sin preguntar.
 
 ## Leer antes de trabajar (en este orden)
 1. `docs/evento.md`: tracks, horario, sponsors, premios y dónde corre lo nuestro.
-2. `docs/idea.md`: qué construimos, para quién y el momento "wow".
+2. `docs/idea.md`: qué construimos, para quién y el momento "wow". Si D-011 está como propuesta, leer también `docs/problema-scoring.md` (pivote a KYC/KYB y scoring tras la mentoría de Payku).
 3. `docs/demo-guion.md`: los 90 segundos que ve el jurado. Si no está en el guion, no se construye.
 4. `DECISIONS.md`: decisiones tomadas. **No las contradigas**; si crees que hay que cambiar una, pregunta al humano.
 5. `TODO.md`: quién hace qué ahora.
