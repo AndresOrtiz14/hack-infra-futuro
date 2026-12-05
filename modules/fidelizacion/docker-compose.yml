@@ -1,0 +1,13 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: fidelizacion
+      POSTGRES_PASSWORD: local
+      POSTGRES_DB: fidelizacion
+    ports:
+      - "55440:5432"
+    volumes:
+      - datos:/var/lib/postgresql/data
+volumes:
+  datos:
