@@ -28,8 +28,10 @@ async function chequear(nombre: string, fn: () => string[] | Promise<string[]>, 
 }
 const leer = (p: string) => (existsSync(p) ? readFileSync(p, 'utf8') : '');
 const correr = (cmd: string, args: string[], env: Record<string, string> = {}) => {
-  const r = spawnSync(cmd, args, { encoding: 'utf8', env: { ...process.env, ...env } });
-  return r.status === 0 ? [] : [`${cmd} ${args.join(' ')} falló:`, ...`${r.stdout}\n${r.stderr}`.trim().split('\n').slice(-25)];
+  // Un solo string con shell: en Windows npm y npx son .cmd y no se pueden lanzar sin shell.
+  const r = spawnSync([cmd, ...args].join(' '), { encoding: 'utf8', shell: true, env: { ...process.env, ...env } });
+  const salida = `${r.stdout ?? ''}\n${r.stderr ?? ''}\n${r.error?.message ?? ''}`.trim();
+  return r.status === 0 ? [] : [`${cmd} ${args.join(' ')} falló:`, ...salida.split('\n').slice(-25)];
 };
 function archivos(dir: string, fuera = new Set(['node_modules', '.git', 'registros', 'dist'])): string[] {
   return readdirSync(dir).flatMap((n) => {

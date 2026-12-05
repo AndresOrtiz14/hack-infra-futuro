@@ -10,9 +10,9 @@
   "scripts": {
     "dev": "tsx watch src/servidor.ts",
     "start": "tsx src/servidor.ts",
-    "mock": "USE_MOCKS=1 tsx src/servidor.ts",
+    "mock": "node --env-file=scripts/mock.env --import tsx src/servidor.ts",
     "typecheck": "tsc -p .",
-    "test": "AUDITORIA_STDOUT=0 AUDITORIA_ARCHIVO=registros/test.jsonl node --import tsx --test test/*.test.ts",
+    "test": "node --env-file=test/pruebas.env --import tsx --test test/*.test.ts",
     "evals": "tsx evals/correr.ts",
     "fixtures": "tsx scripts/grabar-fixtures.ts",
     "gate": "tsx scripts/gate.ts",

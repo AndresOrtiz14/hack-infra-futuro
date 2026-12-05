@@ -1,10 +1,18 @@
 {
   "mcpServers": {
     "datos-publicos-chile": {
-      "command": "kit/mcp-estado-chile/node_modules/.bin/tsx",
-      "args": ["kit/mcp-estado-chile/src/stdio.ts"],
-      "env": { "MERCADOPUBLICO_TICKET": "${MERCADOPUBLICO_TICKET:-}" }
+      "command": "node",
+      "args": [
+        "kit/mcp-estado-chile/node_modules/tsx/dist/cli.mjs",
+        "kit/mcp-estado-chile/src/stdio.ts"
+      ],
+      "env": {
+        "MERCADOPUBLICO_TICKET": "${MERCADOPUBLICO_TICKET:-}"
+      }
     },
-    "flyra": { "type": "http", "url": "https://mcp.flyra.io/mcp" }
+    "flyra": {
+      "type": "http",
+      "url": "https://mcp.flyra.io/mcp"
+    }
   }
 }

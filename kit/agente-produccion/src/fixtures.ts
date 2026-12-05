@@ -3,8 +3,9 @@
 //   FIXTURES_DIR por defecto es fixtures/ de esta carpeta; en el monolito, demo/fixtures/<modulo>.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const DIR = process.env.FIXTURES_DIR ?? new URL('../fixtures', import.meta.url).pathname;
+const DIR = process.env.FIXTURES_DIR ?? fileURLToPath(new URL('../fixtures', import.meta.url));
 
 export async function grabadoOReal<T>(ruta: string, mock: boolean, real: () => Promise<T>): Promise<T> {
   const archivo = join(DIR, `${ruta}.json`);
