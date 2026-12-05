@@ -23,5 +23,8 @@ Usuario → agente → herramientas → sistemas reales (diagrama simple).
 ## Equipo
 - P1 … · P2 … · P3 … · P4 …
 
+## Hecho antes del evento
+`kit/`, `docs/referencias/` y `.claude/skills/` son la preparación del equipo: conocimiento, un servidor MCP de ejemplo y un núcleo de agente. Si el producto usa algo de ahí, se declara en esta sección.
+
 ---
 Equipo: para trabajar en este repo, lean primero `CLAUDE.md` y corran `/sync` en Claude Code.
