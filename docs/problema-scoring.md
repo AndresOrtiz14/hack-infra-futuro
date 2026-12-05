@@ -1,6 +1,6 @@
 # Nueva problemática: conocer a la pyme para financiarla (KYC/KYB + scoring)
 
-Sábado 5 de diciembre, después de la mentoría con Payku (~20:00). **Aceptado por el equipo a las 20:20 (D-011).** La idea, el guion y los casos ya están al día.
+Sábado 5 de diciembre, después de la mentoría con Payku (~20:00). **Aceptado por el equipo a las 20:20 (D-011).** Ajuste 20:45 (D-012): el financista solo ve carteras anónimas; KYC/KYB y el puntaje son del lado de la pyme. La idea, el guion y los casos ya están al día; el "Alcance propuesto" de abajo es el borrador anterior.
 
 Validación completa con links: https://claude.ai/artifact/EXC2A7JaCmZvgdYiYjiH5S
 

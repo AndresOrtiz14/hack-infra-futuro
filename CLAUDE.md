@@ -13,7 +13,7 @@ Así Claude Code sabe en qué módulo puede trabajar sin preguntar.
 
 ## Leer antes de trabajar (en este orden)
 1. `docs/evento.md`: tracks, horario, sponsors, premios y dónde corre lo nuestro.
-2. `docs/idea.md`: qué construimos, para quién y el momento "wow" (D-011: KYC/KYB y puntaje de pymes para quien financia). Problema, validación y riesgos en `docs/problema-scoring.md`.
+2. `docs/idea.md`: qué construimos, para quién y el momento "wow" (D-011 y D-012: la pyme se verifica con KYC/KYB y recibe su puntaje; el financista solo ve carteras anónimas). Problema, validación y riesgos en `docs/problema-scoring.md`.
 3. `docs/demo-guion.md`: los 90 segundos que ve el jurado. Si no está en el guion, no se construye.
 4. `DECISIONS.md`: decisiones tomadas. **No las contradigas**; si crees que hay que cambiar una, pregunta al humano.
 5. `TODO.md`: quién hace qué ahora.
@@ -26,7 +26,7 @@ Lo reciclado ya trae el suyo (D-009); D-001 sigue abierta solo para lo que se es
 - `modules/gestion`: NestJS 11 + TypeScript + Postgres 16 (`api/`) y React + Vite (`web/`). Es HiGestio.
 - `modules/fidelizacion`: Express + TypeScript (tsx) + Postgres. Es LoyalGrowth.
 - Base: un solo Postgres para todo, `hack-postgres` en el puerto 5434, con las bases `gestio` y `fidelizacion` (D-010).
-- Lo nuevo (`identidad`, `senales`, `riesgo`, `agente`): por decidir (D-001). Lo que ya existe en TypeScript es `kit/agente-produccion`, con el SDK de Anthropic.
+- Lo nuevo (`identidad`, `senales`, `riesgo`, `carteras`, `agente`): por decidir (D-001). Lo que ya existe en TypeScript es `kit/agente-produccion`, con el SDK de Anthropic.
 - Dónde se despliega: Dokploy de Danilo, proyecto `hackaton` (ver `docs/evento.md`).
 - Modelo y SDK del agente: Claude con el SDK de Anthropic. Velum da tokens; su URL y sus modelos están por confirmar.
 - Comandos:

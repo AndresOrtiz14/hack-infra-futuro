@@ -4,7 +4,7 @@
 
 **Track:** Fintech y Dinero
 
-**En una frase:** un agente que, con solo el RUT de una pyme, verifica quién es, quiénes son sus dueños, cómo opera con sus cobros reales y si hay señales de fraude, y le entrega a quien financia un puntaje explicado, pagando solo por la profundidad que necesita.
+**En una frase:** la pyme conecta sus datos y un agente la verifica a fondo (quién es, quiénes son sus dueños, cómo cobra y si hay fraude) y le da su puntaje explicado; después entra, anónima, a una cartera por rubro y riesgo, y los financistas compiten por prestarle sin ver nunca su RUT ni su nombre.
 
 ## Demo
 - App: …
@@ -30,7 +30,7 @@ Código reciclado, con permiso de su dueño (D-009). Se copió sin historial y s
 - `modules/gestion/api` y `modules/gestion/web`: HiGestio, sistema de gestión para pymes con boleta y factura electrónica (`HiGestioSaaS/higestio-backend` main `1921981c` y `higestio-frontend` main `2d82d8c`).
 - `modules/fidelizacion`: LoyalGrowth, tarjeta de sellos y datos de clientes (`HiGestioSaaS/higestio-fidelizacion` main `41b5825`).
 
-Lo que se escribe en el evento: KYC y KYB con accionistas, señales de cobros de Payku, alertas de fraude, puntaje explicado por módulos y el agente del financista (`docs/idea.md`).
+Lo que se escribe en el evento: KYC y KYB con accionistas, señales de cobros de Payku, alertas de fraude, puntaje explicado, carteras anónimas con doble consentimiento y el agente de la pyme (`docs/idea.md`).
 
 ---
 Equipo: para trabajar en este repo, lean primero `CLAUDE.md` y corran `/sync` en Claude Code.
