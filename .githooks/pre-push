@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Hook de git (activado por el hook de inicio de Claude Code con core.hooksPath).
+# Avisa, sin bloquear, cuando se hace git push sin haber cerrado la tarea con /listo.
+source "$(git rev-parse --show-toplevel)/.claude/hooks/lib.sh"
+
+issues="$(listo_issues)"
+if [ -n "$issues" ]; then
+  {
+    echo ""
+    echo "Aviso: antes de git push se recomienda correr /listo en Claude Code."
+    printf '%s\n' "$issues" | sed 's/^/  - /'
+    echo ""
+  } >&2
+fi
+exit 0

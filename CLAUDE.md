@@ -52,9 +52,18 @@ Por decidir esta noche (ver D-001 en `DECISIONS.md`). Cuando se decida, completa
 - Cada vez que el demo completo funcione: `git tag demo-N && git push --tags`.
 - Congelado desde las 08:30 del domingo: solo arreglos que hagan fallar el demo.
 
-## Comandos compartidos (`.claude/commands/`)
-- `/sync`: trae lo último, resume qué cambió y qué te toca.
-- `/nuevo-modulo <nombre>`: crea un módulo desde la plantilla.
-- `/decision <texto>`: agrega una decisión a `DECISIONS.md`.
-- `/listo`: cierra una tarea (prueba, TODO, commit).
-- `/check-demo`: corre los casos del demo y reporta.
+## Automático (nadie tiene que acordarse de nada)
+- **Al abrir Claude Code** (hook `SessionStart`): se trae lo último del remoto si es seguro hacerlo y recibes como contexto los últimos commits, el TODO, las últimas decisiones y quién es la persona. En tu primera respuesta resume eso en 3 líneas.
+- **Al terminar cada respuesta** (hook `Stop`): se avisa si hay cambios fuera de los módulos de la persona o cambios sin commit hace más de 45 minutos.
+- **Antes de `git push`** (hook `PreToolUse` + hook de git `pre-push`): si falta algo de lo que hace `/listo`, se pide confirmación mostrando qué falta.
+
+## Lenguaje natural → procedimiento
+No hace falta que la persona escriba comandos. Cuando diga algo así, sigue el procedimiento del archivo indicado:
+- "terminé", "listo", "ya está", "cierra esto", "commitea" → `.claude/commands/listo.md`
+- "decidimos…", "anota que…", "cambiemos X por Y" → `.claude/commands/decision.md`
+- "nuevo módulo…", "creemos la parte de…" → `.claude/commands/nuevo-modulo.md`
+- "¿funciona el demo?", "prueba el demo" → `.claude/commands/check-demo.md`
+- "¿qué hay de nuevo?", "sincroniza", "qué me toca" → `.claude/commands/sync.md`
+- **"push", "sube", "súbelo"** → antes de hacer `git push`, recomienda correr `/listo` si en esta tarea no se hizo. Si ya se hizo, haz el push.
+
+Los mismos procedimientos existen como atajos: `/sync`, `/listo`, `/decision`, `/nuevo-modulo`, `/check-demo`.
