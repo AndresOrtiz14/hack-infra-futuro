@@ -1,0 +1,34 @@
+{
+  "name": "agente-produccion",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Plantilla de agente listo para producción: herramientas con riesgo, aprobaciones humanas, idempotencia, auditoría, evals y gate",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "tsx watch src/servidor.ts",
+    "start": "tsx src/servidor.ts",
+    "mock": "node --env-file=scripts/mock.env --import tsx src/servidor.ts",
+    "typecheck": "tsc -p .",
+    "test": "node --env-file=test/pruebas.env --import tsx --test test/*.test.ts",
+    "evals": "tsx evals/correr.ts",
+    "fixtures": "tsx scripts/grabar-fixtures.ts",
+    "gate": "tsx scripts/gate.ts",
+    "gate:completo": "tsx scripts/gate.ts --evals",
+    "reporte": "tsx scripts/reporte.ts",
+    "inspector": "npx @modelcontextprotocol/inspector"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0",
+    "@modelcontextprotocol/node": "^2.1.2",
+    "@modelcontextprotocol/server": "^2.4.0",
+    "tsx": "^4.23.15",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2"
+  }
+}

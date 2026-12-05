@@ -25,7 +25,8 @@ Sin publicar. Preguntar en la apertura y anotar aquí:
 - Tiempo del jurado por mesa: …
 - Duración del pitch final y cantidad de finalistas: …
 - Qué se entrega (repo, video, enlace): …
-- ¿Se permite traer plantilla?: …
+- ¿Se permite traer plantilla?: … (decide si `kit/` puede entrar a la app)
+- ¿Flyra tiene track o premio?: … (no figura en este programa; lo listaba el repo de otro participante)
 
 ## Programa
 | Hora | Sábado 5 |
@@ -45,6 +46,13 @@ Sin publicar. Preguntar en la apertura y anotar aquí:
 | 13:45 | El jurado pasa por las mesas |
 | 16:15 | Finalistas en el escenario |
 | 17:30 | Premiación |
+
+## Datos extra del kit (5-dic de madrugada; confirmar en la apertura)
+- **ElevenLabs Creator**: 275 minutos de agente y 10 llamadas simultáneas. El LLM se cobra aparte y el *burst* viene prendido (USD 0,16/min), así que conviene bajar `max_duration_seconds` a 180–300. Detalle en la skill `agentes-de-voz-elevenlabs`.
+- **Croma**: el plan Hobby trae unos 20.000 créditos; el enlace para reclamarlo está en la landing.
+- **Payku**: hay sandbox listo (`https://des.payku.cl/api`), con tarjetas de prueba y la firma `Sign` verificada en la skill `pagos-payku`.
+- **Flyra** (CRM para empresas de servicios a domicilio, con API REST y MCP): el repo de otro participante lo daba como sponsor con track. Está por confirmar.
+- Dirección: Av. Plaza 680, Las Condes. Contacto de la organización: benjamin@velum-labs.com.
 
 ## Nuestro plan por fases
 - 17:30–18:30 decidir · 18:30–23:30 esqueleto de punta a punta · 23:30–08:30 profundizar (turnos de sueño, cambio en el bajón) · 08:30–12:30 congelado, video y ensayos · 12:30 entregar.

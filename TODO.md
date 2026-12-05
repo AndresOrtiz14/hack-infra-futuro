@@ -10,12 +10,16 @@ Roles: **P1** producto y pitch · **P2** núcleo del agente · **P3** sistemas r
 - [ ] [P3] probar una llamada real a cada API (Croma, Firecrawl, ElevenLabs, LLM) y activar créditos
 - [ ] [P4] pantalla base: input, respuesta y panel de trace vacío
 - [ ] [P1] 2 o 3 ideas candidatas por track en `docs/idea.md`
+- [ ] [todos] revisar y mezclar el PR del kit (rama `kit-preparacion`) antes de las 17:30
+- [ ] [P3] `npm install` en `kit/mcp-estado-chile` para activar el MCP `datos-publicos-chile`
+- [ ] [P1] en la apertura: ¿se puede traer plantilla (`kit/`)? ¿Flyra tiene track? Anotarlo en `docs/evento.md`
 
 ## En curso
 
 ## Pendiente
 
 ## Hecho
+- [x] [Danilo] kit de preparación: skills, referencias, MCP de datos públicos, núcleo de agente con estándar de producción y check del demo automatizado
 
 ## Fuera de alcance (no hacer)
 - login, multiusuario, panel de admin

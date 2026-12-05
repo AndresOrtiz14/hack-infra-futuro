@@ -18,13 +18,14 @@ Así Claude Code sabe en qué módulo puede trabajar sin preguntar.
 4. `DECISIONS.md`: decisiones tomadas. **No las contradigas**; si crees que hay que cambiar una, pregunta al humano.
 5. `TODO.md`: quién hace qué ahora.
 6. El `CLAUDE.md` del módulo en el que estás trabajando (`modules/<nombre>/CLAUDE.md`).
+7. Según la tarea, la skill del kit que corresponda (ver "Kit de preparación"). Se cargan solas.
 
 ## Stack
 Por decidir esta noche (ver D-001 en `DECISIONS.md`). Cuando se decida, completar esta sección:
 - Lenguaje y framework: …
 - Dónde se despliega: …
 - Modelo y SDK del agente: …
-- Comandos: `dev` …, `check` (corre `demo/casos.md`) …, `typecheck/lint` …
+- Comandos: `dev` …, `check`: `node kit/check-demo.mjs` (corre `demo/casos.md` contra el endpoint del agente; `CHECK_URL=<url>` si no es `http://localhost:8787/chat`), `typecheck/lint` …
 
 ## Arquitectura: monolito modular
 - Una sola app y un solo deploy.
@@ -34,6 +35,37 @@ Por decidir esta noche (ver D-001 en `DECISIONS.md`). Cuando se decida, completa
 - Toda integración con un sistema externo tiene un **mock** y respuestas grabadas en `demo/fixtures/`, activables con `USE_MOCKS=1`.
 - Toda llamada a una herramienta del agente se registra en el trace, para mostrarla en la interfaz.
 - Nuevo módulo: copiar `modules/_template/` (o usar `/nuevo-modulo`).
+
+## Kit de preparación (hecho antes del evento)
+Conocimiento y herramientas probadas el 5-12 en la madrugada. **`kit/` está aislado y no es parte de la app.** Se usa en el producto solo si la apertura confirma que se puede traer plantilla y si el stack (D-001) calza; en ese caso se declara en el README.
+
+| Skill (`.claude/skills/`, se carga sola) | Para qué |
+|---|---|
+| `hack-infra-futuro` | Tracks, sponsors, ideas por track, estrategia de mesa y pitch (el horario manda en `docs/evento.md`) |
+| `construir-agentes` | Agente vs flujo, loop con la API de Claude, diseño de herramientas, MCP v2, contexto, guardarraíles |
+| `agentes-a-produccion` | El estándar de abajo en detalle: gate, evals, despliegue por etapas, operación e incidentes |
+| `agentes-de-voz-elevenlabs` | ElevenLabs: camino corto, LLM y voz para español de Chile, conectar tools o MCP, trampas, premio |
+| `datos-publicos-chile` | 26 APIs del Estado probadas, trampas y argumento "agent-ready" para el pitch |
+| `pagos-payku` | Cobros con Payku: link de pago, webhook, firma `Sign` verificada, sandbox, tarjetas de prueba |
+| `flyra` | API REST y MCP de Flyra (si se confirma su track) |
+
+- `docs/referencias/`: documentación oficial de Payku (366 KB: buscar por `### `, no leerla entera), ElevenLabs, el catálogo de APIs públicas de Chile y Flyra.
+- `kit/mcp-estado-chile/`: servidor MCP probado (farmacias de turno, indicadores, datos.gob.cl, licitaciones). Está en `.mcp.json` como `datos-publicos-chile`; requiere `npm install` una vez en esa carpeta.
+- `kit/agente-produccion/`: núcleo de agente en TypeScript con el estándar de producción. Usa los contratos de `shared/CONTRATOS.md` y `USE_MOCKS`, y trae su gate (`npm run gate`).
+- `kit/check-demo.mjs`: el `/check-demo` automatizado, para cualquier stack que cumpla el contrato del endpoint.
+- `docs/speedrun-agentes.html`: apunte de 40 minutos sobre agentes, para humanos.
+
+## Estándar para llevar el agente a producción
+Detalle en la skill `agentes-a-produccion`. Esto aplica en cualquier stack:
+- **Una sola puerta.** Toda acción del agente pasa por la misma función de políticas, en este orden: interruptor (`HERRAMIENTAS_APAGADAS`) → validación de argumentos → riesgo/aprobación → idempotencia → timeout → auditoría y trace. No hay atajos al sistema externo.
+- **Riesgo declarado en cada herramienta.** `lectura` corre libre. `escritura` lleva llave de idempotencia y, si mueve plata, un límite en código. `irreversible` (plata que sale, anulaciones, envíos masivos, borrar) espera siempre una aprobación humana, que nunca puede dar el modelo.
+- **Los límites van en el código, no en el prompt.** El prompt orienta y el `if` garantiza.
+- **Auditoría y trace.** Cada llamada queda registrada con versión de modelo y de prompt, con RUT, correos, teléfonos y tarjetas enmascarados. El trace es el que se muestra en la interfaz.
+- **Tope de vueltas y timeouts** en el loop y en cada herramienta.
+- **Datos de tarjeta nunca**, ni por voz ni por chat: se paga por link.
+- **Etapas de despliegue:** primero `USE_MOCKS=1`, después sandbox con un límite bajo. Plata real, solo con acuerdo del equipo.
+- **Listo para el demo:** check del demo en verde, gate del kit en verde si se usa el núcleo, alguien sabe aprobar pendientes y apagar una herramienta, y hay video de respaldo.
+- Cada falla real se convierte en un caso (`demo/casos.md` o las evals) antes de arreglarla.
 
 ## Reglas para Claude Code
 1. **Trabaja solo dentro del módulo de tu humano.** Si necesitas cambiar otro módulo o `shared/`, detente y pregunta: eso se coordina entre personas.
@@ -62,7 +94,8 @@ No hace falta que la persona escriba comandos. Cuando diga algo así, sigue el p
 - "terminé", "listo", "ya está", "cierra esto", "commitea" → `.claude/commands/listo.md`
 - "decidimos…", "anota que…", "cambiemos X por Y" → `.claude/commands/decision.md`
 - "nuevo módulo…", "creemos la parte de…" → `.claude/commands/nuevo-modulo.md`
-- "¿funciona el demo?", "prueba el demo" → `.claude/commands/check-demo.md`
+- "¿funciona el demo?", "prueba el demo" → `.claude/commands/check-demo.md` (el script es `node kit/check-demo.mjs`)
+- "¿está listo para producción?", "agrega una herramienta al agente", "algo falló en el agente" → skill `agentes-a-produccion`
 - "¿qué hay de nuevo?", "sincroniza", "qué me toca" → `.claude/commands/sync.md`
 - **"push", "sube", "súbelo"** → antes de hacer `git push`, recomienda correr `/listo` si en esta tarea no se hizo. Si ya se hizo, haz el push.
 

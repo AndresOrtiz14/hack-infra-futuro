@@ -1,0 +1,25 @@
+{
+  "name": "mcp-estado-chile",
+  "version": "1.0.0",
+  "description": "Servidor MCP con datos públicos de Chile (farmacias de turno, indicadores, datos.gob.cl, Mercado Público)",
+  "scripts": {
+    "stdio": "tsx src/stdio.ts",
+    "http": "tsx src/http.ts",
+    "typecheck": "tsc -p .",
+    "inspector": "npx @modelcontextprotocol/inspector tsx src/stdio.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@modelcontextprotocol/node": "^2.1.2",
+    "@modelcontextprotocol/server": "^2.4.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}
