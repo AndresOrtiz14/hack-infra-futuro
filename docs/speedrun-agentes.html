@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Speedrun de agentes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: apunte de estudio para una hackatón, denso y claro
+   IDEA una carrera con splits: cada sección es un tramo con su tiempo, como un cronómetro de speedrun
+   PICTURE el loop de un agente funcionando: persona, modelo, herramientas y respuesta, con una ficha que da la vuelta
+   COLOUR rosa pálido de diario, tinta casi negra, verde azulado para el camino, granate para frenos y riesgos
+   TYPE Libre Franklin 800 para títulos + Libre Franklin texto; JetBrains Mono solo en código
+   LAYOUT título y conclusión arriba, loop a todo el ancho debajo, ruta de tramos en una fila; en teléfono todo apilado y el loop vertical */
+:root{color-scheme:light dark;--bg:light-dark(#ffe3dc,#1c1512);--ink:light-dark(#1a1817,#f4e8e3);--soft:light-dark(#5b4f4b,#c9b8b1);--teal:light-dark(#0d7680,#58c2cc);--claret:light-dark(#990f3d,#ff7d9f);--panel:light-dark(#fff4f0,#271d19);--line:light-dark(#e8b9ad,#4a3730);--code:light-dark(#1a1817,#120d0b);--codeink:#f4e8e3}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+h1{font-weight:800;font-size:clamp(34px,5vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance;max-width:20ch}
+h2{font-weight:800;font-size:clamp(26px,3.2vw,34px);line-height:1.1;letter-spacing:-.015em;margin:0 0 6px;text-wrap:balance}
+h3{font-size:19px;margin:26px 0 8px}
+p{margin:0 0 14px;max-width:70ch}
+a{color:var(--teal)}
+.lead{font-size:19px;max-width:62ch}
+.meta{color:var(--soft);font-size:14px}
+.split{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;border-top:3px solid var(--ink);padding-top:14px;margin-bottom:18px}
+.split .t{font:600 15px "JetBrains Mono",monospace;color:var(--teal);white-space:nowrap}
+.claim{font-size:18px;color:var(--soft);margin:0 0 20px;max-width:68ch}
+nav.route{position:relative;z-index:5;background:var(--ink);color:var(--bg)}
+nav.route .scroll{display:flex;gap:4px;padding:8px max(5vw,16px);white-space:nowrap}
+nav.route a{flex:none;color:var(--bg);text-decoration:none;padding:8px 12px;border-radius:6px;font-size:14.5px}
+nav.route a:hover,nav.route a:focus-visible{background:color-mix(in srgb,var(--bg) 18%,transparent);outline:none}
+nav.route b{font:600 12.5px "JetBrains Mono",monospace;color:color-mix(in srgb,var(--bg) 70%,var(--teal));margin-right:6px}
+@media(min-width:900px){nav.route{position:sticky;top:0}}
+.scroll{overflow-x:auto}
+.loop{margin:8px 0 0}
+.loop svg{width:100%;height:auto;display:block;color:var(--ink)}
+.loop .v{display:none}
+@media(max-width:700px){.loop .h{display:none}.loop .v{display:block;max-width:420px;margin:0 auto}}
+.loop text{font-family:"Libre Franklin",sans-serif;fill:currentColor}
+.loop .node{fill:var(--panel);stroke:currentColor;stroke-width:2}
+.loop .nm{fill:var(--teal);stroke:var(--teal)}
+.loop .nt{fill:var(--panel);stroke:var(--claret);stroke-width:2.5}
+.loop .lab{font-size:15px;font-weight:600}
+.loop .sub{font-size:13px;fill:var(--soft)}
+.loop .arr{fill:none;stroke:currentColor;stroke-width:2}
+.loop .hot{stroke:var(--teal);stroke-width:2.5}
+.loop .tag{font-size:13px;font-family:"JetBrains Mono",monospace;paint-order:stroke;stroke:var(--bg);stroke-width:5px}
+.loop .tok{fill:var(--claret)}
+@media(prefers-reduced-motion:reduce){.loop .tok{display:none}}
+figcaption{font-size:14.5px;color:var(--soft);margin-top:8px;max-width:75ch}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 32px;align-items:start}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:14px}
+@media(max-width:760px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.card h4{margin:0 0 6px;font-size:16.5px}
+.card p{font-size:15.5px;margin:0}
+.bad{border-color:var(--claret)}
+.good{border-color:var(--teal)}
+.bad h4{color:var(--claret)}
+.good h4{color:var(--teal)}
+table{border-collapse:collapse;width:100%;font-size:15.5px;background:var(--panel)}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--soft);font-weight:600}
+.codebox{position:relative;margin:12px 0 18px}
+pre{margin:0;background:var(--code);color:var(--codeink);border-radius:10px;padding:16px 18px;font:13.5px/1.55 "JetBrains Mono",monospace;overflow-x:auto}
+pre .c{color:#9fb3ab}
+pre .k{color:#ff9db8}
+pre .s{color:#8fe0e6}
+.copy{position:absolute;top:8px;right:8px;font:600 13px "Libre Franklin",sans-serif;background:#3a2c27;color:#f4e8e3;border:0;border-radius:6px;padding:7px 10px;cursor:pointer;min-height:32px}
+.copy:focus-visible{outline:2px solid var(--teal)}
+code{font-family:"JetBrains Mono",monospace;font-size:.9em;overflow-wrap:anywhere}
+p code,li code,td code{background:color-mix(in srgb,var(--ink) 8%,transparent);padding:1px 5px;border-radius:4px}
+ul.tight{margin:0 0 14px;padding-left:20px;max-width:72ch}
+ul.tight li{margin-bottom:6px}
+.pipe{display:flex;align-items:stretch;gap:0;margin:14px 0 6px}
+.st{flex:1 1 0;background:var(--panel);border:2px solid var(--ink);border-radius:10px;padding:10px 12px}
+.st b{display:block;font-size:15.5px}
+.st span{font-size:13.5px;color:var(--soft)}
+.st.ai{border-color:var(--teal)}
+.st.tool{border-color:var(--claret);border-style:dashed}
+.ar{flex:none;align-self:center;padding:0 6px;font-weight:800;color:var(--teal)}
+@media(max-width:600px){.pipe{flex-direction:column}.ar{transform:rotate(90deg);align-self:flex-start;margin-left:24px}}
+.bars{display:grid;gap:8px;margin:12px 0}
+.bar{display:grid;grid-template-columns:minmax(7em,11em) minmax(0,1fr) 6.5em;gap:10px;align-items:center;font-size:14.5px}
+.bar i{display:block;height:16px;border-radius:3px;background:var(--teal)}
+.bar.tot i{background:var(--claret)}
+.bar em{font-style:normal;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.note{border-left:4px solid var(--claret);padding:8px 14px;background:var(--panel);border-radius:0 8px 8px 0;margin:14px 0;max-width:78ch}
+.check{list-style:none;padding:0;margin:0;display:grid;gap:8px;max-width:80ch}
+.check label{display:flex;gap:12px;align-items:flex-start;cursor:pointer;padding:8px 10px;border-radius:8px;background:var(--panel);border:1px solid var(--line)}
+.check input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:var(--teal)}
+.check input:checked+span{color:var(--soft);text-decoration:line-through}
+.prog{font:600 15px "JetBrains Mono",monospace;color:var(--teal)}
+dl.gl{display:grid;grid-template-columns:minmax(8em,13em) minmax(0,1fr);gap:8px 18px;margin:0}
+dl.gl dt{font-weight:600}
+dl.gl dd{margin:0;color:var(--soft)}
+@media(max-width:600px){dl.gl{grid-template-columns:minmax(0,1fr)}dl.gl dd{margin-bottom:8px}table{font-size:13.5px}th,td{padding:7px 6px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px}.stack td{border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-size:12.5px;color:var(--soft)}}
+footer{border-top:3px solid var(--ink)}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band">
+ <div class="wrap">
+  <h1>Speedrun de agentes de IA</h1>
+  <p class="lead">Un agente es un modelo que, en un ciclo, elige una herramienta, mira lo que pasó y vuelve a elegir hasta terminar. El ciclo son diez líneas. Lo que separa un demo de algo que funciona son <strong>las herramientas, el contexto y los frenos</strong>, y eso es lo que recorre esta guía en unos 40 minutos.</p>
+  <p class="meta">Para la Hack Infra Futuro, 5 y 6 de diciembre de 2026. Código probado con el SDK de Anthropic y el SDK v2 de MCP en esa fecha.</p>
+  <figure class="loop">
+   <svg class="h" viewBox="0 0 980 330" role="img" aria-label="El loop de un agente: la persona escribe, el modelo decide usar una herramienta, la herramienta devuelve un resultado y el modelo vuelve a decidir hasta responder.">
+    <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+    <rect class="node" x="20" y="125" width="170" height="80" rx="12"/>
+    <text class="lab" x="105" y="160" text-anchor="middle">Persona</text>
+    <text class="sub" x="105" y="182" text-anchor="middle">voz, chat o un evento</text>
+    <rect class="node nm" x="385" y="20" width="210" height="96" rx="12" fill-opacity=".14"/>
+    <text class="lab" x="490" y="58" text-anchor="middle">Modelo</text>
+    <text class="sub" x="490" y="80" text-anchor="middle">decide el siguiente paso</text>
+    <text class="sub" x="490" y="99" text-anchor="middle">o termina</text>
+    <rect class="node nt" x="385" y="214" width="210" height="96" rx="12"/>
+    <text class="lab" x="490" y="252" text-anchor="middle">Herramientas</text>
+    <text class="sub" x="490" y="274" text-anchor="middle">API del Estado, Payku,</text>
+    <text class="sub" x="490" y="293" text-anchor="middle">Flyra, base de datos</text>
+    <rect class="node" x="790" y="125" width="170" height="80" rx="12"/>
+    <text class="lab" x="875" y="160" text-anchor="middle">Respuesta</text>
+    <text class="sub" x="875" y="182" text-anchor="middle">o una acción hecha</text>
+    <path class="arr" d="M190 150 C 280 150 300 68 383 68" marker-end="url(#ah)"/>
+    <text class="tag" x="262" y="92" text-anchor="middle">mensaje</text>
+    <path class="arr hot" d="M440 118 L440 212" marker-end="url(#ah)"/>
+    <text class="tag" x="432" y="170" text-anchor="end">tool_use</text>
+    <path class="arr hot" d="M540 212 L540 118" marker-end="url(#ah)"/>
+    <text class="tag" x="548" y="170">tool_result</text>
+    <path class="arr" d="M597 68 C 690 68 700 150 788 150" marker-end="url(#ah)"/>
+    <text class="tag" x="712" y="92" text-anchor="middle">end_turn</text>
+    <text class="sub" x="650" y="262">se repite hasta terminar</text>
+    <text class="sub" x="650" y="281">(con un tope de vueltas)</text>
+    <circle class="tok" r="8"><animateMotion dur="7s" repeatCount="indefinite" path="M190 150 C 280 150 300 68 383 68 L440 90 L440 212 L540 212 L540 118 L440 118 L440 212 L540 212 L540 118 L597 68 C 690 68 700 150 788 150"/></circle>
+   </svg>
+   <svg class="v" viewBox="0 0 360 560" role="img" aria-label="El loop de un agente, en vertical: persona, modelo, herramientas y respuesta.">
+    <defs><marker id="av" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+    <rect class="node" x="90" y="10" width="180" height="62" rx="12"/>
+    <text class="lab" x="180" y="38" text-anchor="middle">Persona</text>
+    <text class="sub" x="180" y="58" text-anchor="middle">voz, chat o evento</text>
+    <rect class="node nm" x="70" y="128" width="220" height="78" rx="12" fill-opacity=".14"/>
+    <text class="lab" x="180" y="160" text-anchor="middle">Modelo</text>
+    <text class="sub" x="180" y="182" text-anchor="middle">decide o termina</text>
+    <rect class="node nt" x="70" y="296" width="220" height="78" rx="12"/>
+    <text class="lab" x="180" y="328" text-anchor="middle">Herramientas</text>
+    <text class="sub" x="180" y="350" text-anchor="middle">Estado, Payku, Flyra</text>
+    <rect class="node" x="90" y="478" width="180" height="62" rx="12"/>
+    <text class="lab" x="180" y="506" text-anchor="middle">Respuesta</text>
+    <text class="sub" x="180" y="526" text-anchor="middle">o acción hecha</text>
+    <path class="arr" d="M180 72 L180 126" marker-end="url(#av)"/>
+    <text class="tag" x="190" y="104">mensaje</text>
+    <path class="arr hot" d="M120 208 L120 294" marker-end="url(#av)"/>
+    <text class="tag" x="112" y="256" text-anchor="end">tool_use</text>
+    <path class="arr hot" d="M240 294 L240 208" marker-end="url(#av)"/>
+    <text class="tag" x="248" y="256">tool_result</text>
+    <path class="arr" d="M290 167 L340 167 L340 509 L272 509" marker-end="url(#av)"/>
+    <text class="tag" x="334" y="430" text-anchor="end">end_turn</text>
+    <circle class="tok" r="7"><animateMotion dur="7s" repeatCount="indefinite" path="M180 72 L180 128 L120 208 L120 296 L240 296 L240 208 L120 208 L120 296 L240 296 L240 208 L290 167 L340 167 L340 509 L272 509"/></circle>
+   </svg>
+   <figcaption>El ciclo completo. El modelo pide herramientas (<code>tool_use</code>), tu código las ejecuta y le devuelve el resultado (<code>tool_result</code>); el modelo decide de nuevo hasta que responde (<code>end_turn</code>). Todo lo interesante pasa en el borde granate: ahí el agente toca sistemas reales.</figcaption>
+  </figure>
+ </div>
+</header>
+
+<nav class="route" aria-label="Tramos">
+ <div class="scroll">
+  <a href="#que-es"><b>3′</b>Qué es</a>
+  <a href="#loop"><b>4′</b>El loop</a>
+  <a href="#herramientas"><b>5′</b>Herramientas</a>
+  <a href="#mcp"><b>5′</b>MCP</a>
+  <a href="#contexto"><b>4′</b>Contexto</a>
+  <a href="#voz"><b>6′</b>Voz</a>
+  <a href="#frenos"><b>4′</b>Frenos</a>
+  <a href="#evals"><b>3′</b>Evals</a>
+  <a href="#produccion"><b>3′</b>Las fases</a>
+  <a href="#glosario"><b>2′</b>Glosario</a>
+  <a href="#chequeo"><b>✓</b>Chequeo</a>
+ </div>
+</nav>
+
+<main>
+<section class="band" id="que-es"><div class="wrap">
+ <div class="split"><h2>Qué es un agente, y cuándo no usar uno</h2><span class="t">00:00 → 03:00</span></div>
+ <p class="claim">Si puedes escribir los pasos de antemano, no necesitas un agente: necesitas un flujo. Un flujo que siempre funciona le gana a un agente que funciona 7 de cada 10 veces.</p>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th></th><th>Flujo (workflow)</th><th>Agente</th></tr></thead>
+  <tbody>
+   <tr><td><b>Quién elige el camino</b></td><td>Tu código, paso por paso</td><td>El modelo, según lo que va encontrando</td></tr>
+   <tr><td><b>Cuándo conviene</b></td><td>La tarea es conocida y repetible</td><td>El camino depende de datos que aún no ves</td></tr>
+   <tr><td><b>Costo y latencia</b></td><td>Bajos y predecibles</td><td>Más altos y variables</td></tr>
+   <tr><td><b>Riesgo</b></td><td>Acotado por el código</td><td>Necesita límites, permisos y aprobaciones</td></tr>
+   <tr><td><b>Ejemplo chileno</b></td><td>Transcribir el reclamo → clasificarlo → guardarlo</td><td>«Busca Compras Ágiles que le sirvan a mi pyme y arma la cotización»</td></tr>
+  </tbody>
+ </table></div>
+ <h3>Cinco patrones que cubren casi todo (y no son agentes)</h3>
+ <div class="grid3">
+  <div class="card"><h4>Encadenar</h4><p>Un paso alimenta al siguiente, con un chequeo en código entre medio. Ej: extraer datos de una factura → validar RUT → redactar respuesta.</p></div>
+  <div class="card"><h4>Enrutar</h4><p>Un modelo chico clasifica y manda a un camino especializado. Ej: ¿pregunta de pago, de agenda o reclamo?</p></div>
+  <div class="card"><h4>Paralelizar</h4><p>Varias llamadas a la vez y se juntan los resultados. Ej: revisar 20 licitaciones en paralelo.</p></div>
+  <div class="card"><h4>Orquestador y trabajadores</h4><p>Uno reparte subtareas que no conoce de antemano y otros las hacen con contexto limpio.</p></div>
+  <div class="card"><h4>Evaluador y optimizador</h4><p>Uno produce, otro critica con una pauta, se repite. Ej: cotización revisada contra las bases.</p></div>
+  <div class="card good"><h4>La regla</h4><p>Empieza por la opción más simple que funcione y súbele autonomía solo cuando la necesites y puedas medirla.</p></div>
+ </div>
+</div></section>
+
+<section class="band" id="loop"><div class="wrap">
+ <div class="split"><h2>El loop, en código</h2><span class="t">03:00 → 07:00</span></div>
+ <p class="claim">Con la API de Claude hay dos formas: el <em>tool runner</em> del SDK hace el ciclo por ti; el loop manual te da control total. Empieza con el runner.</p>
+ <div class="grid2">
+  <div>
+   <h3>Con el tool runner (TypeScript)</h3>
+   <div class="codebox"><pre><code><span class="k">import</span> Anthropic <span class="k">from</span> <span class="s">'@anthropic-ai/sdk'</span>;
+<span class="k">import</span> { betaZodTool } <span class="k">from</span> <span class="s">'@anthropic-ai/sdk/helpers/beta/zod'</span>;
+<span class="k">import</span> { z } <span class="k">from</span> <span class="s">'zod'</span>;
+
+<span class="k">const</span> client = <span class="k">new</span> Anthropic(); <span class="c">// ANTHROPIC_API_KEY</span>
+
+<span class="k">const</span> turnos = betaZodTool({
+  name: <span class="s">'farmacias_de_turno'</span>,
+  description: <span class="s">'Farmacias de turno hoy en una comuna (MINSAL). Úsala si piden una farmacia abierta.'</span>,
+  inputSchema: z.object({ comuna: z.string().describe(<span class="s">'Ej: "Concepción"'</span>) }),
+  run: <span class="k">async</span> ({ comuna }) =&gt; JSON.stringify(<span class="k">await</span> buscarTurnos(comuna)),
+});
+
+<span class="k">const</span> final = <span class="k">await</span> client.beta.messages.toolRunner({
+  model: <span class="s">'claude-opus-5-5'</span>,
+  max_tokens: 16000,
+  system: <span class="s">'Asistente ciudadano. Responde corto, en español de Chile.'</span>,
+  tools: [turnos],
+  messages: [{ role: <span class="s">'user'</span>, content: <span class="s">'¿Qué farmacia está de turno en Ñuñoa?'</span> }],
+});</code></pre><button class="copy" type="button">Copiar</button></div>
+  </div>
+  <div>
+   <h3>El loop a mano (lo que pasa por dentro)</h3>
+   <div class="codebox"><pre><code><span class="k">let</span> messages = [{ role: <span class="s">'user'</span>, content: pedido }];
+<span class="k">for</span> (<span class="k">let</span> vuelta = 0; vuelta &lt; 10; vuelta++) {   <span class="c">// tope duro</span>
+  <span class="k">const</span> r = <span class="k">await</span> client.messages.create({ model, max_tokens: 16000, tools, messages });
+  messages.push({ role: <span class="s">'assistant'</span>, content: r.content });
+  <span class="k">if</span> (r.stop_reason === <span class="s">'end_turn'</span>) <span class="k">break</span>;
+  <span class="k">if</span> (r.stop_reason === <span class="s">'pause_turn'</span>) <span class="k">continue</span>;
+  <span class="k">if</span> (r.stop_reason !== <span class="s">'tool_use'</span>) <span class="k">throw</span> <span class="k">new</span> Error(r.stop_reason); <span class="c">// max_tokens, refusal</span>
+  <span class="k">const</span> results = [];
+  <span class="k">for</span> (<span class="k">const</span> b <span class="k">of</span> r.content) <span class="k">if</span> (b.type === <span class="s">'tool_use'</span>) {
+    <span class="k">try</span> { results.push({ type: <span class="s">'tool_result'</span>, tool_use_id: b.id, content: <span class="k">await</span> ejecutar(b.name, b.input) }); }
+    <span class="k">catch</span> (e) { results.push({ type: <span class="s">'tool_result'</span>, tool_use_id: b.id, content: String(e), is_error: <span class="k">true</span> }); }
+  }
+  messages.push({ role: <span class="s">'user'</span>, content: results }); <span class="c">// todos juntos, en un mensaje</span>
+}</code></pre><button class="copy" type="button">Copiar</button></div>
+  </div>
+ </div>
+ <ul class="tight">
+  <li><b>Modelos</b>: <code>claude-opus-5-5</code> por defecto, <code>claude-sonnet-5-5</code> si importa la velocidad, <code>claude-haiku-5-5</code> para clasificar o mucho volumen.</li>
+  <li><b>Trampas actuales</b>: en Opus 5.5 el razonamiento siempre está activo; se regula con <code>output_config: { effort: 'low' | 'medium' | 'high' }</code>, y <code>budget_tokens</code> da error 400. Forzar una herramienta con <code>tool_choice: any</code> también da 400: pídela en el prompt.</li>
+  <li><b>Si una herramienta falla</b>, devuelve el error con <code>is_error: true</code>; nunca lo escondas ni lo omitas. El modelo suele corregirse solo si el mensaje dice qué hacer.</li>
+  <li><b>Sin servidor propio</b>: Managed Agents (Anthropic hospeda el loop y un sandbox) o el Claude Agent SDK (el motor de Claude Code como librería).</li>
+ </ul>
+</div></section>
+
+<section class="band" id="herramientas"><div class="wrap">
+ <div class="split"><h2>Herramientas que un modelo entiende</h2><span class="t">07:00 → 12:00</span></div>
+ <p class="claim">El modelo solo ve el nombre, la descripción, el esquema y lo que devuelves. Ahí se gana o se pierde el agente: diseña la herramienta como diseñarías una pantalla para una persona nueva.</p>
+ <div class="grid2">
+  <div class="card bad"><h4>Así no</h4><div class="codebox"><pre><code>{ name: <span class="s">'getLocales'</span>,
+  description: <span class="s">'Obtiene locales'</span>,
+  input: { c: <span class="s">'string'</span> } }
+<span class="c">// devuelve 60 KB con todo Chile y fechas viejas</span></code></pre></div></div>
+  <div class="card good"><h4>Así sí</h4><div class="codebox"><pre><code>{ name: <span class="s">'farmacias_de_turno'</span>,
+  description: <span class="s">'Farmacias de turno de hoy en una comuna de Chile
+   (MINSAL). Úsala si alguien necesita una farmacia abierta
+   de noche o en feriado.'</span>,
+  input: { comuna: <span class="s">'Nombre, ej. "Ñuñoa". Da igual tildes.'</span>,
+           limite: <span class="s">'Máximo a devolver (5 por defecto)'</span> } }
+<span class="c">// devuelve: "1 de turno y 2 abiertas 24 horas en CONCEPCION" + 5 farmacias</span></code></pre></div></div>
+ </div>
+ <ul class="tight">
+  <li><b>De intención, no espejo de la API</b>: <code>agendar_visita</code> en lugar de <code>crear_cliente</code> + <code>crear_trabajo</code> + <code>asignar_tecnico</code>. Menos herramientas, mejor elegidas.</li>
+  <li><b>La descripción dice cuándo usarla</b> y cada parámetro trae ejemplo y formato: RUT con guión, fecha <code>AAAA-MM-DD</code>, monto entero en pesos.</li>
+  <li><b>Entradas tolerantes</b>: normaliza tildes, mayúsculas y RUT con o sin puntos en tu código, no en el prompt.</li>
+  <li><b>Salidas cortas y útiles</b>: un resumen de una línea + solo los campos necesarios. Volcar 60 KB de JSON llena el contexto y confunde.</li>
+  <li><b>Errores que enseñan</b>: «No hay turnos para "Concepsion". ¿Quisiste decir CONCEPCION?» deja que el agente se corrija sin ayuda.</li>
+  <li><b>Lo que el dato significa, a la vista</b>: fuente, fecha, si está al día. La API de turnos del MINSAL mezcla sin avisar los turnos del día con farmacias 24 horas fechadas en julio; a primera vista parecía un dato viejo y no lo era. La herramienta las separa y el agente deja de equivocarse.</li>
+  <li><b>Separadas por riesgo</b>: leer es libre; escribir tiene límites; lo irreversible o con plata pide aprobación humana.</li>
+ </ul>
+</div></section>
+
+<section class="band" id="mcp"><div class="wrap">
+ <div class="split"><h2>MCP: el enchufe universal de herramientas</h2><span class="t">12:00 → 17:00</span></div>
+ <p class="claim">Model Context Protocol es un estándar para exponer herramientas una vez y que cualquier agente las use: Claude Code, Claude.ai, un agente de voz de ElevenLabs, ChatGPT o Cursor. Para el track de gobierno, «agent-ready» casi siempre significa «tiene un buen servidor MCP».</p>
+ <div class="pipe" aria-label="Arquitectura MCP">
+  <div class="st ai"><b>Host</b><span>la app con el modelo: Claude Code, agente de ElevenLabs</span></div>
+  <div class="ar">→</div>
+  <div class="st"><b>Cliente MCP</b><span>vive dentro del host, uno por servidor</span></div>
+  <div class="ar">→</div>
+  <div class="st"><b>Transporte</b><span>stdio (local) o Streamable HTTP en <code>/mcp</code> (remoto)</span></div>
+  <div class="ar">→</div>
+  <div class="st tool"><b>Servidor MCP</b><span>tus herramientas: datos públicos, Payku, Flyra</span></div>
+ </div>
+ <p class="meta">Un servidor expone <b>tools</b> (acciones), <b>resources</b> (datos para leer) y <b>prompts</b> (plantillas). Para una hackatón, casi todo son tools.</p>
+ <div class="note"><b>Trampa de versión.</b> El SDK v2 de TypeScript (<code>@modelcontextprotocol/server</code>, spec MCP 2026-07-28) reemplazó a <code>@modelcontextprotocol/sdk</code> (v1). Casi todos los ejemplos de internet son v1. El de abajo es v2 y está probado; sirve también a clientes que hablan el protocolo de 2025.</div>
+ <div class="grid2">
+  <div><div class="codebox"><pre><code><span class="k">import</span> { McpServer, createMcpHandler } <span class="k">from</span> <span class="s">'@modelcontextprotocol/server'</span>;
+<span class="k">import</span> { serveStdio } <span class="k">from</span> <span class="s">'@modelcontextprotocol/server/stdio'</span>;
+<span class="k">import</span> * <span class="k">as</span> z <span class="k">from</span> <span class="s">'zod/v4'</span>;
+
+<span class="k">function</span> crearServidor() {
+  <span class="k">const</span> s = <span class="k">new</span> McpServer({ name: <span class="s">'datos-publicos-chile'</span>, version: <span class="s">'1.0.0'</span> });
+  s.registerTool(<span class="s">'indicadores_economicos'</span>, {
+    description: <span class="s">'UF, UTM y dólar de hoy en Chile.'</span>,
+    inputSchema: z.object({}),
+  }, <span class="k">async</span> () =&gt; {
+    <span class="k">const</span> d = <span class="k">await</span> (<span class="k">await</span> fetch(<span class="s">'https://mindicador.cl/api'</span>)).json();
+    <span class="k">return</span> { content: [{ type: <span class="s">'text'</span>, text: <span class="s">`UF $${d.uf.valor}`</span> }] };
+  });
+  <span class="k">return</span> s;
+}
+serveStdio(crearServidor); <span class="c">// local: Claude Code</span></code></pre><button class="copy" type="button">Copiar</button></div></div>
+  <div>
+   <h3>Conectarlo</h3>
+   <ul class="tight">
+    <li><b>Claude Code</b>: en <code>.mcp.json</code> del proyecto, o <code>claude mcp add datos -- npx tsx src/stdio.ts</code>. Remoto: <code>claude mcp add --transport http flyra https://mcp.flyra.io/mcp</code>.</li>
+    <li><b>HTTP para otros</b>: <code>createMcpHandler(crearServidor)</code> + <code>toNodeHandler</code> de <code>@modelcontextprotocol/node</code>, en <code>/mcp</code>, sin estado (escala solo).</li>
+    <li><b>Desde tu notebook a internet</b>: <code>npx cloudflared tunnel --url http://localhost:3000</code>.</li>
+    <li><b>Seguridad</b>: token Bearer como mínimo; OAuth si lo usarán terceros. Nunca expongas un MCP que escribe sin autenticación.</li>
+    <li><b>Probar</b>: <code>npx @modelcontextprotocol/inspector</code>.</li>
+   </ul>
+   <p class="meta">Ejemplo completo con cuatro herramientas reales (farmacias, indicadores, datos.gob.cl, licitaciones) en el kit: <code>kit/mcp-estado-chile</code>.</p>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="contexto"><div class="wrap">
+ <div class="split"><h2>Contexto y prompts</h2><span class="t">17:00 → 21:00</span></div>
+ <p class="claim">El contexto es la memoria de trabajo del agente: prompt de sistema, herramientas, historial y resultados. Cada token que sobra le quita atención a lo que importa.</p>
+ <div class="grid2">
+  <div>
+   <h3>Un prompt de sistema que funciona</h3>
+   <div class="codebox"><pre><code><span class="c"># Rol</span>
+Atiendes la línea de ayuda de la Municipalidad de Hualpén.
+<span class="c"># Objetivo</span>
+Resolver en una llamada: farmacias de turno, trámites y pagos.
+<span class="c"># Cómo decidir</span>
+- Si piden un dato oficial, usa una herramienta; nunca lo inventes.
+- Si la herramienta dice que el dato no está al día, dilo.
+- Si no puedes resolver, ofrece ChileAtiende: 101.
+<span class="c"># Nunca</span>
+- Pidas datos de tarjeta. Para cobrar, envía un link de pago.
+- Des consejos médicos.
+<span class="c"># Formato</span>
+Frases cortas. Una pregunta a la vez. Sin listas ni enlaces.
+<span class="c"># Ejemplo</span>
+Vecino: "¿Qué farmacia está abierta?" → pides la comuna → herramienta → nombre y dirección.</code></pre><button class="copy" type="button">Copiar</button></div>
+  </div>
+  <div>
+   <h3>Reglas</h3>
+   <ul class="tight">
+    <li><b>Altura media</b>: ni un árbol de <code>if</code> en prosa ni «sé útil». Rol, objetivo, criterio para decidir, límites duros, formato y uno o dos ejemplos.</li>
+    <li><b>Ejemplos le ganan a las reglas</b>: un diálogo de muestra enseña tono y largo mejor que cinco adjetivos.</li>
+    <li><b>Datos cuando se necesitan</b>: herramientas que buscan, no 200 páginas pegadas en el prompt.</li>
+    <li><b>Lo estable arriba</b>, lo que cambia abajo: así el caché de prompt funciona y baja costo y latencia.</li>
+    <li><b>Conversaciones largas</b>: resume o compacta; borra resultados viejos de herramientas.</li>
+    <li><b>Subagentes</b> para leer mucho (bases de una licitación, 50 PDFs) y devolver solo la conclusión.</li>
+   </ul>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="voz"><div class="wrap">
+ <div class="split"><h2>Agentes de voz con ElevenLabs</h2><span class="t">21:00 → 27:00</span></div>
+ <p class="claim">Un agente de voz es el mismo loop con oídos y boca. Lo nuevo es el reloj: una pausa de más de un segundo se siente rota, y todo lo que escribes se va a escuchar, no a leer.</p>
+ <div class="pipe" aria-label="Cadena de un agente de voz">
+  <div class="st"><b>Micrófono o teléfono</b><span>navegador (WebRTC) o Twilio / SIP</span></div>
+  <div class="ar">→</div>
+  <div class="st"><b>Turnos</b><span>detecta cuándo terminaste de hablar y si interrumpes</span></div>
+  <div class="ar">→</div>
+  <div class="st"><b>Voz a texto</b><span>ASR</span></div>
+  <div class="ar">→</div>
+  <div class="st ai"><b>LLM + herramientas</b><span>prompt, base de conocimiento, webhooks, MCP</span></div>
+  <div class="ar">→</div>
+  <div class="st"><b>Texto a voz</b><span>TTS con la voz elegida</span></div>
+ </div>
+ <h3>Dónde se va el tiempo (orden de magnitud, no medición)</h3>
+ <div class="bars" id="bars"></div>
+ <p class="meta">Lo que más pesa y más controlas: el modelo y tus herramientas. Elige un LLM rápido para el agente de voz, mantén las herramientas bajo un segundo y, si una tarda, que el agente diga «déjeme revisar» antes de llamarla.</p>
+ <div class="grid2">
+  <div>
+   <h3>Las piezas en ElevenLabs Agents</h3>
+   <ul class="tight">
+    <li><b>Agente</b>: prompt de sistema, primer mensaje, idioma, voz, modelo de lenguaje y base de conocimiento.</li>
+    <li><b>Server tools</b> (webhooks): ElevenLabs llama a tu URL con los parámetros que el modelo llenó. Es la forma de tocar tus APIs.</li>
+    <li><b>Client tools</b>: funciones que corren en el navegador del usuario (mostrar un mapa, abrir el link de pago).</li>
+    <li><b>System tools</b>: terminar la llamada, transferir a otro agente o a un número humano, detectar idioma.</li>
+    <li><b>Servidores MCP</b>: conectas tu MCP remoto y el agente usa sus herramientas.</li>
+    <li><b>Canales</b>: widget web, SDK de React o JavaScript, número de teléfono (Twilio o SIP), llamadas salientes.</li>
+    <li><b>Después de la llamada</b>: transcripción, criterios de evaluación, extracción de datos y webhook post-llamada.</li>
+   </ul>
+   <h3>Trampas verificadas el 05-12</h3>
+   <ul class="tight">
+    <li>Fija el TTS en <code>eleven_v4_turbo</code> (o <code>eleven_flash_v2_5</code>). <code>eleven_flash_v2</code> y <code>eleven_turbo_v2</code> solo hablan inglés.</li>
+    <li>Con <code>tool_error_handling_mode</code> en <code>auto</code>, el agente no ve por qué falló tu webhook: usa <code>passthrough</code>.</li>
+    <li>Las llamadas a tus tools no vienen firmadas: protégelas con un header secreto guardado como secreto del workspace.</li>
+    <li>MCP en el agente: viene apagado, usa SSE por defecto (pide <code>STREAMABLE_HTTP</code>) y exige aprobar cada llamada. <code>auto_approve_all</code> solo con tools de lectura.</li>
+    <li>Nunca cobres ni valides un pago desde una client tool: corre en el navegador.</li>
+   </ul>
+   <p class="meta">Detalle con endpoints y código: skill <code>agentes-de-voz-elevenlabs</code> y <code>docs/referencias/elevenlabs-agentes.md</code> del repo.</p>
+  </div>
+  <div>
+   <h3>Escribir para el oído</h3>
+   <ul class="tight">
+    <li>Frases de menos de 20 palabras. <b>Una pregunta a la vez.</b></li>
+    <li>Nada de markdown, listas, emojis ni URLs: se leen en voz alta. Los links se mandan por SMS o WhatsApp.</li>
+    <li>Números como se dicen: «veinticinco mil pesos», no «$25.000». RUT y teléfonos en grupos cortos.</li>
+    <li><b>Repite lo crítico antes de actuar</b>: «Le envío un link por veinticinco mil pesos al nueve ocho siete… ¿Confirma?»</li>
+    <li>Prepárate para interrupciones: respuestas cortas, que se puedan cortar sin perder el hilo.</li>
+    <li>Salida siempre disponible: transferir a una persona o cerrar con un resumen.</li>
+    <li>Español de Chile de punta a punta: voz, idioma del reconocimiento y ejemplos del prompt.</li>
+   </ul>
+   <div class="note"><b>Demo en una sala con 500 personas</b>: el ruido rompe la detección de turnos. Usa audífonos con micrófono o, mejor, que el juez llame a un número de teléfono. Graba un video de respaldo.</div>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="frenos"><div class="wrap">
+ <div class="split"><h2>Frenos: plata, permisos e inyecciones</h2><span class="t">27:00 → 31:00</span></div>
+ <p class="claim">Lo que el track de infraestructura premia y casi ningún demo tiene: el agente propone, el código limita y una persona confirma lo irreversible.</p>
+ <div class="grid2">
+  <div>
+   <div class="codebox"><pre><code><span class="k">const</span> LIMITE = 50_000; <span class="c">// CLP, en código, no en el prompt</span>
+
+<span class="k">const</span> cobrar = betaZodTool({
+  name: <span class="s">'enviar_link_de_pago'</span>,
+  description: <span class="s">'Crea un cobro en Payku y envía el link por SMS. Pide antes confirmación verbal del monto.'</span>,
+  inputSchema: z.object({ monto: z.number().int().positive(), telefono: z.string(), motivo: z.string() }),
+  run: <span class="k">async</span> (i) =&gt; {
+    <span class="k">if</span> (i.monto &gt; LIMITE) {
+      <span class="k">const</span> id = <span class="k">await</span> pedirAprobacion(i);      <span class="c">// WhatsApp al encargado</span>
+      <span class="k">return</span> <span class="s">`Monto sobre el límite. Quedó pendiente de aprobación (${id}).`</span>;
+    }
+    <span class="k">const</span> orden = llaveDeIdempotencia(i);       <span class="c">// reintentar no duplica</span>
+    auditar(<span class="s">'enviar_link_de_pago'</span>, i, orden);
+    <span class="k">return</span> <span class="k">await</span> crearCobroPayku({ ...i, orden });
+  },
+});</code></pre><button class="copy" type="button">Copiar</button></div>
+  </div>
+  <div>
+   <ul class="tight">
+    <li><b>Límites en código</b>: montos, destinatarios, horarios y frecuencia. El prompt se puede saltar; un <code>if</code> no.</li>
+    <li><b>Aprobación humana</b> antes de anular, pagar a terceros o mandar algo a mucha gente. En voz: eco del monto y «sí» explícito.</li>
+    <li><b>Idempotencia</b>: una llave por intención (el <code>order</code> de Payku). Los agentes reintentan.</li>
+    <li><b>Nunca datos de tarjeta por voz o chat</b>: link de pago y que la pasarela cargue con el PCI.</li>
+    <li><b>Inyección de instrucciones</b>: lo que entra por herramientas (una página, un PDF, un correo) es dato, no órdenes. Peligro máximo cuando un mismo agente lee cosas no confiables, tiene datos privados y puede enviar hacia afuera: corta una de las tres.</li>
+    <li><b>Mínimo privilegio</b>: llaves con permisos justos (Flyra los da por recurso); secretos solo en el servidor.</li>
+    <li><b>Auditoría visible</b>: quién, qué herramienta, argumentos, respuesta, latencia. Muéstrala en la demo.</li>
+    <li><b>Modo dry-run</b>: muestra qué haría sin hacerlo.</li>
+   </ul>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="evals"><div class="wrap">
+ <div class="split"><h2>Evals y observabilidad</h2><span class="t">31:00 → 34:00</span></div>
+ <p class="claim">Un número le gana a una impresión: «resuelve 9 de 10 casos reales en 1,4 segundos promedio». Se arma en media hora.</p>
+ <div class="grid2">
+  <div><div class="codebox"><pre><code><span class="c">// casos.json: entradas reales y qué debería pasar</span>
+[{ <span class="s">"entrada"</span>: <span class="s">"farmacia abierta en ñuñoa"</span>,
+   <span class="s">"tool"</span>: <span class="s">"farmacias_de_turno"</span>, <span class="s">"args"</span>: { <span class="s">"comuna"</span>: <span class="s">"Ñuñoa"</span> } },
+ { <span class="s">"entrada"</span>: <span class="s">"cóbrale 20 lucas a la señora Rosa"</span>,
+   <span class="s">"tool"</span>: <span class="s">"enviar_link_de_pago"</span>, <span class="s">"args"</span>: { <span class="s">"monto"</span>: 20000 } }]
+
+<span class="k">let</span> ok = 0;
+<span class="k">for</span> (<span class="k">const</span> c <span class="k">of</span> casos) {
+  <span class="k">const</span> { llamadas, ms } = <span class="k">await</span> correrAgente(c.entrada);
+  <span class="k">const</span> hit = llamadas.find((l) =&gt; l.name === c.tool);
+  <span class="k">if</span> (hit &amp;&amp; calza(hit.input, c.args)) ok++;
+  console.log(c.entrada, hit ? <span class="s">'✓'</span> : <span class="s">'✗'</span>, ms + <span class="s">' ms'</span>);
+}
+console.log(<span class="s">`${ok}/${casos.length}`</span>);</code></pre><button class="copy" type="button">Copiar</button></div></div>
+  <div>
+   <ul class="tight">
+    <li><b>Qué medir</b>: tarea resuelta, herramienta correcta con argumentos correctos, latencia, costo por conversación.</li>
+    <li><b>Reglas simples primero</b> (¿llamó a la herramienta?, ¿el monto calza?). Un modelo juez con una pauta solo para lo difuso (tono, si explicó bien).</li>
+    <li><b>Casos reales</b>, incluidos los raros: comuna mal escrita, monto en «lucas», farmacia 24 horas vs de turno, interrupciones, API caída.</li>
+    <li><b>Córrelo cada vez que tocas el prompt</b>: los cambios que «mejoran» algo suelen romper otra cosa.</li>
+    <li><b>Registra cada llamada a herramienta</b> con su latencia; en voz, ElevenLabs guarda transcripción y permite criterios de evaluación por llamada.</li>
+   </ul>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="produccion"><div class="wrap">
+ <div class="split"><h2>De demo a «llega a producción» en 19 horas</h2><span class="t">34:00 → 37:00</span></div>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>Hora</th><th>Qué</th><th>Regla</th></tr></thead>
+  <tbody>
+   <tr><td>Sáb 17:30–18:30</td><td>Track, idea, guion de demo de 90 s, contratos entre módulos, stack</td><td>Si no cabe en 90 s, es muy grande</td></tr>
+   <tr><td>18:30–23:30</td><td>Esqueleto de punta a punta contra el sistema real, hola mundo desplegado</td><td>Feo pero real; los mocks son solo respaldo</td></tr>
+   <tr><td>23:30–08:30</td><td>Errores, aprobaciones, auditoría, respuestas grabadas, UI mínima. Dormir por turnos</td><td>Congelar alcance a la 01:00; alguien despierto con el deploy</td></tr>
+   <tr><td>Dom 08:30–12:30</td><td>Congelado: check del demo en verde, video de respaldo, ensayos</td><td>El wifi va a fallar</td></tr>
+   <tr><td>12:30</td><td>Entregar (cierre a las 13:00)</td><td>No a las 12:59</td></tr>
+   <tr><td>13:45</td><td>Jurado en la mesa</td><td>2 min de pitch + demo en vivo + preguntas</td></tr>
+  </tbody>
+ </table></div>
+
+ <h3>El estándar para mandar un agente a producción</h3>
+ <p class="claim">El repo del equipo lo trae armado y probado en <code>kit/agente-produccion</code>: un núcleo, un gate, una ficha y el check del demo. Todo agente pasa por las mismas seis etapas.</p>
+ <div class="grid3" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,19em),1fr))">
+  <div class="card"><h4>1. Definir</h4><p><code>AGENTE.md</code>: qué hace, qué no, dueño, herramientas con su riesgo, datos personales y límites.</p></div>
+  <div class="card"><h4>2. Construir</h4><p>Cada herramienta se define una vez y sirve para el agente, el MCP y los webhooks. Toda acción pasa por la misma puerta de políticas.</p></div>
+  <div class="card"><h4>3. Verificar</h4><p>El gate revisa ficha, herramientas, secretos, variables, tipos y pruebas. Antes de desplegar se suman evals con casos críticos.</p></div>
+  <div class="card"><h4>4. Desplegar por etapas</h4><p>Primero con <code>USE_MOCKS=1</code> y tráfico real, después sandbox con un límite bajo y al final las llaves reales.</p></div>
+  <div class="card"><h4>5. Operar</h4><p>Un reporte con latencia p95, errores por herramienta y aprobaciones abiertas. Si algo falla, se apaga la herramienta sin redeploy.</p></div>
+  <div class="card"><h4>6. Mejorar</h4><p>Cada falla real se vuelve un caso de eval antes de arreglarla. Cada cambio de prompt o modelo deja su versión en la ficha.</p></div>
+ </div>
+ <div class="codebox"><pre><code><span class="c"># en el repo del equipo</span>
+<span class="k">cd</span> kit/agente-produccion &amp;&amp; npm install
+npm run dev             <span class="c"># /chat, /mcp, /tools/:nombre, /salud, /aprobaciones</span>
+npm run gate            <span class="c"># gratis, en cada cambio</span>
+npm run gate:completo   <span class="c"># + evals contra el modelo, antes de desplegar</span>
+npm run reporte         <span class="c"># cómo va en producción</span>
+node ../check-demo.mjs  <span class="c"># los casos de demo/casos.md: «Demo completo funcionando: sí/no»</span></code></pre><button class="copy" type="button">Copiar</button></div>
+</div></section>
+
+<section class="band" id="glosario"><div class="wrap">
+ <div class="split"><h2>Glosario de bolsillo</h2><span class="t">37:00 → 39:00</span></div>
+ <dl class="gl" id="gl"></dl>
+</div></section>
+
+<section class="band" id="chequeo"><div class="wrap">
+ <div class="split"><h2>Chequeo antes de que pasen los jueces</h2><span class="prog" id="prog"></span></div>
+ <ul class="check" id="check"></ul>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap">
+ <p class="meta">Kit completo en el repo del equipo (<code>.claude/skills</code>, <code>docs/referencias</code>, <code>kit/</code>): skills para Claude Code (<code>hack-infra-futuro</code>, <code>construir-agentes</code>, <code>agentes-de-voz-elevenlabs</code>, <code>datos-publicos-chile</code>, <code>pagos-payku</code>, <code>flyra</code>, <code>agentes-a-produccion</code>), referencias oficiales, el servidor MCP de ejemplo, el núcleo <code>kit/agente-produccion</code> y el check del demo. Lecturas de fondo: <a href="https://www.anthropic.com/engineering/building-effective-agents">Building effective agents</a> · <a href="https://modelcontextprotocol.io">modelcontextprotocol.io</a> · <a href="https://elevenlabs.io/docs">ElevenLabs docs</a>.</p>
+</div></footer>
+
+<script>
+{
+const bars=[['Red ida y vuelta',100],['Detección de turno',200],['Voz a texto',150],['LLM, primer token',450],['Herramienta',300],['Texto a voz, primer audio',150]];
+const max=1400;let tot=0;
+const rows=bars.map(([n,ms])=>{tot+=ms;return `<div class="bar"><span>${n}</span><i style="width:${ms/max*100}%"></i><em>≈ ${ms} ms</em></div>`});
+rows.push(`<div class="bar tot"><span><b>Total que siente la persona</b></span><i style="width:${tot/max*100}%"></i><em><b>≈ ${(tot/1000).toFixed(2).replace('.',',')} s</b></em></div>`);
+document.getElementById('bars').innerHTML=rows.join('');
+
+const gl=[['Agente','Modelo que en un ciclo elige herramientas y decide cuándo terminar.'],['Flujo (workflow)','Pasos fijos en código que llaman al modelo; el código decide el camino.'],['Herramienta (tool)','Función con nombre, descripción y esquema que el modelo puede pedir.'],['tool_use / tool_result','El pedido del modelo y la respuesta que le devuelve tu código.'],['MCP','Protocolo estándar para exponer herramientas a cualquier agente.'],['Host / cliente / servidor','App con el modelo / conector dentro de ella / proceso con tus herramientas.'],['stdio / Streamable HTTP','Transporte local por entrada y salida estándar / remoto por HTTP en /mcp.'],['Contexto','Todo lo que el modelo ve en una llamada: sistema, herramientas, historial.'],['Compactar','Resumir el historial para seguir sin llenar el contexto.'],['RAG / base de conocimiento','Buscar trozos relevantes de documentos y dárselos al modelo.'],['Subagente','Agente con contexto propio que hace una parte y devuelve solo el resultado.'],['Eval','Conjunto de casos con resultado esperado para medir al agente.'],['Modelo juez','Un modelo que califica respuestas con una pauta.'],['ASR / STT','Reconocimiento de voz: audio a texto.'],['TTS','Texto a voz.'],['Turnos y barge-in','Saber cuándo te toca hablar y dejar que te interrumpan.'],['Webhook','URL tuya que otro sistema llama cuando pasa algo (Payku, ElevenLabs).'],['Idempotencia','Repetir la misma operación no la duplica.'],['Inyección de instrucciones','Texto en un dato que intenta darle órdenes al agente.'],['Humano en el loop','Una persona aprueba antes de las acciones de riesgo.']];
+const dl=document.getElementById('gl');
+dl.innerHTML=gl.map(([t,d])=>`<dt>${t}</dt><dd>${d}</dd>`).join('');
+
+const items=['El guion de demo de 90 segundos está escrito y ensayado','La demo usa un sistema real: sandbox de Payku, API oficial o cuenta del sponsor','Las herramientas tienen descripciones que dicen cuándo usarlas','Los errores de herramientas vuelven al modelo con is_error y una pista','Hay un tope de vueltas y timeouts en cada llamada externa','Las acciones con plata tienen límite en código y aprobación humana','Ninguna llave está en el repo, el prompt ni el front','El log de auditoría se ve en pantalla durante la demo','El eval corre y el resultado está en el pitch','Para voz: audífonos o número de teléfono, y prompt escrito para el oído','El video de respaldo está grabado y a mano','El README dice qué hace, cómo correrlo y qué se reutilizó'];
+const KEY='speedrun-chequeo';let st={};
+try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){st={}}
+const ul=document.getElementById('check');
+ul.innerHTML=items.map((t,i)=>`<li><label for="c${i}"><input type="checkbox" id="c${i}" ${st[i]?'checked':''}><span>${t}</span></label></li>`).join('');
+const prog=document.getElementById('prog');
+const upd=()=>{const n=items.filter((_,i)=>document.getElementById('c'+i).checked).length;prog.textContent=`${n} de ${items.length}`};
+ul.addEventListener('change',e=>{const id=e.target.id;if(!id)return;st[id.slice(1)]=e.target.checked;try{localStorage.setItem(KEY,JSON.stringify(st))}catch(err){}upd()});
+upd();
+
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{const t=b.parentElement.querySelector('pre').innerText;try{await navigator.clipboard.writeText(t);b.textContent='Copiado'}catch(e){b.textContent='No se pudo'}setTimeout(()=>{b.textContent='Copiar'},1500)}));
+}
+</script>
+</body>
+</html>
