@@ -1,65 +1,56 @@
 # La idea
 
-> **Ojo (sáb 20:15):** tras la mentoría con Payku hay una propuesta de pivote a KYC/KYB y scoring de pymes para financistas (D-011, por confirmar). Ver `docs/problema-scoring.md`. Hasta que el equipo confirme, lo de abajo sigue vigente.
-
-Elegida el sábado 5 entre las 17:30 y las 18:40 (D-008). No se reabre salvo lo que diga "Si algo cambia" en el plan.
+Elegida el sábado 5 a las 20:20, tras la mentoría con Payku (D-011, reemplaza a D-008). No se reabre salvo lo que diga "Si algo cambia" en el plan.
+Problema, validación con fuentes, competencia y riesgos: `docs/problema-scoring.md`.
 
 ## Cómo se llegó
-- Las notas del equipo ("Infrafuturo": un sistema parecido a HiGestio, con contabilidad, simplicidad por WhatsApp, fidelización y fiado con recordatorios) se contrastaron en el Excalidraw del equipo (tablero v2) y Fable 5.2 corrigió los datos.
-- El track es Fintech y Dinero (D-007), así que el héroe del demo es **la plata**: cobrar el fiado y saber cuánto es del dueño.
-- La gestión y la fidelización no se escriben: se reciclan enteras de HiGestio y LoyalGrowth con permiso de su dueño (D-009). Lo que se programa en 19 h es la capa de la plata y lo que une las partes.
+- 17:30–18:40: la primera idea fue un sistema para el almacén que cobra el fiado por WhatsApp con Payku (D-008).
+- ~20:00: en la mentoría, Payku dijo que lo que de verdad le cuesta es **conocer a la pyme antes de financiarla**: quién es (KYC), qué empresa es y quiénes son sus dueños (KYB, todo accionista con más de 10%), cómo opera y si hay riesgo de fraude. Hoy lo compra a varios proveedores caros (Sumsub, ~USD 3.500 al mes) y nada lo centraliza.
+- El equipo confirmó el cambio a las 20:20.
 
 ## Elegida
-- **En una frase** (que el jurado entienda sin contexto): un solo sistema para el almacén que vende con boleta, cobra el fiado por WhatsApp con un link y le dice al dueño cuánta plata es suya, sin abrir una planilla.
-- **Para quién**: almacenes, minimarkets y negocios de barrio en Chile que fían.
-- **Qué le duele hoy y cuánto**: el fiado vive en un cuaderno; el dueño no sabe cuánto le deben ni cuánto de la caja es suyo, y cobrar es incómodo. Los sistemas de gestión cobran 1,5 a 3 UF al mes (Defontana, Nubox) y ninguno cobra el fiado.
-- **Qué hace el agente**:
-  - Cobra el fiado por WhatsApp dentro de la ley: lunes a sábado de 8 a 20 h, sin feriados, máximo 2 mensajes por semana con 2 días entre ellos, y deja registro por 2 años.
-  - Concilia solo el pago que avisa Payku: la deuda baja y sale el comprobante.
-  - Reparte cada ingreso en sobres por porcentaje (pagos, retiro, reserva, inversión) y avisa si uno no alcanza.
-  - Responde al dueño "¿cómo va el negocio?" solo con cifras de la base: cuánto hay, cuánto es suyo, quién debe y quién se está yendo.
-  - Lo que mueve plata espera la aprobación del dueño.
+- **En una frase** (que el jurado entienda sin contexto): un agente que, con solo el RUT de una pyme, verifica quién es, quiénes son sus dueños, cómo opera con sus cobros reales y si hay señales de fraude, y le entrega a quien financia un puntaje explicado, pagando solo por la profundidad que necesita.
+- **Para quién**:
+  - Quien financia o cobra a pymes: Payku, fintechs, factorings y fondos. Es quien paga.
+  - La pyme: consigue financiamiento con datos que hoy nadie mira.
+- **Qué le duele hoy y cuánto**:
+  - Payku paga ~USD 3.500 al mes a un solo proveedor y paga más por conocer más (mentoría).
+  - A una mipyme le rechazan el crédito 5 veces más que a una grande (15% vs 3%) y el 77,6% no tiene ningún crédito formal (Min. Economía, Dipres).
+  - La causa, según Dipres: falta información confiable y barata sobre la pyme.
+- **Qué hace el agente**, por módulos que se encienden por separado:
+  1. **KYC**: verifica al representante legal (verificación facial simulada en la demo).
+  2. **KYB**: trae la empresa y sus accionistas, y marca a todo el que tenga más de 10%. Si un accionista es otra empresa, la abre también.
+  3. **Cómo opera**: lee los cobros en Payku (ventas por mes, anulaciones, clientes recurrentes, concentración).
+  4. **Fraude**: busca sanciones, causas y señales raras, y explica cada alerta.
+  5. **Puntaje**: de 0 a 1.000, con sus 3 razones principales y lo que costó la consulta.
+  - La decisión de prestar es siempre de una persona: el agente recomienda, no aprueba.
 - **Con qué sistema real se conecta**:
-  - Payku en sandbox: link de pago y aviso de pago.
-  - La gestión real (HiGestio), con boleta en modo simulado del SII.
-  - WhatsApp con número de prueba.
+  - Payku en sandbox: transacciones, anulaciones, suscripciones y clientes del comercio.
+  - Croma (perk del evento): empresas, sanciones CMF y causas judiciales de Chile.
   - Claude con los tokens de Velum.
-- **Track(s) y premios a los que apunta**: Fintech y Dinero.
-- **El momento "wow"**: un jurado paga el fiado desde su celular y, sin que nadie toque nada, la deuda queda en cero, la caja sube y los sobres se reparten en pantalla. Después el dueño pregunta por WhatsApp cómo va el negocio y la respuesta trae esas mismas cifras.
+  - Con `USE_MOCKS=1`, todo con respuestas grabadas en `demo/fixtures/`.
+- **Track(s) y premios a los que apunta**: Fintech y Dinero (Payku).
+- **El momento "wow"**: el agente descubre que una de las dueñas con más de 10% es otra empresa, la abre sola y encuentra una alerta que no se veía mirando solo la pyme. El puntaje baja delante del jurado y explica por qué. Después, con un clic, se apaga el módulo profundo y se ve cuánto más barata sale la consulta.
 
 ## Piezas (módulos) y dueños
-Diagrama completo: `docs/arquitectura/sistema-v4.excalidraw` (también en el Excalidraw del equipo).
-
 | Módulo | Qué hace | Dueño | Depende de |
 |---|---|---|---|
-| `gestion` | Ventas, boleta y factura (SII simulado), caja, fiado con tope, stock, compras, reportes. HiGestio reciclado | Danilo | — |
-| `fidelizacion` | Tarjeta de sellos, costumbres de cada cliente, ofertas y panel del dueño. LoyalGrowth reciclado | Danilo | `gestion` (le manda las ventas; falta conectarlo) |
-| `plata` (por crear) | Cobranza por WhatsApp, link y aviso de Payku, conciliación, sobres por % | por asignar | `gestion` (API y eventos) |
-| `agente` (por crear, desde `kit/agente-produccion`) | El agente del dueño por WhatsApp, con guardarraíles y bitácora visible | por asignar | `gestion`, `fidelizacion`, `plata` |
-| interfaz del demo | Pantalla del demo: deuda, caja, sobres y el trace del agente | por asignar | todos |
-
-Lo que une las partes (trabajo nuevo):
-- una sola ficha por cliente: RUT, teléfono, fiado y tarjeta de sellos;
-- una sola entrada;
-- una venta que emite la boleta, carga el sello y entra a la caja;
-- un registro de mensajes por cliente, donde cobros y ofertas se cuentan juntos;
-- un solo agente.
+| `identidad` (por crear) | KYC del representante y KYB de la empresa con sus accionistas >10%, recursivo | por asignar | Croma |
+| `senales` (por crear) | Señales de cómo opera la pyme a partir de sus cobros en Payku | por asignar | Payku |
+| `riesgo` (por crear) | Alertas de fraude y puntaje explicado con sus 3 razones y su costo por módulo | por asignar | `identidad`, `senales` |
+| `agente` (por crear, desde `kit/agente-produccion`) | El agente del financista, con guardarraíles y trace visible | por asignar | todos |
+| interfaz del demo | Ficha de la pyme: módulos encendidos, árbol de accionistas, señales, alertas, puntaje y trace | por asignar | todos |
+| `gestion`, `fidelizacion` | HiGestio y LoyalGrowth reciclados (D-009). Ya no son el héroe; la gestión puede ser una fuente más de ventas en el pitch | Danilo | — |
 
 ## Fuera de alcance
-- Escribir de nuevo lo que ya hace la gestión o la fidelización (D-009). El login es el de la gestión.
-- Bancos reales: Finanzas Abiertas (CMF) parte en julio de 2027. Fintoc tiene modo de prueba, pero va al pitch.
-- Pagos automáticos a proveedores: el sistema los propone y el dueño aprueba. Va al pitch.
-- Envío real al SII: en la demo va simulado.
-- Wallets de Apple y Google: la tarjeta de sellos va por link.
-- WhatsApp Business real: se usa un número de prueba.
-- Otros países: solo se cuenta en el pitch, como "otro país = otro adaptador fiscal".
+- Verificación facial real: en la demo va simulada (dato biométrico).
+- El mercado de carteras anónimas tipo bonos hipotecarios: va al pitch y al roadmap.
+- Otorgar o desembolsar créditos.
+- Open finance: parte en julio de 2027.
+- Login, multiusuario y panel de admin nuevos.
 
-## Datos para el pitch (corregidos por Fable 5.2)
-- Precio: plan único de $30 a 50 mil al mes, contra 1,5 a 3 UF (~$60 a 145 mil) de Defontana o Nubox.
-- Costos por uso:
-  - boleta electrónica con LibreDTE: ~$15 + IVA por documento;
-  - WhatsApp: cobra por mensaje desde octubre de 2026 (~USD 0,02);
-  - Payku cobra comisión por pago.
-- Ley de datos: la 21.719 quedó aplazada al 15-10-2027 por la 21.855; hoy rige la 19.628. Teléfono y deuda son datos personales: no se le cuentan a nadie más que al deudor.
-- "Paynex" de las notas es Payku. Corfo y los bancos son canales por explorar, no alianzas.
-- Riesgo de la mesa: que parezca "HiGestio con otro nombre". Por eso se declara lo reciclado en el README y se muestra en vivo lo nuevo, que es la plata.
+## Datos para el pitch
+Todos con fuente en `docs/problema-scoring.md`:
+- Rechazo 15% vs 3%; 77,6% sin crédito formal; 19,3% del crédito comercial va a pymes contra 48,5% de mediana OCDE.
+- Payku paga ~USD 3.500 al mes a Sumsub (dicho en la mentoría).
+- Ley Fintec 21.521: vender el puntaje a terceros es "asesoría crediticia" y exige registro en la CMF. Decirlo antes de que lo pregunten.

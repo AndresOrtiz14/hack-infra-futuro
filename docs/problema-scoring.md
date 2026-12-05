@@ -1,6 +1,6 @@
 # Nueva problemática: conocer a la pyme para financiarla (KYC/KYB + scoring)
 
-Sábado 5 de diciembre, después de la mentoría con Payku (~20:00). **Propuesta de pivote (D-011), falta que el equipo la confirme.** Mientras no se confirme, `docs/idea.md`, `docs/demo-guion.md` y `demo/casos.md` siguen siendo los del fiado (D-008).
+Sábado 5 de diciembre, después de la mentoría con Payku (~20:00). **Aceptado por el equipo a las 20:20 (D-011).** La idea, el guion y los casos ya están al día.
 
 Validación completa con links: https://claude.ai/artifact/EXC2A7JaCmZvgdYiYjiH5S
 
