@@ -1,0 +1,27 @@
+# Secretos
+.env
+.env.local
+.env.*.local
+
+# Claude Code personal (lo compartido va en .claude/settings.json y .claude/commands)
+.claude/settings.local.json
+CLAUDE.local.md
+
+# Node
+node_modules/
+.next/
+dist/
+build/
+.vercel/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# Sistema
+.DS_Store
+Thumbs.db
+*.log
