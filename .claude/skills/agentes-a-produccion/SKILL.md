@@ -43,7 +43,7 @@ Lleva nueve secciones, todas exigidas por el gate: Qué hace, Fuera de alcance, 
 - **Idempotencia.** Los agentes reintentan cuando hay timeout, cuando el modelo duda o cuando la persona dice "¿lo mandaste?". La llave representa la *intención*: conversación + destinatario + monto + motivo. El id de orden del proveedor también se deriva de esa llave, así un reintento no genera un cobro doble.
 - **Descripción de la herramienta.** Dice qué hace, **cuándo** usarla y cuándo no. Cada parámetro lleva `.describe()` con un ejemplo de formato. El gate exige 40+ caracteres y `.describe()` en todos.
 - **Errores.** Vuelven como texto que el modelo pueda usar, por ejemplo: "falló X, reintenta una vez o deriva". Nunca como excepción que rompa el loop.
-- **Prompt.** Vive en `prompts/sistema.md` con secciones Rol / Objetivo / Cómo decidir / Nunca / Formato / Ejemplo. Su hash va en cada evento de auditoría (`claude-opus-5-5+prompt.755e5f80`), así cada respuesta queda atada a la versión exacta que la produjo.
+- **Prompt.** Vive en `prompts/sistema.md` con secciones Rol / Objetivo / Cómo decidir / Nunca / Formato / Ejemplo. Su hash va en cada evento de auditoría como `<modelo>+prompt.<8 primeros caracteres del sha256 del prompt>` (en el kit: `VERSION_PROMPT` en `src/agente.ts`; nunca escribirlo a mano porque cambia con cada edición del prompt), así cada respuesta queda atada a la versión exacta que la produjo.
 
 ### 3. Verificar: gate y evals
 - **`npm run gate`** es gratis y se corre en cada cambio. Revisa:

@@ -6,7 +6,7 @@ description: APIs y datos públicos de Chile que un agente puede consultar (MINS
 # Datos públicos de Chile para agentes
 
 - **Catálogo verificado** (endpoint, auth, ejemplo curl, rarezas, estado de cada API probado con fecha): `docs/referencias/apis-publicas-chile.md`. Léelo antes de prometer una fuente en la demo.
-- **Servidor MCP de ejemplo, probado** contra las APIs reales: `kit/mcp-estado-chile/` (farmacias de turno, indicadores, datos.gob.cl, licitaciones). Está conectado a Claude Code por `.mcp.json` como `datos-publicos-chile`; antes hay que correr una vez `npm install` en esa carpeta.
+- **Servidor MCP de ejemplo, probado** contra las APIs reales: `kit/mcp-estado-chile/` (farmacias de turno, indicadores, datos.gob.cl, licitaciones). Está conectado a Claude Code por `.mcp.json` como `datos-publicos-chile`; antes hay que correr una vez `npm install` en esa carpeta. Desde Claude Code sirve para explorar las fuentes; usarlo dentro del producto depende de que la apertura permita traer plantilla (ver `CLAUDE.md`). Si no, se reescribe en el evento con lo aprendido.
 - **Croma** (sponsor): API de datos de gobierno para agentes (causas judiciales, empresas, sanciones, vehículos, licitaciones, leyes; 9 países), 20.000 créditos gratis para participantes. Su enlace está en la landing del evento; revisar si trae MCP. Puede ahorrar horas de scraping.
 
 ## Lo probado el 05-12-2026 (madrugada)

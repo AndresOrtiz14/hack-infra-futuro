@@ -40,6 +40,8 @@ Si falta tiempo, el widget de 2 líneas de HTML sirve con un agente **público**
 | Duración | `max_duration_seconds: 180-300` | El plan Creator trae 275 min; el burst viene prendido y cobra USD 0,16/min |
 
 ## Conectar las herramientas del kit
+> Solo si la apertura confirma que se puede traer plantilla y el stack (D-001) calza: `kit/` está aislado y no es parte de la app (ver `CLAUDE.md`). Si no, se aplica el mismo patrón (webhook a nuestro backend, header secreto, `sessionId`, passthrough) sobre el endpoint que construyamos en el evento.
+
 **Opción A: webhook al núcleo del kit** (recomendada). `kit/agente-produccion` ya expone `POST /tools/:nombre`, que pasa por la puerta de políticas: aprobaciones, límites, idempotencia y auditoría. En `tools.create`:
 - `url: https://<túnel>/tools/crear_link_de_pago`, con `method: "POST"`.
 - `requestHeaders: { Authorization: { secretId } }`, donde el secreto vale `Bearer <MCP_TOKEN>`. Las tool calls de ElevenLabs **no vienen firmadas**: el header secreto es la única protección.

@@ -1,6 +1,6 @@
 ---
 name: hack-infra-futuro
-description: Contexto y estrategia de la Hack Infra Futuro 2026 (Santiago, 5-6 de diciembre, UDD; hacking del sábado 17:30 al domingo 13:00). Úsala SIEMPRE que se hable de la hackatón, de elegir idea o track (agent-ready government, agent infrastructure, Payku; Flyra por confirmar), del premio de ElevenLabs, de armar la demo, el pitch, el README de entrega, el plan por fases o de qué sponsor usar. También cuando pregunten "qué hacemos", "qué idea conviene" o "cómo lo presentamos".
+description: Contexto y estrategia de la Hack Infra Futuro 2026 (Santiago, 5-6 de diciembre, UDD; hacking del sábado 17:30 al domingo 13:00). Úsala cuando se hable de la hackatón, de elegir idea o track (agent-ready government, agent infrastructure, Payku; Flyra por confirmar), del premio de ElevenLabs, de armar la demo, el pitch, el README de entrega, el plan por fases o de qué sponsor usar. También cuando pregunten "qué hacemos", "qué idea conviene" o "cómo lo presentamos".
 ---
 
 # Hack Infra Futuro 2026
@@ -18,7 +18,7 @@ Lema del evento: **«Agentes que funcionen con sistemas reales.»** Infraestruct
 | Organizan | Velum Labs (YC), indies.cl y Alianza Emprende. Contacto: benjamin@velum-labs.com |
 | Sitio | https://hackinfrafuturo.cl |
 
-**Fuente única de horario, tracks y premios: `docs/evento.md`** (programa oficial de platform.hackinfrafuturo.cl, leído el 4-12). Si algo cambia, se corrige ahí y no aquí. Las notas de sponsors vienen además del repo público de otro participante (`github.com/domingobarandar-lang/hack-infra-futuro`).
+**Fuente única de horario, tracks y premios: `docs/evento.md`** (programa oficial de platform.hackinfrafuturo.cl, leído el 4-12). Si algo cambia, se corrige ahí y no aquí.
 
 ### Horario (resumen de `docs/evento.md`)
 
@@ -88,7 +88,7 @@ CChC (Cámara Chilena de la Construcción), Buk, UDD y SmartPlus solo aparecen c
 |---|---|
 | Sáb 17:30–18:30 | Decidir: track, idea (`docs/idea.md`), guion de 90 s (`docs/demo-guion.md`), contratos (`shared/CONTRATOS.md`) y stack (D-001) |
 | 18:30–23:30 | Esqueleto de punta a punta contra el sistema real, aunque sea feo, y «hola mundo» desplegado |
-| 23:30–08:30 | Profundizar: errores, aprobaciones, auditoría, fixtures para `USE_MOCKS`. Turnos de sueño; alguien siempre despierto con el deploy. **Congelar alcance a la 01:00** |
+| 23:30–08:30 | Profundizar: errores, aprobaciones, auditoría, fixtures para `USE_MOCKS`. Turnos de sueño; alguien siempre despierto con el deploy. **Congelar alcance a la 01:00**: desde ahí no entran funciones nuevas, solo se profundiza lo que ya está en el guion. El congelado de código (solo arreglos que rompen el demo) parte a las 08:30 |
 | Dom 08:30–12:30 | Congelado: solo arreglos que hagan fallar el demo. `node kit/check-demo.mjs` en verde, **video de respaldo** y ensayos del pitch de mesa (2 min + demo + preguntas; cualquiera del equipo lo puede dar) |
 | 12:30 | Entregar con margen (cierre 13:00) |
 | 13:45 | Jurado en la mesa |
