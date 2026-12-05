@@ -1,0 +1,31 @@
+# Sin barra al final a propósito: así también atrapa un enlace con ese
+# nombre, que es lo que queda si alguien apunta a otra instalación para probar.
+node_modules
+dist/
+coverage/
+*.log
+.env
+.env.*
+# La plantilla SÍ se sube: no tiene secretos y es lo primero que copia quien
+# entra al proyecto. Sin esta línea, el patrón de arriba se la come.
+!.env.example
+.DS_Store
+.claude/
+
+# Certificados de firma electrónica: son la clave privada con la que se firman
+# DTEs a nombre del contribuyente. Nunca al repositorio, ni siquiera para
+# probar. En el servidor se configuran por CERTIFICADO_PFX_PATH o PFX_BASE64.
+*.pfx
+*.p12
+*.key
+
+# Archivos de folios (CAF). Traen la llave privada con la que se timbran las
+# boletas de ese rango: quien la tiene puede timbrar a nombre del negocio.
+# `scripts/pedir-folios-propio.ts` los deja como `caf-<tipo>-<desde>-<hasta>.xml`
+# en la carpeta donde se corre, que suele ser la raíz del repo.
+caf-*.xml
+eslint-reporte.json
+
+# Los respaldos de la base. Traen datos de negocios reales y los certificados
+# digitales cifrados: no van al repositorio ni por accidente.
+respaldos/

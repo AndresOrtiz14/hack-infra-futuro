@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>HiGestio Caja</title>
+    <style>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        background: #ffffff;
+        color: #1f2328;
+        font: 16px/1.5 system-ui, -apple-system, 'Segoe UI', sans-serif;
+      }
+      main {
+        max-width: 420px;
+        padding: 24px;
+        text-align: center;
+      }
+      img {
+        width: 56px;
+        height: 56px;
+      }
+      h1 {
+        margin: 20px 0 8px;
+        font-size: 22px;
+        font-weight: 600;
+      }
+      p {
+        margin: 0 0 24px;
+        color: #57606a;
+      }
+      button {
+        min-height: 48px;
+        padding: 0 24px;
+        border: 0;
+        border-radius: 10px;
+        background: #0070f3;
+        color: #ffffff;
+        font: inherit;
+        font-weight: 600;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <!--
+      Sin internet, Chromium mostraría una página en blanco. Esta lo dice y vuelve a probar sola
+      cada diez segundos. Cuando la caja venda sin internet (la etapa que sigue), la pantalla
+      quedará guardada en el computador y esta página aparecerá solo la primera vez.
+    -->
+    <main>
+      <img src="recursos/icon.png" alt="" />
+      <h1>No hay internet</h1>
+      <p>La caja se abre sola apenas vuelva la conexión.</p>
+      <button type="button" id="probar">Probar de nuevo</button>
+    </main>
+    <script>
+      const volver = new URLSearchParams(location.search).get('volver')
+      const probar = () => volver && location.replace(volver)
+      document.getElementById('probar').addEventListener('click', probar)
+      setInterval(probar, 10000)
+    </script>
+  </body>
+</html>

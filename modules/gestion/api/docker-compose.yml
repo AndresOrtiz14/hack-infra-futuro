@@ -1,0 +1,73 @@
+# El entorno de desarrollo: Postgres siempre, y la app si se la pide.
+#
+#   docker compose up -d postgres    solo la base; la app va con `npm start` en el host
+#   docker compose --profile app up  todo adentro de Docker, sin depender del Node local
+#
+# LA ZONA HORARIA VA FIJA EN UTC, igual que producción (Railway) y que el CI. No es
+# capricho: un test pasaba en Chile y fallaba en el CI por el huso de la máquina, y
+# estuvo un mes en rojo sin que se notara. Que la zona sea una decisión escrita y no lo
+# que traiga cada notebook es lo que evita esa clase de bug.
+#
+# Puerto de host 5433 (NO 5432): en esta máquina de desarrollo ya hay un
+# `postgres.exe` nativo de Windows corriendo como servicio y escuchando en 5432
+# (detectado con `netstat -ano` + `tasklist` al verificar la conexión real).
+# Mapear a 5432 hace que Node/pg, corriendo en
+# el host, converse a veces con el Postgres nativo (con credenciales
+# distintas) en vez de con este contenedor, y falla la autenticación de forma
+# intermitente y confusa. 5433 evita el choque sin tocar el Postgres nativo del
+# sistema (que puede pertenecer a otra cosa y no es seguro tocar).
+#
+# HACKATÓN: base propia `hack-postgres` en el puerto 5434, para no chocar con el
+# Postgres de HiGestio (5433) que corre en la misma máquina. Aquí viven las dos bases
+# del sistema: `gestio` (gestión) y `fidelizacion` (la crea scripts/bases-hackaton.sh).
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: hack-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: gestio
+      POSTGRES_PASSWORD: gestio_dev
+      POSTGRES_DB: gestio
+      TZ: UTC
+      PGTZ: UTC
+    ports:
+      - '5434:5432'
+    volumes:
+      - hack_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U gestio -d gestio']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # La app, para el que prefiera no depender del Node que tenga instalado.
+  #
+  # Va detrás del perfil `app` para que `docker compose up -d postgres` siga
+  # levantando solo la base, que es como trabaja la mayoría.
+  #
+  # Usa la imagen de Node directo en vez de un Dockerfile a propósito: producción
+  # se construye con RAILPACK, y un Dockerfile acá sería una segunda definición
+  # del build que se desincroniza con la de verdad sin que nadie se entere.
+  app:
+    profiles: ['app']
+    image: node:22
+    working_dir: /app
+    command: sh -c "npm ci && npm run migration:run && npm start"
+    environment:
+      TZ: UTC
+      NODE_ENV: development
+      DATABASE_URL: postgres://gestio:gestio_dev@postgres:5432/gestio
+      PORT: '3220'
+    ports:
+      - '3220:3220'
+    volumes:
+      - .:/app
+      - gestio_node_modules:/app/node_modules
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  hack_postgres_data:
+  gestio_node_modules:

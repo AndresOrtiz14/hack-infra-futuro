@@ -1,0 +1,43 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "node16",
+    "moduleResolution": "node16",
+    "lib": ["ES2022"],
+    "strict": true,
+    "noImplicitOverride": true,
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+    "esModuleInterop": true,
+    // Cada archivo se puede transpilar solo, sin mirar a los demás. Lo exigen
+    // ts-jest y ts-node con `module: node16`, y de paso prohíbe los patrones
+    // que rompen cualquier transpilador archivo-por-archivo (const enum
+    // exportado, re-export de tipos sin `export type`).
+    "isolatedModules": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "outDir": "dist",
+    "baseUrl": ".",
+    "paths": {
+      "@shared/*": ["src/shared/*"],
+      "@modules/ventas/*": ["src/modules/core/ventas/*"],
+      "@modules/fiscal/*": ["src/modules/core/fiscal/*"],
+      "@modules/pagos/*": ["src/modules/core/pagos/*"],
+      "@modules/recetas/*": ["src/modules/core/recetas/*"],
+      "@modules/catalogo/*": ["src/modules/soporte/catalogo/*"],
+      "@modules/clientes/*": ["src/modules/soporte/clientes/*"],
+      "@modules/inventario/*": ["src/modules/soporte/inventario/*"],
+      "@modules/despacho/*": ["src/modules/soporte/despacho/*"],
+      "@modules/tesoreria/*": ["src/modules/soporte/tesoreria/*"],
+      "@modules/compras/*": ["src/modules/soporte/compras/*"],
+      "@modules/tenancy/*": ["src/modules/soporte/tenancy/*"],
+      "@modules/identidad/*": ["src/modules/soporte/identidad/*"],
+      "@modules/suscripciones/*": ["src/modules/soporte/suscripciones/*"],
+      "@modules/notificaciones/*": ["src/modules/generico/notificaciones/*"],
+      "@modules/codigos-barras/*": ["src/modules/generico/codigos-barras/*"]
+    },
+    "types": ["node", "jest"]
+  },
+  "include": ["src/**/*.ts", "scripts/**/*.ts", "test/**/*.ts"],
+  "exclude": ["node_modules", "dist"]
+}

@@ -1,0 +1,43 @@
+/* La portada de entrar de higestio.com (PortadaDeEntrar.tsx): el marco del almacén dibujado y la hoja del login. El
+   dibujo trae su propio CSS, acotado a su prefijo `fha-` (fondos/almacen.ts, lo escribe
+   higestio-restaurant-demo/pack-de-marca/mockups/fondo-almacen/generar.mjs). Este archivo es de la app y se edita a
+   mano; es el mismo marco que el del restaurant (FondoCocina.css), con el prefijo `fe-`. */
+
+/* El marco: fijo detrás de todo, con el color liso de la hora mientras llega el dibujo, que después lo tapa entero. */
+.fe-fondo{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:#E8EFFB}
+.fe-fondo.fe-tarde{background:#EAE4F5}
+.fe-fondo.fe-noche{background:#0A1A4F}
+.fe-dibujo{position:absolute;inset:0}
+/* El dibujo que llega aparece suave encima del color liso; con "reducir movimiento", de una. */
+.fe-aparece{animation:fe-aparece .5s ease-out both}
+@keyframes fe-aparece{from{opacity:0}}
+@media (prefers-reduced-motion: reduce){.fe-aparece{animation:none}}
+
+/* La hoja del login: blanca y sólida encima del dibujo, con la sombra de hoja. De noche, un filo claro. */
+.fe-hoja{box-shadow:0 30px 80px rgba(11,21,51,.35)}
+.fe-fondo.fe-noche~* .fe-hoja{box-shadow:0 0 0 1px rgba(143,176,255,.18),0 30px 80px rgba(2,6,22,.6)}
+
+/* En el computador esto no existe: el hueco no se dibuja y el cuerpo es `display: contents`. */
+.fe-hueco{display:none}
+.fe-cuerpo{display:contents}
+
+/* El celular: el 40 % de arriba es de la escena y el formulario sube desde el borde de abajo, con radio 24 solo arriba.
+   El dibujo baja 32 px más que el hueco: se asoma por las esquinas redondas. */
+@media (max-width:759px){
+  .fe-portada{--fe-escena:40svh}
+  .fe-fondo>.fe-dibujo{bottom:auto;height:calc(var(--fe-escena,40svh) + 32px)}
+  .fe-hueco{display:block;flex:none;height:var(--fe-escena)}
+  .fe-cuerpo{position:relative;z-index:1;display:flex;flex-direction:column;flex:1 0 auto;background:#fff;border-radius:24px 24px 0 0;box-shadow:0 -1px 0 rgba(11,21,51,.05),0 -16px 40px rgba(11,21,51,.18);padding-bottom:env(safe-area-inset-bottom,0px)}
+  .fe-fondo.fe-noche~.fe-cuerpo{box-shadow:0 0 0 1px rgba(143,176,255,.18),0 -16px 40px rgba(2,6,22,.55)}
+  .fe-centro{flex:none;display:block;padding:20px 20px 24px}
+  .fe-hoja,.fe-fondo.fe-noche~* .fe-hoja{max-width:none;padding:0;border:0;border-radius:0;box-shadow:none;background:none}
+}
+
+/* La tablet parada: la escena arriba, más alta, y la tarjeta flotante centrada debajo, montada un poco sobre el borde
+   de la escena, que se desvanece en el color de la hora. */
+@media (min-width:760px) and (max-aspect-ratio:4/5){
+  .fe-portada{--fe-escena:56svh}
+  .fe-fondo>.fe-dibujo{bottom:auto;height:var(--fe-escena,56svh);-webkit-mask-image:linear-gradient(#000 calc(100% - 120px),transparent);mask-image:linear-gradient(#000 calc(100% - 120px),transparent)}
+  .fe-hueco{display:block;flex:none;height:calc(var(--fe-escena) - 88px)}
+  .fe-centro{flex:none;align-items:flex-start;padding-top:0;padding-bottom:20px}
+}

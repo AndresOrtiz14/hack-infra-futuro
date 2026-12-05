@@ -1,0 +1,24 @@
+# Qué es fuente de este proyecto y qué no.
+#
+# GitHub cuenta cada línea versionada como código nuestro: sin este archivo,
+# las ~21.000 líneas de volcados y esquemas ajenos ensucian las estadísticas
+# del repositorio y llenan de ruido cualquier diff que las toque.
+
+# Los esquemas XSD son del SII, copiados tal cual. No los escribimos nosotros
+# y no se editan a mano: si cambian, se vuelven a bajar.
+#
+# `-text` es lo importante acá, y no es cosmético: vienen con CRLF (y dos con
+# finales mezclados), y así están guardados. Sin esta línea, alguien con
+# core.autocrlf puesto se los renormaliza sin enterarse, y un esquema que ya
+# no coincide byte a byte con el del SII deja de servir justamente para lo
+# que existe: validar antes de enviar.
+scripts/esquemas-del-sii/*.xsd -text linguist-vendored
+
+# Volcados de las bases Open Food Facts, filtrados a productos chilenos. Se
+# regeneran desde el CSV de origen (ver data/codigos-barras/LEEME.md); no se
+# editan a mano ni se revisan línea por línea.
+data/codigos-barras/*.jsonl linguist-generated
+
+# El lockfile se versiona a propósito —es lo que hace reproducible el
+# `npm ci` del CI— pero tampoco se lee ni se revisa a mano.
+package-lock.json linguist-generated

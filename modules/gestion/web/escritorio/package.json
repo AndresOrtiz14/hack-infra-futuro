@@ -1,0 +1,65 @@
+{
+  "name": "higestio-caja-escritorio",
+  "productName": "HiGestio Caja",
+  "version": "0.2.0",
+  "private": true,
+  "description": "La caja de HiGestio como programa del computador, solo para vender",
+  "author": "Gestio SpA",
+  "main": "principal.js",
+  "scripts": {
+    "abrir": "electron .",
+    "abrir:local": "electron . --url http://localhost:5173/caja-instalada",
+    "windows": "electron-builder --win nsis --x64",
+    "mac": "electron-builder --mac dmg --universal",
+    "todos": "npm run windows && npm run mac"
+  },
+  "devDependencies": {
+    "electron": "44.9.3",
+    "electron-builder": "26.17.0"
+  },
+  "build": {
+    "appId": "cl.higestio.caja",
+    "productName": "HiGestio Caja",
+    "copyright": "Gestio SpA",
+    "directories": {
+      "buildResources": "recursos",
+      "output": "salida"
+    },
+    "files": [
+      "principal.js",
+      "puente.js",
+      "sin-conexion.html",
+      "recursos/icon.png"
+    ],
+    "win": {
+      "icon": "recursos/icon.png",
+      "signExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": false,
+      "createDesktopShortcut": "always",
+      "createStartMenuShortcut": true,
+      "shortcutName": "HiGestio Caja",
+      "artifactName": "HiGestio-Caja-${version}.exe",
+      "runAfterFinish": true
+    },
+    "mac": {
+      "icon": "recursos/icon.png",
+      "category": "public.app-category.business",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "universal"
+          ]
+        }
+      ],
+      "identity": null
+    },
+    "dmg": {
+      "artifactName": "HiGestio-Caja-${version}.dmg"
+    }
+  }
+}

@@ -1,0 +1,1113 @@
+@import "tailwindcss";
+
+/*
+ * LAS LETRAS SALEN DE ACÁ, NO DE GOOGLE FONTS (03-11-2026).
+ *
+ * Con la hoja de Google, el navegador no dibujaba nada hasta conectarse a dos
+ * dominios más (el de la hoja y el de los archivos): en un celular con 4G la
+ * portada quedaba en blanco casi cuatro segundos. Servidas desde higestio.com
+ * llegan por la misma conexión, con la huella en el nombre, y se guardan un año.
+ *
+ * Son las mismas cuatro letras en su versión variable (un archivo por letra
+ * cubre todos los pesos), solo el alfabeto latino: el español completo, con
+ * tildes, eñes, ¿ y ¡. Un carácter de otro alfabeto sale en la letra del
+ * equipo. Los archivos y sus licencias (OFL) están en `assets/letras/`.
+ */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url('./assets/letras/manrope.woff2') format('woff2-variations');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('./assets/letras/geist.woff2') format('woff2-variations');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url('./assets/letras/plus-jakarta-sans.woff2') format('woff2-variations');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 800;
+  src: url('./assets/letras/jetbrains-mono.woff2') format('woff2-variations');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Paleta reusada del v1 (única herencia del front viejo). El acento real es
+   por-tenant: se sobreescribe --color-acento en runtime según la config.
+
+   LOS NEUTROS TIENEN UNA PIZCA DE AZUL, no son grises puros: es lo que los hace
+   ver elegidos y no heredados del navegador. Pero MENOS que antes, porque un
+   neutro muy azul enfría la pantalla y una herramienta que se mira ocho horas
+   al día tiene que ser amable, no fría.
+
+   La tinta tampoco es casi negra: #0a1428 sobre blanco es un contraste de
+   pantalla de error. Un carbón azulado se lee igual de bien y cansa menos. */
+@theme {
+  --color-azul: #0070f3;
+  --color-cyan: #00d4ff;
+  --color-navy: #0a1428;
+  --color-tinta: #1a2231;
+  --color-azuldd: #12224a;
+  --color-gris: #556075;
+  --color-grisclaro: #5f6878;
+  --color-bg: #ffffff;
+  --color-bgsoft: #f6f7fa;
+  --color-linea: #e9edf4;
+  --color-acento: #0070f3;
+
+  /*
+   * LOS COLORES DE LA VITRINA, al estilo que se pidió copiar: blanco puro,
+   * negro casi puro, grises fríos y UN azul eléctrico que ya era el nuestro.
+   *
+   * Los nombres quedaron de la paleta anterior (el papel de boleta): se
+   * conservan para no reescribir cada clase de la página, y porque siguen
+   * nombrando lo mismo por rol: fondo, fondo hundido, tinta, tinta de apoyo y
+   * línea.
+   */
+  --color-papel: #ffffff;
+  --color-papelhondo: #f6f6f8;
+  --color-tintacalida: #0a0a0b;
+  --color-tintasuave: #55555e;
+  /*
+   * El tercer nivel: la letra chica. Antes cada uso inventaba el suyo con una
+   * transparencia distinta sobre la tinta de apoyo (/60, /70, /80), así que
+   * convivían tres grises casi iguales sin que nadie los hubiera elegido. Un
+   * solo valor, sólido, medido sobre blanco (4,6:1: legible también chico).
+   */
+  --color-tintaligera: #74747e;
+  --color-lineapapel: #e6e6ea;
+  /* La tinta de los sellos de goma: un azul de almohadilla, más oscuro que el de la marca. */
+  --color-sello: #0b3d91;
+
+  /*
+   * LOS COLORES DE ESTADO. Tres, y son del SISTEMA, no de la marca.
+   *
+   * Antes cada pantalla elegía su rojo: convivían siete tonos distintos de
+   * rojo, cinco de verde y ocho de ámbar, todos escritos a mano. El resultado
+   * es que dos avisos igual de graves se veían distinto según quién escribió
+   * la pantalla.
+   *
+   * NO se personalizan a propósito. Si el acento del cliente fuera verde y el
+   * "está bien" también, no se distinguiría lo que salió bien de lo que
+   * simplemente es su color. Los tres están medidos sobre blanco: 5,0 el ok,
+   * 5,0 la alerta y 4,8 el error.
+   */
+  --color-ok: #15803d;
+  --color-okbg: #f0fdf4;
+  --color-oklinea: #dcfce7;
+  --color-alerta: #b45309;
+  --color-alertabg: #fffbeb;
+  --color-alertalinea: #fde68a;
+  --color-error: #dc2626;
+  --color-errorbg: #fef2f2;
+  --color-errorlinea: #fee2e2;
+  --font-sans: "Manrope", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /*
+   * LA ESCALA DE LETRA: NADA BAJO 14 PX.
+   *
+   * El sistema lo usan dueños de almacén de 50, 60 y 70 años. Medido en un
+   * recorrido por edades (docs/ADAPTABILIDAD-POR-EDAD.md), un tercio de los
+   * textos de una pantalla típica estaba en 11 o 12 px: etiquetas, ayudas,
+   * cabeceras y las acciones de las tablas. A esa edad eso no se lee sin
+   * acercarse. Se corren los escalones chicos de Tailwind: `text-xs` pasa de 12
+   * a 14, `text-sm` de 14 a 15. Todo el sistema los usa, así que sube parejo,
+   * sin tocar pantalla por pantalla, y la densidad se sostiene con menos texto,
+   * no con letra más chica. Las cabeceras de tabla en mayúscula (13 px con
+   * espaciado) son la única excepción, y se declaran aparte.
+   */
+  --text-xs: 0.875rem;
+  --text-xs--line-height: 1.4;
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: 1.45;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+/*
+ * LETRA GRANDE. Un interruptor de la persona (queda guardado en este equipo):
+ * sube el tamaño base y, como todo el sistema está en rem, crece parejo. Es la
+ * diferencia entre 3,6 y 5,3 en la nota de la persona de 71 años del recorrido
+ * por edades, y hasta ahora dependía de que alguien le configurara el zoom del
+ * navegador.
+ */
+html.letra-grande {
+  font-size: 112.5%;
+}
+html.letra-muy-grande {
+  font-size: 125%;
+}
+
+/*
+ * LOS BOTONES DEL MODAL, SIEMPRE A LA VISTA. Un modal más alto que la pantalla
+ * (editar un producto, registrar una compra) dejaba Guardar debajo del scroll:
+ * la persona cambiaba el precio arriba y no encontraba cómo guardar. La última
+ * fila de botones (la que va alineada a la derecha) se pega abajo del panel
+ * mientras el contenido pasa por detrás.
+ */
+[role="dialog"] form > .justify-end:last-child,
+[role="dialog"] form > .justify-between:last-child,
+[role="dialog"] > div > .justify-end:last-child,
+[role="dialog"] .acciones-modal {
+  position: sticky;
+  bottom: -1.5rem;
+  z-index: 5;
+  margin-bottom: -1.5rem;
+  padding-bottom: 1.5rem;
+  /* Con `--color-white` y no `#fff`: es la superficie del modal, y en modo oscuro cambia. */
+  background: linear-gradient(to bottom, transparent 0, var(--color-white) 0.75rem);
+}
+
+/*
+ * EL MENÚ LATERAL NO MUESTRA BARRA DE SCROLL, pero sí avisa que hay más.
+ *
+ * Tuvo una barra fina siempre visible por una razón que sigue en pie: en Mac la
+ * barra aparece solo al scrollear, y un menú más largo que la pantalla parecía
+ * terminar en lo visible, así que las pantallas de más abajo no existían para
+ * nadie. La barra resolvía eso, pero en Windows y en Mac con barras fijas era
+ * una franja gris tosca pegada al menú, y además cada grupo abierto sumaba la
+ * suya.
+ *
+ * Ahora el menú casi siempre cabe (cada grupo ocupa lo que necesita y ya no
+ * scrollea por dentro). Cuando no cabe, lo que dice "hay más" es un botón "Ver
+ * más" al pie del menú, el mismo de la cuenta de Vender, y la pantalla actual
+ * se trae a la vista sola (ver AppLayout).
+ */
+.menu-lateral {
+  scrollbar-width: none;
+}
+.menu-lateral::-webkit-scrollbar {
+  display: none;
+}
+
+/*
+ * LA VITRINA ES UNA PÁGINA LARGA. El sistema no.
+ *
+ * Adentro del sistema, el alto es el de la ventana y lo que se mueve es el área
+ * de contenido: así el menú y la cabecera quedan siempre puestos y el cajero no
+ * los pierde de vista. Con esa misma regla, la página de presentación queda
+ * cortada al alto de la pantalla y su cabecera pegajosa se despega al scrollear.
+ *
+ * Mientras la vitrina está puesta, el alto vuelve a ser el del contenido. La
+ * clase la pone y la saca la propia pantalla al montarse.
+ */
+html.vitrina,
+html.vitrina body,
+html.vitrina #root {
+  height: auto;
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--color-tinta);
+  background: var(--color-bgsoft);
+  -webkit-font-smoothing: antialiased;
+}
+
+/*
+ * EL FOCO SE VE, SIEMPRE.
+ *
+ * Antes solo cambiaba el borde del campo, que sobre un borde ya gris no se
+ * distingue: el que trabaja con Tab no sabía dónde estaba parado. El anillo es
+ * del color del acento y suave, así sirve igual con cualquier whitelabel.
+ *
+ * `:focus-visible` y no `:focus`: el que hace click no necesita el anillo, y
+ * ponérselo hace que cada click parezca un error.
+ */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--color-acento) 45%, transparent);
+  outline-offset: 2px;
+}
+
+/*
+ * EL EJEMPLO NO PUEDE PARECER UN DATO CARGADO.
+ *
+ * El gris de los ejemplos está oscuro a propósito (5,6 a 1 sobre blanco), para
+ * que se lea con la vista cansada. El costo apareció en la auditoría del 16-10:
+ * en Configuración, "12.345.678-9" y "Comercial Los Andes SpA" se veían como el
+ * RUT y la razón social ya puestos, mientras el Resumen decía que faltaban. El
+ * dueño no tenía cómo saber cuál de las dos pantallas mentía.
+ *
+ * La cursiva los separa sin aclararlos: el texto que uno escribe nunca va en
+ * cursiva, así que el campo vacío se nota de un vistazo y el ejemplo se sigue
+ * leyendo igual de bien.
+ */
+::placeholder {
+  font-style: italic;
+}
+
+/* Los títulos no se parten en una palabra suelta al final. */
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+/*
+ * LA ESCALA TIPOGRÁFICA. Siete escalones y ninguno más.
+ *
+ * No son clases: son los tamaños de Tailwind que el sistema tiene permitido
+ * usar. Está escrito acá porque es la única forma de que dentro de seis meses
+ * nadie agregue un `text-[13px]` porque "quedaba justo".
+ *
+ *   text-3xl   la cifra grande de una ficha (las ventas del día)
+ *   text-2xl   la cifra de una ficha secundaria
+ *   text-xl    el título de la pantalla
+ *   text-lg    una cifra mediana adentro de un panel (el total de la mesa)
+ *   text-base  el título de un panel o de un modal
+ *   text-sm    TODO el texto de trabajo: tablas, formularios, botones
+ *   text-xs    el apoyo: la aclaración debajo de un dato
+ *   text-[11px] el rótulo de una cabecera de tabla o de un grupo del menú
+ *
+ * Y una regla de peso: `font-medium` para destacar dentro de una fila,
+ * `font-semibold` para títulos y para lo elegido. `font-bold` no se usa.
+ */
+
+/* --- Impresión del ticket -------------------------------------------------
+   El ticket vive fuera del layout y solo aparece al imprimir: se oculta todo
+   lo demás y se deja únicamente #ticket. El ancho de 80mm es el rollo de la
+   térmica que compra un almacén; con `size: 80mm auto` la impresora corta al
+   largo del contenido en vez de tirar una hoja entera. */
+#ticket,
+#guia {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: 80mm auto;
+    margin: 0;
+  }
+
+  html,
+  body,
+  #root {
+    height: auto;
+    background: #fff;
+  }
+
+  /*
+   * Hay DOS documentos imprimibles y salen en papeles distintos: el ticket del
+   * mostrador en térmica de 80mm y la guía de despacho en hoja carta. Cuál se
+   * imprime lo dice `data-imprimiendo` en el `body`, que pone el botón antes de
+   * abrir el diálogo. Sin esa marca, la guía saldría en una tira de papel.
+   *
+   * El tamaño se cambia con una PÁGINA CON NOMBRE (`@page carta`) porque un
+   * `@page` suelto es global y no se puede condicionar por clase.
+   */
+  @page carta {
+    size: letter;
+    margin: 14mm;
+  }
+
+  /* El equipo con térmica angosta (`lib/rollo.ts`, elegido en Configuración,
+     pestaña Apariencia). Sin esto, Chrome achicaba el ticket de 80 mm al 73 %
+     para que entrara en el rollo de 58. */
+  @page rollo58 {
+    size: 58mm auto;
+    margin: 0;
+  }
+
+  /* Todo lo de la app desaparece; queda el documento que se está imprimiendo. */
+  body:not([data-imprimiendo='guia']) > *:not(#ticket) {
+    display: none !important;
+  }
+
+  body[data-imprimiendo='guia'] > *:not(#guia) {
+    display: none !important;
+  }
+
+  body[data-imprimiendo='guia'] #guia {
+    display: block;
+    page: carta;
+    /* El ancho útil de la carta con 14 mm por lado: sin tope, Chrome cortaba el
+       borde derecho de los recuadros justo en el margen. */
+    width: 100%;
+    max-width: 186mm;
+    color: #000;
+    background: #fff;
+    font-size: 12px;
+    line-height: 1.4;
+  }
+
+  /* LA GUÍA CON CARA DE DOCUMENTO (25-10-2026): el orden de un documento
+     chileno, en negro y con bordes, para que salga igual en cualquier láser. */
+  #guia,
+  #guia * {
+    box-sizing: border-box;
+  }
+
+  #guia .cabecera {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8mm;
+  }
+
+  #guia .emisor {
+    font-size: 11px;
+    line-height: 1.5;
+  }
+
+  #guia .emisor .razon {
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 1mm;
+  }
+
+  #guia .recuadro {
+    border: 2px solid #000;
+    padding: 4mm 6mm;
+    min-width: 62mm;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.7;
+  }
+
+  #guia .recuadro .nombre {
+    font-size: 14px;
+  }
+
+  #guia .receptor {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 1.5mm 6mm;
+    border: 1px solid #000;
+    padding: 3mm 4mm;
+    margin: 6mm 0 4mm;
+  }
+
+  #guia .receptor .ancho {
+    grid-column: 1 / -1;
+  }
+
+  #guia .receptor .rotulo {
+    display: inline-block;
+    min-width: 24mm;
+    font-weight: 700;
+  }
+
+  #guia table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 1px solid #000;
+  }
+
+  #guia thead {
+    display: table-header-group;
+  }
+
+  #guia th {
+    border: 1px solid #000;
+    background: #eee;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    padding: 1.5mm 2mm;
+    text-align: left;
+    font-weight: 700;
+  }
+
+  #guia td {
+    border-left: 1px solid #000;
+    border-right: 1px solid #000;
+    border-bottom: 1px solid #bbb;
+    padding: 1.5mm 2mm;
+    text-align: left;
+  }
+
+  #guia tr {
+    break-inside: avoid;
+  }
+
+  #guia .cantidad {
+    width: 22mm;
+    text-align: right;
+  }
+
+  #guia .derecha {
+    text-align: right;
+  }
+
+  #guia .totales {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 3mm;
+  }
+
+  #guia .totales > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 10mm;
+    min-width: 62mm;
+    border: 2px solid #000;
+    padding: 2mm 4mm;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  /* Las firmas se separan del detalle: es donde se firma al entregar. */
+  #guia .final {
+    display: flex;
+    align-items: flex-end;
+    gap: 12mm;
+    margin-top: 14mm;
+    font-size: 11px;
+    break-inside: avoid;
+  }
+
+  #guia .final .entrego {
+    flex: 1;
+  }
+
+  #guia .final .linea {
+    border-top: 1px solid #000;
+    margin-bottom: 1.5mm;
+  }
+
+  #guia .acuse {
+    flex: 1;
+    border: 1px solid #000;
+    padding: 3mm 4mm;
+  }
+
+  #guia .acuse .titulo-acuse {
+    font-weight: 700;
+    margin-bottom: 2mm;
+  }
+
+  #guia .acuse .campo {
+    border-bottom: 1px solid #000;
+    padding-top: 5mm;
+  }
+
+  #guia .pie {
+    margin-top: 8mm;
+    font-size: 10px;
+    text-align: center;
+  }
+
+  /* EL ANCHO ES EL QUE DA LA IMPRESORA, sin pasarse del rollo. Con 80 mm
+     fijos, el driver que declara 48 mm de área imprimible cortaba lo que
+     sobraba y el total salía "$1.143.9". */
+  #ticket {
+    display: block;
+    width: 100%;
+    max-width: 80mm;
+    padding: 4mm 3mm;
+    margin: 0;
+    color: #000;
+    background: #fff;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 1.35;
+  }
+
+  #ticket .separador {
+    border-top: 1px dashed #000;
+    margin: 2mm 0;
+  }
+
+  /* El rollo angosto: la página de 58 mm y un poco menos de letra y de margen,
+     para que entren los mismos renglones sin partirse. */
+  html.rollo-58 #ticket {
+    page: rollo58;
+    max-width: 58mm;
+    padding: 3mm 2mm;
+    font-size: 10px;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   MOVIMIENTO
+
+   La regla: la animación EXPLICA un cambio, no lo decora. Si algo se mueve y no
+   está diciendo de dónde vino o adónde fue, sobra. Esto es una herramienta de
+   trabajo de ocho horas, no una página de producto.
+
+   Las duraciones salen del presupuesto de `docs/INSPIRACION-DISENO.md` §4:
+   120 a 150 ms el color, 180 a 220 ms lo que aparece, 200 ms el aviso. Todo lo
+   demás va en cero.
+
+   Y una sola curva para todo lo que entra: sale rápido y frena suave, que es
+   como se mueve algo que llega a quedarse. Nada rebota.
+--------------------------------------------------------------------------- */
+
+@keyframes gestio-aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes gestio-velo {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes gestio-bajar {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* La línea de tiempo del carrusel de alertas del Resumen: se llena de izquierda a derecha. */
+@keyframes gestio-llenar {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/** El panel de un modal: entra desde apenas abajo, como si se hubiera acercado. */
+.anim-panel {
+  animation: gestio-aparecer 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/** El velo detrás del modal: solo se enciende, no se mueve. */
+.anim-velo {
+  animation: gestio-velo 180ms ease-out;
+}
+
+/**
+ * Lo que cuelga de un botón: el menú de resultados del mostrador, la campana.
+ * Más corto que el modal porque está pegado a lo que se tocó, no viene de lejos.
+ */
+.anim-flotante {
+  animation: gestio-aparecer 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/** El aviso, que entra desde arriba porque es de donde aparece. */
+.anim-aviso {
+  animation: gestio-bajar 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/**
+ * EL INTERRUPTOR GENERAL.
+ *
+ * Quien pidió menos movimiento en su sistema operativo lo pidió en serio: hay
+ * gente a la que el movimiento le da mareo. Acá no se atenúa, se apaga, y la
+ * aplicación queda exactamente igual de usable porque ninguna animación carga
+ * información que no esté también escrita.
+ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/*
+ * EL MOVIMIENTO DE LA VITRINA.
+ *
+ * Sin librerías, a propósito: todo esto son keyframes, un IntersectionObserver
+ * y un requestAnimationFrame. Una librería de animación pesa más que la página
+ * entera, y lo que hace la diferencia no es el motor sino la disciplina:
+ *
+ * - UNA sola curva para todo (la de abajo, que frena suave al llegar). Cuando
+ *   cada elemento se mueve con su propia curva, la página se siente hecha de
+ *   pedazos.
+ * - Distancias cortas (18px). El elemento que viaja media pantalla para
+ *   aparecer llama la atención sobre el movimiento; el que se acomoda unos
+ *   pixeles llama la atención sobre el contenido.
+ * - Todo se apaga con `prefers-reduced-motion`. No es un detalle: hay gente a
+ *   la que el movimiento le da mareo, y la página tiene que venderle igual.
+ */
+@keyframes vitrina-entrar {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* La coreografía de entrada del héroe: cada pieza llega con su retraso. */
+.carga {
+  opacity: 0;
+  animation: vitrina-entrar 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Lo que aparece al scrollear. El retraso viene por style, para escalonar. */
+.revelar {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.65s ease,
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.revelar.a-la-vista {
+  opacity: 1;
+  transform: none;
+}
+/*
+ * SIN JAVASCRIPT NO HAY QUIEN REVELE. La vitrina llega dibujada desde el
+ * servidor (ver `lib/prerender`) y se lee sin JavaScript, como la leen WhatsApp
+ * y varios buscadores; pero lo que espera al scroll quedaría transparente para
+ * siempre. Solo se esconde cuando el script en línea de index.html marcó la
+ * página con `con-js`, o sea desde antes del primer cuadro: con JavaScript se ve
+ * igual que siempre.
+ */
+html:not(.con-js) .revelar {
+  opacity: 1;
+  transform: none;
+}
+/*
+ * EL QUE YA ES CLIENTE NO VE LA VITRINA, ni un cuadro. En higestio.com/ llega
+ * dibujada para quien todavía no compró; si hay sesión guardada, el script en
+ * línea marca la página con `con-sesion` y la vitrina queda escondida hasta que
+ * `main.tsx` la cambia por el sistema.
+ */
+html.con-sesion #root[data-prerender] {
+  visibility: hidden;
+}
+
+/* El cambio de rubro: el contenido nuevo se acomoda, no aparece de golpe. */
+.cambio-rubro {
+  animation: vitrina-entrar 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ---------------------------------------------------------------------------
+   LA PERSONALIDAD DE LA VITRINA: EL PAPEL DE LA TÉRMICA (19-09-2026)
+
+   Danilo la miró y dijo que se veía "de IA": brillos difuminados, pastillas,
+   tarjetas redondeadas y listas con tilde, lo mismo de cualquier página hecha
+   con un generador. La personalidad sale de donde ya la tiene la marca en
+   Instagram: el papel de la térmica de 80 mm, la letra de máquina y un solo
+   azul. Y el movimiento es el de un local: la boleta que
+   sale de la impresora, el sello de goma y los rodillos de una caja
+   registradora. La cinta de ventas que corría de lado a lado se sacó el mismo
+   día: no le gustó.
+   --------------------------------------------------------------------------- */
+
+/*
+ * EL PAPEL: el de la opción 6 del laboratorio de la boleta, el que eligió
+ * Danilo el 19-09-2026 ("Laboratorio de la boleta", página "El papel"). Corte
+ * recto, blanco, un filo tenue y las puntas de abajo levantadas: la sombra se
+ * marca en las dos esquinas, como un papel que se curva sobre el mesón.
+ *
+ * Antes fue dentado, primero con sombra dura (cada diente dejaba un rombo
+ * negro suelto y "el diseño se caía a pedazos") y después con sombra corta.
+ *
+ * Las dos sombras de las puntas van DETRÁS del papel (z-index -1), así que
+ * quien lo envuelve tiene que aislar su capa (`isolate`, en `Papel`): si no, el
+ * fondo de la sección las tapa.
+ */
+.papel {
+  position: relative;
+  background: linear-gradient(#ffffff 0%, #ffffff 86%, #f1f3f7 100%);
+  border: 1px solid rgba(10, 20, 40, 0.08);
+}
+.papel::before,
+.papel::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  bottom: 16px;
+  width: 44%;
+  height: 24px;
+  box-shadow: 0 16px 16px rgba(10, 20, 40, 0.26);
+}
+.papel::before {
+  left: 12px;
+  transform: rotate(-3.5deg);
+}
+.papel::after {
+  right: 12px;
+  transform: rotate(3.5deg);
+}
+
+/*
+ * LAS PANTALLAS: todas con el mismo marco, liviano. Las capturas son claras, y
+ * un marco navy grueso con sombra dura las hacía ver pesadas y ajenas.
+ */
+.pantalla {
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid rgba(10, 20, 40, 0.12);
+  background: #fff;
+  box-shadow:
+    0 1px 0 rgba(10, 20, 40, 0.04),
+    0 28px 48px -30px rgba(10, 20, 40, 0.4);
+}
+
+/*
+ * EL CELULAR DEL INICIO: un marco blanco con el mismo borde fino y la misma
+ * sombra de la pantalla. No dibuja un teléfono de verdad (ni barra de estado
+ * falsa, ni botones): es la captura con las puntas redondas de un celular.
+ */
+.celular {
+  padding: 9px;
+  border-radius: 34px;
+  border: 1px solid rgba(10, 20, 40, 0.14);
+  background: #fff;
+  box-shadow: 0 30px 56px -30px rgba(10, 20, 40, 0.5);
+}
+
+/*
+ * LA FRANJA DE LOGOS QUE CRUZA DE LADO A LADO.
+ *
+ * La pista lleva la lista DOS veces y se corre exactamente la mitad: al llegar,
+ * la segunda copia está parada donde arrancó la primera, así que volver a cero
+ * no se ve. Por eso el largo del recorrido es -50% y no un valor en pixeles,
+ * que habría que recalcular cada vez que se suma una institución.
+ *
+ * Lineal a propósito, y es la única cosa de la vitrina que no usa la curva de
+ * la casa: una franja continua que acelera y frena se lee como un tirón.
+ */
+@keyframes vitrina-desfilar {
+  from {
+    transform: none;
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.desfilar {
+  animation: vitrina-desfilar var(--desfile, 40s) linear infinite;
+}
+/* Se detiene al pasar el mouse, para poder leer un logo que interesó. */
+.desfile:hover .desfilar {
+  animation-play-state: paused;
+}
+
+/*
+ * LA BOLETA QUE SALE DE LA IMPRESORA. Baja a saltos, como avanza el papel en
+ * la térmica (steps), y no deslizándose: lo que la hace reconocible es el
+ * tartamudeo, no la suavidad.
+ *
+ * `jump-none` y no `end`: con `end`, el redondeo del retraso puede dejar la
+ * animación terminada un salto antes del final, con la boleta asomada a medias
+ * dentro de la impresora (pasó en los mockups del 19-09-2026). `jump-none`
+ * siempre termina en el último cuadro.
+ */
+@keyframes vitrina-imprimir {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: none;
+  }
+}
+.imprimir {
+  animation: vitrina-imprimir 2.2s steps(22, jump-none) 0.25s both;
+}
+
+/*
+ * EL SELLO DE GOMA: cae grande y torcido, rebota una vez y se queda. La tinta
+ * no es pareja (una máscara de ruido le saca pedazos), porque un sello
+ * perfecto se lee como un botón y no como un timbrazo.
+ */
+.sello {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-sello);
+  border: 3px solid currentColor;
+  border-radius: 6px;
+  padding: 0.2em 0.55em;
+  opacity: 0;
+  transform: rotate(-9deg);
+  -webkit-mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='120'><filter id='t'><feTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='2' seed='7'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -2.4 0 0 0 1.9'/></filter><rect width='100%' height='100%' filter='url(%23t)'/></svg>");
+  mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='120'><filter id='t'><feTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='2' seed='7'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -2.4 0 0 0 1.9'/></filter><rect width='100%' height='100%' filter='url(%23t)'/></svg>");
+}
+@keyframes vitrina-sello {
+  0% {
+    opacity: 0;
+    transform: scale(2.3) rotate(-15deg);
+  }
+  55% {
+    opacity: 1;
+    transform: scale(0.93) rotate(-8deg);
+  }
+  78% {
+    transform: scale(1.03) rotate(-9deg);
+  }
+  100% {
+    opacity: 0.92;
+    transform: rotate(-9deg);
+  }
+}
+.a-la-vista .sello {
+  animation: vitrina-sello 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) 0.45s forwards;
+}
+
+/*
+ * LOS RODILLOS DE LA CAJA REGISTRADORA: cada dígito es una columna con dos
+ * vueltas de 0 a 9, y baja hasta su número en la segunda, así que siempre gira
+ * al menos una vuelta entera. Los de la derecha tardan más, como en la caja.
+ */
+.rodillo-columna {
+  display: inline-block;
+  height: 1.1em;
+  overflow: hidden;
+  vertical-align: top;
+}
+.rodillo-cinta {
+  display: flex;
+  flex-direction: column;
+  transition: transform 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.rodillo-cinta > span {
+  display: block;
+  height: 1.1em;
+  line-height: 1.1em;
+}
+
+/* Los enlaces del nav bajan suave hasta su sección, no de un salto. */
+html.vitrina {
+  scroll-behavior: smooth;
+}
+
+/*
+ * La vitrina usa Geist y el sistema sigue en Manrope. Geist la eligió Danilo
+ * mirando el héroe real en cuatro candidatas (ago-2026): neutra y afilada, la
+ * más cercana a la referencia de base.org que pidió copiar.
+ */
+html.vitrina body {
+  font-family: 'Geist', system-ui, sans-serif;
+}
+
+/*
+ * La portada y las páginas de la vitrina (rubros, funciones, guías y
+ * /sistema-para-restaurantes) van en Plus Jakarta Sans desde la "M5" del lienzo
+ * (03-11-2026): Danilo pidió otra letra que la de siempre. Las otras páginas de
+ * la vitrina siguen en Geist hasta que se rehagan.
+ */
+.letra-jakarta {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.vitrina {
+    scroll-behavior: auto;
+  }
+  .carga,
+  .cambio-rubro,
+  .imprimir {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+  /* El sello aparece ya puesto, sin caer; torcido igual, que es su forma. */
+  .sello,
+  .a-la-vista .sello {
+    animation: none;
+    opacity: 0.92;
+    transform: rotate(-9deg);
+  }
+  .rodillo-cinta {
+    transition: none;
+  }
+  /* La franja se queda quieta al principio, no en la mitad del recorrido: la
+     regla general de arriba la deja en su estado final (corrida un 50%), que
+     es justo el lugar donde se ve cortada. */
+  .desfilar {
+    animation: none !important;
+    transform: none !important;
+  }
+  .revelar {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* TODO LO QUE SE TOCA MIDE 44 PX DE ALTO. Es la regla de casa (Apple y la
+   guía de accesibilidad dicen lo mismo): un dedo, o una mano que tiembla un
+   poco, necesita 44 px para no errar. Los componentes de ui.tsx ya lo cumplen;
+   esta red de seguridad alcanza a los botones y campos sueltos que se escriben
+   a mano en cada pantalla, adentro del contenido y de los modales. Los enlaces
+   en línea quedan afuera (no tienen alto), y las casillas se agrandan a 20 px. */
+main button:not(.chico),
+[role='dialog'] button:not(.chico),
+main input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='color']):not([type='file']),
+[role='dialog'] input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='color']):not([type='file']),
+main select,
+[role='dialog'] select,
+main textarea,
+[role='dialog'] textarea,
+main summary,
+[role='dialog'] summary {
+  min-height: 2.75rem;
+}
+main summary,
+[role='dialog'] summary {
+  display: flex;
+  align-items: center;
+}
+main input[type='checkbox'],
+main input[type='radio'],
+[role='dialog'] input[type='checkbox'],
+[role='dialog'] input[type='radio'] {
+  width: 1.25rem;
+  height: 1.25rem;
+  /* Del color de la marca y no del azul del navegador, que desentonaba con todo. */
+  accent-color: var(--color-acento);
+}
+
+/*
+ * MODO OSCURO, opcional (menú de la persona, ver `lib/tema`). Apagado por
+ * defecto y guardado en este equipo, igual que el tamaño de letra.
+ *
+ * SE CAMBIAN LOS VALORES DE LA PALETA, NO LAS CLASES. Cada pantalla sigue
+ * diciendo `text-tinta` o `bg-bgsoft` y acá cambia qué color es. Así alcanza a
+ * todas, también a las de la zona prohibida (Vender, Ventas, las notas), sin
+ * tocarlas.
+ *
+ * `--color-white` también cambia: en el sistema el blanco no es un color, es LA
+ * SUPERFICIE (tarjetas, menús, modales y campos). Con eso los cien `bg-white`
+ * y los degradés `from-white` pasan solos a la superficie oscura. Lo que de
+ * verdad tiene que seguir blanco se fija aparte, más abajo.
+ *
+ * Solo en pantalla: al imprimir, el ticket y la guía salen como siempre. Y
+ * nunca en la vitrina ni en las páginas legales, que tienen su propia paleta.
+ *
+ * Los textos están medidos sobre la superficie, sobre el fondo y sobre los
+ * fondos de estado: todos pasan 4,5 a 1 (lo verifica `lib/tema.test.ts`).
+ */
+@media screen {
+  html.oscuro:not(.vitrina) {
+    color-scheme: dark;
+    --color-white: #171c25;
+    --color-bg: #171c25;
+    --color-bgsoft: #0e1219;
+    --color-linea: #2a3140;
+    --color-tinta: #e6e9ef;
+    --color-gris: #a7b0be;
+    --color-grisclaro: #98a1b0;
+    --color-ok: #4ade80;
+    --color-okbg: #10261a;
+    --color-oklinea: #1f4a2f;
+    --color-alerta: #fbbf24;
+    --color-alertabg: #2a2111;
+    --color-alertalinea: #5c4714;
+    --color-error: #f87171;
+    --color-errorbg: #2c1518;
+    --color-errorlinea: #5c2329;
+  }
+
+  /* LO QUE SIGUE BLANCO: el texto sobre el acento y el contorno del recorrido
+     sobre su velo. */
+  html.oscuro:not(.vitrina) .text-white {
+    color: #fff;
+  }
+  html.oscuro:not(.vitrina) .text-white\/85 {
+    color: rgb(255 255 255 / 0.85);
+  }
+  html.oscuro:not(.vitrina) .outline-white {
+    outline-color: #fff;
+  }
+
+  /* LOS ESTADOS CON FONDO LLENO llevan texto blanco encima: quedan con el tono
+     de siempre, que es el que lo aguanta. El de la paleta oscura es para letra. */
+  html.oscuro:not(.vitrina) .bg-ok {
+    background-color: #15803d;
+  }
+  html.oscuro:not(.vitrina) .bg-alerta {
+    background-color: #b45309;
+  }
+  html.oscuro:not(.vitrina) .bg-error {
+    background-color: #dc2626;
+  }
+
+  /* LO ELEGIDO EN LA CAJA INSTALADA (la pestaña, el paso del cierre) va con
+     fondo de tinta y letra blanca. En oscuro la tinta es clara y la letra
+     blanca fijada arriba no se leía: va con la letra del fondo. */
+  html.oscuro:not(.vitrina) .bg-tinta.text-white {
+    color: var(--color-bgsoft);
+  }
+
+  /* LOS VELOS se hacen con la tinta, que en oscuro es clara: detrás de un modal
+     quedaba una neblina blanca. Van en negro. */
+  html.oscuro:not(.vitrina) :is(.bg-tinta\/20, .bg-tinta\/30) {
+    background-color: rgb(0 0 0 / 0.5);
+  }
+  html.oscuro:not(.vitrina) .bg-tinta\/80 {
+    background-color: rgb(0 0 0 / 0.7);
+  }
+
+  /* EL ACENTO COMO LETRA, un poco más claro. Es el color del negocio y no se
+     puede cambiar (el botón lleno lo usa tal cual), pero el azul de siempre
+     sobre la superficie oscura queda en 3,8 a 1 y un enlace no se lee. */
+  html.oscuro:not(.vitrina) :is(.text-acento, .hover\:text-acento:hover) {
+    color: color-mix(in oklab, var(--color-acento) 65%, #fff);
+  }
+
+  /* El rojo oscuro de la pastilla de "Para reponer" (ver Dashboard). */
+  html.oscuro:not(.vitrina) .text-red-800 {
+    color: var(--color-error);
+  }
+
+  /* EL BOTÓN APAGADO SIGUE APAGADO. El blanco fijo y los fondos de estado de
+     arriba le ganaban a su `disabled:` (ver `Button` en ui.tsx): "Cobrar con
+     boleta $0" o "Guardar precios" salían en negro con letra blanca pura, el
+     botón más fuerte de la pantalla, y de noche se apretaba sin que pasara
+     nada. Donde la pantalla dijo cómo se ve apagado, se le hace caso. */
+  html.oscuro:not(.vitrina) .disabled\:text-grisclaro:disabled {
+    color: var(--color-grisclaro);
+  }
+  html.oscuro:not(.vitrina) .disabled\:bg-bgsoft:disabled {
+    background-color: var(--color-bgsoft);
+  }
+}
+
+/* NÚMEROS QUE SE ALINEAN. En una tabla o un ticket, "1.990" y "12.500" tienen
+   que apilarse dígito sobre dígito: con cifras de ancho fijo el ojo compara
+   sin leer. Se aplica a toda tabla y a lo marcado como cifra. */
+table,
+.cifra {
+  font-variant-numeric: tabular-nums;
+}
+
+/* NÚMEROS QUE SE ALINEAN. En una tabla o un ticket, "1.990" y "12.500" tienen
+   que apilarse dígito sobre dígito: con cifras de ancho fijo el ojo compara
+   sin leer. Se aplica a toda tabla y a lo marcado como cifra. */
+table,
+.cifra {
+  font-variant-numeric: tabular-nums;
+}

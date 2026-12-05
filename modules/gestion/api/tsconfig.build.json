@@ -1,0 +1,31 @@
+{
+  // La config del BUILD. `tsconfig.json` sigue siendo la de verificación:
+  // `npm run typecheck` corre con esa, e incluye los specs a propósito porque
+  // los tests también se verifican de tipos.
+  //
+  // Acá se separa porque emitir y verificar quieren cosas distintas del mismo
+  // programa. `tsc --noEmit` con 209 specs adentro está bien; `tsc` a secas con
+  // esos mismos 209 escribe una copia compilada de la suite entera dentro de
+  // `dist/`, y eso rompe dos cosas:
+  //
+  //   1. El `testMatch` de jest.config.js es `*.+(spec|test).[jt]s`, con `[jt]s`:
+  //      matchea el `.js` compilado igual que el `.ts` original. Por eso hubo que
+  //      poner `<rootDir>/dist/` en testPathIgnorePatterns, con el comentario que
+  //      explica el modo de falla: la copia vieja puede pasar cuando el original
+  //      ya no compila. Sin esta config, cada build refrescaría esa copia.
+  //   2. Los specs importan repos in-memory, fixtures y dobles de prueba. Todo
+  //      eso viajaría dentro del artefacto que se despliega.
+  "extends": "./tsconfig.json",
+
+  "compilerOptions": {
+    // Producción no corre jest. Si algún archivo de `src/` que no es spec
+    // necesitara sus tipos, el build lo va a decir acá y no en runtime.
+    "types": ["node"],
+    // Para que un stack trace de producción apunte al .ts y no al .js emitido.
+    "sourceMap": true
+  },
+
+  // `scripts/` y `test/` quedan afuera: no son parte de lo que se sirve.
+  "include": ["src/**/*.ts"],
+  "exclude": ["node_modules", "dist", "**/*.spec.ts"]
+}

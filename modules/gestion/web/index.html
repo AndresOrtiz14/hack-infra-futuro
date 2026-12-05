@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="es-CL">
+  <head>
+    <meta charset="UTF-8" />
+    <script>try{var h=document.documentElement;h.classList.add('con-js');if(localStorage.getItem('gestio.accessToken')){h.classList.add('con-sesion');if(location.pathname.indexOf('/caja-instalada')===0?localStorage.getItem('gestio.caja.tema')==='oscuro':localStorage.getItem('gestio.tema')==='oscuro')h.classList.add('oscuro')}}catch(e){}</script>
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HiGestio</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
