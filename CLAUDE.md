@@ -12,20 +12,26 @@ Cada persona crea en su copia un `CLAUDE.local.md` (no se sube al repo) con una 
 Así Claude Code sabe en qué módulo puede trabajar sin preguntar.
 
 ## Leer antes de trabajar (en este orden)
-1. `docs/evento.md`: tracks, horario, sponsors y premios.
+1. `docs/evento.md`: tracks, horario, sponsors, premios y dónde corre lo nuestro.
 2. `docs/idea.md`: qué construimos, para quién y el momento "wow".
 3. `docs/demo-guion.md`: los 90 segundos que ve el jurado. Si no está en el guion, no se construye.
 4. `DECISIONS.md`: decisiones tomadas. **No las contradigas**; si crees que hay que cambiar una, pregunta al humano.
 5. `TODO.md`: quién hace qué ahora.
+   El diagrama del sistema completo está en `docs/arquitectura/sistema-v4.excalidraw`.
 6. El `CLAUDE.md` del módulo en el que estás trabajando (`modules/<nombre>/CLAUDE.md`).
 7. Según la tarea, la skill del kit que corresponda (ver "Kit de preparación"). Se cargan solas.
 
 ## Stack
-Por decidir esta noche (ver D-001 en `DECISIONS.md`). Cuando se decida, completar esta sección:
-- Lenguaje y framework: …
-- Dónde se despliega: …
-- Modelo y SDK del agente: …
-- Comandos: `dev` …, `check`: `node kit/check-demo.mjs` (corre `demo/casos.md` contra el endpoint del agente; `CHECK_URL=<url>` si no es `http://localhost:8787/chat`), `typecheck/lint` …
+Lo reciclado ya trae el suyo (D-009); D-001 sigue abierta solo para lo que se escribe nuevo.
+- `modules/gestion`: NestJS 11 + TypeScript + Postgres 16 (`api/`) y React + Vite (`web/`). Es HiGestio.
+- `modules/fidelizacion`: Express + TypeScript (tsx) + Postgres. Es LoyalGrowth.
+- Base: un solo Postgres para todo, `hack-postgres` en el puerto 5434, con las bases `gestio` y `fidelizacion` (D-010).
+- Lo nuevo (`plata`, `agente`): por decidir (D-001). Lo que ya existe en TypeScript es `kit/agente-produccion`, con el SDK de Anthropic.
+- Dónde se despliega: Dokploy de Danilo, proyecto `hackaton` (ver `docs/evento.md`).
+- Modelo y SDK del agente: Claude con el SDK de Anthropic. Velum da tokens; su URL y sus modelos están por confirmar.
+- Comandos:
+  - cómo levantar cada parte: el `CLAUDE.md` de su módulo;
+  - `check`: `node kit/check-demo.mjs`, que corre `demo/casos.md` contra el endpoint del agente (`CHECK_URL=<url>` si no es `http://localhost:8787/chat`).
 
 ## Arquitectura: monolito modular
 - Una sola app y un solo deploy.

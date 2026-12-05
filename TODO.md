@@ -15,12 +15,26 @@ Roles: **P1** producto y pitch · **P2** núcleo del agente · **P3** sistemas r
 - [ ] [P1] en la apertura: ¿se puede traer plantilla (`kit/`)? ¿Flyra tiene track? Anotarlo en `docs/evento.md`
 
 ## En curso
+- [ ] [Danilo · gestion, fidelizacion] subir los dos módulos reciclados al proyecto `hackaton` de Dokploy
 
 ## Pendiente
+- [ ] [? · plata] crear `modules/plata`: cobranza por WhatsApp, link de Payku, conciliación, sobres
+- [ ] [? · gestion→fidelizacion] cada venta emitida en gestión se manda a `/v1/ventas` (sella sola)
+- [ ] [? · fidelizacion] mandar el link de la tarjeta por WhatsApp en vez de correo
+- [ ] [? · todos] una sola entrada y una sola ficha de cliente entre gestión y fidelización
+- [ ] [? · web] cambiar la marca HiGestio y LoyalGrowth en las pantallas por la del proyecto
+- [ ] [equipo] revisar D-008 y D-009 (D-009 deja sin efecto D-005 para la gestión) y decidir D-001 para lo nuevo
+- [ ] [Danilo · gestion] dejar el negocio demo emitiendo boletas en modo simulado (Configuración → SII) y cargar a Don Luis con su fiado de $18.000
+- [ ] [P1] anotar en `docs/evento.md` la rúbrica, la URL y los modelos de Velum, y el hotspot de respaldo
+- [ ] [? · plata] grabar el aviso de pago de Payku en `demo/fixtures/` para `USE_MOCKS=1`
 
 ## Hecho
+- [x] [Danilo · gestion] HiGestio copiado y andando en local: venta en el POS y 36/36 pruebas de emisión de boletas en modo simulado
+- [x] [Danilo · fidelizacion] LoyalGrowth copiado y andando en local: una venta suma un sello, repetida no suma, anulada lo devuelve
+- [x] [Danilo · docs] diagrama del sistema completo en `docs/arquitectura/` y en el Excalidraw del equipo
+- [x] [Danilo · docs] idea, guion del demo, casos y evento al día con el track Fintech y el sistema centralizado
 - [x] [Danilo] kit de preparación: skills, referencias, MCP de datos públicos, núcleo de agente con estándar de producción y check del demo automatizado
 
 ## Fuera de alcance (no hacer)
-- login, multiusuario, panel de admin
+- login, multiusuario o panel de admin nuevos: se usan los de la gestión (D-009)
 - cualquier cosa que no salga en `docs/demo-guion.md`

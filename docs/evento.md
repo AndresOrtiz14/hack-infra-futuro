@@ -8,16 +8,26 @@ Fuentes: hackinfrafuturo.cl y el programa de platform.hackinfrafuturo.cl (leído
 - Organizan: Velum Labs (YC), indies.cl, Alianza Emprende.
 - Tema: "Los agentes se traban cuando no pueden entrar a sistemas reales." Se construyen **agentes que funcionen con sistemas reales**.
 
-## Tracks
-- **Agent-ready government**: datos y sistemas públicos que un agente pueda consultar y usar.
-- **Agent infrastructure**: herramientas para armar, publicar y correr agentes.
-- **Payku** (sponsor, pagos): por anunciar. Se presenta el sábado a las 16:55.
+## Tracks (plataforma, 5-dic 17:07)
+El programa del 4-dic traía otros tres tracks (Agent-ready government, Agent infrastructure y Payku); quedaron reemplazados por estos cinco:
+- Infraestructura y Dev Tools
+- Sociedad, Ciudades y Territorio
+- Digital Twins para la movilidad urbana
+- **Fintech y Dinero**: el nuestro (D-007), inscrito el sábado ~17:15
+- Industrias Olvidadas: estaba lleno a las 17:15
+
+Cada track tiene 34 cupos por orden de llegada; a las 17:15 Fintech tenía 10 equipos. La rúbrica se publica al abrir la inscripción: anotarla abajo en "Criterios de evaluación". Payku sigue siendo sponsor (sandbox de pagos) aunque ya no figure como track.
+
+## Nuestro equipo
+- Danilo, Andrés Ortiz y Martín Jara. La plataforma permitía sumar 2 personas más hasta las 23:00 del sábado.
 
 ## Sponsors con beneficios útiles
 - **ElevenLabs** (voz): 1 mes Creator para todos. Premio aparte al **mejor uso de ElevenLabs**.
 - **Croma** (API de datos de gobierno para agentes: causas judiciales, empresas, sanciones, vehículos, licitaciones, legislación, 9 países): 1 mes Hobby para todos.
 - **Firecrawl** (web a datos para agentes): 5.000 créditos para todos.
 - **Wispr Flow** (dictado): 3 meses Pro. **Markip** (registro de marca): premio a los primeros lugares.
+- **Mistral**: cupón de USD 40 en la plataforma.
+- **Velum Labs** (organizador): da tokens ilimitados durante la hackatón. Su producto es un gateway (RouteKit/FusionKit) que habla el formato de Claude y el de OpenAI. Al 5-dic 19:00 no se sabe la URL, la key ni la lista de modelos: preguntarlos y anotarlos aquí. Con eso basta cambiar `ANTHROPIC_BASE_URL` y `MODELO` en el agente, sin tocar código. Riesgo: el gateway podría rechazar `output_config.effort`.
 
 ## Criterios de evaluación
 Sin publicar. Preguntar en la apertura y anotar aquí:
@@ -53,6 +63,10 @@ Sin publicar. Preguntar en la apertura y anotar aquí:
 - **Payku**: hay sandbox listo (`https://des.payku.cl/api`), con tarjetas de prueba y la firma `Sign` verificada en la skill `pagos-payku`.
 - **Flyra** (CRM para empresas de servicios a domicilio, con API REST y MCP): el repo de otro participante lo daba como sponsor con track. Está por confirmar.
 - Dirección: Av. Plaza 680, Las Condes. Contacto de la organización: benjamin@velum-labs.com.
+
+## Dónde corre lo nuestro
+- **Local**: Postgres propio `hack-postgres` en el puerto 5434 (D-010), con la gestión en el 3220 (web en el 5175) y la fidelización en el 4600. Cómo levantar cada parte: el `CLAUDE.md` de cada módulo.
+- **Dokploy de Danilo**, proyecto `hackaton`, aparte de HiGestio. Ahí ya está desplegado el núcleo del agente (`kit/agente-produccion`); le faltan el token y el dominio público. Para acceder, pedírselo a Danilo.
 
 ## Nuestro plan por fases
 - 17:30–18:30 decidir · 18:30–23:30 esqueleto de punta a punta · 23:30–08:30 profundizar (turnos de sueño, cambio en el bajón) · 08:30–12:30 congelado, video y ensayos · 12:30 entregar.

@@ -1,0 +1,303 @@
+{
+ "titulo": {
+  "texto": "Infrafuturo · un solo sistema para la pyme",
+  "max": 60
+ },
+ "bajada": {
+  "texto": "Gestión (HiGestio) y fidelización (LoyalGrowth), recicladas enteras y sin sus marcas, con permiso de su dueño. En la hackatón se programa la capa de la plata y lo que las une.",
+  "max": 190
+ },
+ "a1": {
+  "titulo": "Dueño y cajero · web",
+  "texto": "Vende en el POS, cierra la caja,\nve el fiado y los reportes.\nEntra por la web de gestión.",
+  "max": 40
+ },
+ "a2": {
+  "texto": "Le llega el cobro con link de Payku:\npaga ahí, sin dar datos por chat.\nSu tarjeta de sellos llega por link.",
+  "max": 40,
+  "titulo": "Cliente · WhatsApp y tarjeta"
+ },
+ "a3": {
+  "texto": "\"¿Cómo va el negocio?\" Cuánto hay,\ncuánto es suyo, quién debe y quién\ndejó de venir. Aprueba los pagos.",
+  "max": 40,
+  "titulo": "Dueño · WhatsApp"
+ },
+ "a4": {
+  "titulo": "Contador · web",
+  "texto": "Libros de compras y ventas,\ndocumentos emitidos y gastos.\nEntra por la web de gestión.",
+  "max": 40
+ },
+ "plata": {
+  "texto": "CAPA DE LA PLATA · modules/plata · NUEVA (19 h de hackatón)",
+  "max": 60
+ },
+ "b1": {
+  "titulo": "1. Cobranza",
+  "texto": "Mensaje con monto y link.\nLun a sáb de 8 a 20 h,\nsin feriados. Máx. 2 por\nsemana, con 2 días entre\nmedio. Registro: 2 años.",
+  "max": 25
+ },
+ "b2": {
+  "titulo": "2. Pago con Payku",
+  "texto": "Crea el link de pago y\nrecibe el aviso de Payku.\nSi el aviso llega dos\nveces, cuenta una sola.",
+  "max": 25
+ },
+ "b3": {
+  "titulo": "3. Conciliación",
+  "texto": "El aviso se vuelve un\ncobro en tesorería: la\ndeuda baja sola y sale\nel comprobante.",
+  "max": 25
+ },
+ "b4": {
+  "titulo": "4. Sobres por %",
+  "texto": "Cada peso que entra se\nreparte: pagos, retiro,\nreserva e inversión.\nAvisa si no alcanza.",
+  "max": 25
+ },
+ "b5": {
+  "titulo": "5. Agente del dueño",
+  "texto": "Claude (tokens de Velum).\nResponde solo con cifras\nde la base. Lo que mueve\nplata lo aprueba antes\nel dueño.",
+  "max": 25
+ },
+ "b6": {
+  "titulo": "6. Guardarraíles",
+  "texto": "Tope de fiado, horario\nlegal, aprobación humana,\nnada de tarjetas por\nchat y bitácora visible.",
+  "max": 25
+ },
+ "notaPlata": {
+  "texto": "No toca ventas ni el adaptador fiscal:\nlee y escribe por la API de gestión.",
+  "max": 45
+ },
+ "puente": {
+  "texto": "API de gestión y sus eventos",
+  "max": 45
+ },
+ "gestion": {
+  "texto": "GESTIÓN · modules/gestion · HiGestio reciclado entero, con el adaptador fiscal (NestJS 11 + React)",
+  "max": 110
+ },
+ "c1": {
+  "texto": "Núcleo: vender y cumplir con el SII",
+  "max": 50
+ },
+ "ventas": {
+  "titulo": "Ventas",
+  "texto": "Boleta y factura, notas de crédito\ny débito, IVA 19%. Lo emitido\nno se toca: se corrige con una nota.",
+  "max": 41
+ },
+ "fiscal": {
+  "titulo": "Adaptador fiscal",
+  "texto": "Firma, folios (CAF), envío y estado en el\nSII, consumo de folios e intercambio.\nEn la demo va en modo simulado: no envía\nnada al SII. Otro país = otro adaptador.",
+  "max": 55
+ },
+ "maquina": {
+  "titulo": "Cobro con máquina",
+  "texto": "Mercado Pago Point, TUU\ny el simulador de la demo.",
+  "max": 32
+ },
+ "web": {
+  "titulo": "La web (React + Vite)",
+  "texto": "POS, Caja, Fiado, Ventas, Productos,\nInventario, Compras, Gastos,\nReportes, Para el contador…",
+  "max": 40
+ },
+ "c2": {
+  "texto": "Soporte: la plata y el día a día",
+  "max": 50
+ },
+ "tesoreria": {
+  "titulo": "Tesorería",
+  "texto": "Cajas, cierres y arqueo,\ncuentas bancarias, cobros\ny fiado (cuenta corriente)",
+  "max": 26
+ },
+ "clientes": {
+  "texto": "RUT, contacto y tope de fiado.\nSi se fía de más sin permiso,\nel sistema avisa.",
+  "max": 30,
+  "titulo": "Clientes"
+ },
+ "catalogo": {
+  "titulo": "Catálogo",
+  "texto": "Productos, códigos de\nbarras, precio por\ncliente y promociones.",
+  "max": 26
+ },
+ "inventario": {
+  "titulo": "Inventario",
+  "texto": "Kardex, stock crítico,\nvencimientos, traspasos\ny recetas.",
+  "max": 26
+ },
+ "compras": {
+  "titulo": "Compras",
+  "texto": "Proveedores, facturas\nde compra y gastos.",
+  "max": 26
+ },
+ "despacho": {
+  "titulo": "Despacho",
+  "texto": "Guías de despacho,\npedidos y rutas.",
+  "max": 26
+ },
+ "c3": {
+  "texto": "Base: usuarios, negocios y avisos",
+  "max": 50
+ },
+ "identidad": {
+  "titulo": "Identidad",
+  "texto": "Usuarios, permisos y\nbitácora de quién hizo qué.",
+  "max": 33
+ },
+ "tenancy": {
+  "titulo": "Negocios",
+  "texto": "Cada negocio con sus\nsucursales, rubro y plan.",
+  "max": 33
+ },
+ "suscripciones": {
+  "titulo": "Suscripciones",
+  "texto": "Cobro del plan del\nsistema con Flow.",
+  "max": 33
+ },
+ "notificaciones": {
+  "titulo": "Notificaciones",
+  "texto": "Correo y avisos en la app,\na partir de los eventos.",
+  "max": 33
+ },
+ "informes": {
+  "titulo": "Informes",
+  "texto": "Lo que quedó del día y\nexcel de ventas y reportes.",
+  "max": 33
+ },
+ "datos": {
+  "texto": "DATOS Y DESPLIEGUE",
+  "max": 40
+ },
+ "postgres": {
+  "texto": "Un solo Postgres: gestión y fidelización, cada una\ncon sus tablas. Cada fila sabe de qué negocio es.\nLas migraciones arman la base desde cero.",
+  "max": 58,
+  "titulo": "Postgres 16"
+ },
+ "eventos": {
+  "texto": "\"Venta emitida\", \"cobro registrado\", \"venta fiada\nsin permiso\"… Los módulos se avisan sin llamarse.\nLa plata escucha aquí; la fidelización, por conectar.",
+  "max": 58,
+  "titulo": "Eventos del sistema"
+ },
+ "dokploy": {
+  "texto": "Aparte de HiGestio, en el mismo servidor.\nEl agente ya está desplegado; le faltan el\ntoken y el dominio. Todo se sube ahí.",
+  "max": 58,
+  "titulo": "Dokploy · proyecto hackaton"
+ },
+ "whatsapp": {
+  "titulo": "WhatsApp",
+  "texto": "Número de prueba de Meta.\nAprobar el real tarda días.",
+  "max": 41
+ },
+ "payku": {
+  "titulo": "Payku",
+  "texto": "Pasarela de pago chilena. Demo en modo\nde prueba; su aviso pide URL pública.",
+  "max": 41
+ },
+ "velum": {
+  "titulo": "Claude por Velum",
+  "texto": "Velum Labs da los tokens del evento.\nMismo código: cambia la URL y el modelo.",
+  "max": 41
+ },
+ "sii": {
+  "titulo": "SII",
+  "texto": "En la demo va simulado:\nno se envía nada al SII.\nLa certificación viene después.",
+  "max": 41
+ },
+ "maquinas": {
+  "titulo": "Máquinas de tarjeta",
+  "texto": "Mercado Pago Point y TUU.",
+  "max": 41
+ },
+ "flow": {
+  "titulo": "Flow",
+  "texto": "Cobra el plan del sistema.",
+  "max": 41
+ },
+ "resend": {
+  "texto": "Avisos y el link de la tarjeta.",
+  "max": 41,
+  "titulo": "Correo (Resend)"
+ },
+ "fintoc": {
+  "titulo": "Bancos (Fintoc)",
+  "texto": "Aún no conectado. Tiene modo de prueba.\nFinanzas Abiertas (CMF, NCG 569)\nparte en julio de 2027.",
+  "max": 41
+ },
+ "reciclaje": {
+  "texto": "Gestión: HiGestio main 1921981c\n(back) y 2d82d8c (web).\nFidelización: LoyalGrowth\nmain 41b5825.\nSin historial, secretos ni marca.\nSe declara en el README.",
+  "max": 41,
+  "titulo": "Qué se recicla"
+ },
+ "leyenda": {
+  "texto": "Azul: reciclado (HiGestio y LoyalGrowth)\nVerde: nuevo en la hackatón\nLila: lo que une las partes (por hacer)\nGris: sistema externo\nRojo: guardarraíl\nAmarillo: cómo se recicló",
+  "max": 41
+ },
+ "fide": {
+  "texto": "FIDELIZACIÓN · modules/fidelizacion · reciclada de LoyalGrowth",
+  "max": 70
+ },
+ "f1": {
+  "texto": "La cajera inscribe al cliente y la\ntarjeta le llega por link. La wallet\ndel teléfono aún no está activa.",
+  "max": 36,
+  "titulo": "Tarjeta de sellos"
+ },
+ "f2": {
+  "texto": "Cada venta que llega por API suma\nsola. Si la misma llega dos veces,\ncuenta una; si llega anulada,\ndevuelve los sellos.",
+  "max": 36,
+  "titulo": "Sello automático"
+ },
+ "f3": {
+  "texto": "Aprende cada cuánto viene\ncada cliente y muestra quién\nestá dejando de venir.",
+  "max": 36,
+  "titulo": "Costumbres"
+ },
+ "f4": {
+  "texto": "Solo con permiso de marketing,\nmáx. 2 por semana. Un 10% no las\nrecibe: sirve para comparar.",
+  "max": 36,
+  "titulo": "Ofertas del día"
+ },
+ "f5": {
+  "texto": "Regalo de cumpleaños y aviso\nantes de que venzan los sellos.",
+  "max": 36,
+  "titulo": "Cumpleaños y vencimientos"
+ },
+ "f6": {
+  "texto": "Fieles de ayer, los que se van,\nmejores clientes, productos,\nhorarios y ventas por aviso.",
+  "max": 36,
+  "titulo": "Panel del dueño"
+ },
+ "notaFide": {
+  "texto": "Express + Postgres, 94 archivos. Ya recibe\nventas por API; la gestión aún no se las manda.",
+  "max": 48
+ },
+ "uno": {
+  "texto": "UN SOLO SISTEMA · trabajo nuevo: lo que falta para unir las partes",
+  "max": 70
+ },
+ "u1": {
+  "texto": "Una ficha: RUT, teléfono,\nfiado y tarjeta de sellos.",
+  "max": 30,
+  "titulo": "Un cliente"
+ },
+ "u2": {
+  "texto": "Un login y una web, con\nmenú de Fidelización.",
+  "max": 30,
+  "titulo": "Una entrada"
+ },
+ "u3": {
+  "texto": "Sale la boleta, se carga el\nsello y entra a la caja.",
+  "max": 30,
+  "titulo": "Una venta, tres efectos"
+ },
+ "u4": {
+  "texto": "Cobros y ofertas se cuentan\njuntos. Es decisión nuestra,\nmás estricta que la ley.",
+  "max": 30,
+  "titulo": "Un registro de mensajes"
+ },
+ "u5": {
+  "texto": "Responde de plata y de\nclientes con la misma base.",
+  "max": 30,
+  "titulo": "Un agente"
+ },
+ "wallets": {
+  "texto": "Aún no activas: faltan las cuentas\nde desarrollador. Mientras, la\ntarjeta va por link.",
+  "max": 41,
+  "titulo": "Wallets (Apple y Google)"
+ }
+}
