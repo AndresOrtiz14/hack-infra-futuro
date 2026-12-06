@@ -1,0 +1,19 @@
+{
+ "estado": "conectada",
+ "motivo": null,
+ "obtenido_en": "2026-12-06T05:52:30+00:00",
+ "periodo": {
+  "desde": null,
+  "hasta": null
+ },
+ "partes": {},
+ "mock": false,
+ "crudo": {
+  "kyc_ok": true,
+  "verificado_en": "2026-12-05",
+  "representante": {
+   "rut": "15678432-1",
+   "nombre": "CAROLINA MUÑOZ ROJAS"
+  }
+ }
+}
