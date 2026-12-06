@@ -18,7 +18,8 @@
   .logo { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-titulo); font-weight: 700;
           font-size: var(--text-2xl); letter-spacing: -.03em; color: var(--color-negro); }
   .logo-marca { width: 32px; height: 32px; border-radius: 8px; background: var(--color-negro); display: grid; place-items: center; }
-  .logo-punto { color: var(--color-rosa-vivo); display: inline-block; }
+  .logo-punto { color: var(--color-azul); display: inline-block; }  /* morado: el amarillo no se ve sobre blanco */
+  .logo-marca svg { stroke: var(--color-rosa-vivo); }  /* ✓ amarillo sobre el cuadrado negro */
 
   /* Barra superior */
   .barra { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
