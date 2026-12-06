@@ -10,8 +10,9 @@ export const config = {
   /** P2 · Aclarar dudas con el agente es gratis: entra solo si los documentos no cuadran. Lo pagado es la
    *  orientación sobre la documentación financiera (/pyme/orientacion). Danilo, 06-12. */
   /** El lado del banco (/banco, compartir el perfil, pedidos de un banco) vuelve para la demo (Danilo, 06-12);
-   *  estuvo en pausa mientras se terminaba lo de la pyme. Con false se esconde. */
-  ladoBanco: true,
+   *  estuvo en pausa mientras se terminaba lo de la pyme. Con false se esconde. Danilo, 06-12 en la tarde: se
+   *  esconde el botón Banco y el envío del perfil a los bancos; el código sigue, para volver con true. */
+  ladoBanco: false,
   /** P3 · ¿El banco ve la ficha sin nombre ni RUT hasta que la pyme acepta? */
   fichaAnonimaHastaAceptar: true,
   /** P6 · Fuentes que la pyme conecta, en orden. Desde el 06-12 se conectan de verdad el SII (Fapro) y el
