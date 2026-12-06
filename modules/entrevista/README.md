@@ -241,7 +241,7 @@ Todas responden 200 con el contrato del equipo, `{ok, data, error, source, ms}`,
 - **Cómo se sube un cambio.** La cuenta de GitHub de Dokploy no ve este repo, así que se sube un zip (proveedor Drop). Primero haz commit, después corre `npm run dokploy:zip` y, en Dokploy, ve a entrevista → General → Drop, sube el zip y aprieta Deploy. El zip lleva solo lo que está en el último commit.
 - **Variables.** `ELEVENLABS_AGENT_ID` y `URL_PUBLICA` no son secretas. `ELEVENLABS_API_KEY` y `TOOL_SECRET` las pega Danilo en Dokploy y nunca van en el código. Si cambia una variable, hay que volver a apretar Deploy.
 - **ElevenLabs.** Para que el agente llame al despliegue: `URL_PUBLICA=https://antesala.higestio.com npm run elevenlabs -- actualizar`, con la key en `.env`. Es una acción hacia afuera: pide el visto bueno de Danilo antes.
-- **Qué corre.** Siempre la panadería, con `USE_MOCKS=1` y `MODO_CLAUDE=grabado`. `DESPLIEGUE=dokploy` apaga la prueba privada aunque alguien ponga `CASO=privado`.
+- **Qué corre.** Siempre la panadería, con `USE_MOCKS=1` y `MODO_CLAUDE=grabado`; la voz, en vivo (`MODO_ELEVENLABS=real`). Payku sigue simulado. `DESPLIEGUE=dokploy` apaga la prueba privada aunque alguien ponga `CASO=privado`.
 - **Si cambia el modelo de riesgo.** Corre `npm run respaldo` y `npm run probar`, haz commit y sube un zip nuevo.
 
 ## En el repo del equipo

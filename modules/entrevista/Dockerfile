@@ -17,7 +17,8 @@ COPY modules/web ./modules/web
 RUN cd modules/web && npm run build
 
 FROM base
-ENV NODE_ENV=production USE_MOCKS=1 MODO_CLAUDE=grabado DESPLIEGUE=dokploy PUERTO=8790
+# La voz va en vivo (MODO_ELEVENLABS=real): sin ELEVENLABS_API_KEY, la pantalla pasa la entrevista grabada.
+ENV NODE_ENV=production USE_MOCKS=1 MODO_ELEVENLABS=real MODO_CLAUDE=grabado DESPLIEGUE=dokploy PUERTO=8790
 
 COPY modules/riesgo ./modules/riesgo
 COPY modules/senales ./modules/senales
