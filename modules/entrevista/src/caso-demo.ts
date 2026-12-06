@@ -42,8 +42,14 @@ export interface CasoPyme {
    */
   real?: {
     declarado: Declarado;
-    /** El SII vía Fapro: la empresa está en la cartera y se probó que es suya. */
+    /** El SII vía Fapro: la empresa está en la cartera, se probó que es suya y Fapro ya bajó sus datos. */
     fapro: boolean;
+    /** RUT que se vinculó con su Clave SII en esta sesión y espera la primera descarga de Fapro. */
+    faproVinculando: string | null;
+    /** Lo que mostró la conexión con Fapro: se repite si el front vuelve a preguntar. */
+    faproResumen: { empresa: string; meses: number; ventasMes: number } | null;
+    /** Qué versión de los términos de la conexión con el SII aceptó, y cuándo. */
+    terminosSii: { version: string; aceptadoEn: string } | null;
     higestio: { subdominio: string; negocio: string; rut: string | null } | null;
   };
 }

@@ -1,5 +1,5 @@
 // Pruebas sin red de una empresa real (apta.higestio.com, Danilo 06-12): el onboarding, conectar HiGestio con
-// subdominio y código, conectar Fapro (o su página de enrolamiento), el informe solo con lo conectado y la
+// subdominio y código, conectar el SII con su Clave SII vía Fapro (con términos aceptados), el informe solo con lo conectado y la
 // carpeta para el banco, descargada o enviada por Resend. HiGestio, Fapro y Resend van simulados, con una
 // empresa inventada (Almacén La Esquina); ningún dato real.
 // Correr: npm run probar
@@ -11,11 +11,12 @@ import { crearServidor } from '../src/servidor.ts';
 import { olvidarSesiones } from '../src/sesiones.ts';
 import { olvidarIntentos } from '../src/conexiones.ts';
 import { olvidarEnvios } from '../src/carpeta.ts';
+import { cargarFinancistas, cargarGuiaDocumentos, fichaDe } from '../src/financistas.ts';
 import { hoyEnChile } from '../src/caso-real.ts';
 import { fapro, mesAnterior, ultimosMeses } from '../../senales/src/index.ts';
 
 const VARIABLES = ['USE_MOCKS', 'MODO_FAPRO', 'MODO_PAYKU', 'MODO_FINTOC', 'MODO_CROMA', 'MODO_ELEVENLABS', 'MODO_HIGESTIO', 'MODO_CLAUDE', 'FAPRO_EMAIL', 'FAPRO_PASSWORD',
-  'FAPRO_BASE_URL', 'FAPRO_ENROLAMIENTO_URL', 'FAPRO_CODIGOS', 'HIGESTIO_API_URL', 'HIGESTIO_FINANCIAMIENTO_LLAVE', 'HIGESTIO_CODIGOS', 'RESEND_API_KEY',
+  'FAPRO_BASE_URL', 'HIGESTIO_API_URL', 'HIGESTIO_FINANCIAMIENTO_LLAVE', 'HIGESTIO_CODIGOS', 'RESEND_API_KEY',
   'CORREO_REMITENTE', 'DEMO_PANADERIA', 'VOZ_CON_DATOS_REALES', 'ANTHROPIC_API_KEY', 'ANTHROPIC_AUTH_TOKEN', 'ELEVENLABS_API_KEY', 'ELEVENLABS_AGENT_ID',
   'TOOL_SECRET', 'CASO', 'GRABAR', 'PAYKU_TOKEN_PUBLICO', 'PRECIO_ORIENTACION_CLP', 'PRECIO_DUDAS_CLP', 'CROMA_API_KEY'];
 
@@ -31,6 +32,7 @@ const RUT_SIN_FAPRO = '76333444-9';
 const SUB = 'almacenlaesquina';
 const CODIGO = 'codigo-de-prueba-123';
 const LLAVE = 'llave-de-prueba-456';
+const CLAVE_SII = 'clave-sii-inventada-321';
 const MESES = ultimosMeses(mesAnterior(hoyEnChile()), 12);
 
 const ventasHiGestio = (rut: string | null = RUT_EMPRESA) => ({
@@ -43,6 +45,7 @@ const ventasHiGestio = (rut: string | null = RUT_EMPRESA) => ({
   generadoEl: new Date().toISOString(),
 });
 
+const escHtml = (t: unknown) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c] as string);
 const respuesta = (status: number, cuerpo: unknown) => new Response(JSON.stringify(cuerpo), { status, headers: { 'content-type': 'application/json' } });
 
 // La red queda bloqueada: solo localhost y lo que se simula aquí.
@@ -50,6 +53,11 @@ const fetchOriginal = globalThis.fetch;
 const llamadasAfuera: { url: string; init?: RequestInit }[] = [];
 let resend: (init?: RequestInit) => Response = () => respuesta(200, { id: 'email_de_prueba' });
 let higestioRut: string | null = RUT_EMPRESA;
+// Fapro simulado: Almacén La Esquina ya está en la cartera; la otra empresa entra con su Clave SII y queda
+// "sincronizando" hasta que la prueba diga que Fapro ya bajó sus datos.
+const RUT_SIN_FAPRO_NORMAL = '76333444-9';
+const enCartera = new Set<string>();
+const vinculadas: { rut: string; password: string; rz?: string }[] = [];
 globalThis.fetch = (async (url: string | URL | Request, init?: RequestInit) => {
   const u = new URL(String(url instanceof Request ? url.url : url));
   if (u.hostname === '127.0.0.1' || u.hostname === 'localhost') return fetchOriginal(url, init);
@@ -64,10 +72,18 @@ globalThis.fetch = (async (url: string | URL | Request, init?: RequestInit) => {
   }
   if (u.hostname === 'api.fapro.app') {
     if (p === '/api/v1.0/login') return respuesta(200, { status: 'success', data: { accessToken: 'tok', token: { expires_at: '2099-01-01T00:00:00Z' } } });
-    if (p === `/api/v2/empresas/${RUT_NORMAL}/estado`) return respuesta(200, { status: 'success', data: { conectada: true } });
-    if (p === '/api/v2/companies') return respuesta(200, { data: [{ identifier: RUT_NORMAL, business_name: 'ALMACEN LA ESQUINA SPA', connected: '1' }] });
-    if (p === '/api/v1.0/company/consolidated_summaries_month_closed' && u.searchParams.get('rut') === RUT_NORMAL) {
-      return respuesta(200, { status: 'success', data: { data: MESES.map((m) => ({ rut: RUT_NORMAL, company_id: '1', operacion: 'VENTA', periodo: m.replace('-', ''), monto_neto: '4000000', monto_exento: '0', total_neto: '4000000' })) } });
+    if (p === '/api/v1.0/company/create_from_password') {
+      const b = JSON.parse(String(init?.body ?? '{}'));
+      if (b.password !== CLAVE_SII) return respuesta(400, { status: 'error', code: 0, data: [], message: 'la Clave Tributaria ingresada no es correcta', errors: [] });
+      vinculadas.push(b);
+      return respuesta(200, { status: 'success', code: 1, data: { id: 80, business_name: b.rz ?? b.rut, rut: b.rut }, message: 'Empresa creada correctamente' });
+    }
+    const est = /^\/api\/v2\/empresas\/([^/]+)\/estado$/.exec(p);
+    if (est) return respuesta(200, { status: 'success', data: { conectada: enCartera.has(decodeURIComponent(est[1])) } });
+    if (p === '/api/v2/companies') return respuesta(200, { data: [...enCartera].map((r) => ({ identifier: r, business_name: r === RUT_NORMAL ? 'ALMACEN LA ESQUINA SPA' : 'OTRA EMPRESA SPA', connected: '1' })) });
+    const rutVentas = u.searchParams.get('rut') ?? '';
+    if (p === '/api/v1.0/company/consolidated_summaries_month_closed' && enCartera.has(rutVentas)) {
+      return respuesta(200, { status: 'success', data: { data: MESES.map((m) => ({ rut: rutVentas, company_id: '1', operacion: 'VENTA', periodo: m.replace('-', ''), monto_neto: '4000000', monto_exento: '0', total_neto: '4000000' })) } });
     }
     return respuesta(404, { status: 'error', message: 'no encontrado' });
   }
@@ -94,6 +110,9 @@ beforeEach(() => {
   fapro.olvidarSesion();
   llamadasAfuera.length = 0;
   higestioRut = RUT_EMPRESA;
+  enCartera.clear();
+  enCartera.add(RUT_NORMAL);
+  vinculadas.length = 0;
   resend = () => respuesta(200, { id: 'email_de_prueba' });
 });
 afterEach(() => entorno());
@@ -120,7 +139,12 @@ const crearReal = async (extra: Record<string, unknown> = {}) => {
   return r.body.id as string;
 };
 const conHiGestio = { HIGESTIO_CODIGOS: `otro:abc,${SUB}:${CODIGO}`, HIGESTIO_FINANCIAMIENTO_LLAVE: LLAVE };
-const conFapro = { FAPRO_EMAIL: 'apta@example.com', FAPRO_PASSWORD: 'clave-de-prueba', FAPRO_ENROLAMIENTO_URL: 'https://enrolamiento.example/apta' };
+const conFapro = { FAPRO_EMAIL: 'apta@example.com', FAPRO_PASSWORD: 'clave-de-prueba' };
+let VERSION = '';
+const terminos = async () => {
+  if (!VERSION) VERSION = (await pedir('/api/terminos/sii')).body.version;
+  return { acepta: true, versionTerminos: VERSION };
+};
 
 describe('empresa real: onboarding y panadería apagada', () => {
   test('POST /api/sesion con lo declarado valida el RUT y no llama a nadie hasta conectar', async () => {
@@ -130,7 +154,7 @@ describe('empresa real: onboarding y panadería apagada', () => {
     const id = await crearReal();
     const v = await pedir(`/api/sesion/${id}`);
     assert.equal(v.status, 200);
-    assert.deepEqual(v.body.conexiones, { fapro: false, higestio: null });
+    assert.deepEqual(v.body.conexiones, { fapro: false, faproSincronizando: false, higestio: null });
     assert.equal(v.body.empresa, 'Almacén La Esquina SpA');
     assert.equal(v.body.nombre, 'Rosa');
     assert.equal(v.body.pedido.destino, 'capital_de_trabajo', 'mercadería es capital de trabajo');
@@ -181,23 +205,66 @@ describe('empresa real: conectar HiGestio y Fapro', () => {
     assert.equal((await pedir(`/api/sesion/${demo.body.id}/conexion/higestio`, { subdominio: SUB, codigo: CODIGO })).status, 409);
   });
 
-  test('Fapro: si la empresa no está, la página de enrolamiento; si está, solo con prueba de que es suya', async () => {
+  test('Fapro: sin términos no sale nada; la clave mala da 403 y no queda en ninguna parte; la buena sincroniza y conecta', async () => {
     entorno(conFapro);
-    const otra = await crearReal({ empresaRut: RUT_SIN_FAPRO });
-    const no = await pedir(`/api/sesion/${otra}/conexion/fapro`, {});
-    assert.equal(no.status, 200);
-    assert.deepEqual(no.body, { conectada: false, enrolamientoUrl: 'https://enrolamiento.example/apta' });
+    const t = await pedir('/api/terminos/sii');
+    assert.equal(t.status, 200);
+    assert.ok(t.body.version && t.body.puntos.length >= 4, 'los términos salen del back, con versión');
+    const id = await crearReal({ empresaRut: RUT_SIN_FAPRO });
+
+    const sinTerminos = await pedir(`/api/sesion/${id}/conexion/fapro`, { clave: CLAVE_SII });
+    assert.equal(sinTerminos.status, 400);
+    assert.equal(sinTerminos.body.pideTerminos, true);
+    assert.equal(sinTerminos.body.versionTerminos, t.body.version);
+    const viejos = await pedir(`/api/sesion/${id}/conexion/fapro`, { clave: CLAVE_SII, acepta: true, versionTerminos: 'otra' });
+    assert.equal(viejos.status, 400, 'términos de otra versión no sirven');
+    assert.equal(llamadasAfuera.length, 0, 'sin términos aceptados la clave no sale del servidor');
+
+    const mala = await pedir(`/api/sesion/${id}/conexion/fapro`, { clave: 'mala-clave-999', ...(await terminos()) });
+    assert.equal(mala.status, 403);
+    assert.match(mala.body.error, /no es correcta/);
+
+    const buena = await pedir(`/api/sesion/${id}/conexion/fapro`, { clave: CLAVE_SII, ...(await terminos()) });
+    assert.equal(buena.status, 202, JSON.stringify(buena.body));
+    assert.deepEqual(buena.body, { conectada: false, sincronizando: true, versionTerminos: VERSION });
+    assert.deepEqual(vinculadas, [{ rut: RUT_SIN_FAPRO_NORMAL, password: CLAVE_SII, rz: 'Almacén La Esquina SpA' }], 'la clave va a Fapro con el RUT y la razón social');
+    const enviada = llamadasAfuera.find((x) => x.url.endsWith('/create_from_password'));
+    assert.equal((enviada?.init?.headers as Record<string, string>).Authorization, 'Bearer tok', 'con el token de Apta, desde el servidor');
+
+    assert.equal((await pedir(`/api/sesion/${id}/conexion/fapro`)).body.sincronizando, true, 'mientras Fapro baja los datos');
+    assert.equal((await pedir(`/api/sesion/${id}`)).body.conexiones.faproSincronizando, true);
+    assert.equal((await pedir(`/api/sesion/${id}/informe`)).status, 409, 'sincronizando todavía no hay informe');
+
+    enCartera.add(RUT_SIN_FAPRO_NORMAL);
+    const lista = await pedir(`/api/sesion/${id}/conexion/fapro`);
+    assert.equal(lista.status, 200);
+    assert.deepEqual(lista.body, { conectada: true, sincronizando: false, empresa: 'OTRA EMPRESA SPA', meses: 12, ventasMes: 4_760_000 });
+    const v = await pedir(`/api/sesion/${id}`);
+    assert.equal(v.body.conexiones.fapro, true);
+    assert.equal(v.body.conexiones.faproSincronizando, false);
+    const todo = JSON.stringify(v.body) + JSON.stringify((await pedir(`/api/sesion/${id}/informe`)).body);
+    assert.ok(!todo.includes(CLAVE_SII) && !todo.includes('mala-clave-999'), 'ninguna clave queda en la sesión, el trace ni el informe');
+    assert.ok(todo.includes('terminos_sii'), 'el trace anota qué términos aceptó');
+  });
+
+  test('Fapro: si ya está en la cartera conecta al tiro; sin clave solo con HiGestio del mismo RUT; 3 claves malas bloquean', async () => {
+    entorno({ ...conFapro, ...conHiGestio });
+    const conClave = await pedir(`/api/sesion/${await crearReal()}/conexion/fapro`, { clave: CLAVE_SII, ...(await terminos()) });
+    assert.equal(conClave.status, 200, JSON.stringify(conClave.body));
+    assert.deepEqual(conClave.body, { conectada: true, sincronizando: false, empresa: 'ALMACEN LA ESQUINA SPA', meses: 12, ventasMes: 4_760_000 });
 
     const id = await crearReal();
-    const sinPrueba = await pedir(`/api/sesion/${id}/conexion/fapro`, { rut: RUT_EMPRESA });
-    assert.equal(sinPrueba.status, 403, 'saber el RUT no basta');
-    assert.equal(sinPrueba.body.pideCodigo, true);
-    entorno({ ...conFapro, FAPRO_CODIGOS: `${RUT_EMPRESA}:clave-fapro-789` });
-    assert.equal((await pedir(`/api/sesion/${id}/conexion/fapro`, { rut: RUT_EMPRESA, codigo: 'mala' })).status, 403);
-    const si = await pedir(`/api/sesion/${id}/conexion/fapro`, { rut: RUT_EMPRESA, codigo: 'clave-fapro-789' });
-    assert.equal(si.status, 200, JSON.stringify(si.body));
-    assert.deepEqual(si.body, { conectada: true, empresa: 'ALMACEN LA ESQUINA SPA', meses: 12, ventasMes: 4_760_000 });
-    assert.equal((await pedir(`/api/sesion/${id}`)).body.conexiones.fapro, true);
+    const sinClave = await pedir(`/api/sesion/${id}/conexion/fapro`, await terminos());
+    assert.equal(sinClave.status, 400, 'saber el RUT no basta');
+    assert.equal(sinClave.body.pideClave, true);
+    for (let i = 0; i < 3; i++) assert.equal((await pedir(`/api/sesion/${id}/conexion/fapro`, { clave: `mala-${i}`, ...(await terminos()) })).status, 403);
+    assert.equal((await pedir(`/api/sesion/${id}/conexion/fapro`, { clave: CLAVE_SII, ...(await terminos()) })).status, 429, 'para que el SII no bloquee la clave');
+
+    const conNegocio = await crearReal();
+    assert.equal((await pedir(`/api/sesion/${conNegocio}/conexion/higestio`, { subdominio: SUB, codigo: CODIGO })).status, 200);
+    const f = await pedir(`/api/sesion/${conNegocio}/conexion/fapro`, await terminos());
+    assert.equal(f.status, 200, 'HiGestio con el mismo RUT ya probó que es suya');
+    assert.equal(f.body.conectada, true);
   });
 });
 
@@ -206,7 +273,7 @@ describe('empresa real: informe, voz y carpeta', () => {
   const conectarTodo = async () => {
     const id = await crearReal();
     assert.equal((await pedir(`/api/sesion/${id}/conexion/higestio`, { subdominio: SUB, codigo: CODIGO })).status, 200);
-    const f = await pedir(`/api/sesion/${id}/conexion/fapro`, {});
+    const f = await pedir(`/api/sesion/${id}/conexion/fapro`, await terminos());
     assert.equal(f.status, 200, JSON.stringify(f.body));
     return id;
   };
@@ -246,7 +313,13 @@ describe('empresa real: informe, voz y carpeta', () => {
     const c = await pedir(`/api/sesion/${id}/carpeta?financista=corfo-credito-mipyme`);
     assert.equal(c.status, 200);
     assert.match(c.headers.get('content-type') ?? '', /text\/html/);
-    for (const t of ['Carpeta para', 'Requisitos de', 'Documentos y cómo conseguirlos', 'Lo emite: SII', 'Sistema de ventas (ERP)', 'Almacén La Esquina SpA']) assert.ok(c.body.includes(t), t);
+    for (const t of ['Carpeta para', 'Requisitos de', 'Documentos y cómo conseguirlos', 'Sistema de ventas (ERP)', 'Almacén La Esquina SpA']) assert.ok(c.body.includes(t), t);
+    // La guía de documentos la mantiene otra sesión: lo esperado sale de los mismos datos, no de un texto fijo.
+    const f = cargarFinancistas().find((x) => x.id === 'corfo-credito-mipyme')!;
+    for (const doc of fichaDe(f, cargarGuiaDocumentos()).documentos ?? []) {
+      assert.ok(c.body.includes(escHtml(doc.nombre)), doc.nombre);
+      if (doc.como) assert.ok(c.body.includes(`Lo emite: ${escHtml(doc.como.quien_lo_emite)}`), `quién emite ${doc.nombre}`);
+    }
     assert.ok(!c.body.includes('<script'), 'sin scripts');
     const d = await pedir(`/api/sesion/${id}/carpeta?financista=corfo-credito-mipyme&descargar=1`);
     assert.match(d.headers.get('content-disposition') ?? '', /attachment; filename="carpeta-corfo-credito-mipyme.html"/);

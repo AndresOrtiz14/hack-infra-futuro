@@ -106,7 +106,7 @@ export function casoReal(b: Record<string, unknown>): { caso: CasoPyme } | { err
       valorUf: Number(process.env.VALOR_UF) || 39_500,
       // El slug no tiene guion grabado: el analista usa la plantilla.
       analista: { slug: 'empresa-real', rubro: declarado.rubro ?? 'otros' },
-      real: { declarado, fapro: false, higestio: null },
+      real: { declarado, fapro: false, faproVinculando: null, faproResumen: null, terminosSii: null, higestio: null },
     },
   };
 }

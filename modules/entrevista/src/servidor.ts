@@ -3,7 +3,9 @@
 //                           {monto, plazoMeses, declarado} es una empresa real (caso-real.ts); sin `declarado`,
 //                           la panadería de ejemplo (si DEMO_PANADERIA no es 0), con {monto, plazoMeses}
 //   POST /api/sesion/:id/conexion/higestio  {subdominio, codigo}: conecta su sistema de ventas (conexiones.ts)
-//   POST /api/sesion/:id/conexion/fapro     {rut, codigo?}: su SII vía Fapro, o la página de enrolamiento
+//   GET  /api/terminos/sii                  los términos que acepta antes de dar su Clave SII (terminos.ts)
+//   POST /api/sesion/:id/conexion/fapro     {rut?, clave, acepta, versionTerminos}: vincula su SII en Fapro
+//   GET  /api/sesion/:id/conexion/fapro     cómo va: sincronizando mientras Fapro baja los datos del SII
 //   GET  /api/sesion/:id/carpeta?financista=ID[&descargar=1]  la carpeta para ese banco (orientación pagada)
 //   POST /api/sesion/:id/carpeta/enviar     {financista, correo}: la misma carpeta por correo (Resend)
 //   GET  /api/sesion/:id    dudas, pendientes, trace y estado del pago, para la pantalla
@@ -32,7 +34,8 @@ import { ErrorDocumento, MAX_BYTES, recibirDocumento } from './documentos.ts';
 import { aperturaGenerica } from './config-elevenlabs.ts';
 import { HERRAMIENTAS, ejecutar } from './herramientas.ts';
 import { casoReal, demoActiva } from './caso-real.ts';
-import { ErrorConexion, conectarFapro, conectarHigestio } from './conexiones.ts';
+import { ErrorConexion, conectarFapro, conectarHigestio, revisarFapro } from './conexiones.ts';
+import { TERMINOS_SII } from './terminos.ts';
 import { armarCarpeta, enviarCarpeta } from './carpeta.ts';
 import { cargarFinancistas, cargarGuiaDocumentos, fichaDe, ordenarFinancistas, perfilFinancistas } from './financistas.ts';
 import { armarInforme } from './informe.ts';
@@ -181,7 +184,6 @@ export function crearServidor(): Server {
           conexiones: {
             higestio: Boolean(process.env.HIGESTIO_CODIGOS && process.env.HIGESTIO_FINANCIAMIENTO_LLAVE),
             fapro: Boolean(process.env.FAPRO_EMAIL && process.env.FAPRO_PASSWORD),
-            faproEnrolamiento: Boolean(process.env.FAPRO_ENROLAMIENTO_URL),
             correo: Boolean(process.env.RESEND_API_KEY && process.env.CORREO_REMITENTE),
             vozConDatosReales: process.env.VOZ_CON_DATOS_REALES === '1',
           },
@@ -320,13 +322,19 @@ export function crearServidor(): Server {
         return json(res, 200, { pagado: s.pagado, precio: precio(), cobro: vistaCobro(s), contenido: s.pagado ? await orientacionDe(s) : null });
       }
 
+      if (req.method === 'GET' && ruta === '/api/terminos/sii') return json(res, 200, TERMINOS_SII);
+
       const mConexion = /^\/api\/sesion\/([^/]+)\/conexion\/(higestio|fapro)$/.exec(ruta);
-      if (req.method === 'POST' && mConexion) {
+      if (mConexion && (req.method === 'POST' || (req.method === 'GET' && mConexion[2] === 'fapro'))) {
         const s = buscarSesion(mConexion[1]);
         if (!s || s.id !== mConexion[1]) return json(res, 404, { error: 'no existe esa sesión' });
-        const b = await leer(req).catch(() => ({}) as Record<string, unknown>);
         try {
-          return json(res, 200, mConexion[2] === 'higestio' ? await conectarHigestio(s, b) : await conectarFapro(s, b));
+          if (req.method === 'GET') return json(res, 200, await revisarFapro(s));
+          // El cuerpo de Fapro trae la Clave SII: pasa directo a conectarFapro y no se guarda ni se anota.
+          const b = await leer(req).catch(() => ({}) as Record<string, unknown>);
+          if (mConexion[2] === 'higestio') return json(res, 200, await conectarHigestio(s, b));
+          const r = await conectarFapro(s, b);
+          return json(res, r.sincronizando ? 202 : 200, r);
         } catch (e) {
           if (e instanceof ErrorConexion) return json(res, e.status, { error: e.message, ...e.extra });
           throw e;

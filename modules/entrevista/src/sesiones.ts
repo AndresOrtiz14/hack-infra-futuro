@@ -205,7 +205,7 @@ export function vistaSesion(s: Sesion) {
     nombre: s.caso.nombre,
     pedido: s.caso.pedido,
     // Una empresa real: qué conectó (sin RUT ni datos). null en la demo y en la prueba privada.
-    conexiones: s.caso.real ? { fapro: s.caso.real.fapro, higestio: s.caso.real.higestio ? { subdominio: s.caso.real.higestio.subdominio, negocio: s.caso.real.higestio.negocio } : null } : null,
+    conexiones: s.caso.real ? { fapro: s.caso.real.fapro, faproSincronizando: s.caso.real.faproVinculando !== null, higestio: s.caso.real.higestio ? { subdominio: s.caso.real.higestio.subdominio, negocio: s.caso.real.higestio.negocio } : null } : null,
     pagado: s.pagado,
     cobro: s.cobro ? { id: s.cobro.id, url: s.cobro.url, monto: s.cobro.monto, simulado: s.cobro.simulado, estado: s.cobro.estado } : null,
     dudas: s.dudas,
