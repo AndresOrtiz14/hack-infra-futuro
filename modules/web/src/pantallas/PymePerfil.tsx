@@ -56,7 +56,7 @@ export function PymePerfil() {
           <span>
             <b>Aceptaste.</b> El banco ya ve tu nombre y tu contacto, y te va a escribir.
           </span>
-          <Link className="btn btn-secundario" to={`/banco/${pyme.idAnonimo}`}>Ver lo que ve el banco</Link>
+          <Link className="btn btn-secundario" to={`/banco/${pyme.idAnonimo}`} state={{ vistaPrevia: true }}>Ver lo que ve el banco</Link>
         </div>
       )}
 

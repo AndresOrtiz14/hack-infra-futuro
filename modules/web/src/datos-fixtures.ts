@@ -557,7 +557,7 @@ export const NOMBRE_FUENTE: Record<string, string> = {
   VENTAS: 'Sistema de ventas',
   ERP: 'ERP',
   CR: 'CMF (Croma)',
-  KYC: 'ClaveÚnica',
+  KYC: 'Representantes del SII',
   DEC: 'Declarado por la pyme',
   CALC: 'Calculada',
 }

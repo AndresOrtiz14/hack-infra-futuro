@@ -18,7 +18,9 @@ Desplegado, el servidor de `modules/entrevista` sirve este front ya construido e
 `npm run fixtures` corre el modelo de Marco (`modules/riesgo`, Python 3, solo su punto de entrada) con los datos de prueba de la panadería y deja su salida en `src/fixtures/modelo/`. **No se sube al repo** (el `.gitignore` de la raíz protege las pruebas ciegas de riesgo). Para desplegar, la imagen de build necesita Python 3, o hay que decidir con Marco si estos JSON se pueden subir.
 
 ## Pantallas → botones → destino
-6 pantallas. Un botón primario por pantalla. Arriba: logo (→ `/`), "Pyme / Banco" ("Pyme" lleva al paso en que va la pyme) y "Reiniciar demo".
+8 pantallas. Un botón primario por pantalla. Arriba: logo (→ `/`), "Pyme / Banco" ("Pyme" lleva al paso en que va la pyme), "Reiniciar demo" y "Salir".
+
+**Login con correo y onboarding (06-12, pedido de Danilo; cambia D-005 "sin login").** La ClaveÚnica no se puede pedir por temas legales, así que la pyme entra con su correo y una contraseña, y después cuenta quién es en cuatro pasos cortos (`/pyme/datos`): tú (nombre, RUT y si representa a la empresa; si no la representa, no sigue), tu empresa (RUT, nombre, rubro, región, desde qué año vende), tus ventas (cuánto vende al mes, cómo le pagan, dónde anota sus ventas) y tu pedido (monto, plazo y para qué). Es lo declarado: después se cruza con las fuentes. Parte con los datos de la panadería de la demo. Hoy el servidor usa solo monto y plazo (`POST /api/sesion`); lo demás queda en `estado.datos`. El banco entra con su correo de trabajo (no personal) y un código de 6 dígitos. Todo simulado, sin claves reales. Las pantallas de entrar y el onboarding tienen el diseño del lienzo (panel negro con la marca a la izquierda, formulario a la derecha) y van sin la barra de arriba. Quien no entró, o la pyme que no contó sus datos, va a esas pantallas (lo decide `componentes/Marco.tsx`). Excepción: "Ver lo que ve el banco" desde el perfil de la pyme abre la ficha sin el login del banco.
 
 **La pyme no ve el trace del agente** (pedido de Andrés el 06-12: no quiere ver datos técnicos). El componente `Trace` sigue en `componentes/piezas.tsx` por si el equipo lo quiere en otro lado; el trace del fixture se usa por dentro para cambiar el estado de cada duda mientras suena la entrevista.
 
@@ -29,13 +31,16 @@ Los pasos de arriba (Conectar, Revisión, Mi perfil) se pueden tocar para ir y v
 | Pantalla | Botón primario → destino | Otros |
 |---|---|---|
 | Portada `/` | Soy una pyme → `/pyme` | Soy un banco → `/banco` |
-| 1. Conectar `/pyme` | Entrar con ClaveÚnica (simulada) → en la misma pantalla: Revisar mis datos → `/pyme/revision` | Probar con alguien que no es representante (no entra) · Conectar (cada fuente) · Conectar todas · elegir monto ($5 a $25 M, u "Otro" para escribir de $1 a $30 M) y plazo (12, 24 o 36 meses) |
+| Pyme · entrar `/pyme/entrar` | Entrar (correo y contraseña, simulados) → `/pyme/datos` | ¿Primera vez? Crea tu cuenta · ¿Eres un banco? → `/banco/entrar` |
+| Pyme · tus datos `/pyme/datos` | Seguir (4 pasos: tú, tu empresa, tus ventas, tu pedido) → Conectar mis datos → `/pyme` | ← Atrás · elegir monto ($5 a $25 M, u "Otro" para escribir de $1 a $30 M) y plazo (12, 24 o 36 meses) en "Tu pedido" |
+| 1. Conectar `/pyme` | Revisar mis datos → `/pyme/revision` | Conectar (cada fuente) · Conectar todas · Cambiar lo que pide → `/pyme/datos?paso=3` · ← Inicio |
 | 2. Revisión `/pyme/revision` | Hablar con el agente (voz en vivo con ElevenLabs; si no hay voz, pasa la entrevista grabada) · Ver la entrevista grabada → al terminar: Ver mi perfil → `/pyme/perfil` | Lo que encontramos en cada fuente · Saltar al final · ← 1. Conectar · 3. Mi perfil → |
 | 3. Mi perfil `/pyme/perfil` | Compartir con bancos (consentimiento por fuente en la misma pantalla). Si un banco pidió avanzar: Aceptar | No por ahora · Ver como banco |
+| Banco · entrar `/banco/entrar` | Entrar (correo de trabajo y código de 6 dígitos, simulados) → `/banco` | ¿Eres una pyme? → `/pyme/entrar` |
 | Banco `/banco` | Buscar | Abrir ficha → `/banco/pyme_017` |
 | Ficha `/banco/:id` | Pedir avanzar | Seguir cada semana · Volver |
 
-El estado de la demo (qué conectó, si compartió, si el banco pidió avanzar, si aceptó) vive en `localStorage` (`src/estado.tsx`): se puede abrir la pyme y el banco en dos ventanas y cada lado ve lo del otro al instante.
+El estado de la demo (si cada lado entró, qué conectó, si compartió, si el banco pidió avanzar, si aceptó) vive en `localStorage` (`src/estado.tsx`): se puede abrir la pyme y el banco en dos ventanas y cada lado ve lo del otro al instante.
 
 ## De dónde salen los datos (`src/datos.ts`, el único archivo que lee datos)
 Desde el 06-12, `src/datos.ts` lee del servidor de `modules/entrevista`: crea la sesión con el monto y el plazo elegidos (`POST /api/sesion`), y de ahí salen las fuentes, las dudas, la calificación, el informe y la ficha del banco. La voz en vivo pide el token a `/api/token` y, mientras conversan, el estado de cada duda lo marca el servidor. Si el servidor no responde, cae a `src/datos-fixtures.ts`, los datos de prueba de abajo.
@@ -54,7 +59,7 @@ Las pantallas solo usan las funciones async de `datos.ts` (`leerPyme`, `leerCruc
 - **`pyme.json`**: `{id_anonimo, razon_social, rut, rubro, region, periodo: {desde, hasta}, contacto: {correo, telefono}, representante: {nombre, rut, fuente, fecha}, socios: [{nombre, tipo: persona|empresa, porcentaje, fuente, alerta: id del informe del modelo | null}], pide: {monto, plazo_meses, para_que, fuente}}`.
 - **`entrevista.json`**: `{audio: url | null, duracion_s, agente, pyme, turnos: [{t (s), quien: agente|pyme, texto, repregunta?, duda? (id del faltante)}], trace: [{t, tipo: tool|ok|ojo, nombre?, detalle}]}`. Si `audio` trae una URL, el reproductor usa ese audio; si es `null`, avanza con un reloj.
 - **Estados de duda**: el modelo usa `abierta | explicada | contradicha | sin_respuesta | dato_aportado`; la interfaz muestra 3: `dato_aportado` → validada (azul), `explicada` → explicada por la pyme (rosado), el resto → abierta (borde punteado).
-- **Fuentes**: `FA` = SII, `PK` = pasarela de pago (Payku por dentro; en pantalla se dice "pasarela de pago"), `BANCO` = banco vía Fintoc, `VENTAS` = sistema de ventas, `ERP` = ERP, `CR` = CMF vía Croma, `KYC` = ClaveÚnica, `DEC` = declarado por la pyme, `CALC` = calculado por el modelo; combinados con `+`. En los fixtures del modelo, "sistema de ventas" y "ERP" salen de la misma fuente `ERP` de Marco: ventas para el primero, márgenes y caja para el segundo.
+- **Fuentes**: `FA` = SII, `PK` = pasarela de pago (Payku por dentro; en pantalla se dice "pasarela de pago"), `BANCO` = banco vía Fintoc, `VENTAS` = sistema de ventas, `ERP` = ERP, `CR` = CMF vía Croma, `KYC` = representantes del SII, `DEC` = declarado por la pyme, `CALC` = calculado por el modelo; combinados con `+`. En los fixtures del modelo, "sistema de ventas" y "ERP" salen de la misma fuente `ERP` de Marco: ventas para el primero, márgenes y caja para el segundo.
 - **Entrevista**: `entrevista.json` trae `{cuota}`, `{vigentes}`, `{cubre}` y `{cosas}`, que se llenan con el escenario elegido. Si con ese monto una duda no existe (por ejemplo T10 con $10 M a 36 meses), sus turnos se sacan y el resto se corre en el tiempo.
 
 ## Propuestas para elegir: `/mockups`

@@ -7,8 +7,30 @@ import { createContext, useCallback, useContext, useEffect, useState, type React
 import type { CodigoFuente } from './config'
 import { olvidarSesion } from './datos'
 
+/** Lo que la pyme cuenta de sí misma en el onboarding (/pyme/datos). Es lo "declarado": se cruza con las fuentes. */
+export interface DatosPyme {
+  nombre: string
+  rut: string
+  cargo: 'representante' | 'socio' | 'trabajo'
+  empresaRut: string
+  empresaNombre: string
+  rubro: string
+  region: string
+  desde: number
+  ventasMes: number
+  medios: string[]
+  registro: string
+  paraQue: string
+}
+
 export interface EstadoDemo {
+  /** La pyme entró con su correo (/pyme/entrar). Sin ClaveÚnica: no se puede pedir por ley (Danilo, 06-12). */
   entro: boolean
+  correo: string | null
+  /** El onboarding terminado. null = la pyme todavía no cuenta quién es (el Marco la manda a /pyme/datos). */
+  datos: DatosPyme | null
+  /** El banco entró (correo de trabajo + código simulado, /banco/entrar). */
+  bancoEntro: boolean
   conectadas: CodigoFuente[]
   revisado: boolean
   entrevistaVista: boolean
@@ -24,6 +46,9 @@ export interface EstadoDemo {
 
 const INICIAL: EstadoDemo = {
   entro: false,
+  correo: null,
+  datos: null,
+  bancoEntro: false,
   conectadas: [],
   revisado: false,
   entrevistaVista: false,

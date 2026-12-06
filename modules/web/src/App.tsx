@@ -1,10 +1,13 @@
 // PLANTILLA: pendiente de validación de Danilo.
-// Mapa: / → /pyme → /pyme/revision → /pyme/perfil ;  /banco → /banco/:id
+// Mapa: / → /pyme/entrar → /pyme/datos → /pyme → /pyme/revision → /pyme/perfil ;  /banco/entrar → /banco → /banco/:id
+// Entrar y el onboarding van fuera del Marco (sin barra). El Marco manda ahí a quien no entró o no contó sus datos.
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { Marco } from './componentes/Marco'
 import { BancoBuscar } from './pantallas/BancoBuscar'
 import { BancoFicha } from './pantallas/BancoFicha'
 import { hayModelo } from './datos'
+import { BancoEntrar, PymeEntrar } from './pantallas/Entrar'
+import { PymeDatos } from './pantallas/PymeDatos'
 import { Estilos } from './pantallas/Estilos'
 import { Mockups } from './pantallas/Mockups'
 import { Portada } from './pantallas/Portada'
@@ -23,6 +26,9 @@ export function App() {
   }
   return (
     <Routes>
+      <Route path="pyme/entrar" element={<PymeEntrar />} />
+      <Route path="pyme/datos" element={<PymeDatos />} />
+      <Route path="banco/entrar" element={<BancoEntrar />} />
       <Route element={<Marco />}>
         <Route index element={<Portada />} />
         <Route path="pyme" element={<PymeConectar />} />

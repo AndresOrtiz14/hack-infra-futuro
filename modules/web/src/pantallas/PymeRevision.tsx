@@ -111,7 +111,7 @@ export function PymeRevision() {
           <div className="duda" style={{ borderTop: 0 }}>
             <div>
               <b>{pyme.representante.nombre}</b>
-              <p>Representante · entró con ClaveÚnica</p>
+              <p>Representante legal según el SII</p>
               <Fuente fuente={pyme.representante.fuente} />
             </div>
             <Chip estado="validada" texto="Verificada" />
