@@ -2,7 +2,7 @@
 
 Sale de `npm run respaldo`. Las dudas, el saludo y las preguntas son las del guion que armó el analista para la panadería; las frases de Carla son fijas, una por tipo de duda; lo demás que dice el agente sale de las herramientas, en modo grabado. Todo es ficticio.
 
-**Agente:** Hola, Carla. Soy tu asistente financiero de Antesala. Al cruzar tus datos quedaron 4 cosas que un banco te preguntaría. ¿Las revisamos?
+**Agente:** Hola, Carla. Soy tu asistente financiero de Apta. Al cruzar tus datos quedaron 4 cosas que un banco te preguntaría. ¿Las revisamos?
 
 **Carla:** Dale.
 

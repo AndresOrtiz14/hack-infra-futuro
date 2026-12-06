@@ -1,4 +1,4 @@
-# Antesala · asistente financiero de voz
+# Apta · asistente financiero de voz
 
 Agente de voz de ElevenLabs que conversa con la pyme y aclara solo lo que hace ruido en sus datos. Es para la demo de la Hack Infra Futuro 2026 (track Fintech). La pyme es Panadería Los Aromos SpA, de Carla Muñoz, y todo es ficticio.
 

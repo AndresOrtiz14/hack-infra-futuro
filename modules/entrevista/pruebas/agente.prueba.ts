@@ -358,7 +358,7 @@ describe('servidor: seguridad, entrevista gratis, orientación pagada y token', 
     }
     const html = await fetch(`${base}/prueba`);
     assert.equal(html.status, 200);
-    assert.match(await html.text(), /antesala/i);
+    assert.match(await html.text(), /Apta/);
     const salud = await getJson('/salud');
     assert.equal(salud.body.mock, true);
     assert.deepEqual(salud.body.herramientas, HERRAMIENTAS.map((h) => h.nombre));

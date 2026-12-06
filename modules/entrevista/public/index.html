@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Antesala · aclara tus dudas</title>
+<title>Apta · aclara tus dudas</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -89,7 +89,7 @@
 </head>
 <body>
 <header>
-  <div class="marca">Ante<span>sala</span></div>
+  <div class="marca">Apt<span>a</span></div>
   <div class="aviso" id="aviso">Demo · todos los datos son ficticios · Payku en modo de prueba</div>
 </header>
 <main>
@@ -434,7 +434,7 @@ fetch('/salud').then((r) => r.json()).then((s) => {
     $('aviso').textContent = 'Prueba privada · datos reales de un cliente · no mostrar ni grabar';
     $('aviso').classList.add('privado');
     $('pieGrabada').hidden = true;
-    document.title = 'Antesala · prueba privada';
+    document.title = 'Apta · prueba privada';
   }
 }).catch(() => {});
 if (sesionId) { leerSesion(); vigilar(true); }

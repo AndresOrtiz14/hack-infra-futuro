@@ -43,7 +43,7 @@ const linea = pasos.map((p) => {
 });
 
 const entrevista = {
-  titulo: 'Antesala · aclarar dudas con el asistente financiero (respaldo)',
+  titulo: 'Apta · aclarar dudas con el asistente financiero (respaldo)',
   aviso: 'Todo ficticio: Panadería Los Aromos SpA, sus socios, sus cifras y la sanción. Las respuestas de las herramientas son reales, en modo grabado.',
   voz: 'Sin audio de ElevenLabs: la pantalla muestra el texto. Con la key, npm run elevenlabs -- bajar <conversation_id> guarda una conversación real con audio.',
   duracionMs: ms,

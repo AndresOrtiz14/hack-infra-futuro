@@ -255,7 +255,7 @@ export function armarInformeCon(s: Sesion, d: DatosJuntados): Informe {
       ...(auditoria ? ['Antes de darlo por listo se revisa que cada fuente cuadre con las demás; lo que no cuadra se conversa o se respalda con un documento.'] : []),
       'Es una guía para preparar la conversación con el banco: la decisión de prestar la toma siempre una persona del banco o del financista.',
       'Cada cifra viene de la fuente que se indica; lo que dijo la pyme y no tiene respaldo queda como "explicada".',
-      'Los financistas se ordenan solo por sus requisitos públicos; la lista no depende de quién le paga a Antesala.',
+      'Los financistas se ordenan solo por sus requisitos públicos; la lista no depende de quién le paga a Apta.',
       ...(erp && erp.meses < c.meses.length ? [`El sistema de ventas tiene datos desde ${mesNombre(erp.desde)}: su promedio es solo de esos meses.`] : []),
       ...(typeof tgr === 'number' && tgr > 0 && s.dudas.every((x) => x.tema !== 'deuda_tesoreria') ? ['Hay deuda con la Tesorería que no alcanzó a ser una duda de la entrevista.'] : []),
     ],

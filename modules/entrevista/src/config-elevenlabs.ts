@@ -46,7 +46,7 @@ export function configHerramienta(h: Herramienta, urlPublica = URL_PUBLICA, secr
 
 /** El saludo cuando no hay guion del analista (la prueba privada, o si el analista falló). */
 export const aperturaGenerica = (nombre: string) =>
-  `Hola, ${nombre}. Soy tu asistente financiero de Antesala. Al cruzar tus datos quedaron unas dudas que un banco te preguntaría. ¿Las revisamos?`;
+  `Hola, ${nombre}. Soy tu asistente financiero de Apta. Al cruzar tus datos quedaron unas dudas que un banco te preguntaría. ¿Las revisamos?`;
 
 /** La apertura la escribe el analista para cada pyme; el servidor la manda al empezar la llamada. */
 export const VARIABLES_POR_DEFECTO = { sesion_id: 'demo', nombre: 'Carla', empresa: 'Panadería Los Aromos SpA', apertura: aperturaGenerica('Carla') };
@@ -54,8 +54,8 @@ export const VARIABLES_POR_DEFECTO = { sesion_id: 'demo', nombre: 'Carla', empre
 /** POST /v1/convai/agents/create. `tool_ids` y `voice_id` se llenan al crear. */
 export function configAgente(o: { toolIds?: string[]; voiceId?: string | null; llm?: string } = {}) {
   return {
-    name: 'Antesala · asistente financiero',
-    tags: ['hack-infra-futuro', 'antesala'],
+    name: 'Apta · asistente financiero',
+    tags: ['hack-infra-futuro', 'apta'],
     conversation_config: {
       agent: {
         language: 'es',

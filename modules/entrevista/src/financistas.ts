@@ -1,6 +1,6 @@
 // "¿En qué banco o financista tengo más chance?" Filtra y ordena los 24 financistas de
 // demo/fixtures/requisitos-credito/financistas.json con los requisitos públicos de cada uno.
-// Es una guía: ningún financista aprobó nada. La lista no depende de quién le paga a Antesala.
+// Es una guía: ningún financista aprobó nada. La lista no depende de quién le paga a Apta.
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import type { DatosJuntados } from '../../senales/src/index.ts';
