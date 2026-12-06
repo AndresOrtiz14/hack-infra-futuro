@@ -97,7 +97,8 @@ export function crearCobro(p: { orden: string; asunto: string; monto: number; em
     real: async () => {
       const body = {
         email: p.email, order: p.orden, subject: p.asunto, amount: p.monto, currency: 'CLP', payment: 99,
-        urlreturn: p.urlRetorno ?? process.env.PAYKU_URL_RETORNO ?? 'http://localhost:5173/pago-listo',
+        // Sin PAYKU_URL_RETORNO, vuelve a /pago-listo del sitio publicado (URL_PUBLICA), que lleva a la orientación.
+        urlreturn: p.urlRetorno ?? process.env.PAYKU_URL_RETORNO ?? `${(process.env.URL_PUBLICA || 'http://localhost:5173').replace(/\/+$/, '')}/pago-listo`,
         ...((p.urlAviso ?? process.env.PAYKU_URL_AVISO) ? { urlnotify: p.urlAviso ?? process.env.PAYKU_URL_AVISO } : {}),
       };
       const { json } = await pedirJson(`${base()}/transaction`, { method: 'POST', headers: auth(), body, quien: 'Payku' });
