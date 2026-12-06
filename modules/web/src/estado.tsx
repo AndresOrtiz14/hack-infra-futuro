@@ -5,6 +5,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react'
 import type { CodigoFuente } from './config'
+import { olvidarSesion } from './datos'
 
 export interface EstadoDemo {
   entro: boolean
@@ -69,6 +70,8 @@ export function ProveedorEstado({ children }: { children: ReactNode }) {
   const cambiar = useCallback((parcial: Partial<EstadoDemo> | ((prev: EstadoDemo) => Partial<EstadoDemo>)) => {
     setEstado((prev) => {
       const nuevo = { ...prev, ...(typeof parcial === 'function' ? parcial(prev) : parcial) }
+      // Otro monto o plazo es otra sesión en el servidor: sus dudas parten abiertas y la entrevista, de cero.
+      if (nuevo.monto !== prev.monto || nuevo.plazoMeses !== prev.plazoMeses) nuevo.entrevistaVista = false
       localStorage.setItem(CLAVE, JSON.stringify(nuevo))
       return nuevo
     })
@@ -76,6 +79,7 @@ export function ProveedorEstado({ children }: { children: ReactNode }) {
 
   const reiniciar = useCallback(() => {
     localStorage.removeItem(CLAVE)
+    olvidarSesion() // la sesión del servidor también: la pyme parte de cero
     setEstado(INICIAL)
   }, [])
 
