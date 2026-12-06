@@ -42,6 +42,7 @@ Idea nueva (D-011). Lo del fiado (`plata`, cobranza, sobres) queda sin efecto.
 
 ## Hecho
 - [x] [Andrés · negocio] modelo de negocio en `docs/negocio/modelo.md` y D-014 (deja sin efecto D-012)
+- [x] [Martín · pitch] análisis de competencia en `docs/pitch/competencia.md`
 - [x] [Martín · docs] roles y dueños por carpeta en `CLAUDE.md`; borrador del contrato de `riesgo` en `shared/CONTRATOS.md`
 - [x] [Kuro · docs] guion y casos ajustados a carteras anónimas para el financista (D-012)
 - [x] [Kuro · docs] idea, guion y casos rehechos para KYC/KYB y puntaje (D-011 aceptada)
