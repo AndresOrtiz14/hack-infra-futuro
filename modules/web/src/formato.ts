@@ -24,3 +24,15 @@ export function fechaCorta(iso: string): string {
   const [a, m, d] = iso.split('-')
   return `${d}-${m}-${a}`
 }
+
+const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre']
+
+/** "2026-03 a 2026-06" → "marzo a junio de 2026". Si no calza el formato, devuelve el texto tal cual. */
+export function rangoMeses(texto: string): string {
+  const m = texto.match(/(\d{4})-(\d{2})\s*a\s*(\d{4})-(\d{2})/)
+  if (!m) return texto
+  const [, a1, m1, a2, m2] = m
+  const de = MESES[Number(m1) - 1]
+  const a = MESES[Number(m2) - 1]
+  return a1 === a2 ? `${de} a ${a} de ${a2}` : `${de} de ${a1} a ${a} de ${a2}`
+}

@@ -8,6 +8,7 @@
 // este archivo: las pantallas usan las funciones de abajo y sus tipos, nunca los JSON directo.
 
 import type { CodigoFuente } from './config'
+import { fechaCorta, rangoMeses } from './formato'
 import pymeFx from './fixtures/pyme.json'
 import entrevistaFx from './fixtures/entrevista.json'
 import bancoFx from './fixtures/banco-pymes.json'
@@ -117,7 +118,10 @@ export interface Dato {
 export interface Duda {
   id: string
   titulo: string
+  /** En palabras de la pyme. */
   evidencia: string
+  /** Tal como lo dejó el modelo (para el banco). */
+  evidenciaTecnica: string
   fuente: Fuente
   estado: EstadoDuda
   respuesta?: string
@@ -184,6 +188,9 @@ export interface EventoTrace {
   tipo: 'tool' | 'ok' | 'ojo'
   nombre?: string
   detalle: string
+  /** Si el evento cambia una duda (marcar_duda): su id y el estado del modelo. */
+  duda?: string
+  estado?: FaltanteModelo['estado']
 }
 
 export interface FilaBanco {
@@ -248,7 +255,21 @@ const TITULO_DUDA: Record<string, string> = {
   T10: 'Cómo vas a pagar la cuota',
 }
 
-function estadoDuda(e: FaltanteModelo['estado']): EstadoDuda {
+export /** La evidencia de una duda en palabras simples. */
+function evidenciaSimple(f: FaltanteModelo): string {
+  const v = f.evidencia.valor
+  if (f.disparador === 'T1') {
+    const m = v.match(/Payku ([\d,]+) M.*SII ([\d,]+) M/)
+    if (m) return `Por Payku cobraste $${m[1]} M y al SII declaraste $${m[2]} M en esos meses`
+  }
+  if (f.disparador === 'T10') {
+    const m = v.match(/DSCR = ([\d,]+)/)
+    if (m) return `Con la cuota nueva, lo que te queda cada mes cubre ${m[1]} veces lo que pagarías`
+  }
+  return v.split(';')[0]
+}
+
+export function estadoDuda(e: FaltanteModelo['estado']): EstadoDuda {
   // Tres estados de la interfaz (corrección de Danilo, 06-12 02:00).
   if (e === 'dato_aportado') return 'validada'
   if (e === 'explicada') return 'explicada'
@@ -282,7 +303,7 @@ function pyme(): Pyme {
         tipo: s.tipo as Socio['tipo'],
         porcentaje: s.porcentaje,
         fuente: fuenteDe('FA', 'socios vigentes'),
-        alerta: inf ? { texto: `Tiene una sanción de la CMF (${inf.fecha?.split('-').reverse().join('-')}). El banco te va a preguntar por ella.`, fuente: fuenteDe('CR', inf.fecha ?? '') } : null,
+        alerta: inf ? { texto: `Tiene una sanción de la CMF (${inf.fecha ? fechaCorta(inf.fecha) : 'sin fecha'}). El banco te va a preguntar por ella.`, fuente: fuenteDe('CR', inf.fecha ? fechaCorta(inf.fecha) : '') } : null,
       }
     }),
     pide: { monto: p.pide.monto, plazoMeses: p.pide.plazo_meses, paraQue: p.pide.para_que, fuente: fuenteDe('DEC', 'hoy') },
@@ -295,8 +316,9 @@ function dudas(ev: EvaluacionModelo): Duda[] {
     .map((f) => ({
       id: f.id,
       titulo: TITULO_DUDA[f.disparador] ?? f.pregunta_objetivo,
-      evidencia: f.evidencia.valor,
-      fuente: fuenteDe(f.evidencia.fuente, f.evidencia.referencia),
+      evidencia: evidenciaSimple(f),
+      evidenciaTecnica: f.evidencia.valor,
+      fuente: fuenteDe(f.evidencia.fuente, rangoMeses(f.evidencia.referencia).replace('promedio 12 meses; ', 'prom. 12 meses; ')),
       estado: estadoDuda(f.estado),
       respuesta: f.resumen,
       pregunta: f.pregunta_objetivo,
@@ -344,7 +366,7 @@ export async function leerCruce(): Promise<{ filas: FilaCruce[]; duda: Duda | nu
     { fuente: 'ERP', etiqueta: 'Sistema de ventas', monto: erp, detalle: `prom. ${per}` },
     { fuente: 'PK', etiqueta: 'Payku', monto: pk, detalle: `cobros · prom. ${per}` },
   ]
-  const duda = dudas(primera).find((d) => d.id.startsWith('T1')) ?? null
+  const duda = dudas(primera).find((d) => d.id.startsWith('T1-')) ?? null
   return { filas, duda }
 }
 
