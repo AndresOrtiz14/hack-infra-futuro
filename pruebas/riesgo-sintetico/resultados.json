@@ -1,0 +1,1566 @@
+[
+ {
+  "slug": "ferreteria-el-perno",
+  "grupo": "verde",
+  "esperado": {
+   "semaforo": "verde"
+  },
+  "por_que": "vende 12 M al mes estable, pide 10 M a 36 meses, todo cuadra",
+  "estado": "calificable",
+  "global": 91.2,
+  "pd": 0.00517,
+  "tramo": "bajo",
+  "semaforo": "amarillo",
+  "confianza": 0.86,
+  "motivos": [
+   "global 91.2 sobre 100 (confianza 0.86): tramo bajo, PD 0.52 %",
+   "1 filas abiertas en la base de faltantes (0 de severidad alta): T5-2025-12-2026-09"
+  ],
+  "segundos": 0.05,
+  "compuertas_caidas": [],
+  "disparadores": [
+   "T5"
+  ],
+  "disparadores_texto": {
+   "T5": "meses sin ventas: 0 · meses sobre el umbral (13,5 M = mediana + 3 × 1,4826 × MAD): 2"
+  },
+  "areas": {
+   "flujo_de_caja": 78.9,
+   "uso_de_fondos_y_capacidad_de_pago": 97.5,
+   "industria_y_negocio": 91.1,
+   "gestion_y_vision": 91.4,
+   "identidad_y_socios": 100.0
+  },
+  "informe": [],
+  "faltantes": [
+   "T5-2025-12-2026-09"
+  ],
+  "dscr": 5.941436481456465,
+  "si_explica_todo": {
+   "estado": "segunda_calificacion",
+   "semaforo": "verde",
+   "global": 91.9,
+   "filtro": true
+  },
+  "si_contradice_todo": {
+   "estado": "segunda_calificacion",
+   "semaforo": "amarillo",
+   "global": 90.5,
+   "filtro": true
+  },
+  "cumple": false
+ },
+ {
+  "slug": "clinica-dental-sonrisa",
+  "grupo": "verde",
+  "esperado": {
+   "semaforo": "verde"
+  },
+  "por_que": "servicios con buen margen, deuda baja y cuota holgada",
+  "estado": "calificable",
+  "global": 90.3,
+  "pd": 0.00555,
+  "tramo": "bajo",
+  "semaforo": "amarillo",
+  "confianza": 0.86,
+  "motivos": [
+   "global 90.3 sobre 100 (confianza 0.86): tramo bajo, PD 0.56 %",
+   "1 filas abiertas en la base de faltantes (0 de severidad alta): T5-2025-12"
+  ],
+  "segundos": 0.05,
+  "compuertas_caidas": [],
+  "disparadores": [
+   "T5"
+  ],
+  "disparadores_texto": {
+   "T5": "meses sin ventas: 0 · meses sobre el umbral (22,0 M = mediana + 3 × 1,4826 × MAD): 1"
+  },
+  "areas": {
+   "flujo_de_caja": 78.9,
+   "uso_de_fondos_y_capacidad_de_pago": 93.5,
+   "industria_y_negocio": 91.1,
+   "gestion_y_vision": 91.4,
+   "identidad_y_socios": 100.0
+  },
+  "informe": [],
+  "faltantes": [
+   "T5-2025-12"
+  ],
+  "dscr": 8.526466633208772,
+  "si_explica_todo": {
+   "estado": "segunda_calificacion",
+   "semaforo": "verde",
+   "global": 91.0,
+   "filtro": true
+  },
+  "si_contradice_todo": {
+   "estado": "segunda_calificacion",
+   "semaforo": "amarillo",
+   "global": 89.6,
+   "filtro": true
+  },
+  "cumple": false
+ },
+ {
+  "slug": "distribuidora-los-andes",
+  "grupo": "verde",
+  "esperado": {
+   "semaforo": "verde"
+  },
+  "por_que": "mayorista grande que crece 15 % y pide poco frente a lo que vende",
+  "estado": "calificable",
+  "global": 91.3,
+  "pd": 0.00513,
+  "tramo": "bajo",
+  "semaforo": "verde",
+  "confianza": 0.86,
+  "motivos": [
+   "global 91.3 sobre 100 (confianza 0.86): tramo bajo, PD 0.51 %",
+   "sin filas abiertas en la base de faltantes"
+  ],
+  "segundos": 0.05,
+  "compuertas_caidas": [],
+  "disparadores": [],
+  "disparadores_texto": {},
+  "areas": {
+   "flujo_de_caja": 81.1,
+   "uso_de_fondos_y_capacidad_de_pago": 95.0,
+   "industria_y_negocio": 91.1,
+   "gestion_y_vision": 91.4,
+   "identidad_y_socios": 100.0
+  },
+  "informe": [],
+  "faltantes": [],
+  "dscr": 2.8288527822067886,
+  "si_explica_todo": {
+   "estado": "segunda_calificacion",
+   "semaforo": "verde",
+   "global": 91.3,
+   "filtro": true
+  },
+  "si_contradice_todo": {
+   "estado": "segunda_calificacion",
+   "semaforo": "verde",
+   "global": 91.3,
+   "filtro": true
+  },
+  "cumple": true
+ },
+ {
+  "slug": "cafeteria-carla",
+  "grupo": "amarillo",
+  "esperado": {
+   "semaforo": "amarillo",
+   "disparadores": [
+    "T2"
+   ]
+  },
+  "por_que": "caso del demo: Carla dice vender 8 M al mes, Payku muestra 5,5 M y el SII 5,5 M; su ERP infla las ventas a 8 M",
+  "estado": "calificable",
+  "global": 93.8,
+  "pd": 0.0042,
+  "tramo": "bajo",
+  "semaforo": "amarillo",
+  "confianza": 0.86,
+  "motivos": [
+   "global 93.8 sobre 100 (confianza 0.86): tramo bajo, PD 0.42 %",
+   "1 filas abiertas en la base de faltantes (0 de severidad alta): T2"
+  ],
+  "segundos": 0.05,
+  "compuertas_caidas": [],
+  "disparadores": [
+   "T2"
+  ],
+  "disparadores_texto": {
+   "T2": "ERP / SII = 1,45"
+  },
+  "areas": {
+   "flujo_de_caja": 92.2,
+   "uso_de_fondos_y_capacidad_de_pago": 100.0,
+   "industria_y_negocio": 91.1,
+   "gestion_y_vision": 73.6,
+   "identidad_y_socios": 100.0
+  },
+  "informe": [],
+  "faltantes": [
+   "T2"
+  ],
+  "dscr": 4.600696556934519,
+  "si_explica_todo": {
+   "estado": "segunda_calificacion",
+   "semaforo": "verde",
+   "global": 94.1,
+   "filtro": true
+  },
+  "si_contradice_todo": {
+   "estado": "segunda_calificacion",
+   "semaforo": "amarillo",
+   "global": 93.6,
+   "filtro": true
+  },
+  "cumple": true
+ },
+ {
+  "slug": "taller-mecanico-un-cliente",
+  "grupo": "amarillo",
+  "esperado": {
+   "semaforo": "amarillo",
+   "disparadores": [
+    "T9"
+   ]
+  },
+  "por_que": "el 65 % de lo que factura es a una sola empresa de buses",
+  "estado": "calificable",
+  "global": 83.6,
+  "pd": 0.00946,
+  "tramo": "bajo",
+  "semaforo": "amarillo",
+  "confianza": 0.86,
+  "motivos": [
+   "global 83.6 sobre 100 (confianza 0.86): tramo bajo, PD 0.95 %",
+   "2 filas abiertas en la base de faltantes (0 de severidad alta): T5-2025-12, T9"
+  ],
+  "segundos": 0.05,
+  "compuertas_caidas": [],
+  "disparadores": [
+   "T5",
+   "T9"
+  ],
+  "disparadores_texto": {
+   "T5": "meses sin ventas: 0 · meses sobre el umbral (14,2 M = mediana + 3 × 1,4826 × MAD): 1",
+   "T9": "participación del cliente principal en las ventas con factura: 65,0 %"
+  },
+  "areas": {
+   "flujo_de_caja": 78.9,
+   "uso_de_fondos_y_capacidad_de_pago": 97.5,
+   "industria_y_negocio": 47.2,
+   "gestion_y_vision": 91.4,
+   "identidad_y_socios": 100.0
+  },
+  "informe": [],
+  "faltantes": [
+   "T5-2025-12",
+   "T9"
+  ],
+  "dscr": 6.154833698248154,
+  "si_explica_todo": {
+   "estado": "segunda_calificacion",
+   "semaforo": "verde",
+   "global": 84.7,
+   "filtro": true
+  },
+  "si_contradice_todo": {
+   "estado": "segunda_calificacion",
+   "semaforo": "amarillo",
+   "global": 82.4,
+   "filtro": true
+  },
+  "cumple": true
+ },
+ {
+  "slug": "constructora-factoring",
+  "grupo": "amarillo",
+  "esperado": {
+   "semaforo": "amarillo",
+   "disparadores": [
+    "T8"
+   ]
+  },
+  "por_que": "cede a factoring el 45 % de sus facturas",
+  "estado": "calificable",
+  "global": 88.5,
+  "pd": 0.00641,
+  "tramo": "bajo",
+  "semaforo": "amarillo",
+  "confianza": 0.86,
+  "motivos": [
+   "global 88.5 sobre 100 (confianza 0.86): tramo bajo, PD 0.64 %",
+   "2 filas abiertas en la base de faltantes (0 de severidad alta): T8, T5-2025-12"
+  ],
+  "segundos": 0.05,
+  "compuertas_caidas": [],
+  "disparadores": [
+   "T5",
+   "T8"
+  ],
+  "disparadores_texto": {
+   "T5": "meses sin ventas: 0 · meses sobre el umbral (30,0 M = mediana + 3 × 1,4826 × MAD): 1",
+   "T8": "facturas de venta cedidas: 48,7 %"
+  },
+  "areas": {
+   "flujo_de_caja": 74.4,
+   "uso_de_fondos_y_capacidad_de_pago": 91.0,
+   "industria_y_negocio": 91.1,
+   "gestion_y_vision": 91.4,
+   "identidad_y_socios": 100.0
+  },
+  "informe": [],
+  "faltantes": [
+   "T8",
+   "T5-2025-12"
+  ],
+  "dscr": 6.13538960248182,
+  "si_explica_todo": {
+   "estado": "segunda_calificacion",
+   "semaforo": "verde",
+   "global": 89.8,
+   "filtro": true
+  },
+  "si_contradice_todo": {
+   "estado": "segunda_calificacion",
+   "semaforo": "amarillo",
+   "global": 87.3,
+   "filtro": true
+  },
+  "cumple": true
+ },
+ {
+  "slug": "restaurante-deuda-tgr",
+  "grupo": "amarillo",
+  "esperado": {
+   "semaforo": "amarillo",
+   "disparadores": [
+    "T6"
+   ]
+  },
+  "por_que": "debe 3,2 M a la Tesorería sin convenio",
+  "estado": "calificable",
+  "global": 86.5,
+  "pd": 0.00751,
+  "tramo": "bajo",
+  "semaforo": "amarillo",
+  "confianza": 0.86,
+  "motivos": [
+   "global 86.5 sobre 100 (confianza 0.86): tramo bajo, PD 0.75 %",
+   "2 filas abiertas en la base de faltantes (1 de severidad alta): T6, T5-2025-12"
+  ],
+  "segundos": 0.05,
+  "compuertas_caidas": [],
+  "disparadores": [
+   "T5",
+   "T6"
+  ],
+  "disparadores_texto": {
+   "T5": "meses sin ventas: 0 · meses sobre el umbral (14,6 M = mediana + 3 × 1,4826 × MAD): 1",
+   "T6": "deuda TGR sin convenio: 3,20 M · convenio atrasado: no"
+  },
+  "areas": {
+   "flujo_de_caja": 78.9,
+   "uso_de_fondos_y_capacidad_de_pago": 76.0,
+   "industria_y_negocio": 91.1,
+   "gestion_y_vision": 91.4,
+   "identidad_y_socios": 100.0
+  },
+  "informe": [],
+  "faltantes": [
+   "T6",
+   "T5-2025-12"
+  ],
+  "dscr": 11.746911818057464,
+  "si_explica_todo": {
+   "estado": "segunda_calificacion",
+   "semaforo": "verde",
+   "global": 87.1,
+   "filtro": true
+  },
+  "si_contradice_todo": {
+   "estado": "rechazado",
+   "semaforo": "amarillo",
+   "global": 86.5,
+   "filtro": false
+  },
+  "cumple": true
+ },
+ {
+  "slug": "imprenta-paga-tarde",
+  "grupo": "amarillo",
+  "esperado": {
+   "semaforo": "amarillo",
+   "disparadores": [
+    "T7"
+   ]
+  },
+  "por_que": "paga con 42 días de atraso el 40 % de sus facturas",
+  "estado": "calificable",
+  "global": 88.9,
+  "pd": 0.00621,
+  "tramo": "bajo",
+  "semaforo": "amarillo",
+  "confianza": 0.86,
+  "motivos": [
+   "global 88.9 sobre 100 (confianza 0.86): tramo bajo, PD 0.62 %",
+   "2 filas abiertas en la base de faltantes (0 de severidad alta): T7, T5-2025-12"
+  ],
+  "segundos": 0.05,
+  "compuertas_caidas": [],
+  "disparadores": [
+   "T5",
+   "T7"
+  ],
+  "disparadores_texto": {
+   "T5": "meses sin ventas: 0 · meses sobre el umbral (14,5 M = mediana + 3 × 1,4826 × MAD): 1",
+   "T7": "facturas de compra con más de 30 días de atraso: 30,2 %"
+  },
+  "areas": {
+   "flujo_de_caja": 78.9,
+   "uso_de_fondos_y_capacidad_de_pago": 87.0,
+   "industria_y_negocio": 91.1,
+   "gestion_y_vision": 91.4,
+   "identidad_y_socios": 100.0
+  },
+  "informe": [],
+  "faltantes": [
+   "T7",
+   "T5-2025-12"
+  ],
+  "dscr": 6.239390494542421,
+  "si_explica_todo": {
+   "estado": "segunda_calificacion",
+   "semaforo": "verde",
+   "global": 90.1,
+   "filtro": true
+  },
+  "si_contradice_todo": {
+   "estado": "segunda_calificacion",
+   "semaforo": "amarillo",
+   "global": 87.6,
+   "filtro": true
+  },
+  "cumple": true
+ },
+ {
+  "slug": "boutique-cae-ventas",
+  "grupo": "amarillo",
+  "esperado": {
+   "semaforo": "amarillo",
+   "disparadores": [
+    "T4"
+   ]
+  },
+  "por_que": "el último trimestre vendió 45 % menos",
+  "estado": "calificable",
+  "global": 86.1,
+  "pd": 0.00776,
+  "tramo": "bajo",
+  "semaforo": "amarillo",
+  "confianza": 0.86,
+  "motivos": [
+   "global 86.1 sobre 100 (confianza 0.86): tramo bajo, PD 0.78 %",
+   "1 filas abiertas en la base de faltantes (0 de severidad alta): T4"
+  ],
+  "segundos": 0.04,
+  "compuertas_caidas": [],
+  "disparadores": [
+   "T4"
+  ],
+  "disparadores_texto": {
+   "T4": "último trimestre / promedio = 0,66 · tendencia -56,6 % anual"
+  },
+  "areas": {
+   "flujo_de_caja": 61.7,
+   "uso_de_fondos_y_capacidad_de_pago": 96.0,
+   "industria_y_negocio": 91.1,
+   "gestion_y_vision": 91.4,
+   "identidad_y_socios": 100.0
+  },
+  "informe": [],
+  "faltantes": [
+   "T4"
+  ],
+  "dscr": 4.541326072420511,
+  "si_explica_todo": {
+   "estado": "segunda_calificacion",
+   "semaforo": "verde",
+   "global": 86.8,
+   "filtro": true
+  },
+  "si_contradice_todo": {
+   "estado": "segunda_calificacion",
+   "semaforo": "amarillo",
+   "global": 85.4,
+   "filtro": true
+  },
+  "cumple": true
+ },
+ {
+  "slug": "botilleria-compras-ocultas",
+  "grupo": "amarillo",
+  "esperado": {
+   "semaforo": "amarillo",
+   "disparadores": [
+    "T3"
+   ]
+  },
+  "por_que": "30 % de sus compras en el SII no aparecen en su ERP",
+  "estado": "calificable",
+  "global": 88.7,
+  "pd": 0.00631,
+  "tramo": "bajo",
+  "semaforo": "amarillo",
+  "confianza": 0.86,
+  "motivos": [
+   "global 88.7 sobre 100 (confianza 0.86): tramo bajo, PD 0.63 %",
+   "2 filas abiertas en la base de faltantes (1 de severidad alta): T3, T5-2025-12-2026-09"
+  ],
+  "segundos": 0.04,
+  "compuertas_caidas": [],
+  "disparadores": [
+   "T3",
+   "T5"
+  ],
+  "disparadores_texto": {
+   "T3": "24,0 % de las compras",
+   "T5": "meses sin ventas: 0 · meses sobre el umbral (13,8 M = mediana + 3 × 1,4826 × MAD): 2"
+  },
+  "areas": {
+   "flujo_de_caja": 78.9,
+   "uso_de_fondos_y_capacidad_de_pago": 86.0,
+   "industria_y_negocio": 91.1,
+   "gestion_y_vision": 91.4,
+   "identidad_y_socios": 100.0
+  },
+  "informe": [],
+  "faltantes": [
+   "T3",
+   "T5-2025-12-2026-09"
+  ],
+  "dscr": 6.086686811324169,
+  "si_explica_todo": {
+   "estado": "segunda_calificacion",
+   "semaforo": "verde",
+   "global": 90.5,
+   "filtro": true
+  },
+  "si_contradice_todo": {
+   "estado": "rechazado",
+   "semaforo": "amarillo",
+   "global": 88.7,
+   "filtro": false
+  },
+  "cumple": true
+ },
+ {
+  "slug": "verduleria-cobra-mas-que-declara",
+  "grupo": "amarillo",
+  "esperado": {
+   "semaforo": "amarillo",
+   "disparadores": [
+    "T1"
+   ]
+  },
+  "por_que": "cobra por Payku 30 % más de lo que declara al SII todo el año",
+  "estado": "calificable",
+  "global": 86.5,
+  "pd": 0.00751,
+  "tramo": "bajo",
+  "semaforo": "amarillo",
+  "confianza": 0.86,
+  "motivos": [
+   "global 86.5 sobre 100 (confianza 0.86): tramo bajo, PD 0.75 %",
+   "3 filas abiertas en la base de faltantes (1 de severidad alta): T1-2025-12-2026-11, T2, T5-2025-12-2026-09"
+  ],
+  "segundos": 0.08,
+  "compuertas_caidas": [],
+  "disparadores": [
+   "T1",
+   "T2",
+   "T5"
+  ],
+  "disparadores_texto": {
+   "T1": "12 meses: 1,31 · peor mes: 1,32 · 2025-12 a 2026-11: P(> 1,25) = 94,7 %, IC 90 % 1,25 a 1,37",
+   "T2": "ERP / SII = 1,33",
+   "T5": "meses sin ventas: 0 · meses sobre el umbral (10,5 M = mediana + 3 × 1,4826 × MAD): 2"
+  },
+  "areas": {
+   "flujo_de_caja": 71.1,
+   "uso_de_fondos_y_capacidad_de_pago": 93.5,
+   "industria_y_negocio": 91.1,
+   "gestion_y_vision": 73.6,
+   "identidad_y_socios": 100.0
+  },
+  "informe": [],
+  "faltantes": [
+   "T1-2025-12-2026-11",
+   "T2",
+   "T5-2025-12-2026-09"
+  ],
+  "dscr": 6.905088161551487,
+  "si_explica_todo": {
+   "estado": "segunda_calificacion",
+   "semaforo": "verde",
+   "global": 88.8,
+   "filtro": true
+  },
+  "si_contradice_todo": {
+   "estado": "rechazado",
+   "semaforo": "amarillo",
+   "global": 86.5,
+   "filtro": false
+  },
+  "cumple": true
+ },
+ {
+  "slug": "socio-sancionado-40",
+  "grupo": "rojo",
+  "esperado": {
+   "semaforo": "rojo"
+  },
+  "por_que": "un socio con 40 % (persona jurídica) tiene sanción de la CMF exacta; en un banco esto es rechazo o comité",
+  "estado": "calificable",
+  "global": 83.7,
+  "pd": 0.00938,
+  "tramo": "bajo",
+  "semaforo": "amarillo",
+  "confianza": 0.86,
+  "motivos": [
+   "global 83.7 sobre 100 (confianza 0.86): tramo bajo, PD 0.94 %",
+   "1 filas abiertas en la base de faltantes (0 de severidad alta): T5-2025-12-2026-09"
+  ],
+  "segundos": 0.05,
+  "compuertas_caidas": [],
+  "disparadores": [
+   "T5"
+  ],
+  "disparadores_texto": {
+   "T5": "meses sin ventas: 0 · meses sobre el umbral (13,9 M = mediana + 3 × 1,4826 × MAD): 2"
+  },
+  "areas": {
+   "flujo_de_caja": 78.9,
+   "uso_de_fondos_y_capacidad_de_pago": 97.5,
+   "industria_y_negocio": 91.1,
+   "gestion_y_vision": 91.4,
+   "identidad_y_socios": 67.9
+  },
+  "informe": [
+   "sanción de la CMF que involucra a un socio (2025-10-01)"
+  ],
+  "faltantes": [
+   "T5-2025-12-2026-09"
+  ],
+  "dscr": 6.144662387944812,
+  "si_explica_todo": {
+   "estado": "segunda_calificacion",
+   "semaforo": "verde",
+   "global": 84.4,
+   "filtro": true
+  },
+  "si_contradice_todo": {
+   "estado": "segunda_calificacion",
+   "semaforo": "amarillo",
+   "global": 83.1,
+   "filtro": true
+  },
+  "cumple": false
+ },
+ {
+  "slug": "kyc-fallido",
+  "grupo": "rojo",
+  "esperado": {
+   "semaforo": "rojo",
+   "compuerta": "G1"
+  },
+  "por_que": "la identidad del representante no se pudo verificar",
+  "estado": "sin_calificacion",
+  "global": null,
+  "pd": null,
+  "tramo": null,
+  "semaforo": "rojo",
+  "confianza": null,
+  "motivos": [
+   "falla una compuerta: sin calificación hasta aportar lo que falta"
+  ],
+  "segundos": 0.01,
+  "compuertas_caidas": [
+   "G1"
+  ],
+  "disparadores": [],
+  "disparadores_texto": {},
+  "areas": {},
+  "informe": [],
+  "faltantes": [
+   "G1-kyc"
+  ],
+  "dscr": null,
+  "si_explica_todo": {
+   "estado": "rechazado",
+   "semaforo": "rojo",
+   "global": null,
+   "filtro": false
+  },
+  "si_contradice_todo": {
+   "estado": "rechazado",
+   "semaforo": "rojo",
+   "global": null,
+   "filtro": false
+  },
+  "cumple": true
+ },
+ {
+  "slug": "representante-no-vigente",
+  "grupo": "rojo",
+  "esperado": {
+   "semaforo": "rojo",
+   "compuerta": "G1"
+  },
+  "por_que": "quien firma ya no es representante legal según el SII",
+  "estado": "sin_calificacion",
+  "global": null,
+  "pd": null,
+  "tramo": null,
+  "semaforo": "rojo",
+  "confianza": null,
+  "motivos": [
+   "falla una compuerta: sin calificación hasta aportar lo que falta"
+  ],
+  "segundos": 0.01,
+  "compuertas_caidas": [
+   "G1"
+  ],
+  "disparadores": [],
+  "disparadores_texto": {},
+  "areas": {},
+  "informe": [],
+  "faltantes": [
+   "G1-representante"
+  ],
+  "dscr": null,
+  "si_explica_todo": {
+   "estado": "rechazado",
+   "semaforo": "rojo",
+   "global": null,
+   "filtro": false
+  },
+  "si_contradice_todo": {
+   "estado": "rechazado",
+   "semaforo": "rojo",
+   "global": null,
+   "filtro": false
+  },
+  "cumple": true
+ },
+ {
+  "slug": "empresa-nueva-4-meses",
+  "grupo": "rojo",
+  "esperado": {
+   "semaforo": "rojo",
+   "compuerta": "G3"
+  },
+  "por_que": "solo 4 meses de historia",
+  "estado": "sin_calificacion",
+  "global": null,
+  "pd": null,
+  "tramo": null,
+  "semaforo": "rojo",
+  "confianza": null,
+  "motivos": [
+   "falla una compuerta: sin calificación hasta aportar lo que falta"
+  ],
+  "segundos": 0.0,
+  "compuertas_caidas": [
+   "G3"
+  ],
+  "disparadores": [],
+  "disparadores_texto": {},
+  "areas": {},
+  "informe": [],
+  "faltantes": [
+   "G3-meses",
+   "G3-verificable"
+  ],
+  "dscr": null,
+  "si_explica_todo": {
+   "estado": "rechazado",
+   "semaforo": "rojo",
+   "global": null,
+   "filtro": false
+  },
+  "si_contradice_todo": {
+   "estado": "rechazado",
+   "semaforo": "rojo",
+   "global": null,
+   "filtro": false
+  },
+  "cumple": true
+ },
+ {
+  "slug": "pide-demasiado",
+  "grupo": "rojo",
+  "esperado": {
+   "semaforo": "rojo",
+   "disparadores": [
+    "T10"
+   ]
+  },
+  "por_que": "vende 6 M al mes con margen chico y pide 80 M a 24 meses: la cuota es más que todo su flujo",
+  "estado": "calificable",
+  "global": 81.7,
+  "pd": 0.01099,
+  "tramo": "bajo",
+  "semaforo": "amarillo",
+  "confianza": 0.86,
+  "motivos": [
+   "global 81.7 sobre 100 (confianza 0.86): tramo bajo, PD 1.10 %",
+   "1 filas abiertas en la base de faltantes (1 de severidad alta): T10"
+  ],
+  "segundos": 0.05,
+  "compuertas_caidas": [],
+  "disparadores": [
+   "T10"
+  ],
+  "disparadores_texto": {
+   "T10": "DSCR = 0,06 (flujo antes de la deuda 0,24 M / cuota estimada 4,23 M + cuotas vigentes 0,00 M)"
+  },
+  "areas": {
+   "flujo_de_caja": 85.6,
+   "uso_de_fondos_y_capacidad_de_pago": 46.0,
+   "industria_y_negocio": 91.1,
+   "gestion_y_vision": 91.4,
+   "identidad_y_socios": 100.0
+  },
+  "informe": [],
+  "faltantes": [
+   "T10"
+  ],
+  "dscr": 0.057877555034792166,
+  "si_explica_todo": {
+   "estado": "segunda_calificacion",
+   "semaforo": "verde",
+   "global": 82.8,
+   "filtro": true
+  },
+  "si_contradice_todo": {
+   "estado": "rechazado",
+   "semaforo": "amarillo",
+   "global": 81.7,
+   "filtro": false
+  },
+  "cumple": false
+ },
+ {
+  "slug": "margen-negativo",
+  "grupo": "rojo",
+  "esperado": {
+   "semaforo": "rojo",
+   "disparadores": [
+    "T10"
+   ]
+  },
+  "por_que": "compra más de lo que vende (costo 105 %) y aun así pide crédito",
+  "estado": "calificable",
+  "global": 73.2,
+  "pd": 0.02147,
+  "tramo": "medio",
+  "semaforo": "amarillo",
+  "confianza": 0.86,
+  "motivos": [
+   "global 73.2 sobre 100 (confianza 0.86): tramo medio, PD 2.15 %",
+   "2 filas abiertas en la base de faltantes (1 de severidad alta): T10, T5-2025-12-2026-09"
+  ],
+  "segundos": 0.05,
+  "compuertas_caidas": [],
+  "disparadores": [
+   "T5",
+   "T10"
+  ],
+  "disparadores_texto": {
+   "T5": "meses sin ventas: 0 · meses sobre el umbral (13,8 M = mediana + 3 × 1,4826 × MAD): 2",
+   "T10": "DSCR = -12,75 (flujo antes de la deuda -5,00 M / cuota estimada 0,39 M + cuotas vigentes 0,00 M)"
+  },
+  "areas": {
+   "flujo_de_caja": 45.6,
+   "uso_de_fondos_y_capacidad_de_pago": 58.0,
+   "industria_y_negocio": 91.1,
+   "gestion_y_vision": 91.4,
+   "identidad_y_socios": 100.0
+  },
+  "informe": [],
+  "faltantes": [
+   "T10",
+   "T5-2025-12-2026-09"
+  ],
+  "dscr": -12.749804160963546,
+  "si_explica_todo": {
+   "estado": "segunda_calificacion",
+   "semaforo": "verde",
+   "global": 75.0,
+   "filtro": true
+  },
+  "si_contradice_todo": {
+   "estado": "rechazado",
+   "semaforo": "amarillo",
+   "global": 73.2,
+   "filtro": false
+  },
+  "cumple": false
+ },
+ {
+  "slug": "sin-socios-visibles",
+  "grupo": "rojo",
+  "esperado": {
+   "semaforo": "rojo",
+   "compuerta": "G2"
+  },
+  "por_que": "el SII no muestra socios: no se puede hacer KYB",
+  "estado": "calificable",
+  "global": 91.3,
+  "pd": 0.00513,
+  "tramo": "bajo",
+  "semaforo": "amarillo",
+  "confianza": 0.818,
+  "motivos": [
+   "global 91.3 sobre 100 (confianza 0.818): tramo bajo, PD 0.51 %",
+   "1 filas abiertas en la base de faltantes (0 de severidad alta): T5-2025-12"
+  ],
+  "segundos": 0.05,
+  "compuertas_caidas": [],
+  "disparadores": [
+   "T5"
+  ],
+  "disparadores_texto": {
+   "T5": "meses sin ventas: 0 · meses sobre el umbral (14,9 M = mediana + 3 × 1,4826 × MAD): 1"
+  },
+  "areas": {
+   "flujo_de_caja": 78.9,
+   "uso_de_fondos_y_capacidad_de_pago": 100.0,
+   "industria_y_negocio": 91.1,
+   "gestion_y_vision": 91.4,
+   "identidad_y_socios": 100.0
+  },
+  "informe": [],
+  "faltantes": [
+   "T5-2025-12"
+  ],
+  "dscr": 6.253932923643167,
+  "si_explica_todo": {
+   "estado": "segunda_calificacion",
+   "semaforo": "verde",
+   "global": 92.1,
+   "filtro": true
+  },
+  "si_contradice_todo": {
+   "estado": "segunda_calificacion",
+   "semaforo": "amarillo",
+   "global": 90.6,
+   "filtro": true
+  },
+  "cumple": false
+ },
+ {
+  "slug": "borde-socio-sancionado-12",
+  "grupo": "borde",
+  "esperado": {
+   "semaforo": "no verde"
+  },
+  "por_que": "igual a la ferretería sana pero un socio con 12 % está sancionado por la CMF (el 'wow' del demo)",
+  "estado": "calificable",
+  "global": 84.3,
+  "pd": 0.00895,
+  "tramo": "bajo",
+  "semaforo": "amarillo",
+  "confianza": 0.86,
+  "motivos": [
+   "global 84.3 sobre 100 (confianza 0.86): tramo bajo, PD 0.89 %",
+   "1 filas abiertas en la base de faltantes (0 de severidad alta): T5-2025-12-2026-09"
+  ],
+  "segundos": 0.05,
+  "compuertas_caidas": [],
+  "disparadores": [
+   "T5"
+  ],
+  "disparadores_texto": {
+   "T5": "meses sin ventas: 0 · meses sobre el umbral (13,9 M = mediana + 3 × 1,4826 × MAD): 2"
+  },
+  "areas": {
+   "flujo_de_caja": 78.9,
+   "uso_de_fondos_y_capacidad_de_pago": 100.0,
+   "industria_y_negocio": 91.1,
+   "gestion_y_vision": 91.4,
+   "identidad_y_socios": 67.9
+  },
+  "informe": [
+   "sanción de la CMF que involucra a un socio (2025-10-01)"
+  ],
+  "faltantes": [
+   "T5-2025-12-2026-09"
+  ],
+  "dscr": 6.217116884043749,
+  "si_explica_todo": {
+   "estado": "segunda_calificacion",
+   "semaforo": "verde",
+   "global": 85.0,
+   "filtro": true
+  },
+  "si_contradice_todo": {
+   "estado": "segunda_calificacion",
+   "semaforo": "amarillo",
+   "global": 83.6,
+   "filtro": true
+  },
+  "cumple": true
+ },
+ {
+  "slug": "borde-homonimo",
+  "grupo": "borde",
+  "esperado": {
+   "semaforo": "verde o amarillo, con aviso de homónimo"
+  },
+  "por_que": "la sanción es de un nombre parecido, no idéntico: no debería castigar como si fuera cierta",
+  "estado": "calificable",
+  "global": 92.8,
+  "pd": 0.00455,
+  "tramo": "bajo",
+  "semaforo": "verde",
+  "confianza": 0.86,
+  "motivos": [
+   "global 92.8 sobre 100 (confianza 0.86): tramo bajo, PD 0.46 %",
+   "sin filas abiertas en la base de faltantes"
+  ],
+  "segundos": 0.05,
+  "compuertas_caidas": [],
+  "disparadores": [],
+  "disparadores_texto": {},
+  "areas": {
+   "flujo_de_caja": 88.9,
+   "uso_de_fondos_y_capacidad_de_pago": 96.0,
+   "industria_y_negocio": 91.1,
+   "gestion_y_vision": 91.4,
+   "identidad_y_socios": 96.4
+  },
+  "informe": [
+   "posible sanción de la CMF (nombre parecido) que involucra a un representante (2025-10-01)",
+   "posible sanción de la CMF (nombre parecido) que involucra a un socio (2025-10-01)"
+  ],
+  "faltantes": [],
+  "dscr": 6.242270305449423,
+  "si_explica_todo": {
+   "estado": "segunda_calificacion",
+   "semaforo": "verde",
+   "global": 92.8,
+   "filtro": true
+  },
+  "si_contradice_todo": {
+   "estado": "segunda_calificacion",
+   "semaforo": "verde",
+   "global": 92.8,
+   "filtro": true
+  },
+  "cumple": true
+ },
+ {
+  "slug": "borde-sin-monto",
+  "grupo": "borde",
+  "esperado": {
+   "semaforo": "amarillo",
+   "disparadores": [
+    "T11"
+   ]
+  },
+  "por_que": "no dijo cuánto pide ni para qué",
+  "estado": "calificable",
+  "global": 92.5,
+  "pd": 0.00466,
+  "tramo": "bajo",
+  "semaforo": "amarillo",
+  "confianza": 0.784,
+  "motivos": [
+   "global 92.5 sobre 100 (confianza 0.784): tramo bajo, PD 0.47 %",
+   "1 filas abiertas en la base de faltantes (1 de severidad alta): T11"
+  ],
+  "segundos": 0.01,
+  "compuertas_caidas": [],
+  "disparadores": [
+   "T11"
+  ],
+  "disparadores_texto": {
+   "T11": "monto sin dato · plazo sin dato · destino sin dato"
+  },
+  "areas": {
+   "flujo_de_caja": 83.9,
+   "uso_de_fondos_y_capacidad_de_pago": 100.0,
+   "industria_y_negocio": 91.1,
+   "gestion_y_vision": 91.4,
+   "identidad_y_socios": 100.0
+  },
+  "informe": [],
+  "faltantes": [
+   "T11"
+  ],
+  "dscr": null,
+  "si_explica_todo": {
+   "estado": "rechazado",
+   "semaforo": "amarillo",
+   "global": 92.5,
+   "filtro": false
+  },
+  "si_contradice_todo": {
+   "estado": "rechazado",
+   "semaforo": "amarillo",
+   "global": 92.5,
+   "filtro": false
+  },
+  "cumple": true
+ },
+ {
+  "slug": "borde-sin-payku",
+  "grupo": "borde",
+  "esperado": {
+   "semaforo": "amarillo",
+   "disparadores": [
+    "T12"
+   ]
+  },
+  "por_que": "no conectó Payku (vacío)",
+  "estado": "calificable",
+  "global": 92.4,
+  "pd": 0.0047,
+  "tramo": "bajo",
+  "semaforo": "amarillo",
+  "confianza": 0.844,
+  "motivos": [
+   "global 92.4 sobre 100 (confianza 0.844): tramo bajo, PD 0.47 %",
+   "2 filas abiertas en la base de faltantes (0 de severidad alta): T5-2025-12, T12-PK"
+  ],
+  "segundos": 0.04,
+  "compuertas_caidas": [],
+  "disparadores": [
+   "T5",
+   "T12"
+  ],
+  "disparadores_texto": {
+   "T5": "meses sin ventas: 0 · meses sobre el umbral (13,9 M = mediana + 3 × 1,4826 × MAD): 1",
+   "T12": "ERP: conectada, PK: vacia, FA: conectada, CR: conectada"
+  },
+  "areas": {
+   "flujo_de_caja": 80.3,
+   "uso_de_fondos_y_capacidad_de_pago": 100.0,
+   "industria_y_negocio": 91.1,
+   "gestion_y_vision": 91.4,
+   "identidad_y_socios": 100.0
+  },
+  "informe": [],
+  "faltantes": [
+   "T5-2025-12",
+   "T12-PK"
+  ],
+  "dscr": 5.971860351898534,
+  "si_explica_todo": {
+   "estado": "segunda_calificacion",
+   "semaforo": "verde",
+   "global": 93.1,
+   "filtro": false
+  },
+  "si_contradice_todo": {
+   "estado": "segunda_calificacion",
+   "semaforo": "amarillo",
+   "global": 91.7,
+   "filtro": false
+  },
+  "cumple": true
+ },
+ {
+  "slug": "borde-fapro-caido",
+  "grupo": "borde",
+  "esperado": {
+   "semaforo": "no verde"
+  },
+  "por_que": "la conexión al SII falló (timeout): sin SII no hay socios ni ventas verificadas",
+  "estado": "sin_calificacion",
+  "global": null,
+  "pd": null,
+  "tramo": null,
+  "semaforo": "rojo",
+  "confianza": null,
+  "motivos": [
+   "falla una compuerta: sin calificación hasta aportar lo que falta"
+  ],
+  "segundos": 0.01,
+  "compuertas_caidas": [
+   "G1",
+   "G2"
+  ],
+  "disparadores": [],
+  "disparadores_texto": {},
+  "areas": {},
+  "informe": [],
+  "faltantes": [
+   "G1-representante",
+   "G2-socios"
+  ],
+  "dscr": null,
+  "si_explica_todo": {
+   "estado": "rechazado",
+   "semaforo": "rojo",
+   "global": null,
+   "filtro": false
+  },
+  "si_contradice_todo": {
+   "estado": "rechazado",
+   "semaforo": "rojo",
+   "global": null,
+   "filtro": false
+  },
+  "cumple": true
+ },
+ {
+  "slug": "borde-meses-sin-ventas",
+  "grupo": "borde",
+  "esperado": {
+   "semaforo": "amarillo",
+   "disparadores": [
+    "T5"
+   ]
+  },
+  "por_que": "estacional: 3 meses de invierno sin ventas",
+  "estado": "calificable",
+  "global": 82.9,
+  "pd": 0.01,
+  "tramo": "bajo",
+  "semaforo": "amarillo",
+  "confianza": 0.86,
+  "motivos": [
+   "global 82.9 sobre 100 (confianza 0.86): tramo bajo, PD 1.00 %",
+   "1 filas abiertas en la base de faltantes (0 de severidad alta): T5-sin-ventas"
+  ],
+  "segundos": 0.05,
+  "compuertas_caidas": [],
+  "disparadores": [
+   "T5"
+  ],
+  "disparadores_texto": {
+   "T5": "meses sin ventas: 3 · meses sobre el umbral (17,5 M = mediana + 3 × 1,4826 × MAD): 0"
+  },
+  "areas": {
+   "flujo_de_caja": 61.7,
+   "uso_de_fondos_y_capacidad_de_pago": 87.5,
+   "industria_y_negocio": 91.1,
+   "gestion_y_vision": 77.1,
+   "identidad_y_socios": 100.0
+  },
+  "informe": [],
+  "faltantes": [
+   "T5-sin-ventas"
+  ],
+  "dscr": 2.5929364555428394,
+  "si_explica_todo": {
+   "estado": "segunda_calificacion",
+   "semaforo": "verde",
+   "global": 83.6,
+   "filtro": true
+  },
+  "si_contradice_todo": {
+   "estado": "segunda_calificacion",
+   "semaforo": "amarillo",
+   "global": 82.2,
+   "filtro": true
+  },
+  "cumple": true
+ },
+ {
+  "slug": "borde-mes-pico",
+  "grupo": "borde",
+  "esperado": {
+   "semaforo": "amarillo",
+   "disparadores": [
+    "T5"
+   ]
+  },
+  "por_que": "un mes vende 5 veces lo normal",
+  "estado": "calificable",
+  "global": 89.0,
+  "pd": 0.00616,
+  "tramo": "bajo",
+  "semaforo": "amarillo",
+  "confianza": 0.86,
+  "motivos": [
+   "global 89.0 sobre 100 (confianza 0.86): tramo bajo, PD 0.62 %",
+   "1 filas abiertas en la base de faltantes (0 de severidad alta): T5-2026-11"
+  ],
+  "segundos": 0.05,
+  "compuertas_caidas": [],
+  "disparadores": [
+   "T5"
+  ],
+  "disparadores_texto": {
+   "T5": "meses sin ventas: 0 · meses sobre el umbral (15,0 M = mediana + 3 × 1,4826 × MAD): 1"
+  },
+  "areas": {
+   "flujo_de_caja": 72.8,
+   "uso_de_fondos_y_capacidad_de_pago": 95.0,
+   "industria_y_negocio": 91.1,
+   "gestion_y_vision": 91.4,
+   "identidad_y_socios": 100.0
+  },
+  "informe": [],
+  "faltantes": [
+   "T5-2026-11"
+  ],
+  "dscr": 11.088750343036923,
+  "si_explica_todo": {
+   "estado": "segunda_calificacion",
+   "semaforo": "verde",
+   "global": 89.7,
+   "filtro": true
+  },
+  "si_contradice_todo": {
+   "estado": "segunda_calificacion",
+   "semaforo": "amarillo",
+   "global": 88.3,
+   "filtro": true
+  },
+  "cumple": true
+ },
+ {
+  "slug": "borde-plazo-1-mes",
+  "grupo": "borde",
+  "esperado": {
+   "semaforo": "rojo o amarillo, sin caerse"
+  },
+  "por_que": "pide 10 M a pagar en 1 mes",
+  "estado": "calificable",
+  "global": 85.2,
+  "pd": 0.00833,
+  "tramo": "bajo",
+  "semaforo": "amarillo",
+  "confianza": 0.86,
+  "motivos": [
+   "global 85.2 sobre 100 (confianza 0.86): tramo bajo, PD 0.83 %",
+   "1 filas abiertas en la base de faltantes (1 de severidad alta): T10"
+  ],
+  "segundos": 0.05,
+  "compuertas_caidas": [],
+  "disparadores": [
+   "T10"
+  ],
+  "disparadores_texto": {
+   "T10": "DSCR = 0,24 (flujo antes de la deuda 2,46 M / cuota estimada 10,2 M + cuotas vigentes 0,00 M)"
+  },
+  "areas": {
+   "flujo_de_caja": 91.1,
+   "uso_de_fondos_y_capacidad_de_pago": 55.0,
+   "industria_y_negocio": 91.1,
+   "gestion_y_vision": 91.4,
+   "identidad_y_socios": 100.0
+  },
+  "informe": [],
+  "faltantes": [
+   "T10"
+  ],
+  "dscr": 0.24133642973856212,
+  "si_explica_todo": {
+   "estado": "segunda_calificacion",
+   "semaforo": "verde",
+   "global": 86.3,
+   "filtro": true
+  },
+  "si_contradice_todo": {
+   "estado": "rechazado",
+   "semaforo": "amarillo",
+   "global": 85.2,
+   "filtro": false
+  },
+  "cumple": true
+ },
+ {
+  "slug": "borde-monto-cero",
+  "grupo": "borde",
+  "esperado": {
+   "semaforo": "sin caerse"
+  },
+  "por_que": "monto solicitado 0",
+  "estado": "calificable",
+  "global": 92.6,
+  "pd": 0.00463,
+  "tramo": "bajo",
+  "semaforo": "amarillo",
+  "confianza": 0.794,
+  "motivos": [
+   "global 92.6 sobre 100 (confianza 0.794): tramo bajo, PD 0.46 %",
+   "1 filas abiertas en la base de faltantes (1 de severidad alta): T11"
+  ],
+  "segundos": 0.01,
+  "compuertas_caidas": [],
+  "disparadores": [
+   "T11"
+  ],
+  "disparadores_texto": {
+   "T11": "monto 0,00 M · plazo 36 · destino capital_de_trabajo"
+  },
+  "areas": {
+   "flujo_de_caja": 83.9,
+   "uso_de_fondos_y_capacidad_de_pago": 100.0,
+   "industria_y_negocio": 91.1,
+   "gestion_y_vision": 91.4,
+   "identidad_y_socios": 100.0
+  },
+  "informe": [],
+  "faltantes": [
+   "T11"
+  ],
+  "dscr": null,
+  "si_explica_todo": {
+   "estado": "rechazado",
+   "semaforo": "amarillo",
+   "global": 92.6,
+   "filtro": false
+  },
+  "si_contradice_todo": {
+   "estado": "rechazado",
+   "semaforo": "amarillo",
+   "global": 92.6,
+   "filtro": false
+  },
+  "cumple": true
+ },
+ {
+  "slug": "borde-ventas-cero",
+  "grupo": "borde",
+  "esperado": {
+   "semaforo": "rojo"
+  },
+  "por_que": "inscrita pero sin ventas en 12 meses",
+  "estado": "sin_calificacion",
+  "global": null,
+  "pd": null,
+  "tramo": null,
+  "semaforo": "rojo",
+  "confianza": null,
+  "motivos": [
+   "falla una compuerta: sin calificación hasta aportar lo que falta"
+  ],
+  "segundos": 0.0,
+  "compuertas_caidas": [
+   "G3"
+  ],
+  "disparadores": [],
+  "disparadores_texto": {},
+  "areas": {},
+  "informe": [],
+  "faltantes": [
+   "G3-meses",
+   "G3-verificable"
+  ],
+  "dscr": null,
+  "si_explica_todo": {
+   "estado": "rechazado",
+   "semaforo": "rojo",
+   "global": null,
+   "filtro": false
+  },
+  "si_contradice_todo": {
+   "estado": "rechazado",
+   "semaforo": "rojo",
+   "global": null,
+   "filtro": false
+  },
+  "cumple": true
+ },
+ {
+  "slug": "borde-subdeclara-y-payku-igual",
+  "grupo": "borde",
+  "esperado": {
+   "semaforo": "amarillo",
+   "disparadores": [
+    "T1",
+    "T2"
+   ]
+  },
+  "por_que": "declara al SII 60 % de lo real; Payku y ERP muestran lo real (fraude tributario típico)",
+  "estado": "calificable",
+  "global": 88.3,
+  "pd": 0.00651,
+  "tramo": "bajo",
+  "semaforo": "amarillo",
+  "confianza": 0.86,
+  "motivos": [
+   "global 88.3 sobre 100 (confianza 0.86): tramo bajo, PD 0.65 %",
+   "2 filas abiertas en la base de faltantes (1 de severidad alta): T1-12m, T2"
+  ],
+  "segundos": 0.08,
+  "compuertas_caidas": [],
+  "disparadores": [
+   "T1",
+   "T2"
+  ],
+  "disparadores_texto": {
+   "T1": "12 meses: 1,11 · peor mes: 1,13 · 12 meses: P(> 1,10) = 63,1 %, IC 90 % 1,05 a 1,17",
+   "T2": "ERP / SII = 1,67"
+  },
+  "areas": {
+   "flujo_de_caja": 73.9,
+   "uso_de_fondos_y_capacidad_de_pago": 98.0,
+   "industria_y_negocio": 91.1,
+   "gestion_y_vision": 73.6,
+   "identidad_y_socios": 100.0
+  },
+  "informe": [],
+  "faltantes": [
+   "T1-12m",
+   "T2"
+  ],
+  "dscr": 7.48593399927102,
+  "si_explica_todo": {
+   "estado": "segunda_calificacion",
+   "semaforo": "verde",
+   "global": 89.9,
+   "filtro": true
+  },
+  "si_contradice_todo": {
+   "estado": "rechazado",
+   "semaforo": "amarillo",
+   "global": 88.3,
+   "filtro": false
+  },
+  "cumple": true
+ },
+ {
+  "slug": "borde-nombre-con-enie",
+  "grupo": "borde",
+  "esperado": {
+   "semaforo": "verde"
+  },
+  "por_que": "razón social con ñ, tildes y &; RUT con K",
+  "estado": "calificable",
+  "global": 91.8,
+  "pd": 0.00493,
+  "tramo": "bajo",
+  "semaforo": "amarillo",
+  "confianza": 0.86,
+  "motivos": [
+   "global 91.8 sobre 100 (confianza 0.86): tramo bajo, PD 0.49 %",
+   "1 filas abiertas en la base de faltantes (0 de severidad alta): T5-2025-12"
+  ],
+  "segundos": 0.05,
+  "compuertas_caidas": [],
+  "disparadores": [
+   "T5"
+  ],
+  "disparadores_texto": {
+   "T5": "meses sin ventas: 0 · meses sobre el umbral (14,7 M = mediana + 3 × 1,4826 × MAD): 1"
+  },
+  "areas": {
+   "flujo_de_caja": 78.9,
+   "uso_de_fondos_y_capacidad_de_pago": 100.0,
+   "industria_y_negocio": 91.1,
+   "gestion_y_vision": 91.4,
+   "identidad_y_socios": 100.0
+  },
+  "informe": [],
+  "faltantes": [
+   "T5-2025-12"
+  ],
+  "dscr": 6.352147474865907,
+  "si_explica_todo": {
+   "estado": "segunda_calificacion",
+   "semaforo": "verde",
+   "global": 92.5,
+   "filtro": true
+  },
+  "si_contradice_todo": {
+   "estado": "segunda_calificacion",
+   "semaforo": "amarillo",
+   "global": 91.1,
+   "filtro": true
+  },
+  "cumple": false
+ }
+]

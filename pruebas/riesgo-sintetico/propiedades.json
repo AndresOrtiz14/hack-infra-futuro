@@ -1,0 +1,356 @@
+{
+ "determinismo": true,
+ "monotonia_monto": [
+  [
+   5000000,
+   91.2,
+   "amarillo",
+   12.493920053288745
+  ],
+  [
+   10000000,
+   91.2,
+   "amarillo",
+   6.2469441038856
+  ],
+  [
+   20000000,
+   91.2,
+   "amarillo",
+   3.12347603262742
+  ],
+  [
+   40000000,
+   88.0,
+   "amarillo",
+   1.56173801631371
+  ],
+  [
+   80000000,
+   80.1,
+   "amarillo",
+   0.780869008156855
+  ],
+  [
+   160000000,
+   80.1,
+   "amarillo",
+   0.3904345040784275
+  ]
+ ],
+ "monotonia_monto_ok": true,
+ "monotonia_ventas": [
+  [
+   3000000,
+   90.4,
+   "amarillo"
+  ],
+  [
+   6000000,
+   92.1,
+   "amarillo"
+  ],
+  [
+   12000000,
+   91.2,
+   "amarillo"
+  ],
+  [
+   24000000,
+   89.6,
+   "amarillo"
+  ],
+  [
+   48000000,
+   89.6,
+   "amarillo"
+  ]
+ ],
+ "monotonia_ventas_ok": false,
+ "fuzz_semaforos": {
+  "rojo": 118,
+  "amarillo": 82
+ },
+ "fuzz_caidas": [],
+ "fuzz_no_rojas_dscr_bajo": [
+  {
+   "i": 1,
+   "semaforo": "amarillo",
+   "global": 53.2,
+   "dscr": -0.03,
+   "ventas_mes": 120000000,
+   "monto": 10000000,
+   "plazo": 1
+  },
+  {
+   "i": 13,
+   "semaforo": "amarillo",
+   "global": 54.6,
+   "dscr": -0.14,
+   "ventas_mes": 1000000,
+   "monto": 50000000,
+   "plazo": 12
+  },
+  {
+   "i": 25,
+   "semaforo": "amarillo",
+   "global": 53.3,
+   "dscr": -0.55,
+   "ventas_mes": 8000000,
+   "monto": 2000000,
+   "plazo": 12
+  },
+  {
+   "i": 32,
+   "semaforo": "amarillo",
+   "global": 72.6,
+   "dscr": -1.58,
+   "ventas_mes": 1000000,
+   "monto": 50000000,
+   "plazo": 36
+  },
+  {
+   "i": 44,
+   "semaforo": "amarillo",
+   "global": 60.9,
+   "dscr": -1.61,
+   "ventas_mes": 3000000,
+   "monto": 10000000,
+   "plazo": 6
+  },
+  {
+   "i": 47,
+   "semaforo": "amarillo",
+   "global": 66.3,
+   "dscr": 0.1,
+   "ventas_mes": 3000000,
+   "monto": 2000000,
+   "plazo": 1
+  },
+  {
+   "i": 49,
+   "semaforo": "amarillo",
+   "global": 57.1,
+   "dscr": -0.01,
+   "ventas_mes": 15000000,
+   "monto": 50000000,
+   "plazo": 1
+  },
+  {
+   "i": 67,
+   "semaforo": "amarillo",
+   "global": 60.4,
+   "dscr": 0.03,
+   "ventas_mes": 8000000,
+   "monto": 50000000,
+   "plazo": 1
+  },
+  {
+   "i": 84,
+   "semaforo": "amarillo",
+   "global": 59.3,
+   "dscr": 0.0,
+   "ventas_mes": 3000000,
+   "monto": 300000000,
+   "plazo": 1
+  },
+  {
+   "i": 86,
+   "semaforo": "amarillo",
+   "global": 56.4,
+   "dscr": 0.05,
+   "ventas_mes": 120000000,
+   "monto": 300000000,
+   "plazo": 1
+  },
+  {
+   "i": 88,
+   "semaforo": "amarillo",
+   "global": 54.9,
+   "dscr": -0.3,
+   "ventas_mes": 40000000,
+   "monto": 50000000,
+   "plazo": 120
+  },
+  {
+   "i": 94,
+   "semaforo": "amarillo",
+   "global": 56.5,
+   "dscr": -1.59,
+   "ventas_mes": 15000000,
+   "monto": 10000000,
+   "plazo": 6
+  },
+  {
+   "i": 100,
+   "semaforo": "amarillo",
+   "global": 55.4,
+   "dscr": -0.69,
+   "ventas_mes": 1000000,
+   "monto": 50000000,
+   "plazo": 60
+  },
+  {
+   "i": 101,
+   "semaforo": "amarillo",
+   "global": 68.0,
+   "dscr": -0.31,
+   "ventas_mes": 40000000,
+   "monto": 300000000,
+   "plazo": 12
+  },
+  {
+   "i": 112,
+   "semaforo": "amarillo",
+   "global": 54.1,
+   "dscr": -3.81,
+   "ventas_mes": 1000000,
+   "monto": 10000000,
+   "plazo": 12
+  },
+  {
+   "i": 113,
+   "semaforo": "amarillo",
+   "global": 60.1,
+   "dscr": -13.02,
+   "ventas_mes": 1000000,
+   "monto": 2000000,
+   "plazo": 12
+  },
+  {
+   "i": 117,
+   "semaforo": "amarillo",
+   "global": 58.3,
+   "dscr": -0.01,
+   "ventas_mes": 3000000,
+   "monto": 300000000,
+   "plazo": 12
+  },
+  {
+   "i": 119,
+   "semaforo": "amarillo",
+   "global": 54.8,
+   "dscr": 0.02,
+   "ventas_mes": 15000000,
+   "monto": 50000000,
+   "plazo": 1
+  },
+  {
+   "i": 123,
+   "semaforo": "amarillo",
+   "global": 66.2,
+   "dscr": -1.17,
+   "ventas_mes": 8000000,
+   "monto": 10000000,
+   "plazo": 60
+  },
+  {
+   "i": 137,
+   "semaforo": "amarillo",
+   "global": 59.8,
+   "dscr": -0.04,
+   "ventas_mes": 1000000,
+   "monto": 300000000,
+   "plazo": 36
+  },
+  {
+   "i": 142,
+   "semaforo": "amarillo",
+   "global": 63.7,
+   "dscr": -0.14,
+   "ventas_mes": 1000000,
+   "monto": 300000000,
+   "plazo": 6
+  },
+  {
+   "i": 153,
+   "semaforo": "amarillo",
+   "global": 60.3,
+   "dscr": 0.03,
+   "ventas_mes": 40000000,
+   "monto": 300000000,
+   "plazo": 1
+  },
+  {
+   "i": 158,
+   "semaforo": "amarillo",
+   "global": 54.0,
+   "dscr": -0.02,
+   "ventas_mes": 3000000,
+   "monto": 50000000,
+   "plazo": 1
+  },
+  {
+   "i": 164,
+   "semaforo": "amarillo",
+   "global": 58.5,
+   "dscr": -1.95,
+   "ventas_mes": 3000000,
+   "monto": 10000000,
+   "plazo": 12
+  },
+  {
+   "i": 167,
+   "semaforo": "amarillo",
+   "global": 61.9,
+   "dscr": 0.01,
+   "ventas_mes": 8000000,
+   "monto": 300000000,
+   "plazo": 1
+  },
+  {
+   "i": 173,
+   "semaforo": "amarillo",
+   "global": 53.9,
+   "dscr": -0.25,
+   "ventas_mes": 3000000,
+   "monto": 300000000,
+   "plazo": 120
+  },
+  {
+   "i": 178,
+   "semaforo": "amarillo",
+   "global": 60.8,
+   "dscr": -0.89,
+   "ventas_mes": 40000000,
+   "monto": 50000000,
+   "plazo": 12
+  },
+  {
+   "i": 184,
+   "semaforo": "amarillo",
+   "global": 51.8,
+   "dscr": -70.27,
+   "ventas_mes": 1000000,
+   "monto": 2000000,
+   "plazo": 60
+  },
+  {
+   "i": 187,
+   "semaforo": "amarillo",
+   "global": 51.4,
+   "dscr": -0.38,
+   "ventas_mes": 40000000,
+   "monto": 300000000,
+   "plazo": 60
+  },
+  {
+   "i": 189,
+   "semaforo": "amarillo",
+   "global": 54.8,
+   "dscr": -0.31,
+   "ventas_mes": 1000000,
+   "monto": 2000000,
+   "plazo": 36
+  },
+  {
+   "i": 199,
+   "semaforo": "amarillo",
+   "global": 63.6,
+   "dscr": 0.0,
+   "ventas_mes": 8000000,
+   "monto": 300000000,
+   "plazo": 1
+  }
+ ]
+}

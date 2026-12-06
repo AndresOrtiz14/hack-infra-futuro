@@ -1,0 +1,634 @@
+[
+ {
+  "slug": "ferreteria-el-perno",
+  "razon_social": "FERRETERIA EL PERNO SPA",
+  "rut": "76100200-1",
+  "grupo": "verde",
+  "esperado": {
+   "semaforo": "verde"
+  },
+  "por_que": "vende 12 M al mes estable, pide 10 M a 36 meses, todo cuadra",
+  "perillas": {
+   "rubro": "ferreteria",
+   "actividad": [
+    "475201",
+    "VENTA AL POR MENOR DE ARTICULOS DE FERRETERIA"
+   ]
+  }
+ },
+ {
+  "slug": "clinica-dental-sonrisa",
+  "razon_social": "CLINICA DENTAL SONRISA LTDA",
+  "rut": "76100300-2",
+  "grupo": "verde",
+  "esperado": {
+   "semaforo": "verde"
+  },
+  "por_que": "servicios con buen margen, deuda baja y cuota holgada",
+  "perillas": {
+   "rubro": "salud",
+   "ventas_mes": 18000000,
+   "costo_ventas": 0.3,
+   "fijos": 6000000,
+   "monto": 15000000,
+   "plazo": 36,
+   "deuda": 8000000,
+   "cuota_vigente": 350000,
+   "actividad": [
+    "862010",
+    "SERVICIOS DE ODONTOLOGIA"
+   ]
+  }
+ },
+ {
+  "slug": "distribuidora-los-andes",
+  "razon_social": "DISTRIBUIDORA LOS ANDES SPA",
+  "rut": "76100400-3",
+  "grupo": "verde",
+  "esperado": {
+   "semaforo": "verde"
+  },
+  "por_que": "mayorista grande que crece 15 % y pide poco frente a lo que vende",
+  "perillas": {
+   "rubro": "distribucion",
+   "ventas_mes": 60000000,
+   "crecimiento": 0.15,
+   "costo_ventas": 0.78,
+   "fijos": 7000000,
+   "monto": 30000000,
+   "plazo": 24,
+   "destino": "inversion",
+   "garantia": [
+    45000000,
+    "hipoteca"
+   ],
+   "actividad": [
+    "463000",
+    "VENTA AL POR MAYOR DE ALIMENTOS"
+   ]
+  }
+ },
+ {
+  "slug": "cafeteria-carla",
+  "razon_social": "CAFETERIA DONDE CARLA SPA",
+  "rut": "76200100-4",
+  "grupo": "amarillo",
+  "esperado": {
+   "semaforo": "amarillo",
+   "disparadores": [
+    "T2"
+   ]
+  },
+  "por_que": "caso del demo: Carla dice vender 8 M al mes, Payku muestra 5,5 M y el SII 5,5 M; su ERP infla las ventas a 8 M",
+  "perillas": {
+   "rubro": "gastronomia",
+   "ventas_mes": 5500000,
+   "payku_vs_sii": 1.0,
+   "erp_vs_real": 1.4545454545454546,
+   "costo_ventas": 0.38,
+   "fijos": 2300000,
+   "monto": 6000000,
+   "plazo": 24,
+   "actividad": [
+    "561000",
+    "RESTAURANTES Y CAFETERIAS"
+   ],
+   "socios": [
+    [
+     "17222333",
+     "4",
+     "CARLA",
+     "FUENTES",
+     "DIAZ",
+     null,
+     100.0
+    ]
+   ]
+  }
+ },
+ {
+  "slug": "taller-mecanico-un-cliente",
+  "razon_social": "TALLER MECANICO RUTA 5 LTDA",
+  "rut": "76200200-5",
+  "grupo": "amarillo",
+  "esperado": {
+   "semaforo": "amarillo",
+   "disparadores": [
+    "T9"
+   ]
+  },
+  "por_que": "el 65 % de lo que factura es a una sola empresa de buses",
+  "perillas": {
+   "rubro": "taller",
+   "clientes_top": [
+    0.65,
+    0.15,
+    0.1
+   ],
+   "actividad": [
+    "452001",
+    "MANTENIMIENTO DE VEHICULOS"
+   ]
+  }
+ },
+ {
+  "slug": "constructora-factoring",
+  "razon_social": "CONSTRUCTORA PIEDRA ROJA SPA",
+  "rut": "76200300-6",
+  "grupo": "amarillo",
+  "esperado": {
+   "semaforo": "amarillo",
+   "disparadores": [
+    "T8"
+   ]
+  },
+  "por_que": "cede a factoring el 45 % de sus facturas",
+  "perillas": {
+   "rubro": "construccion",
+   "cedido": 0.45,
+   "ventas_mes": 25000000,
+   "costo_ventas": 0.65,
+   "fijos": 5000000,
+   "monto": 15000000,
+   "actividad": [
+    "433000",
+    "TERMINACION DE EDIFICIOS"
+   ]
+  }
+ },
+ {
+  "slug": "restaurante-deuda-tgr",
+  "razon_social": "RESTAURANTE EL FOGON LTDA",
+  "rut": "76200400-7",
+  "grupo": "amarillo",
+  "esperado": {
+   "semaforo": "amarillo",
+   "disparadores": [
+    "T6"
+   ]
+  },
+  "por_que": "debe 3,2 M a la Tesorería sin convenio",
+  "perillas": {
+   "rubro": "gastronomia",
+   "tgr_deuda": 3200000,
+   "costo_ventas": 0.4,
+   "actividad": [
+    "561000",
+    "RESTAURANTES"
+   ]
+  }
+ },
+ {
+  "slug": "imprenta-paga-tarde",
+  "razon_social": "IMPRENTA LA PRENSA SPA",
+  "rut": "76200500-8",
+  "grupo": "amarillo",
+  "esperado": {
+   "semaforo": "amarillo",
+   "disparadores": [
+    "T7"
+   ]
+  },
+  "por_que": "paga con 42 días de atraso el 40 % de sus facturas",
+  "perillas": {
+   "rubro": "imprenta",
+   "atraso_prov": 0.4,
+   "actividad": [
+    "181100",
+    "ACTIVIDADES DE IMPRESION"
+   ]
+  }
+ },
+ {
+  "slug": "boutique-cae-ventas",
+  "razon_social": "BOUTIQUE ALMENDRA SPA",
+  "rut": "76200600-9",
+  "grupo": "amarillo",
+  "esperado": {
+   "semaforo": "amarillo",
+   "disparadores": [
+    "T4"
+   ]
+  },
+  "por_que": "el último trimestre vendió 45 % menos",
+  "perillas": {
+   "rubro": "vestuario",
+   "caida_ultimo_trimestre": 0.55,
+   "actividad": [
+    "477101",
+    "VENTA DE PRENDAS DE VESTIR"
+   ]
+  }
+ },
+ {
+  "slug": "botilleria-compras-ocultas",
+  "razon_social": "BOTILLERIA LA ESQUINA LTDA",
+  "rut": "76200700-0",
+  "grupo": "amarillo",
+  "esperado": {
+   "semaforo": "amarillo",
+   "disparadores": [
+    "T3"
+   ]
+  },
+  "por_que": "30 % de sus compras en el SII no aparecen en su ERP",
+  "perillas": {
+   "rubro": "comercio",
+   "compras_sin_erp": 0.3,
+   "actividad": [
+    "472200",
+    "VENTA DE BEBIDAS ALCOHOLICAS"
+   ]
+  }
+ },
+ {
+  "slug": "verduleria-cobra-mas-que-declara",
+  "razon_social": "VERDULERIA DON PANCHO SPA",
+  "rut": "76200800-1",
+  "grupo": "amarillo",
+  "esperado": {
+   "semaforo": "amarillo",
+   "disparadores": [
+    "T1"
+   ]
+  },
+  "por_que": "cobra por Payku 30 % más de lo que declara al SII todo el año",
+  "perillas": {
+   "rubro": "comercio",
+   "payku_vs_sii": 1.3,
+   "declara_vs_real": 0.75,
+   "actividad": [
+    "472101",
+    "VENTA DE FRUTAS Y VERDURAS"
+   ]
+  }
+ },
+ {
+  "slug": "socio-sancionado-40",
+  "razon_social": "COMERCIAL PAREDES SPA",
+  "rut": "76300100-2",
+  "grupo": "rojo",
+  "esperado": {
+   "semaforo": "rojo"
+  },
+  "por_que": "un socio con 40 % (persona jurídica) tiene sanción de la CMF exacta; en un banco esto es rechazo o comité",
+  "perillas": {
+   "socios": [
+    [
+     "13444555",
+     "6",
+     "JORGE",
+     "PAREDES",
+     "LILLO",
+     null,
+     60.0
+    ],
+    [
+     "76654321",
+     "0",
+     null,
+     null,
+     null,
+     "INVERSIONES COSTA AZUL SPA",
+     40.0
+    ]
+   ],
+   "sanciones": {
+    "INVERSIONES COSTA AZUL SPA": "exacta"
+   }
+  }
+ },
+ {
+  "slug": "kyc-fallido",
+  "razon_social": "SERVICIOS INTEGRALES NORTE SPA",
+  "rut": "76300200-3",
+  "grupo": "rojo",
+  "esperado": {
+   "semaforo": "rojo",
+   "compuerta": "G1"
+  },
+  "por_que": "la identidad del representante no se pudo verificar",
+  "perillas": {
+   "kyc_ok": false
+  }
+ },
+ {
+  "slug": "representante-no-vigente",
+  "razon_social": "LOGISTICA SUR EXPRESS SPA",
+  "rut": "76300300-4",
+  "grupo": "rojo",
+  "esperado": {
+   "semaforo": "rojo",
+   "compuerta": "G1"
+  },
+  "por_que": "quien firma ya no es representante legal según el SII",
+  "perillas": {
+   "rep_vigente": false
+  }
+ },
+ {
+  "slug": "empresa-nueva-4-meses",
+  "razon_social": "STARTUP CHILE DIGITAL SPA",
+  "rut": "76300400-5",
+  "grupo": "rojo",
+  "esperado": {
+   "semaforo": "rojo",
+   "compuerta": "G3"
+  },
+  "por_que": "solo 4 meses de historia",
+  "perillas": {
+   "meses_activos": 4,
+   "inicio": "2026-08-01"
+  }
+ },
+ {
+  "slug": "pide-demasiado",
+  "razon_social": "MINIMARKET LA ESTRELLA LTDA",
+  "rut": "76300500-6",
+  "grupo": "rojo",
+  "esperado": {
+   "semaforo": "rojo",
+   "disparadores": [
+    "T10"
+   ]
+  },
+  "por_que": "vende 6 M al mes con margen chico y pide 80 M a 24 meses: la cuota es más que todo su flujo",
+  "perillas": {
+   "ventas_mes": 6000000,
+   "costo_ventas": 0.72,
+   "fijos": 1300000,
+   "monto": 80000000,
+   "plazo": 24
+  }
+ },
+ {
+  "slug": "margen-negativo",
+  "razon_social": "AGRICOLA LOS PEUMOS LTDA",
+  "rut": "76300600-7",
+  "grupo": "rojo",
+  "esperado": {
+   "semaforo": "rojo",
+   "disparadores": [
+    "T10"
+   ]
+  },
+  "por_que": "compra más de lo que vende (costo 105 %) y aun así pide crédito",
+  "perillas": {
+   "costo_ventas": 1.05,
+   "actividad": [
+    "011100",
+    "CULTIVO DE CEREALES"
+   ]
+  }
+ },
+ {
+  "slug": "sin-socios-visibles",
+  "razon_social": "HOLDING OPACO SPA",
+  "rut": "76300700-8",
+  "grupo": "rojo",
+  "esperado": {
+   "semaforo": "rojo",
+   "compuerta": "G2"
+  },
+  "por_que": "el SII no muestra socios: no se puede hacer KYB",
+  "perillas": {
+   "socios_estado": "vacio"
+  }
+ },
+ {
+  "slug": "borde-socio-sancionado-12",
+  "razon_social": "PASTELERIA DULCE HOGAR SPA",
+  "rut": "76400100-9",
+  "grupo": "borde",
+  "esperado": {
+   "semaforo": "no verde"
+  },
+  "por_que": "igual a la ferretería sana pero un socio con 12 % está sancionado por la CMF (el 'wow' del demo)",
+  "perillas": {
+   "socios": [
+    [
+     "13444555",
+     "6",
+     "JORGE",
+     "PAREDES",
+     "LILLO",
+     null,
+     88.0
+    ],
+    [
+     "76654321",
+     "0",
+     null,
+     null,
+     null,
+     "INVERSIONES COSTA AZUL SPA",
+     12.0
+    ]
+   ],
+   "sanciones": {
+    "INVERSIONES COSTA AZUL SPA": "exacta"
+   }
+  }
+ },
+ {
+  "slug": "borde-homonimo",
+  "razon_social": "PANADERIA SAN JUAN SPA",
+  "rut": "76400200-0",
+  "grupo": "borde",
+  "esperado": {
+   "semaforo": "verde o amarillo, con aviso de homónimo"
+  },
+  "por_que": "la sanción es de un nombre parecido, no idéntico: no debería castigar como si fuera cierta",
+  "perillas": {
+   "sanciones": {
+    "ANA SOTO VERA": "parecida"
+   }
+  }
+ },
+ {
+  "slug": "borde-sin-monto",
+  "razon_social": "TRANSPORTES RAPIDO LTDA",
+  "rut": "76400300-1",
+  "grupo": "borde",
+  "esperado": {
+   "semaforo": "amarillo",
+   "disparadores": [
+    "T11"
+   ]
+  },
+  "por_que": "no dijo cuánto pide ni para qué",
+  "perillas": {
+   "monto": null,
+   "plazo": null,
+   "destino": null
+  }
+ },
+ {
+  "slug": "borde-sin-payku",
+  "razon_social": "FERRETERIA SIN PAYKU SPA",
+  "rut": "76400400-2",
+  "grupo": "borde",
+  "esperado": {
+   "semaforo": "amarillo",
+   "disparadores": [
+    "T12"
+   ]
+  },
+  "por_que": "no conectó Payku (vacío)",
+  "perillas": {
+   "fuentes_estado": {
+    "PK": "vacia"
+   }
+  }
+ },
+ {
+  "slug": "borde-fapro-caido",
+  "razon_social": "COMERCIAL SIN SII LTDA",
+  "rut": "76400500-3",
+  "grupo": "borde",
+  "esperado": {
+   "semaforo": "no verde"
+  },
+  "por_que": "la conexión al SII falló (timeout): sin SII no hay socios ni ventas verificadas",
+  "perillas": {
+   "fuentes_estado": {
+    "FA": "fallida"
+   }
+  }
+ },
+ {
+  "slug": "borde-meses-sin-ventas",
+  "razon_social": "HELADERIA POLAR SPA",
+  "rut": "76400600-4",
+  "grupo": "borde",
+  "esperado": {
+   "semaforo": "amarillo",
+   "disparadores": [
+    "T5"
+   ]
+  },
+  "por_que": "estacional: 3 meses de invierno sin ventas",
+  "perillas": {
+   "meses_cero": [
+    7,
+    8,
+    9
+   ],
+   "rubro": "gastronomia"
+  }
+ },
+ {
+  "slug": "borde-mes-pico",
+  "razon_social": "JUGUETERIA NAVIDAD SPA",
+  "rut": "76400700-5",
+  "grupo": "borde",
+  "esperado": {
+   "semaforo": "amarillo",
+   "disparadores": [
+    "T5"
+   ]
+  },
+  "por_que": "un mes vende 5 veces lo normal",
+  "perillas": {
+   "multiplicador_mes": {
+    "12": 5.0
+   }
+  }
+ },
+ {
+  "slug": "borde-plazo-1-mes",
+  "razon_social": "MUEBLES EL ROBLE LTDA",
+  "rut": "76400800-6",
+  "grupo": "borde",
+  "esperado": {
+   "semaforo": "rojo o amarillo, sin caerse"
+  },
+  "por_que": "pide 10 M a pagar en 1 mes",
+  "perillas": {
+   "plazo": 1
+  }
+ },
+ {
+  "slug": "borde-monto-cero",
+  "razon_social": "ARTESANIAS DEL SUR SPA",
+  "rut": "76400900-7",
+  "grupo": "borde",
+  "esperado": {
+   "semaforo": "sin caerse"
+  },
+  "por_que": "monto solicitado 0",
+  "perillas": {
+   "monto": 0
+  }
+ },
+ {
+  "slug": "borde-ventas-cero",
+  "razon_social": "EMPRESA DORMIDA SPA",
+  "rut": "76401000-8",
+  "grupo": "borde",
+  "esperado": {
+   "semaforo": "rojo"
+  },
+  "por_que": "inscrita pero sin ventas en 12 meses",
+  "perillas": {
+   "meses_cero": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "payku_vs_sii": 0.0
+  }
+ },
+ {
+  "slug": "borde-subdeclara-y-payku-igual",
+  "razon_social": "ALMACEN DOÑA ROSA SPA",
+  "rut": "76401100-9",
+  "grupo": "borde",
+  "esperado": {
+   "semaforo": "amarillo",
+   "disparadores": [
+    "T1",
+    "T2"
+   ]
+  },
+  "por_que": "declara al SII 60 % de lo real; Payku y ERP muestran lo real (fraude tributario típico)",
+  "perillas": {
+   "declara_vs_real": 0.6,
+   "payku_vs_sii": 1.1,
+   "erp_vs_real": 1.0
+  }
+ },
+ {
+  "slug": "borde-nombre-con-enie",
+  "razon_social": "PEÑALOLÉN CAFÉ & CÍA LTDA",
+  "rut": "76401200-K",
+  "grupo": "borde",
+  "esperado": {
+   "semaforo": "verde"
+  },
+  "por_que": "razón social con ñ, tildes y &; RUT con K",
+  "perillas": {
+   "socios": [
+    [
+     "12345678",
+     "K",
+     "MARÍA JOSÉ",
+     "PEÑA",
+     "NÚÑEZ",
+     null,
+     100.0
+    ]
+   ]
+  }
+ }
+]
