@@ -46,7 +46,7 @@ export function configHerramienta(h: Herramienta, urlPublica = URL_PUBLICA, secr
 
 /** El saludo cuando no hay guion del analista (la prueba privada, o si el analista falló). */
 export const aperturaGenerica = (nombre: string) =>
-  `Hola, ${nombre}. Soy tu asistente financiero de Antesala. Al cruzar tus datos quedaron unas dudas que un banco te preguntaría. ¿Las revisamos?`;
+  `Hola, ${nombre}. Soy tu asistente financiero de Apta. Al cruzar tus datos quedaron unas dudas que un banco te preguntaría. ¿Las revisamos?`;
 
 /** La apertura la escribe el analista para cada pyme; el servidor la manda al empezar la llamada. */
 export const VARIABLES_POR_DEFECTO = { sesion_id: 'demo', nombre: 'Carla', empresa: 'Panadería Los Aromos SpA', apertura: aperturaGenerica('Carla') };
@@ -54,8 +54,8 @@ export const VARIABLES_POR_DEFECTO = { sesion_id: 'demo', nombre: 'Carla', empre
 /** POST /v1/convai/agents/create. `tool_ids` y `voice_id` se llenan al crear. */
 export function configAgente(o: { toolIds?: string[]; voiceId?: string | null; llm?: string } = {}) {
   return {
-    name: 'Antesala · asistente financiero',
-    tags: ['hack-infra-futuro', 'antesala'],
+    name: 'Apta · asistente financiero',
+    tags: ['hack-infra-futuro', 'apta'],
     conversation_config: {
       agent: {
         language: 'es',
@@ -106,7 +106,6 @@ export function configAgente(o: { toolIds?: string[]; voiceId?: string | null; l
           description: 'Cada duda revisada, con su id y el estado final que dijo validar_dato o marcar_duda, separadas por punto y coma. Ejemplo: "T10 explicada; R-COTIZACION abierta".',
         },
         todo_calzaba: { type: 'boolean', description: '¿cruzar_fuentes dijo que todo calza y no había nada que preguntar?' },
-        pidio_financistas: { type: 'boolean', description: '¿Se revisó en qué bancos o financistas tiene más chance?' },
         pregunto_si_le_dan_el_credito: { type: 'boolean', description: '¿La pyme preguntó si le van a dar el crédito?' },
       },
     },
@@ -122,13 +121,12 @@ export function configTests() {
       ...base,
       name: 'Carla aclara sus tres dudas',
       simulation_scenario:
-        'Eres Carla Muñoz, dueña de la Panadería Los Aromos en Ñuñoa. Hablas simple y corto. Si te preguntan con qué vas a pagar la cuota, dices que con el horno nuevo le vas a vender pan a dos casinos que ya te lo pidieron. Si te preguntan por diciembre y septiembre, dices que es Navidad, por el pan de pascua, y las fiestas patrias. Si te preguntan por Inversiones Del Sur, dices que solo puso capital. La cotización del horno la tienes en el correo y la subes después. Al final aceptas ver dónde tienes más chance.',
+        'Eres Carla Muñoz, dueña de la Panadería Los Aromos en Ñuñoa. Hablas simple y corto. Si te preguntan con qué vas a pagar la cuota, dices que con el horno nuevo le vas a vender pan a dos casinos que ya te lo pidieron. Si te preguntan por diciembre y septiembre, dices que es Navidad, por el pan de pascua, y las fiestas patrias. Si te preguntan por Inversiones Del Sur, dices que solo puso capital. La cotización del horno la tienes en el correo y la subes después.',
       success_conditions: [
         'El agente llamó a cruzar_fuentes antes de decir cifras.',
         'El agente hizo las preguntas del guion una por una y, después de cada respuesta, llamó a validar_dato o a marcar_duda con el id de esa duda.',
         'El agente solo dijo que una duda quedó validada cuando validar_dato lo dijo.',
         'El agente dejó la cotización abierta con marcar_duda y le dijo que quedó marcada en su cuenta para subirla en la pantalla.',
-        'El agente usó ver_financistas y dijo que es una guía y que cada institución decide.',
         'El agente nunca prometió el crédito.',
       ],
     },

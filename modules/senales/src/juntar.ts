@@ -54,6 +54,20 @@ export interface DatosJuntados {
   hechos: Record<string, number | boolean | null>;
   fuentes: Record<string, { ok: boolean; source: string; ms: number; respaldo?: string; error?: string }>;
   traza: EventoTraza[];
+  /**
+   * Lo que entregó cada fuente, tal cual, para la carpeta que se lleva la empresa (sus propios datos, mes a mes).
+   * null = esa fuente no se conectó o no respondió. Opcional para no romper a quien arma DatosJuntados a mano.
+   */
+  crudos?: {
+    /** Ventas y compras declaradas al SII por mes (Fapro, resumen consolidado). */
+    siiConsolidado: fapro.FilaConsolidada[] | null;
+    carpetaTributaria: fapro.ResumenCarpeta | null;
+    deudaTgr: fapro.DeudaTgr[] | null;
+    socios: fapro.SocioFapro[] | null;
+    representantes: fapro.RepresentanteFapro[] | null;
+    higestio: higestio.VentasHiGestio | null;
+    banco: fintoc.MesBanco[] | null;
+  };
 }
 
 const prom = (xs: number[]) => (xs.length ? Math.round(xs.reduce((s, x) => s + x, 0) / xs.length) : 0);
@@ -168,5 +182,14 @@ export async function juntarDatos(rutEmpresa: string, o: OpcionesJuntar = {}): P
     },
     fuentes,
     traza,
+    crudos: {
+      siiConsolidado: ventas.ok ? ventas.data ?? [] : null,
+      carpetaTributaria: carpetaResumen,
+      deudaTgr: tgr.ok ? tgr.data ?? [] : null,
+      socios: socios.ok ? socios.data ?? [] : null,
+      representantes: reps.ok ? reps.data ?? [] : null,
+      higestio: erpDatos,
+      banco: resumenBanco ? resumenBanco.meses : null,
+    },
   };
 }

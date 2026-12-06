@@ -5,11 +5,11 @@ Investigación del 6-dic-2026, complementada el mismo día con Firecrawl en siti
 ## Archivos
 | Archivo | Qué es | Ítems |
 |---|---|---|
-| `financistas.json` | Financistas y productos: requisitos, documentos, montos, plazos, canal, cuándo recomendarlo | 27 |
+| `financistas.json` | Financistas y productos: requisitos, documentos, montos, plazos, canal, cuándo recomendarlo, y desde el 06-12 `en_simple` (qué es, en una frase), `costo` (lo publicado) y `notas` (lo que no se pudo confirmar) | 29 |
 | `checklist.json` | Embudo "¿estoy lista?": eliminatorios primero, luego puntaje, con `regla_maquina` | 18 |
 | `areas.json` | Áreas de puntaje alineadas al cap. B-1 de la CMF + comportamiento de pago + garantías y destino | 6 |
 | `preguntas_entrevista.json` | Preguntas para la entrevista de voz simulada, con repregunta cuando no calza con Payku/SII | 15 |
-| `fuentes_documentos.json` | Cómo conseguir cada documento (carpeta SII, Informe CMF, TGR, Previred, DICOM, Boletín Comercial, escritura, patente…) | 13 |
+| `fuentes_documentos.json` | Cómo conseguir cada documento (carpeta SII, Informe CMF, TGR, Previred, DICOM, Boletín Comercial, escritura, patente, cédula, F29, F22, balance…), con `en_simple` y `pasos` | 30 |
 | `seed.sql` | Schema `requisitos` con una tabla por archivo; columnas principales + `datos jsonb` con el objeto completo | — |
 | `tipos.ts` | Interfaces TypeScript de los JSON | — |
 

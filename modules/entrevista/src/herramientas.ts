@@ -8,9 +8,8 @@ import type { Resultado } from '../../senales/src/index.ts';
 import type { BoletasMes } from '../../senales/src/fapro.ts';
 import { revisarSocio, revisarTesoreria, revisarUso, revisarVentas, ventasErp } from './dudas.ts';
 import type { Duda, EstadoDuda, IdDuda, Revision } from './dudas.ts';
-import { cargarFinancistas, ordenarFinancistas, perfilFinancistas } from './financistas.ts';
 import { fraseMarcado, marcarPendienteDeDuda, pedirDocumento } from './pendientes.ts';
-import { anotar, datosDe, recalcular, resumenDe } from './sesiones.ts';
+import { analisisDe, anotar, datosDe, recalcular, resumenDe } from './sesiones.ts';
 import type { Sesion } from './sesiones.ts';
 import { mesNombre, millones, numero, plata, resumir } from './texto.ts';
 
@@ -102,6 +101,8 @@ const cruzarFuentes: Herramienta = {
   esperaSegundos: 25,
   run: async (_args, s) => {
     const d = await datosDe(s);
+    // El agente conversa con el guion de Claude: si todavía lo escribe, se espera (la pantalla ya mostró la nota).
+    await analisisDe(s);
     const p = d.cruce.promedio;
     const fuentesUsadas = Object.values(d.fuentes).map((f) => f.source);
     const conRespaldo = Object.entries(d.fuentes).filter(([, f]) => f.respaldo).map(([n]) => n);
@@ -305,31 +306,7 @@ const pedirDocumentoH: Herramienta = {
   },
 };
 
-const verFinancistas: Herramienta = {
-  nombre: 'ver_financistas',
-  descripcion:
-    'Dice en qué bancos o financistas calza mejor la pyme según los requisitos públicos de cada uno (tamaño, antigüedad, ventas, monto, plazo y para qué es la plata). Úsala cuando ya revisaste las dudas o la pyme pregunta dónde pedir. Es una guía, no una aprobación.',
-  riesgo: 'lectura',
-  parametros: {},
-  requeridos: [],
-  esperaSegundos: 10,
-  run: async (_args, s) => {
-    const d = await datosDe(s);
-    const { segmento, opciones, descartados } = ordenarFinancistas(cargarFinancistas(), perfilFinancistas(d, s.caso));
-    const top = opciones.slice(0, 3);
-    if (!top.length) return { texto: 'Con tus requisitos no encontré un financista que calce. Lo mejor es aclarar las dudas abiertas y volver a revisar.', source: 'requisitos-credito', data: { opciones: [] } };
-    const lineas = top.map((o, i) => `${i + 1}. ${o.corto}: ${o.porQue.slice(0, 2).join('; ') || 'calza con tus requisitos'}${o.ojo.length ? `; ojo: ${o.ojo[0]}` : ''}.`);
-    return {
-      texto:
-        `Por tamaño eres ${segmento ?? 'una pyme'}. De ${numero(opciones.length + descartados)} financistas, calzas con ${numero(opciones.length)}; los que más calzan: ${lineas.join(' ')} ` +
-        'Es una guía según requisitos públicos: cada institución decide y nadie puede asegurar el crédito. La lista no depende de quién le paga a Antesala.',
-      source: 'requisitos-credito',
-      data: { segmento, calzan: opciones.length, descartados, opciones: top.map(({ id, nombre, producto, corto, porQue, ojo, documentos }) => ({ id, nombre, producto, corto, porQue, ojo, documentos })) },
-    };
-  },
-};
-
-export const HERRAMIENTAS: Herramienta[] = [cruzarFuentes, faproVentasYBoletas, validarDato, marcarDuda, pedirDocumentoH, verFinancistas];
+export const HERRAMIENTAS: Herramienta[] = [cruzarFuentes, faproVentasYBoletas, validarDato, marcarDuda, pedirDocumentoH];
 
 export function buscarHerramienta(nombre: string): Herramienta | undefined {
   return HERRAMIENTAS.find((h) => h.nombre === nombre);

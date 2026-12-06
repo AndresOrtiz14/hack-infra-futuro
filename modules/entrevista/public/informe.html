@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Antesala · informe financiero</title>
+<title>Apta · informe financiero</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -71,7 +71,7 @@
 </head>
 <body>
 <header class="barra">
-  <div class="marca">Ante<span>sala</span></div>
+  <div class="marca">Apt<span>a</span></div>
   <div class="acciones">
     <a class="boton" id="volver" href="/">Volver</a>
     <a class="boton" id="json" href="#" download>Bajar en JSON</a>
@@ -94,7 +94,7 @@ const AREA = {
   flujo_de_caja: 'Flujo de caja', uso_de_fondos_y_capacidad_de_pago: 'Uso de la plata y capacidad de pago', industria_y_negocio: 'Industria y negocio',
   gestion_y_vision: 'Gestión', identidad_y_socios: 'Identidad y socios',
 };
-const ORIGEN = { modelo: 'del modelo de riesgo', regla: 'regla de Antesala', cruce: 'cruce de fuentes' };
+const ORIGEN = { modelo: 'del modelo de riesgo', regla: 'regla de Apta', cruce: 'cruce de fuentes' };
 const coma = (n) => (n == null ? '—' : String(n).replace('.', ','));
 const LEIDO = { claude: 'leído con Claude', grabado: 'lectura grabada de la demo', sin_analizar: 'sin leer' };
 
@@ -123,13 +123,13 @@ function tarjeta(clase, nombre, estado, ...cuerpo) {
 function pintar(inf) {
   const m = $('informe');
   m.replaceChildren();
-  document.title = `Antesala · informe de ${inf.empresa.nombre}`;
+  document.title = `Apta · informe de ${inf.empresa.nombre}`;
 
   const aviso = inf.privado
     ? el('p', 'aviso privado no-imprimir', 'Prueba privada · datos reales de un cliente · no mostrar ni compartir')
     : el('p', 'aviso', 'Demo · todos los datos son ficticios');
   const fecha = new Date(inf.generado).toLocaleString('es-CL', { dateStyle: 'long', timeStyle: 'short' });
-  con(m, aviso, el('h1', null, `Informe financiero · ${inf.empresa.nombre}`), el('p', 'sub', `Armado por Antesala el ${fecha} · ${inf.version}`), el('p', 'frase', inf.resumen.frase));
+  con(m, aviso, el('h1', null, `Informe financiero · ${inf.empresa.nombre}`), el('p', 'sub', `Armado por Apta el ${fecha} · ${inf.version}`), el('p', 'frase', inf.resumen.frase));
 
   // ¿Listo para compartir? Lo dice la auditoría: cada fuente cuadra con las demás o quedó aclarada, y no falta nada.
   const aud = inf.auditoria;
@@ -283,17 +283,6 @@ function pintar(inf) {
     }
     con(m, con(el('div', 'tabla'), t));
   }
-
-  // Financistas
-  con(m, titulo('Dónde tiene más chance (guía)'));
-  for (const f of inf.financistas) {
-    m.append(tarjeta('', f.nombre, null,
-      f.porQue.length ? con(el('ul'), ...f.porQue.map((x) => el('li', null, x))) : null,
-      f.ojo.length ? con(el('ul', 'ojo'), ...f.ojo.map((x) => el('li', null, x))) : null,
-      f.documentos.length ? linea('Pide', f.documentos.join(', ')) : null,
-    ));
-  }
-  if (!inf.financistas.length) m.append(el('p', 'vacio', 'Ningún financista calza con este perfil.'));
 
   // Fuentes
   con(m, titulo('De dónde salen los datos'));

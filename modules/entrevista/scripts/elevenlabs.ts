@@ -138,7 +138,10 @@ async function actualizar(): Promise<void> {
     else c.tools[h.nombre] = (await api('POST', '/v1/convai/tools', configHerramienta(h, url, c.secret_id))).id;
     console.log(`herramienta ${h.nombre} al día`);
   }
-  await api('PATCH', `/v1/convai/agents/${agentId}`, agenteConfig(Object.values(c.tools)));
+  // Solo las herramientas que siguen en HERRAMIENTAS: una que se sacó (ver_financistas, 06-12) queda en
+  // creado.json pero deja de estar pegada al agente.
+  const tools = c.tools;
+  await api('PATCH', `/v1/convai/agents/${agentId}`, agenteConfig(HERRAMIENTAS.map((h) => tools[h.nombre])));
   guardarCreado(c);
   console.log(`agente ${agentId} al día (prompt, herramientas, voz y evaluación)`);
 }

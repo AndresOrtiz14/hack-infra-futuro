@@ -7,7 +7,7 @@ import { modoPrivado } from './caso-privado.ts';
 import type { Pedido } from './caso-demo.ts';
 import { caidaDeVentas, ventasErp } from './dudas.ts';
 import type { Duda } from './dudas.ts';
-import { cargarFinancistas, ordenarFinancistas, perfilFinancistas, segmentoDe } from './financistas.ts';
+import { segmentoDe } from './financistas.ts';
 import type { Pendiente } from './pendientes.ts';
 import { datosDe, recalcular, resumenDe } from './sesiones.ts';
 import type { Sesion } from './sesiones.ts';
@@ -83,7 +83,6 @@ export interface Informe {
     revision: string | null;
   }[];
   faltan: { pendiente: string; titulo: string; paraQue: string; obligatorio: boolean; estado: string }[];
-  financistas: { nombre: string; porQue: string[]; ojo: string[]; documentos: string[] }[];
   fuentes: { nombre: string; ok: boolean; source: string; ms: number }[];
   conversaciones: string[];
   avisos: string[];
@@ -170,7 +169,6 @@ export function armarInformeCon(s: Sesion, d: DatosJuntados): Informe {
   ].filter((x): x is SerieVentas => x !== null);
   const tgr = d.hechos.deuda_tgr_sin_convenio_clp;
   const ventasUf = typeof d.hechos.ventas_uf_anual === 'number' ? d.hechos.ventas_uf_anual : null;
-  const { opciones } = ordenarFinancistas(cargarFinancistas(), perfilFinancistas(d, s.caso));
 
   return {
     version: VERSION_INFORME,
@@ -247,7 +245,6 @@ export function armarInformeCon(s: Sesion, d: DatosJuntados): Informe {
       };
     }),
     faltan: faltan.map((p) => ({ pendiente: p.id, titulo: p.titulo, paraQue: p.paraQue, obligatorio: p.obligatorio, estado: p.estado })),
-    financistas: opciones.slice(0, 3).map((o) => ({ nombre: o.corto, porQue: o.porQue, ojo: o.ojo, documentos: o.documentos })),
     fuentes: Object.entries(d.fuentes).map(([nombre, f]) => ({ nombre, ok: f.ok, source: f.source, ms: f.ms })),
     conversaciones: s.conversaciones,
     avisos: [
@@ -255,7 +252,6 @@ export function armarInformeCon(s: Sesion, d: DatosJuntados): Informe {
       ...(auditoria ? ['Antes de darlo por listo se revisa que cada fuente cuadre con las demás; lo que no cuadra se conversa o se respalda con un documento.'] : []),
       'Es una guía para preparar la conversación con el banco: la decisión de prestar la toma siempre una persona del banco o del financista.',
       'Cada cifra viene de la fuente que se indica; lo que dijo la pyme y no tiene respaldo queda como "explicada".',
-      'Los financistas se ordenan solo por sus requisitos públicos; la lista no depende de quién le paga a Antesala.',
       ...(erp && erp.meses < c.meses.length ? [`El sistema de ventas tiene datos desde ${mesNombre(erp.desde)}: su promedio es solo de esos meses.`] : []),
       ...(typeof tgr === 'number' && tgr > 0 && s.dudas.every((x) => x.tema !== 'deuda_tesoreria') ? ['Hay deuda con la Tesorería que no alcanzó a ser una duda de la entrevista.'] : []),
     ],

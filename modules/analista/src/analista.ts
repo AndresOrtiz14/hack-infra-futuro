@@ -13,8 +13,8 @@ import { auditar, auditarCierre, ruidoDeAuditoria } from './auditoria.ts';
 import type { Auditoria, AuditoriaFinal } from './auditoria.ts';
 import { detectarRuido } from './ruido.ts';
 import type { Ruido } from './ruido.ts';
-import { redactar } from './redactar.ts';
-import type { Redactor, ResultadoRedaccion } from './redactar.ts';
+import { plantilla, redactar } from './redactar.ts';
+import type { Contexto, Redaccion, Redactor, ResultadoRedaccion } from './redactar.ts';
 
 export const VERSION = 'antesala-analista/1';
 
@@ -25,6 +25,12 @@ export interface OpcionesAnalisis extends OpcionesExpediente {
   redactor?: Redactor;
   /** Para las pruebas: reemplaza el modelo de riesgo. */
   evaluador?: typeof evaluar;
+  /**
+   * Se llama con la nota apenas el modelo de riesgo responde, cuando hay dudas y Claude todavía escribe el guion:
+   * el texto va de la plantilla y `analizar` devuelve después el mismo resultado con el de Claude. Así la pantalla
+   * no espera a Claude (de 30 s a 2 min) para mostrar la nota (Danilo, 06-12).
+   */
+  alCalificar?: (provisional: ResultadoAnalisis) => void;
 }
 
 /** Una duda del guion: lo que decidió el código (qué y con qué se cierra) más lo que escribió Claude (cómo se dice). */
@@ -102,13 +108,8 @@ export async function analizar(rut: string, o: OpcionesAnalisis): Promise<Result
     return { analisis, expediente, evaluacion: e, traza };
   }
 
-  const red = await redactar(
-    { slug: o.slug, empresa: o.razonSocial, contacto: o.contacto, rubro: o.declarado.rubro, pedido: base.pedido, calificacion: { global: c.global, tramo: c.tramo }, ruido },
-    { redactor: o.redactor },
-  );
-  traza.push({ t: new Date().toISOString(), kind: 'llm', name: 'redactar_guion', detail: { source: red.source, modelo: red.modelo, ms: red.ms, avisos: red.avisos } });
-  const { redaccion, ...meta } = red;
-  const analisis: Analisis = {
+  const contexto: Contexto = { slug: o.slug, empresa: o.razonSocial, contacto: o.contacto, rubro: o.declarado.rubro, pedido: base.pedido, calificacion: { global: c.global, tramo: c.tramo }, ruido };
+  const conGuion = (redaccion: Redaccion, meta: Omit<ResultadoRedaccion, 'redaccion'>): Analisis => ({
     ...base,
     requiereEntrevista: true,
     resumen: redaccion.resumen,
@@ -118,8 +119,14 @@ export async function analizar(rut: string, o: OpcionesAnalisis): Promise<Result
       cierre: redaccion.cierre,
     },
     redaccion: meta,
-  };
-  return { analisis, expediente, evaluacion: e, traza };
+  });
+  // La nota ya está: quien espera la pantalla la recibe con el texto de la plantilla mientras Claude escribe.
+  o.alCalificar?.({ analisis: conGuion(plantilla(contexto), { source: 'plantilla', modelo: null, ms: 0, avisos: ['provisional: Claude todavía escribe el guion'] }), expediente, evaluacion: e, traza: [...traza] });
+
+  const red = await redactar(contexto, { redactor: o.redactor });
+  traza.push({ t: new Date().toISOString(), kind: 'llm', name: 'redactar_guion', detail: { source: red.source, modelo: red.modelo, ms: red.ms, avisos: red.avisos } });
+  const { redaccion, ...meta } = red;
+  return { analisis: conGuion(redaccion, meta), expediente, evaluacion: e, traza };
 }
 
 // ---------- después de la entrevista ----------

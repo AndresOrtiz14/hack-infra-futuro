@@ -11,6 +11,7 @@ import Anthropic from '@anthropic-ai/sdk';
 import { betaZodOutputFormat } from '@anthropic-ai/sdk/helpers/beta/zod';
 import { z } from 'zod';
 import type { TipoDocumento } from './pendientes.ts';
+import { modosActuales } from '../../senales/src/base.ts';
 
 export const MODELO_ANALISIS = process.env.ANALISIS_MODELO || 'claude-opus-5-5';
 
@@ -78,7 +79,10 @@ export interface Archivo {
 export const TIPOS_MIME = ['application/pdf', 'image/png', 'image/jpeg', 'image/webp'] as const;
 type MimeImagen = 'image/png' | 'image/jpeg' | 'image/webp';
 
-export function modoAnalisis(): 'real' | 'grabado' {
+export function modoAnalisis(): 'real' | 'grabado' | 'apagado' {
+  // Una empresa real: Claude lee sus documentos si el servidor tiene MODO_CLAUDE=real; si no, los revisa una persona.
+  const deSesion = modosActuales()?.modos.claude;
+  if (deSesion) return deSesion;
   const m = process.env.MODO_CLAUDE;
   if (m === 'real' || m === 'grabado') return m;
   return process.env.USE_MOCKS === '1' ? 'grabado' : 'real';
@@ -118,7 +122,11 @@ function leerGrabado(a: Archivo, tipo: TipoDocumento, t0: number): Analisis {
 /** Lee el documento. Nunca lanza: si algo falla, vuelve `sin_analizar` con el motivo, y lo revisa una persona. */
 export async function analizarDocumento(tipo: TipoDocumento, a: Archivo, contexto: string, que: string): Promise<Analisis> {
   const t0 = performance.now();
-  if (modoAnalisis() === 'grabado') return leerGrabado(a, tipo, t0);
+  const m = modoAnalisis();
+  if (m === 'apagado') {
+    return { tipo, source: 'sin_analizar', modelo: null, ms: Math.round(performance.now() - t0), datos: null, error: 'Los documentos de una empresa real no se mandan a un modelo: lo revisa una persona.' };
+  }
+  if (m === 'grabado') return leerGrabado(a, tipo, t0);
   const fallo = (error: string): Analisis => ({ tipo, source: 'sin_analizar', modelo: MODELO_ANALISIS, ms: Math.round(performance.now() - t0), datos: null, error });
 
   const data = a.bytes.toString('base64');

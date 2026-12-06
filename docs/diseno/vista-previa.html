@@ -11,14 +11,14 @@
 @font-face{font-family:'Geist';font-weight:100 900;font-display:swap;src:url('../../modules/gestion/web/src/assets/letras/geist.woff2') format('woff2-variations')}
 @font-face{font-family:'JetBrains Mono';font-weight:100 800;font-display:swap;src:url('../../modules/gestion/web/src/assets/letras/jetbrains-mono.woff2') format('woff2-variations')}
 :root{
-  --negro:#0a0a0a;--azul:#2b50f0;--azul-suave:#eef1ff;--azul-linea:#c9d3ff;--rosa:#db2777;--rosa-vivo:#ff4fa3;--rosa-suave:#fdf2f8;--rosa-linea:#fbcfe8;
+  --negro:#0a0a0a;--azul:#9d69a3;--azul-suave:#f3ecf4;--azul-linea:#dcc8de;--rosa:#000000;--rosa-vivo:#fcf8a0;--rosa-suave:#fcf8a0;--rosa-linea:#ece67a;
   --marca-950:#0a0a0a;--marca-900:#0a0a0a;--marca-700:#0a0a0a;--marca-600:#2a2a2a;--marca-500:var(--azul);--marca-100:#e5e5e5;--marca-50:#fafafa;
   --tinta:#0a0a0a;--tinta-suave:#525252;--tinta-ligera:#737373;--linea:#e5e5e5;--fondo:#fff;--superficie:#fff;
   --validada:var(--azul);--validada-bg:var(--azul-suave);--validada-linea:var(--azul-linea);
   --explicada:var(--rosa);--explicada-bg:var(--rosa-suave);--explicada-linea:var(--rosa-linea);
   --abierta:#0a0a0a;--abierta-bg:#fff;--abierta-linea:#0a0a0a;
   --f-declarado:#0a0a0a;--f-sii:#a3a3a3;--f-payku:var(--azul);--f-banco:var(--rosa-vivo);--f-ventas:#d4d4d4;
-  --trace-bg:#0a0a0a;--trace-tinta:#e5e5e5;--trace-tool:#8ea4ff;
+  --trace-bg:#0a0a0a;--trace-tinta:#e5e5e5;--trace-tool:#fcf8a0;
   --titulo:"Geist",system-ui,sans-serif;--sans:"Geist",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;
   --r-sm:4px;--r-md:8px;--r-lg:12px;--sombra:none;
 }
@@ -56,7 +56,7 @@ h1,h2,h3{font-family:var(--titulo);letter-spacing:-.03em;font-weight:600;margin:
 .fuente i{width:8px;height:8px;border-radius:2px;display:inline-block}
 
 /* Portada */
-.punto{color:var(--rosa-vivo)}
+.punto{color:var(--azul)}
 .portada{background:var(--marca-950);color:#fafafa;border-radius:16px;padding:48px;position:relative;overflow:hidden}
 .portada h1{font-size:44px;line-height:1.1;max-width:720px;color:#fff}
 .portada .bajada{font-size:18px;color:#a3a3a3;max-width:620px;margin:16px 0 36px}
@@ -126,7 +126,7 @@ h1,h2,h3{font-family:var(--titulo);letter-spacing:-.03em;font-weight:600;margin:
 .muestra code{font:13px var(--mono);color:var(--tinta-ligera)}
 /* Alias para que tema-neu.css (que usa los nombres de Tailwind de la app) funcione en esta vista previa. */
 [data-tema="neu"] body{background:transparent}
-:root{--color-azul:var(--azul);--color-rosa:var(--rosa);--color-tinta-suave:var(--tinta-suave);--color-linea:var(--linea)}
+:root{--color-azul:var(--azul);--color-rosa:var(--rosa);--color-rosa-vivo:var(--rosa-vivo);--color-tinta-suave:var(--tinta-suave);--color-linea:var(--linea)}
 </style>
 <!-- Tema actual del front: neumorphism con botones glass y fondo con destellos. Para ver el estilo original, borra data-tema y data-destellos del <html>. -->
 <link rel="stylesheet" href="tema-neu.css">
@@ -268,15 +268,15 @@ h1,h2,h3{font-family:var(--titulo);letter-spacing:-.03em;font-weight:600;margin:
 
   <!-- PALETA -->
   <div class="seccion">
-    <h2>Paleta</h2><p class="nota">Blanco y negro. El azul y el rosado son detalles con significado, nunca decoración.</p>
+    <h2>Paleta</h2><p class="nota">Negro #000000 y blanco #ffffff. El morado y el amarillo son detalles con significado, nunca decoración. El amarillo nunca va como texto: es fondo, con texto negro encima.</p>
     <div class="paleta">
       <div class="muestra"><div style="background:#0a0a0a"></div><small>Negro · texto y primario</small><code>#0a0a0a</code></div>
       <div class="muestra"><div style="background:#fff"></div><small>Blanco · fondo</small><code>#ffffff</code></div>
       <div class="muestra"><div style="background:#e5e5e5"></div><small>Línea</small><code>#e5e5e5</code></div>
       <div class="muestra"><div style="background:#737373"></div><small>Gris · letra chica</small><code>#737373</code></div>
-      <div class="muestra"><div style="background:var(--azul)"></div><small>Azul · validada, Payku</small><code>#2b50f0</code></div>
-      <div class="muestra"><div style="background:var(--rosa)"></div><small>Rosado · explicada, diferencias</small><code>#db2777</code></div>
-      <div class="muestra"><div style="background:var(--rosa-vivo)"></div><small>Rosado vivo · detalles</small><code>#ff4fa3</code></div>
+      <div class="muestra"><div style="background:var(--azul)"></div><small>Morado · validada, Payku, foco</small><code>#9d69a3</code></div>
+      <div class="muestra"><div style="background:#000"></div><small>Negro · texto y primario (también sobre amarillo)</small><code>#000000</code></div>
+      <div class="muestra"><div style="background:var(--rosa-vivo)"></div><small>Amarillo · explicada, diferencias, resaltado</small><code>#fcf8a0</code></div>
       <div class="muestra"><div style="background:#fff;border:1px dashed #0a0a0a"></div><small>Abierta · borde punteado</small><code>#0a0a0a</code></div>
     </div>
   </div>

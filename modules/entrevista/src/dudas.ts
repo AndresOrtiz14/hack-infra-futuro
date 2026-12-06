@@ -64,6 +64,19 @@ function enSimple(d: DudaGuion): string {
   return antes.length >= 20 ? antes : d.queNoCalza;
 }
 
+/**
+ * Cuando Claude termina el guion, las dudas que ya salieron con el texto de la plantilla toman el suyo. Cambia solo
+ * cómo se dice cada una, en el mismo objeto: su estado y lo que la pyme ya aclaró se quedan como estaban.
+ */
+export function ponerTextoDelGuion(dudas: Duda[], guion: DudaGuion[]): void {
+  for (const d of dudas) {
+    const g = guion.find((x) => x.id === d.id);
+    if (!g || !d.guion) continue;
+    d.queNoCalza = enSimple(g);
+    Object.assign(d.guion, { porQueImporta: g.porQueImporta, pregunta: g.pregunta, repregunta: g.repregunta, siCalza: g.siCalza });
+  }
+}
+
 /** Las dudas del guion del analista, en el formato de la pantalla y las herramientas. Quedan en el orden del guion. */
 /** De qué control de la auditoría nace cada duda de cuadre. */
 export const CONTROL_DE_DUDA: Record<string, string> = {

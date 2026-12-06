@@ -19,7 +19,10 @@ export class Resguardo extends Component<{ children: ReactNode }, { error: Error
       <div className="tarjeta" role="alert">
         <h2 style={{ fontSize: 'var(--text-xl)' }}>Algo no cargó en esta pantalla</h2>
         <p className="nota">{this.state.error.message}</p>
-        <a className="btn btn-primario" href="/" style={{ marginTop: 12 }}>Volver al inicio</a>
+        <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginTop: 12 }}>
+          <button className="btn btn-primario" onClick={() => window.location.reload()}>Volver a intentar</button>
+          <a className="btn btn-secundario" href="/">Ir al inicio</a>
+        </div>
       </div>
     )
   }

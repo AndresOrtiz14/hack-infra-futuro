@@ -1,35 +1,59 @@
-// PLANTILLA: pendiente de validación de Danilo.
-// Banco: busca pymes que aceptaron compartir (D-014) por rubro, región y monto.
-// La tabla va con ID anónimo y dudas abiertas; "Abrir ficha" lleva a /banco/:id.
-import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+// Banco: busca pymes que aceptaron compartir su perfil, por rubro, región y monto. Datos reales del servidor
+// (contrato del lado del banco, 06-12): se busca al entrar y se refresca cada 3 s. Sin filas de ejemplo.
+import { useCallback, useEffect, useState } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
 import { Cargando, Chip, Tarjeta } from '../componentes/piezas'
-import { buscarPymes, type FilaBanco } from '../datos'
+import { buscarPymes, ErrorBanco, salirBanco, SesionBancoVencida, type FilaBanco, type SolicitudBanco } from '../banco'
 import { useDemo } from '../estado'
 import { millones } from '../formato'
+import { REGIONES, RUBROS } from './PymeDatos'
 
-const RUBROS = ['Todos', 'Panadería', 'Pastelería', 'Cafetería']
-const REGIONES = ['Todas', 'Metropolitana', 'Valparaíso', 'Biobío']
+// Las mismas listas del onboarding de la pyme (el servidor compara el texto tal cual).
 const MONTOS = [
+  { valor: 0, texto: 'cualquier monto' },
   { valor: 10_000_000, texto: 'hasta $10 M' },
   { valor: 20_000_000, texto: 'hasta $20 M' },
   { valor: 50_000_000, texto: 'hasta $50 M' },
 ]
 
-export function BancoBuscar() {
-  const { estado } = useDemo()
-  const navegar = useNavigate()
-  const [rubro, setRubro] = useState('Panadería')
-  const [region, setRegion] = useState('Metropolitana')
-  const [montoMax, setMontoMax] = useState(20_000_000)
-  const [filas, setFilas] = useState<FilaBanco[] | null>(null)
-  const [buscando, setBuscando] = useState(false)
+export function InsigniaSolicitud({ s }: { s: SolicitudBanco }) {
+  if (s === 'pedido') return <Chip estado="explicada" texto="Esperando a la pyme" />
+  if (s === 'aceptado') return <Chip estado="validada" texto="La pyme aceptó" />
+  if (s === 'rechazado') return <Chip estado="abierta" texto="Prefirió esperar" />
+  return <span className="etiqueta">Sin pedir</span>
+}
 
-  const buscar = async () => {
-    setBuscando(true)
-    const [r] = await Promise.all([buscarPymes({ rubro, region, montoMax }, estado.compartido, { monto: estado.monto, plazoMeses: estado.plazoMeses }), new Promise((ok) => setTimeout(ok, 450))])
-    setFilas(r)
-    setBuscando(false)
+export function BancoBuscar() {
+  const { cambiar } = useDemo()
+  const navegar = useNavigate()
+  const [rubro, setRubro] = useState('')
+  const [region, setRegion] = useState('')
+  const [montoMax, setMontoMax] = useState(0)
+  const [filas, setFilas] = useState<FilaBanco[] | null>(null)
+  const [error, setError] = useState<string | null>(null)
+
+  const buscar = useCallback(async () => {
+    try {
+      setFilas(await buscarPymes({ rubro, region, montoMax }))
+      setError(null)
+    } catch (e) {
+      if (e instanceof SesionBancoVencida) {
+        cambiar({ bancoEntro: false })
+        navegar('/banco/entrar', { replace: true })
+      } else setError(e instanceof ErrorBanco ? e.message : 'No pudimos buscar. Intenta de nuevo.')
+    }
+  }, [rubro, region, montoMax, cambiar, navegar])
+
+  useEffect(() => {
+    void buscar()
+    const t = setInterval(() => void buscar(), 3000)
+    return () => clearInterval(t)
+  }, [buscar])
+
+  const salir = () => {
+    salirBanco()
+    cambiar({ bancoEntro: false })
+    navegar('/banco/entrar', { replace: true })
   }
 
   return (
@@ -41,8 +65,8 @@ export function BancoBuscar() {
 
       <Tarjeta i={1}>
         <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'flex-end' }}>
-          <Campo etiqueta="Rubro" valor={rubro} opciones={RUBROS} cambiar={setRubro} />
-          <Campo etiqueta="Región" valor={region} opciones={REGIONES} cambiar={setRegion} />
+          <Campo etiqueta="Rubro" valor={rubro} vacio="Todos" opciones={RUBROS} cambiar={setRubro} />
+          <Campo etiqueta="Región" valor={region} vacio="Todas" opciones={REGIONES} cambiar={setRegion} />
           <label style={{ display: 'grid', gap: 4 }}>
             <span className="etiqueta">Pide</span>
             <select className="campo" value={montoMax} onChange={(e) => setMontoMax(Number(e.target.value))}>
@@ -51,16 +75,23 @@ export function BancoBuscar() {
               ))}
             </select>
           </label>
-          <button className="btn btn-primario" onClick={buscar} disabled={buscando}>Buscar</button>
+          <button className="btn btn-fantasma" onClick={salir}>Salir</button>
         </div>
 
-        {buscando && (
+        {error && (
+          <div className="diferencia" role="alert" style={{ marginTop: 16 }}>{error}</div>
+        )}
+        {!filas && !error && (
           <div style={{ marginTop: 16 }}>
             <Cargando texto="Buscando" />
           </div>
         )}
-        {!buscando && filas && filas.length === 0 && <p className="nota" style={{ marginTop: 16 }}>No hay pymes con esos filtros. Prueba con otro rubro o región.</p>}
-        {!buscando && filas && filas.length > 0 && (
+        {filas && filas.length === 0 && (
+          <p className="nota" style={{ marginTop: 16 }}>
+            {rubro || region || montoMax ? 'Ninguna pyme calza con esos filtros.' : 'Todavía ninguna pyme compartió su perfil.'}
+          </p>
+        )}
+        {filas && filas.length > 0 && (
           <div style={{ overflowX: 'auto' }}>
             <table className="tabla">
               <thead>
@@ -68,37 +99,31 @@ export function BancoBuscar() {
                   <th>Pyme</th>
                   <th>Rubro</th>
                   <th>Región</th>
-                  <th>Ventas/mes (SII)</th>
+                  <th>Ventas/mes</th>
                   <th>Pide</th>
                   <th>Dudas abiertas</th>
+                  <th>Tu pedido</th>
                   <th />
                 </tr>
               </thead>
               <tbody>
-                {filas.map((f, i) => (
-                  <tr key={f.id} className={`aparecer ${f.ejemplo ? '' : 'sel'}`} style={{ ['--i' as string]: i }}>
+                {filas.map((f) => (
+                  <tr key={f.id} className="sel">
                     <td className="anon">
-                      {f.id}
-                      {f.ejemplo && <div className="etiqueta">ejemplo</div>}
+                      <Link to={`/banco/${f.id}`}>{f.id}</Link>
                     </td>
                     <td>{f.rubro}</td>
                     <td>{f.region}</td>
-                    <td>{millones(f.ventasMes)}</td>
-                    <td>
-                      {millones(f.pide, 0)} · {f.plazoMeses} m
-                    </td>
+                    <td>{f.ventasMes != null ? millones(f.ventasMes) : 'No compartió'}</td>
+                    <td>{f.pide ? `${millones(f.pide.monto, 0)} · ${f.pide.plazoMeses} m` : 'No dijo'}</td>
                     <td>
                       <Chip estado={f.dudasAbiertas > 0 ? 'abierta' : 'validada'} texto={String(f.dudasAbiertas)} />
                     </td>
                     <td>
-                      <button
-                        className="btn btn-secundario"
-                        disabled={f.ejemplo}
-                        title={f.ejemplo ? 'Fila de ejemplo, sin ficha' : undefined}
-                        onClick={() => navegar(`/banco/${f.id}`)}
-                      >
-                        Abrir ficha
-                      </button>
+                      <InsigniaSolicitud s={f.solicitud} />
+                    </td>
+                    <td>
+                      <Link className="btn btn-secundario" to={`/banco/${f.id}`}>Abrir ficha</Link>
                     </td>
                   </tr>
                 ))}
@@ -106,19 +131,17 @@ export function BancoBuscar() {
             </table>
           </div>
         )}
-        {!buscando && filas && !estado.compartido && (
-          <p className="nota" style={{ marginTop: 12 }}>La panadería del demo aparece aquí cuando comparte su perfil.</p>
-        )}
       </Tarjeta>
     </div>
   )
 }
 
-function Campo({ etiqueta, valor, opciones, cambiar }: { etiqueta: string; valor: string; opciones: string[]; cambiar: (v: string) => void }) {
+function Campo({ etiqueta, valor, vacio, opciones, cambiar }: { etiqueta: string; valor: string; vacio: string; opciones: string[]; cambiar: (v: string) => void }) {
   return (
     <label style={{ display: 'grid', gap: 4 }}>
       <span className="etiqueta">{etiqueta}</span>
       <select className="campo" value={valor} onChange={(e) => cambiar(e.target.value)}>
+        <option value="">{vacio}</option>
         {opciones.map((o) => (
           <option key={o}>{o}</option>
         ))}

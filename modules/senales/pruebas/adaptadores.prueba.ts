@@ -180,6 +180,41 @@ describe('modo real: credenciales, errores y respaldo', () => {
     assert.equal(llamadas.filter((l) => l.url.endsWith('/login')).length, 2);
   });
 
+  test('Fapro: lo que ya respondió bien no se pide de nuevo; un error no se guarda y vincular lo borra (Danilo, 06-12)', async () => {
+    // Una revisión pide lo mismo dos veces seguidas (juntar los datos y el expediente del analista), y la carpeta
+    // tributaria sola tarda de 20 a 60 s.
+    entorno({ USE_MOCKS: '0', FAPRO_EMAIL: 'demo@example.com', FAPRO_PASSWORD: 'x' });
+    let tgrCaido = true;
+    const llamadas = simularFetch((url) => {
+      if (url.endsWith('/login')) return { body: LOGIN_OK };
+      if (url.includes('/create_from_password')) return { body: { status: 'success', data: { id: 1, business_name: 'EMPRESA DE PRUEBA SPA', rut: '76543210-K' } } };
+      if (url.includes('/tgr/')) return tgrCaido ? { status: 500, body: { message: 'caído' } } : { body: { status: 'success', data: { tgr_certificate_debt_agreements: [] } } };
+      if (url.includes('/estado')) return { body: { status: 'success', data: { conectada: true } } };
+      return { body: { status: 'success', data: { Socios: [{ rut_socio: '1' }] } } };
+    });
+    const cuantas = (parte: string) => llamadas.filter((l) => l.url.includes(parte)).length;
+
+    const [a, b] = await Promise.all([fapro.socios('76543210-K'), fapro.socios('76543210-K')]);
+    const c = await fapro.socios('76.543.210-k');
+    assert.equal(cuantas('/company/socios'), 1, 'tres pedidos, una llamada');
+    assert.deepEqual([a, b, c].map((x) => [x.source, x.data!.length]), [['fapro', 1], ['fapro', 1], ['fapro', 1]]);
+    a.data!.pop();
+    assert.equal((await fapro.socios('76543210-K')).data!.length, 1, 'cada uno recibe su copia');
+
+    await fapro.deudaTgr('76543210-K');
+    tgrCaido = false;
+    assert.equal((await fapro.deudaTgr('76543210-K')).source, 'fapro', 'el error no quedó guardado');
+    assert.equal(cuantas('/tgr/'), 2);
+
+    await fapro.estado('76543210-K');
+    await fapro.estado('76543210-K');
+    assert.equal(cuantas('/estado'), 2, 'el estado de la conexión se pide siempre');
+
+    await fapro.vincularConClave('76543210-K', 'clave-de-prueba');
+    await fapro.socios('76543210-K');
+    assert.equal(cuantas('/company/socios'), 2, 'vincular borra lo guardado');
+  });
+
   test('Payku: si el cobro real falla, falla (con plata no hay respaldo)', async () => {
     entorno({ USE_MOCKS: '0', PAYKU_TOKEN_PUBLICO: 'tkpu-prueba' });
     simularFetch(() => ({ body: { status: 'failed', message_error: 'invalid email' } }));
@@ -347,6 +382,26 @@ describe('HiGestio: lo que vende el negocio, con permiso del dueño', () => {
       assert.equal(r.ok, false);
       assert.ok(r.error!.includes(texto), r.error);
     }
+  });
+
+  test('verificar el código del dueño: POST con la llave; 200 calza, 403 no calza, 429 cerrado, lo demás es error', async () => {
+    entorno({ HIGESTIO_API_URL: 'https://api.ejemplo.test/api/', HIGESTIO_FINANCIAMIENTO_LLAVE: 'llave-de-prueba' });
+    const negocio = { nombre: 'Almacén de Prueba', rubro: 'almacen', rut: '76111222-8' };
+    let llamadas = simularFetch(() => ({ body: { calza: true, subdominio: 'almacen', negocio } }));
+    assert.deepEqual(await higestio.verificarCodigo(' Almacen ', 'APTA-7KQ2-X9F4'), { resultado: 'calza', negocio });
+    assert.equal(llamadas[0].url, 'https://api.ejemplo.test/api/financiamiento/conexiones/verificar');
+    assert.equal(llamadas[0].init.method, 'POST');
+    assert.equal((llamadas[0].init.headers as Record<string, string>)['x-llave-de-financiamiento'], 'llave-de-prueba');
+    assert.deepEqual(JSON.parse(String(llamadas[0].init.body)), { subdominio: 'almacen', codigo: 'APTA-7KQ2-X9F4' });
+
+    simularFetch(() => ({ status: 403, body: { code: 'CODIGO_DE_CONEXION_NO_CALZA' } }));
+    assert.deepEqual(await higestio.verificarCodigo('almacen', 'APTA-2222-3333'), { resultado: 'no_calza' });
+    llamadas = simularFetch(() => ({ status: 429, body: { code: 'DEMASIADOS_INTENTOS_DE_CODIGO' }, headers: { 'retry-after': '0' } }));
+    assert.deepEqual(await higestio.verificarCodigo('almacen', 'APTA-7KQ2-X9F4'), { resultado: 'bloqueado' });
+    simularFetch(() => ({ status: 401, body: { code: 'LLAVE_DE_FINANCIAMIENTO_INVALIDA' } }));
+    await assert.rejects(higestio.verificarCodigo('almacen', 'APTA-7KQ2-X9F4'), /la llave no es la de financiamiento/);
+    entorno({});
+    await assert.rejects(higestio.verificarCodigo('almacen', 'APTA-7KQ2-X9F4'), /faltan HIGESTIO_FINANCIAMIENTO_LLAVE/);
   });
 
   test('sin la llave usa lo grabado y dice por qué', async () => {

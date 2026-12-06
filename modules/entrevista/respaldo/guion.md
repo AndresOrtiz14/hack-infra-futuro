@@ -2,7 +2,7 @@
 
 Sale de `npm run respaldo`. Las dudas, el saludo y las preguntas son las del guion que armó el analista para la panadería; las frases de Carla son fijas, una por tipo de duda; lo demás que dice el agente sale de las herramientas, en modo grabado. Todo es ficticio.
 
-**Agente:** Hola, Carla. Soy tu asistente financiero de Antesala. Al cruzar tus datos quedaron 4 cosas que un banco te preguntaría. ¿Las revisamos?
+**Agente:** Hola, Carla. Soy tu asistente financiero de Apta. Al cruzar tus datos quedaron 4 cosas que un banco te preguntaría. ¿Las revisamos?
 
 **Carla:** Dale.
 
@@ -39,14 +39,6 @@ Sale de `npm run respaldo`. Las dudas, el saludo y las preguntas son las del gui
 > `marcar_duda` {"duda":"R-COTIZACION","estado":"abierta","explicacion":"la cotización la sube después"} → Duda R-COTIZACION: abierta. Queda abierta hasta que subas lo que falta. Te lo dejé marcado en tu cuenta para que lo subas: Cotización de un segundo horno industrial.
 
 **Agente:** Queda abierta por ahora. Te dejé marcado en tu cuenta: cotización de un segundo horno industrial. Cuando lo subas en la pantalla, se revisa al tiro.
-
-**Agente:** ¿Quieres que veamos dónde tienes más chance?
-
-**Carla:** Sí, dale.
-
-> `ver_financistas` → Por tamaño eres microempresa. De 24 financistas, calzas con 18; los que más calzan: 1. Crédito Comercio de BancoEstado Microempresas: es la vía con menos barreras en la banca; está pensado para microempresa. 2. Crédito con garantía FOGAPE de BancoEstado: trae garantía del Estado (FOGAPE), útil porque no tienes una propiedad para dar en garantía. 3. Crédito CORFO Mipyme de intermediarios no bancarios con fondos CORFO: financia inversión a plazo largo, como una máquina; pide 12 meses de antigüedad y tú llevas 81. Es una guía según requisitos públicos: cada institución decide y nadie puede asegurar el crédito. La lista no depende de quién le paga a Antesala.
-
-**Agente:** Según tus requisitos, calzas mejor con el Crédito Comercio de BancoEstado Microempresas, el Crédito con garantía FOGAPE de BancoEstado y el Crédito CORFO Mipyme de intermediarios no bancarios con fondos CORFO. El primero es la vía con menos barreras en la banca. Es una guía: cada institución decide.
 
 **Carla:** ¿Pero me lo van a dar?
 
