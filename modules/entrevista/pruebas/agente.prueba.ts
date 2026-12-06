@@ -196,14 +196,10 @@ describe('herramientas en modo grabado', () => {
     assert.match(r3.texto, /No existe la herramienta/);
   });
 
-  test('ver_financistas: microempresa, los tres que más calzan y nunca una promesa', async () => {
+  test('la entrevista no ofrece financistas: eso va en la orientación pagada (Danilo, 06-12)', async () => {
     const r = await tool('ver_financistas', { sesion_id: 'demo' });
-    assert.equal(r.ok, true);
-    assert.deepEqual((r.data as any).opciones.map((o: any) => o.id), ['bancoestado-credito-comercio-micro', 'bancoestado-fogape', 'corfo-credito-mipyme']);
-    assert.match(r.texto, /Por tamaño eres microempresa/);
-    assert.match(r.texto, /nadie puede asegurar el crédito/);
-    assert.match(r.texto, /no depende de quién le paga a Antesala/);
-    assert.ok(!/aprobad|te lo dan|te van a dar/i.test(r.texto));
+    assert.equal(r.ok, false);
+    assert.match(r.texto, /No existe la herramienta/);
   });
 });
 
@@ -310,7 +306,8 @@ describe('servidor: seguridad, entrevista gratis, orientación pagada y token', 
     assert.equal(otra.body.cobro.id, c.body.cobro.id, 'apretar dos veces no crea otro cobro');
     const o = await getJson(`/api/sesion/${s.body.id}/orientacion`);
     assert.equal(o.body.pagado, true);
-    assert.equal(o.body.contenido.financistas.length, 3);
+    assert.equal(o.body.contenido.segmento, 'microempresa');
+    assert.deepEqual(o.body.contenido.financistas.map((f: any) => f.id), ['bancoestado-credito-comercio-micro', 'bancoestado-fogape', 'corfo-credito-mipyme']);
     for (const f of o.body.contenido.financistas) for (const k of ['corto', 'tipo', 'porQue', 'ojo', 'documentos', 'canal']) assert.ok(k in f, k);
     const v = await getJson(`/api/sesion/${s.body.id}`);
     assert.equal(v.body.traza.filter((e: any) => e.name === 'payku_crear_cobro').length, 1);
@@ -383,7 +380,7 @@ describe('simulación de la entrevista contra el servidor', () => {
     const v = await getJson(`/api/sesion/${sesion}`);
     const usadas = pasos.filter((p) => p.tipo === 'herramienta').map((p) => (p.tipo === 'herramienta' ? p.nombre : ''));
     assert.equal(usadas[0], 'cruzar_fuentes');
-    assert.equal(usadas.at(-1), 'ver_financistas');
+    assert.ok(!usadas.includes('ver_financistas'), 'la entrevista solo aclara las dudas; los financistas van en la orientación');
     assert.equal(usadas.filter((n) => n === 'validar_dato' || n === 'marcar_duda').length, v.body.dudas.length, 'una herramienta por duda');
     for (const d of v.body.dudas) assert.equal(d.estado, ESPERADO[d.tema], `${d.id} (${d.tema})`);
     assert.deepEqual(v.body.conversaciones, ['conv_sim']);

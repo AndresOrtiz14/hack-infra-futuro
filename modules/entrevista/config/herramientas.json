@@ -220,39 +220,5 @@
         }
       }
     }
-  },
-  {
-    "tool_config": {
-      "type": "webhook",
-      "name": "ver_financistas",
-      "description": "Dice en qué bancos o financistas calza mejor la pyme según los requisitos públicos de cada uno (tamaño, antigüedad, ventas, monto, plazo y para qué es la plata). Úsala cuando ya revisaste las dudas o la pyme pregunta dónde pedir. Es una guía, no una aprobación.",
-      "response_timeout_secs": 10,
-      "tool_error_handling_mode": "passthrough",
-      "pre_tool_speech": "auto",
-      "api_schema": {
-        "url": "{{URL_PUBLICA}}/tools/ver_financistas",
-        "method": "POST",
-        "request_headers": {
-          "x-tool-secret": {
-            "secret_id": "{{SECRET_ID}}"
-          }
-        },
-        "request_body_schema": {
-          "type": "object",
-          "description": "Parámetros de ver_financistas",
-          "required": [],
-          "properties": {
-            "sesion_id": {
-              "type": "string",
-              "dynamic_variable": "sesion_id"
-            },
-            "conversacion_id": {
-              "type": "string",
-              "dynamic_variable": "system__conversation_id"
-            }
-          }
-        }
-      }
-    }
   }
 ]

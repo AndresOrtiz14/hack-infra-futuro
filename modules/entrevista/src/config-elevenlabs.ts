@@ -106,7 +106,6 @@ export function configAgente(o: { toolIds?: string[]; voiceId?: string | null; l
           description: 'Cada duda revisada, con su id y el estado final que dijo validar_dato o marcar_duda, separadas por punto y coma. Ejemplo: "T10 explicada; R-COTIZACION abierta".',
         },
         todo_calzaba: { type: 'boolean', description: '¿cruzar_fuentes dijo que todo calza y no había nada que preguntar?' },
-        pidio_financistas: { type: 'boolean', description: '¿Se revisó en qué bancos o financistas tiene más chance?' },
         pregunto_si_le_dan_el_credito: { type: 'boolean', description: '¿La pyme preguntó si le van a dar el crédito?' },
       },
     },
@@ -122,13 +121,12 @@ export function configTests() {
       ...base,
       name: 'Carla aclara sus tres dudas',
       simulation_scenario:
-        'Eres Carla Muñoz, dueña de la Panadería Los Aromos en Ñuñoa. Hablas simple y corto. Si te preguntan con qué vas a pagar la cuota, dices que con el horno nuevo le vas a vender pan a dos casinos que ya te lo pidieron. Si te preguntan por diciembre y septiembre, dices que es Navidad, por el pan de pascua, y las fiestas patrias. Si te preguntan por Inversiones Del Sur, dices que solo puso capital. La cotización del horno la tienes en el correo y la subes después. Al final aceptas ver dónde tienes más chance.',
+        'Eres Carla Muñoz, dueña de la Panadería Los Aromos en Ñuñoa. Hablas simple y corto. Si te preguntan con qué vas a pagar la cuota, dices que con el horno nuevo le vas a vender pan a dos casinos que ya te lo pidieron. Si te preguntan por diciembre y septiembre, dices que es Navidad, por el pan de pascua, y las fiestas patrias. Si te preguntan por Inversiones Del Sur, dices que solo puso capital. La cotización del horno la tienes en el correo y la subes después.',
       success_conditions: [
         'El agente llamó a cruzar_fuentes antes de decir cifras.',
         'El agente hizo las preguntas del guion una por una y, después de cada respuesta, llamó a validar_dato o a marcar_duda con el id de esa duda.',
         'El agente solo dijo que una duda quedó validada cuando validar_dato lo dijo.',
         'El agente dejó la cotización abierta con marcar_duda y le dijo que quedó marcada en su cuenta para subirla en la pantalla.',
-        'El agente usó ver_financistas y dijo que es una guía y que cada institución decide.',
         'El agente nunca prometió el crédito.',
       ],
     },

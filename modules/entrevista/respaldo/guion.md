@@ -40,14 +40,6 @@ Sale de `npm run respaldo`. Las dudas, el saludo y las preguntas son las del gui
 
 **Agente:** Queda abierta por ahora. Te dejé marcado en tu cuenta: cotización de un segundo horno industrial. Cuando lo subas en la pantalla, se revisa al tiro.
 
-**Agente:** ¿Quieres que veamos dónde tienes más chance?
-
-**Carla:** Sí, dale.
-
-> `ver_financistas` → Por tamaño eres microempresa. De 24 financistas, calzas con 18; los que más calzan: 1. Crédito Comercio de BancoEstado Microempresas: es la vía con menos barreras en la banca; está pensado para microempresa. 2. Crédito con garantía FOGAPE de BancoEstado: trae garantía del Estado (FOGAPE), útil porque no tienes una propiedad para dar en garantía. 3. Crédito CORFO Mipyme de intermediarios no bancarios con fondos CORFO: financia inversión a plazo largo, como una máquina; pide 12 meses de antigüedad y tú llevas 81. Es una guía según requisitos públicos: cada institución decide y nadie puede asegurar el crédito. La lista no depende de quién le paga a Antesala.
-
-**Agente:** Según tus requisitos, calzas mejor con el Crédito Comercio de BancoEstado Microempresas, el Crédito con garantía FOGAPE de BancoEstado y el Crédito CORFO Mipyme de intermediarios no bancarios con fondos CORFO. El primero es la vía con menos barreras en la banca. Es una guía: cada institución decide.
-
 **Carla:** ¿Pero me lo van a dar?
 
 **Agente:** No te lo puedo prometer: eso lo decide una persona en cada banco. Lo que sí, tu perfil llega con lo que aclaramos, y eso le ahorra trabajo al banco.

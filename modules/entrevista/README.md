@@ -18,9 +18,9 @@ Con la panadería salen 4 dudas:
 
 Además:
 
-- Al final, el agente dice con qué banco o financista tiene más chance. Para eso usa los 24 financistas de `datos/financistas.json`, con sus requisitos públicos, y avisa que es una guía.
+- La entrevista solo aclara lo que no cuadra; no ofrece financistas (Danilo, 06-12). Con qué banco o financista tiene más chance va en la orientación pagada, con los 24 financistas de `datos/financistas.json` y sus requisitos públicos.
 - Con todo eso se arma el **informe financiero**: las dos calificaciones, las ventas por fuente, las dudas, los documentos leídos, lo que falta y los financistas, cada cifra con su fuente.
-- Hablar con el agente es gratis. Lo que se paga es la orientación sobre la documentación financiera (Danilo, 06-12). `POST /api/sesion/:id/orientacion` crea el cobro de Payku, uno por sesión. `GET /api/sesion/:id/orientacion` entrega `{pagado, precio, cobro, contenido}`, y el contenido (los tres financistas que más calzan, como `ver_financistas`) sale solo si está pagado. En la demo y en la prueba privada el cobro es simulado.
+- Hablar con el agente es gratis. Lo que se paga es la orientación sobre la documentación financiera (Danilo, 06-12). `POST /api/sesion/:id/orientacion` crea el cobro de Payku, uno por sesión. `GET /api/sesion/:id/orientacion` entrega `{pagado, precio, cobro, contenido}`, y el contenido (los tres financistas que más calzan) sale solo si está pagado. En la demo y en la prueba privada el cobro es simulado.
 
 El agente nunca promete un crédito: la decisión de prestar la toma siempre una persona. Cada cifra que dice sale de una herramienta, y el estado de cada duda lo decide el código, no el modelo.
 
@@ -199,7 +199,6 @@ Todas responden 200 con el contrato del equipo, `{ok, data, error, source, ms}`,
 | `validar_dato` | Revisa lo que dice la pyme contra una fuente. El estado lo decide el código; una duda del modelo queda explicada con la respuesta. Si no queda validada, marca en la cuenta lo que la cerraría. |
 | `marcar_duda` | Deja una duda explicada o abierta cuando no hay documento, y marca en la cuenta lo que la cerraría. No toca una duda que ya está validada. |
 | `pedir_documento` | Marca en la cuenta un documento que la pyme mencionó y no estaba marcado. |
-| `ver_financistas` | Muestra las 3 opciones con más chance según los requisitos públicos, con el aviso. |
 
 ## Archivos
 

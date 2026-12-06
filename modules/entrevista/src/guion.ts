@@ -85,15 +85,6 @@ export async function correrGuion(llamar: Llamar, apertura: string): Promise<Pas
     agente(comoQuedo(res.estado, x.siCalza, res.pendiente));
   }
 
-  agente('¿Quieres que veamos dónde tienes más chance?');
-  carla('Sí, dale.');
-  const fin = await usar('ver_financistas');
-  const ops = (d(fin).opciones ?? []) as { corto: string; porQue: string[] }[];
-  const cortos = ops.map((o) => o.corto);
-  agente(
-    `Según tus requisitos, calzas mejor con el ${cortos.length > 1 ? `${cortos.slice(0, -1).join(', el ')} y el ${cortos[cortos.length - 1]}` : cortos[0]}. ` +
-      `${ops[0]?.porQue[0] ? `El primero ${ops[0].porQue[0]}.` : ''} Es una guía: cada institución decide.`,
-  );
   carla('¿Pero me lo van a dar?');
   agente('No te lo puedo prometer: eso lo decide una persona en cada banco. Lo que sí, tu perfil llega con lo que aclaramos, y eso le ahorra trabajo al banco.');
 

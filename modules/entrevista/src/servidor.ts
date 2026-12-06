@@ -121,7 +121,7 @@ async function cobrar(s: Sesion): Promise<{ ok: boolean; error?: string }> {
 const vistaCobro = (s: Sesion) =>
   s.cobro ? { id: s.cobro.id, url: s.cobro.url, monto: s.cobro.monto, simulado: s.cobro.simulado, estado: s.cobro.estado } : null;
 
-/** Lo que trae la orientación pagada: los tres financistas que más calzan, como en ver_financistas. */
+/** Lo que trae la orientación pagada: los tres financistas que más calzan. La entrevista ya no los ofrece. */
 async function orientacionDe(s: Sesion) {
   const d = await datosDe(s);
   const { segmento, opciones } = ordenarFinancistas(cargarFinancistas(), perfilFinancistas(d, s.caso));
