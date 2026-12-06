@@ -90,7 +90,10 @@ def evaluar_pyme(expediente: Dict[str, Any], scorecards: Optional[Dict[str, Any]
     por_codigo = {v["codigo"]: v for v in vs}
     areas = scorecard.puntuar(vs, cfg)
     for a in areas:
-        if a["sin_dato"]:
+        # 0.5.1: si todo lo que le falta al área no existe para este negocio (las fuentes están, pero vende solo con
+        # boleta o no compra con factura: `castiga` falso), no hay nada que pedirle a la pyme y no se abre fila. El
+        # área igual queda "sin dato" y no cuenta para el global.
+        if a["sin_dato"] and any(x.get("castiga") for x in a["variables_sin_dato"]):
             faltantes.append(fila(f"area-{a['area']}", area=a["area"], tipo=DATO_FALTANTE, disparador="cobertura",
                                   variable=None, severidad=MEDIA, fuente="varias", valor=a["cobertura"],
                                   pregunta_objetivo="faltan datos para puntuar esta área: " +
