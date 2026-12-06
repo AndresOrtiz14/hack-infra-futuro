@@ -142,10 +142,19 @@ async function get(ruta: string, timeoutMs = 20_000): Promise<any> {
         sesion = null;
         continue;
       }
+      // Fapro se cayó un momento (5xx o 429): se vuelve a preguntar, hasta dos veces más. Sin esto, un 500 suelto en el representante
+      // o en los socios dejaba a la pyme rechazada sin nota (G1/G2), y así quedaba (simular-carga.ts, 06-12).
+      if (e instanceof ErrorHttp && (e.status >= 500 || e.status === 429) && intento < 2) {
+        await new Promise((ok) => setTimeout(ok, ESPERA_REINTENTO_MS));
+        continue;
+      }
       throw e;
     }
   }
 }
+
+/** Cuánto esperar antes de volver a preguntarle a Fapro después de un 5xx. */
+const ESPERA_REINTENTO_MS = 700;
 
 async function post(ruta: string, cuerpo: unknown, timeoutMs = 20_000): Promise<any> {
   // Vincular cambia lo que Fapro tiene de la empresa: lo guardado ya no vale.
