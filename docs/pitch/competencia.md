@@ -56,7 +56,7 @@ Eje X: qué mide de la pyme (solo identidad → identidad + operación + pagos).
           |      DeQuiénEs   Floid         |   (hueco: completo y neutral)
           |--------------------------------+-------------------------------
           |               Cumplo           |   Mercado Pago
-Prestam.  |                               |              Xepelin
+Prestam.  |                                |              Xepelin
            Solo identidad  ------------------------>  Identidad + operación + pagos
 ```
 
