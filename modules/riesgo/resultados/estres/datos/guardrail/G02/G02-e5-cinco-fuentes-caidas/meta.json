@@ -1,0 +1,53 @@
+{
+ "id": "G02-e5",
+ "familia": "G02",
+ "lote": "e",
+ "n": 5,
+ "seccion": "guardrail",
+ "complejidad": "alta",
+ "slug": "G02-e5-cinco-fuentes-caidas",
+ "descripcion": "B07 con ERP, Payku, banco y Croma fallidas y FA vacia con crudo null y partes conectada; solo DEC y KYC quedan con datos.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g02/g02_e.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B07-servicios-ti-chica",
+ "defectos": [
+  {
+   "tipo": "fuente_fallida",
+   "fuente": "varias",
+   "campo": "estado",
+   "detalle": "ERP timeout, PK http_500, BA credenciales, CR timeout, con partes conectada"
+  },
+  {
+   "tipo": "fuente_vacia",
+   "fuente": "FA",
+   "campo": "crudo",
+   "detalle": "estado vacia, crudo null, partes todas conectada"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "bloquear",
+  "nota": "no queda ninguna fuente de flujo ni de ventas: no se debe calificar; solo hay lo declarado"
+ },
+ "mutaciones": [
+  "mutar ERP",
+  "mutar PK",
+  "mutar BA",
+  "mutar CR",
+  "mutar FA"
+ ]
+}

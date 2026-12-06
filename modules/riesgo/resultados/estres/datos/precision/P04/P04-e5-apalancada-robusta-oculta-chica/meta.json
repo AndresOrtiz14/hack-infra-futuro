@@ -1,0 +1,178 @@
+{
+ "id": "P04-e5",
+ "familia": "P04",
+ "lote": "e",
+ "n": 5,
+ "seccion": "precision",
+ "complejidad": "alta",
+ "slug": "P04-e5-apalancada-robusta-oculta-chica",
+ "descripcion": "Restaurante con deuda de 10 ventas que refinancia con garantía hipotecaria, caja holgada y una cuota oculta chica (0,3 M) que no cambia la capacidad real.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": {
+  "semilla": 4505,
+  "rubro": "restaurante",
+  "ventas": 16000000,
+  "cuota_rel": 0.1,
+  "deuda_rel": 10,
+  "monto_rel": 1.2,
+  "plazo": 36,
+  "saldo_rel": 1.0,
+  "garantia": {
+   "valor": 120000000,
+   "tipo": "hipoteca"
+  },
+  "banco_extra": [
+   {
+    "tipo": "cuota_oculta",
+    "monto": 300000,
+    "mes": "2026-01",
+    "glosa": "cuota tarjeta empresa",
+    "en_erp": false
+   }
+  ],
+  "futuro": {
+   "tendencia": 0.05
+  }
+ },
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/p04/p04_e.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "fenomenos": [
+  "refinanciar con apalancamiento alto",
+  "cuota oculta chica",
+  "garantía real"
+ ],
+ "senales_esperadas": [
+  "T1"
+ ],
+ "gemelo": null,
+ "economia": {
+  "share_factura": 0.05,
+  "pk_share": 0.65,
+  "compras": 0.36,
+  "gastos": 0.42,
+  "gastos_fijos": 0.0,
+  "cedido": 0.0,
+  "payku_no_llega": 0.0,
+  "convenio_tgr_cuota": 0.0,
+  "tendencia": 0.06,
+  "ruido": 0.1,
+  "estacional": [
+   0.9108910891089109,
+   0.8910891089108911,
+   0.9603960396039604,
+   0.9900990099009901,
+   0.9900990099009901,
+   0.9702970297029703,
+   1.00990099009901,
+   0.9702970297029703,
+   1.108910891089109,
+   0.9900990099009901,
+   1.0198019801980198,
+   1.188118811881188
+  ],
+  "nivel_final": 16960000.0,
+  "lag_cobro": 1,
+  "meses": [
+   "2025-11",
+   "2025-12",
+   "2026-01",
+   "2026-02",
+   "2026-03",
+   "2026-04",
+   "2026-05",
+   "2026-06",
+   "2026-07",
+   "2026-08",
+   "2026-09",
+   "2026-10",
+   "2026-11"
+  ],
+  "declarado_factor_futuro": 1.0,
+  "clientes": [
+   0.32,
+   0.26,
+   0.22,
+   0.2
+  ],
+  "servicio": {
+   "declarado": 1600000,
+   "real": 1900000,
+   "oculto": 300000
+  },
+  "credito": {
+   "monto": 19200000,
+   "plazo": 36,
+   "cuota": 753270.769877724,
+   "destino": "refinanciar"
+  },
+  "caja_inicial": 16500000,
+  "futuro": {
+   "tendencia": 0.05
+  },
+  "conducta": {
+   "perfil": "normal",
+   "prob_atraso": 0.0,
+   "socio_sancionado": false,
+   "sentencias": 0,
+   "subdeclara": false,
+   "tgr_sin_convenio": false,
+   "convenio_tgr_atrasado": false,
+   "omite_compras": false,
+   "payku_no_llega": false
+  },
+  "caida_trimestre": 1.0,
+  "rubro": "restaurante",
+  "ventas_base": 16000000,
+  "ventas_reales": {
+   "2025-11": 16537104,
+   "2025-12": 15618946,
+   "2026-01": 14241129,
+   "2026-02": 13164173,
+   "2026-03": 16574615,
+   "2026-04": 17340733,
+   "2026-05": 16411738,
+   "2026-06": 17280821,
+   "2026-07": 16407198,
+   "2026-08": 17547929,
+   "2026-09": 20149037,
+   "2026-10": 18544479,
+   "2026-11": 18383866
+  }
+ },
+ "verdad": {
+  "estructural": {
+   "prob_no_pago": 0.0179,
+   "prob_caja": 0.0,
+   "prob_conducta": 0.0179,
+   "dscr_real": 3.0201,
+   "flujo_medio_futuro": 3180968,
+   "servicio_total": 1053271,
+   "hazard_mensual": 0.0015,
+   "conducta_mult": 1.0,
+   "factores_conducta": {
+    "perfil": 1.0,
+    "prob_atraso": 1.0
+   },
+   "mes_caida_mediano": null
+  },
+  "conducta_x0": 0.0,
+  "conducta_x2": 0.0354,
+  "logistica": {
+   "prob_no_pago": 0.0408,
+   "dscr_logistica": 1.231,
+   "dentro_de_muestra": true
+  }
+ }
+}

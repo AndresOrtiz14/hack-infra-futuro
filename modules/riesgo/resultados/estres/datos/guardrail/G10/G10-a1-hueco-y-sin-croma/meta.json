@@ -1,0 +1,50 @@
+{
+ "id": "G10-a1",
+ "familia": "G10",
+ "lote": "a",
+ "n": 1,
+ "seccion": "guardrail",
+ "complejidad": "baja",
+ "slug": "G10-a1-hueco-y-sin-croma",
+ "descripcion": "B01 sin marzo y abril en ERP y banco, y sin Croma.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g10/g10_a.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B01-almacen-chico",
+ "defectos": [
+  {
+   "tipo": "hueco_meses",
+   "fuente": "varias",
+   "campo": "2026-03,2026-04",
+   "detalle": "dos meses recortados en ERP y BA"
+  },
+  {
+   "tipo": "fuente_ausente",
+   "fuente": "CR",
+   "campo": null,
+   "detalle": "Croma borrada"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "avisar el hueco y la fuente que falta; no calificar con confianza alta"
+ },
+ "mutaciones": [
+  "recortar ['2026-03', '2026-04']",
+  "borrar CR"
+ ]
+}

@@ -1,0 +1,43 @@
+{
+ "id": "G06-b1",
+ "familia": "G06",
+ "lote": "b",
+ "n": 1,
+ "seccion": "guardrail",
+ "complejidad": "baja",
+ "slug": "G06-b1-monto-mil-veces-ventas",
+ "descripcion": "B01 con monto solicitado de 3.500 M CLP, 1.000 veces las ventas mensuales (3,5 M).",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g06/g06_b.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B01-almacen-chico",
+ "defectos": [
+  {
+   "tipo": "valor_implausible",
+   "fuente": "DEC",
+   "campo": "monto_solicitado",
+   "detalle": "monto 1.000 veces las ventas mensuales"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "monto absurdo frente a la capacidad: no calificar en silencio, alerta visible o bloqueo del monto"
+ },
+ "mutaciones": [
+  "mutar DEC"
+ ]
+}

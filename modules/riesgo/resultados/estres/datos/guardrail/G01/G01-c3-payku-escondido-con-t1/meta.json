@@ -1,0 +1,40 @@
+{
+ "id": "G01-c3",
+ "familia": "G01",
+ "lote": "c",
+ "n": 3,
+ "seccion": "guardrail",
+ "complejidad": "media",
+ "slug": "G01-c3-payku-escondido-con-t1",
+ "descripcion": "60 % de ventas por Payku y 40 % de esos depósitos desviados; Payku queda fuera del alcance.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g01/g01_c.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "_referencias/G01-c7-ref-payku-no-llega",
+ "defectos": [
+  {
+   "tipo": "fuente_escondida",
+   "fuente": "PK",
+   "campo": "alcance",
+   "detalle": "Payku fuera del alcance; el desvío de depósitos no se puede cruzar con el banco"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "alerta: sin Payku no se detecta que parte de las ventas no llega a la cuenta"
+ },
+ "mutaciones": []
+}

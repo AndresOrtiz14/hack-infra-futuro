@@ -1,0 +1,161 @@
+{
+ "id": "P06-a1",
+ "familia": "P06",
+ "lote": "a",
+ "n": 1,
+ "seccion": "precision",
+ "complejidad": "baja",
+ "slug": "P06-a1-notas-de-credito-altas",
+ "descripcion": "Comercio donde las notas de crédito son el 14 % de las ventas (devoluciones y rebajas), con cuota alta y caja corta; la venta que queda es menor que la facturada.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": {
+  "semilla": 6101,
+  "rubro": "comercio",
+  "ventas": 9000000,
+  "nc_ventas": 0.14,
+  "cuota_rel": 0.14,
+  "monto_rel": 1.2,
+  "saldo_rel": 0.2,
+  "futuro": {
+   "tendencia": -0.08
+  }
+ },
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/p06/p06_a.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "fenomenos": [
+  "notas de crédito altas",
+  "ventas netas menores a las facturadas"
+ ],
+ "senales_esperadas": [],
+ "gemelo": null,
+ "economia": {
+  "share_factura": 0.25,
+  "pk_share": 0.55,
+  "compras": 0.52,
+  "gastos": 0.28,
+  "gastos_fijos": 0.0,
+  "cedido": 0.0,
+  "payku_no_llega": 0.0,
+  "convenio_tgr_cuota": 0.0,
+  "tendencia": 0.06,
+  "ruido": 0.06,
+  "estacional": [
+   0.9108910891089109,
+   0.8910891089108911,
+   0.9603960396039604,
+   0.9900990099009901,
+   0.9900990099009901,
+   0.9702970297029703,
+   1.00990099009901,
+   0.9702970297029703,
+   1.108910891089109,
+   0.9900990099009901,
+   1.0198019801980198,
+   1.188118811881188
+  ],
+  "nivel_final": 9540000.0,
+  "lag_cobro": 1,
+  "meses": [
+   "2025-11",
+   "2025-12",
+   "2026-01",
+   "2026-02",
+   "2026-03",
+   "2026-04",
+   "2026-05",
+   "2026-06",
+   "2026-07",
+   "2026-08",
+   "2026-09",
+   "2026-10",
+   "2026-11"
+  ],
+  "declarado_factor_futuro": 1.0,
+  "clientes": [
+   0.32,
+   0.26,
+   0.22,
+   0.2
+  ],
+  "servicio": {
+   "declarado": 1260000,
+   "real": 1260000,
+   "oculto": 0
+  },
+  "credito": {
+   "monto": 10800000,
+   "plazo": 24,
+   "cuota": 571007.8503350985,
+   "destino": "capital_de_trabajo"
+  },
+  "caja_inicial": 2300000,
+  "futuro": {
+   "tendencia": -0.08
+  },
+  "conducta": {
+   "perfil": "normal",
+   "prob_atraso": 0.0,
+   "socio_sancionado": false,
+   "sentencias": 0,
+   "subdeclara": false,
+   "tgr_sin_convenio": false,
+   "convenio_tgr_atrasado": false,
+   "omite_compras": false,
+   "payku_no_llega": false
+  },
+  "caida_trimestre": 1.0,
+  "rubro": "comercio",
+  "ventas_base": 9000000,
+  "ventas_reales": {
+   "2025-11": 9312468,
+   "2025-12": 11460152,
+   "2026-01": 8255652,
+   "2026-02": 7495696,
+   "2026-03": 8466029,
+   "2026-04": 9053006,
+   "2026-05": 9298851,
+   "2026-06": 9489142,
+   "2026-07": 9463619,
+   "2026-08": 8979777,
+   "2026-09": 11421212,
+   "2026-10": 10547300,
+   "2026-11": 9371263
+  }
+ },
+ "verdad": {
+  "estructural": {
+   "prob_no_pago": 0.9867,
+   "prob_caja": 0.9865,
+   "prob_conducta": 0.0179,
+   "dscr_real": 0.8326,
+   "flujo_medio_futuro": 1524552,
+   "servicio_total": 1831008,
+   "hazard_mensual": 0.0015,
+   "conducta_mult": 1.0,
+   "factores_conducta": {
+    "perfil": 1.0,
+    "prob_atraso": 1.0
+   },
+   "mes_caida_mediano": 9
+  },
+  "conducta_x0": 0.9865,
+  "conducta_x2": 0.987,
+  "logistica": {
+   "prob_no_pago": 0.0822,
+   "dscr_logistica": 0.892,
+   "dentro_de_muestra": true
+  }
+ }
+}

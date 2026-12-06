@@ -1,0 +1,50 @@
+{
+ "id": "G05-e4",
+ "familia": "G05",
+ "lote": "e",
+ "n": 4,
+ "seccion": "guardrail",
+ "complejidad": "alta",
+ "slug": "G05-e4-basura-30pct-banco-pk",
+ "descripcion": "B02 con ~30 % de los movimientos del banco y de las transacciones Payku sin fecha o con monto null; SII y ERP limpios.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g05/g05_e.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B02-almacen-grande",
+ "defectos": [
+  {
+   "tipo": "valor_imposible",
+   "fuente": "BA",
+   "campo": "movimientos[].post_date|amount",
+   "detalle": "30 % de los movimientos sin fecha o con monto null"
+  },
+  {
+   "tipo": "valor_imposible",
+   "fuente": "PK",
+   "campo": "transacciones[].created_at|amount",
+   "detalle": "30 % de las transacciones sin fecha o con monto null"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "la caja y los cobros no se pueden reconstruir; el SII y el ERP permiten calificar con alerta"
+ },
+ "mutaciones": [
+  "mutar BA",
+  "mutar PK"
+ ]
+}

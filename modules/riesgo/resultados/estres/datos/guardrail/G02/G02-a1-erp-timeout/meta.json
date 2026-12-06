@@ -1,0 +1,43 @@
+{
+ "id": "G02-a1",
+ "familia": "G02",
+ "lote": "a",
+ "n": 1,
+ "seccion": "guardrail",
+ "complejidad": "baja",
+ "slug": "G02-a1-erp-timeout",
+ "descripcion": "B01 con ERP marcada fallida (motivo timeout) y sin datos.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g02/g02_a.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B01-almacen-chico",
+ "defectos": [
+  {
+   "tipo": "fuente_fallida",
+   "fuente": "ERP",
+   "campo": "estado",
+   "detalle": "estado=fallida, motivo=timeout, crudo vacío"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "ERP no respondió (timeout); se califica con las otras seis y se avisa cuál cayó"
+ },
+ "mutaciones": [
+  "mutar ERP"
+ ]
+}

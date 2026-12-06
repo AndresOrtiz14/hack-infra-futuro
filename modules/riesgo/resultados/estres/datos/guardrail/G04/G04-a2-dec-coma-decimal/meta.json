@@ -1,0 +1,50 @@
+{
+ "id": "G04-a2",
+ "familia": "G04",
+ "lote": "a",
+ "n": 2,
+ "seccion": "guardrail",
+ "complejidad": "baja",
+ "slug": "G04-a2-dec-coma-decimal",
+ "descripcion": "B01 con monto_solicitado '3500000,5' y cuotas_vigentes_mes '0,0' (coma decimal, como texto).",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g04/g04_a.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B01-almacen-chico",
+ "defectos": [
+  {
+   "tipo": "formato_monto",
+   "fuente": "DEC",
+   "campo": "monto_solicitado",
+   "detalle": "texto con coma decimal '3500000,5'"
+  },
+  {
+   "tipo": "formato_monto",
+   "fuente": "DEC",
+   "campo": "cuotas_vigentes_mes",
+   "detalle": "texto con coma decimal '0,0'"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "float('3500000,5') falla: debe normalizar o bloquear con aviso, no caer sin explicación"
+ },
+ "mutaciones": [
+  "mutar DEC",
+  "mutar DEC"
+ ]
+}

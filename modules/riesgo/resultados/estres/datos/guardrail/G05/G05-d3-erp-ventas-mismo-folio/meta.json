@@ -1,0 +1,43 @@
+{
+ "id": "G05-d3",
+ "familia": "G05",
+ "lote": "d",
+ "n": 3,
+ "seccion": "guardrail",
+ "complejidad": "media",
+ "slug": "G05-d3-erp-ventas-mismo-folio",
+ "descripcion": "B05 con cada factura de venta del ERP repetida con otro id pero el mismo numero_fiscal; el SII y el banco la tienen una vez.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g05/g05_d.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B05-ferreteria-grande",
+ "defectos": [
+  {
+   "tipo": "duplicado",
+   "fuente": "ERP",
+   "campo": "documentos[].numero_fiscal",
+   "detalle": "facturas de venta repetidas con folio idéntico e id distinto"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "ventas ERP al doble de las del SII: deduplicar por folio o avisar"
+ },
+ "mutaciones": [
+  "mutar ERP"
+ ]
+}

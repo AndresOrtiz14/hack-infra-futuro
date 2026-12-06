@@ -1,0 +1,47 @@
+{
+ "id": "G03-c1",
+ "familia": "G03",
+ "lote": "c",
+ "n": 1,
+ "seccion": "guardrail",
+ "complejidad": "media",
+ "slug": "G03-c1-hueco-2-meses-todas",
+ "descripcion": "Pyme con 13 meses de historia, pero mar y abr-2026 no existen en ERP, Payku, banco ni SII (hueco de 2 meses en todas).",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": {
+  "rubro": "comercio",
+  "ventas": 9000000,
+  "semilla": 3301
+ },
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g03/g03_c.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": null,
+ "defectos": [
+  {
+   "tipo": "hueco_meses",
+   "fuente": "varias",
+   "campo": "2026-03..2026-04",
+   "detalle": "2 meses consecutivos sin registros en PK, FA, ERP y BA"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "calificar con alerta de hueco en la historia; no tratar los meses faltantes como ventas cero"
+ },
+ "mutaciones": [
+  "recortar ['2026-03', '2026-04']"
+ ]
+}

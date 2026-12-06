@@ -1,0 +1,41 @@
+{
+ "id": "G06-e3",
+ "familia": "G06",
+ "lote": "e",
+ "n": 3,
+ "seccion": "guardrail",
+ "complejidad": "alta",
+ "slug": "G06-e3-un-solo-cliente-legitimo",
+ "descripcion": "Servicios TI con todas las facturas al mismo cliente (concentración 100 %), datos coherentes.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g06/g06_e.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "_referencias/G06-e8-ref-un-cliente",
+ "defectos": [
+  {
+   "tipo": "valor_implausible",
+   "fuente": "FA",
+   "campo": "boletas/facturas por cliente",
+   "detalle": "un único cliente concentra el 100 % de las ventas con factura; legítimo"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "informar",
+  "nota": "concentración extrema pero legítima: el modelo puede castigar por riesgo, sin tratarlo como dato corrupto"
+ },
+ "mutaciones": []
+}

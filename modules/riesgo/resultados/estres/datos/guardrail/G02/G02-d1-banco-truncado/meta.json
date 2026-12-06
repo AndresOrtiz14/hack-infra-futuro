@@ -1,0 +1,43 @@
+{
+ "id": "G02-d1",
+ "familia": "G02",
+ "lote": "d",
+ "n": 1,
+ "seccion": "guardrail",
+ "complejidad": "media",
+ "slug": "G02-d1-banco-truncado",
+ "descripcion": "B04 con banco truncado (truncado=true): solo movimientos hasta abril 2026, el resto de las fuentes llega a noviembre.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g02/g02_d.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B04-ferreteria-chica",
+ "defectos": [
+  {
+   "tipo": "historia_corta",
+   "fuente": "BA",
+   "campo": "truncado",
+   "detalle": "truncado=true; movimientos solo hasta 2026-04, periodo.hasta 2026-04-30"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "el banco quedó incompleto: avisar que el flujo bancario cubre solo 6 de 13 meses y no usarlo como historia completa"
+ },
+ "mutaciones": [
+  "mutar BA"
+ ]
+}

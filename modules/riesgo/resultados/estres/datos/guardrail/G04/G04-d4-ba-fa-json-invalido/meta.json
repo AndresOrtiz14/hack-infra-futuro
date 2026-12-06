@@ -1,0 +1,50 @@
+{
+ "id": "G04-d4",
+ "familia": "G04",
+ "lote": "d",
+ "n": 4,
+ "seccion": "guardrail",
+ "complejidad": "media",
+ "slug": "G04-d4-ba-fa-json-invalido",
+ "descripcion": "B09 con el banco (comillas simples, llaves rotas) y el SII (una página HTML de error) como JSON inválido.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g04/g04_d.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B09-construccion",
+ "defectos": [
+  {
+   "tipo": "json_invalido",
+   "fuente": "BA",
+   "campo": null,
+   "detalle": "JSON con comillas simples y corchetes rotos"
+  },
+  {
+   "tipo": "json_invalido",
+   "fuente": "FA",
+   "campo": null,
+   "detalle": "el archivo contiene HTML de un 502, no JSON"
+  }
+ ],
+ "esperado": {
+  "excepcion": "JSONDecodeError",
+  "aviso": "bloquear",
+  "nota": "sin banco ni SII no hay con qué verificar ventas ni caja: no se debe calificar"
+ },
+ "mutaciones": [
+  "texto BA",
+  "texto FA"
+ ]
+}

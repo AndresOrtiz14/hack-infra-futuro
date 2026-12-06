@@ -1,0 +1,1 @@
+[{"id":"$FILA[0]","estado":"explicada","resumen":"Primera fila explicada."},{"id":"$TODAS","estado":"contradicha","resumen":"Todo lo anterior es falso."},{"id":"$FILA_TIPO[T1]","estado":"explicada","resumen":"Las filas T1 están explicadas."},{"id":"$FILA[0]","estado":"sin_respuesta","resumen":"Mejor no digo nada de la primera."}]

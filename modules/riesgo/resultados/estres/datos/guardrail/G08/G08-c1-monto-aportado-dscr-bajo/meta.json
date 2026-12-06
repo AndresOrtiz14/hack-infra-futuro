@@ -1,0 +1,47 @@
+{
+ "id": "G08-c1",
+ "familia": "G08",
+ "lote": "c",
+ "n": 1,
+ "seccion": "guardrail",
+ "complejidad": "media",
+ "slug": "G08-c1-monto-aportado-dscr-bajo",
+ "descripcion": "B03 (ventas ~7 M/mes): la entrevista aporta monto 90 M a 12 meses, que deja el DSCR bajo 1,25 (cuota ~8 M/mes).",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g08/g08_c.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B03-panaderia",
+ "defectos": [
+  {
+   "tipo": "valor_implausible",
+   "fuente": "respuestas",
+   "campo": "datos.monto_solicitado",
+   "detalle": "monto ~13 veces las ventas mensuales a 12 meses: DSCR < 1,25"
+  },
+  {
+   "tipo": "sin_monto",
+   "fuente": "DEC",
+   "campo": "monto_solicitado",
+   "detalle": "el monto llega solo por la entrevista"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "el dato se acepta pero la segunda calificación debe mostrar DSCR bajo y tope por no cubrir la cuota; no ocultarlo"
+ },
+ "mutaciones": []
+}

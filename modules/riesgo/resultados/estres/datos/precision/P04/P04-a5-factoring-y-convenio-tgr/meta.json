@@ -1,0 +1,169 @@
+{
+ "id": "P04-a5",
+ "familia": "P04",
+ "lote": "a",
+ "n": 5,
+ "seccion": "precision",
+ "complejidad": "baja",
+ "slug": "P04-a5-factoring-y-convenio-tgr",
+ "descripcion": "Constructora que cede 35 % de sus ventas a factoring (2 %/mes) y paga un convenio TGR atrasado de 1 millón mensual; ninguna de las dos aparece como deuda financiera.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": {
+  "semilla": 4105,
+  "rubro": "construccion",
+  "ventas": 10000000,
+  "cuota_rel": 0.08,
+  "monto_rel": 1.2,
+  "saldo_rel": 0.25,
+  "cedido": 0.35,
+  "tgr_convenio": {
+   "total": 24000000,
+   "cuota": 1000000,
+   "atrasado": true
+  },
+  "futuro": {
+   "tendencia": -0.1
+  }
+ },
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/p04/p04_a.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "fenomenos": [
+  "factoring",
+  "convenio TGR atrasado"
+ ],
+ "senales_esperadas": [
+  "T1"
+ ],
+ "gemelo": null,
+ "economia": {
+  "share_factura": 0.85,
+  "pk_share": 0.2,
+  "compras": 0.55,
+  "gastos": 0.25,
+  "gastos_fijos": 0.0,
+  "cedido": 0.35,
+  "payku_no_llega": 0.0,
+  "convenio_tgr_cuota": 1000000.0,
+  "tendencia": 0.06,
+  "ruido": 0.18,
+  "estacional": [
+   0.9108910891089109,
+   0.8910891089108911,
+   0.9603960396039604,
+   0.9900990099009901,
+   0.9900990099009901,
+   0.9702970297029703,
+   1.00990099009901,
+   0.9702970297029703,
+   1.108910891089109,
+   0.9900990099009901,
+   1.0198019801980198,
+   1.188118811881188
+  ],
+  "nivel_final": 10600000.0,
+  "lag_cobro": 1,
+  "meses": [
+   "2025-11",
+   "2025-12",
+   "2026-01",
+   "2026-02",
+   "2026-03",
+   "2026-04",
+   "2026-05",
+   "2026-06",
+   "2026-07",
+   "2026-08",
+   "2026-09",
+   "2026-10",
+   "2026-11"
+  ],
+  "declarado_factor_futuro": 1.0,
+  "clientes": [
+   0.32,
+   0.26,
+   0.22,
+   0.2
+  ],
+  "servicio": {
+   "declarado": 800000,
+   "real": 800000,
+   "oculto": 0
+  },
+  "credito": {
+   "monto": 12000000,
+   "plazo": 24,
+   "cuota": 634453.1670389982,
+   "destino": "capital_de_trabajo"
+  },
+  "caja_inicial": 3000000,
+  "futuro": {
+   "tendencia": -0.1
+  },
+  "conducta": {
+   "perfil": "normal",
+   "prob_atraso": 0.0,
+   "socio_sancionado": false,
+   "sentencias": 0,
+   "subdeclara": false,
+   "tgr_sin_convenio": false,
+   "convenio_tgr_atrasado": true,
+   "omite_compras": false,
+   "payku_no_llega": false
+  },
+  "caida_trimestre": 1.0,
+  "rubro": "construccion",
+  "ventas_base": 10000000,
+  "ventas_reales": {
+   "2025-11": 11371536,
+   "2025-12": 13646637,
+   "2026-01": 5621368,
+   "2026-02": 6751049,
+   "2026-03": 13205919,
+   "2026-04": 7806641,
+   "2026-05": 9369920,
+   "2026-06": 13133955,
+   "2026-07": 7831587,
+   "2026-08": 10661852,
+   "2026-09": 10128149,
+   "2026-10": 9649643,
+   "2026-11": 9370370
+  }
+ },
+ "verdad": {
+  "estructural": {
+   "prob_no_pago": 0.9995,
+   "prob_caja": 0.9995,
+   "prob_conducta": 0.0267,
+   "dscr_real": 0.4671,
+   "flujo_medio_futuro": 670001,
+   "servicio_total": 1434453,
+   "hazard_mensual": 0.00225,
+   "conducta_mult": 1.0,
+   "factores_conducta": {
+    "perfil": 1.0,
+    "prob_atraso": 1.0,
+    "convenio_tgr_atrasado": 1.5
+   },
+   "mes_caida_mediano": 5
+  },
+  "conducta_x0": 0.9995,
+  "conducta_x2": 0.9995,
+  "logistica": {
+   "prob_no_pago": 0.1054,
+   "dscr_logistica": 1.186,
+   "dentro_de_muestra": true
+  }
+ }
+}

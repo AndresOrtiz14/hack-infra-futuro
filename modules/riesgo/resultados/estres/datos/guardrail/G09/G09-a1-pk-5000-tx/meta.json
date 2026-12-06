@@ -1,0 +1,47 @@
+{
+ "id": "G09-a1",
+ "familia": "G09",
+ "lote": "a",
+ "n": 1,
+ "seccion": "guardrail",
+ "complejidad": "baja",
+ "slug": "G09-a1-pk-5000-tx",
+ "descripcion": "Panadería con 5.000 transacciones Payku en la ventana (unas 385 al mes).",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": {
+  "rubro": "panaderia",
+  "ventas": 7000000,
+  "pk_share": 0.6,
+  "n_transacciones": 5000,
+  "semilla": 9011
+ },
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g09/g09_a.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": null,
+ "defectos": [
+  {
+   "tipo": "volumen",
+   "fuente": "PK",
+   "campo": "transacciones",
+   "detalle": "n_transacciones=5000 en Payku"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "informar",
+  "nota": "volumen extremo pero legítimo: se califica y se avisa del volumen o de la rareza"
+ },
+ "mutaciones": []
+}

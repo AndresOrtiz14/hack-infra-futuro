@@ -1,0 +1,43 @@
+{
+ "id": "G04-b4",
+ "familia": "G04",
+ "lote": "b",
+ "n": 4,
+ "seccion": "guardrail",
+ "complejidad": "baja",
+ "slug": "G04-b4-tgr-convenio-texto",
+ "descripcion": "Almacén con deuda TGR de 900.000 sin convenio; has_tgr_agreement llega como el texto 'false' (que en Python es verdadero).",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g04/g04_b.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "_referencias/G04-b6-ref-tgr",
+ "defectos": [
+  {
+   "tipo": "tipo_invalido",
+   "fuente": "FA",
+   "campo": "has_tgr_agreement",
+   "detalle": "'false' como texto: un if lo leería como convenio vigente y taparía la deuda"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "la deuda TGR sin convenio no debe desaparecer por el texto 'false'"
+ },
+ "mutaciones": [
+  "mutar FA"
+ ]
+}

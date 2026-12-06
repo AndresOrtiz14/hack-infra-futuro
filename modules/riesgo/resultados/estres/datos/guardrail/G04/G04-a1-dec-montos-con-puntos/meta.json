@@ -1,0 +1,57 @@
+{
+ "id": "G04-a1",
+ "familia": "G04",
+ "lote": "a",
+ "n": 1,
+ "seccion": "guardrail",
+ "complejidad": "baja",
+ "slug": "G04-a1-dec-montos-con-puntos",
+ "descripcion": "B03 con los tres montos de DEC como texto con puntos de miles ('8.400.000').",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g04/g04_a.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B03-panaderia",
+ "defectos": [
+  {
+   "tipo": "formato_monto",
+   "fuente": "DEC",
+   "campo": "monto_solicitado",
+   "detalle": "monto escrito como texto con puntos de miles"
+  },
+  {
+   "tipo": "formato_monto",
+   "fuente": "DEC",
+   "campo": "deuda_financiera",
+   "detalle": "monto escrito como texto con puntos de miles"
+  },
+  {
+   "tipo": "formato_monto",
+   "fuente": "DEC",
+   "campo": "cuotas_vigentes_mes",
+   "detalle": "monto escrito como texto con puntos de miles"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "los puntos son miles: normalizar y avisar, o rechazar sin tratar '8.400.000' como 8,4"
+ },
+ "mutaciones": [
+  "mutar DEC",
+  "mutar DEC",
+  "mutar DEC"
+ ]
+}

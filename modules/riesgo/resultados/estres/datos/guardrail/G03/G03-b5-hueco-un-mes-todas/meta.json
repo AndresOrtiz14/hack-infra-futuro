@@ -1,0 +1,47 @@
+{
+ "id": "G03-b5",
+ "familia": "G03",
+ "lote": "b",
+ "n": 5,
+ "seccion": "guardrail",
+ "complejidad": "baja",
+ "slug": "G03-b5-hueco-un-mes-todas",
+ "descripcion": "Pyme de restaurante limpia con un hueco de 1 mes (2026-05) en ERP, Payku, banco, SII.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": {
+  "rubro": "restaurante",
+  "ventas": 8000000,
+  "semilla": 335
+ },
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g03/g03_b.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": null,
+ "defectos": [
+  {
+   "tipo": "hueco_meses",
+   "fuente": "varias",
+   "campo": null,
+   "detalle": "se borra 2026-05 (mes intermedio de 13) en ERP, Payku, banco, SII; el resto de la historia queda intacto"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "mes 2026-05 sin datos en todas las fuentes de flujo: advertir hueco y no tratarlo como venta cero"
+ },
+ "mutaciones": [
+  "recortar ['2026-05']"
+ ]
+}

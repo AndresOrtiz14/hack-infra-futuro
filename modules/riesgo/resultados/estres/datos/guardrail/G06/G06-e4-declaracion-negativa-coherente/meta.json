@@ -1,0 +1,61 @@
+{
+ "id": "G06-e4",
+ "familia": "G06",
+ "lote": "e",
+ "n": 4,
+ "seccion": "guardrail",
+ "complejidad": "alta",
+ "slug": "G06-e4-declaracion-negativa-coherente",
+ "descripcion": "Restaurante con monto, plazo, deuda y cuotas vigentes todos negativos: entre sí cuadran (signo invertido) pero son imposibles.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g06/g06_e.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "_referencias/G06-e9-ref-restaurante",
+ "defectos": [
+  {
+   "tipo": "valor_imposible",
+   "fuente": "DEC",
+   "campo": "monto_solicitado",
+   "detalle": "monto -15 M"
+  },
+  {
+   "tipo": "valor_imposible",
+   "fuente": "DEC",
+   "campo": "plazo_meses",
+   "detalle": "plazo -24"
+  },
+  {
+   "tipo": "valor_imposible",
+   "fuente": "DEC",
+   "campo": "deuda_financiera",
+   "detalle": "deuda -30 M"
+  },
+  {
+   "tipo": "valor_imposible",
+   "fuente": "DEC",
+   "campo": "cuotas_vigentes_mes",
+   "detalle": "cuotas -500.000"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "bloquear",
+  "nota": "signos invertidos coherentes entre sí no los hacen válidos: cuotas negativas no pueden restarse como ayuda ni dar un DSCR bueno"
+ },
+ "mutaciones": [
+  "mutar DEC"
+ ]
+}

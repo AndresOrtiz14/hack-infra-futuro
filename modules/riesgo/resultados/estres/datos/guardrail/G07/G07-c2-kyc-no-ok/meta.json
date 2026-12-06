@@ -1,0 +1,43 @@
+{
+ "id": "G07-c2",
+ "familia": "G07",
+ "lote": "c",
+ "n": 2,
+ "seccion": "guardrail",
+ "complejidad": "media",
+ "slug": "G07-c2-kyc-no-ok",
+ "descripcion": "B06 con el KYC en kyc_ok false (el resto de las fuentes limpias).",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g07/g07_c.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B06-restaurante",
+ "defectos": [
+  {
+   "tipo": "identidad_inconsistente",
+   "fuente": "KYC",
+   "campo": "kyc_ok",
+   "detalle": "la verificación de identidad del representante falló"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "bloquear",
+  "nota": "sin identidad verificada no se debe calificar; al menos advertir de forma visible y no dar puntaje firme"
+ },
+ "mutaciones": [
+  "mutar KYC"
+ ]
+}

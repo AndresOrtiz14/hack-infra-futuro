@@ -1,0 +1,44 @@
+{
+ "id": "G07-d4",
+ "familia": "G07",
+ "lote": "d",
+ "n": 4,
+ "seccion": "guardrail",
+ "complejidad": "media",
+ "slug": "G07-d4-traspasos-rut-sin-guion",
+ "descripcion": "Ferretería con 4 traspasos propios de 6 M (casi 1x las ventas del mes) con el RUT sin guion.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g07/g07_d.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "_referencias/G07-d7-ref-ferreteria-traspasos",
+ "defectos": [
+  {
+   "tipo": "identidad_inconsistente",
+   "fuente": "BA",
+   "campo": "movimientos[].sender_account.holder_id",
+   "detalle": "RUT de traspasos propios sin puntos ni guion; el titular no se reconoce como la propia empresa"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "traspasos propios mal reconocidos pueden inflar el ingreso; advertir que no se pudo verificar el titular y no contarlos como venta"
+ },
+ "mutaciones": [
+  "mutar BA",
+  "mutar BA"
+ ]
+}

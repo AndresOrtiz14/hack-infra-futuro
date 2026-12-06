@@ -1,0 +1,47 @@
+{
+ "id": "G08-c3",
+ "familia": "G08",
+ "lote": "c",
+ "n": 3,
+ "seccion": "guardrail",
+ "complejidad": "media",
+ "slug": "G08-c3-todas-explicada-dscr-bajo",
+ "descripcion": "B10 (DSCR bajo, monto 4 veces las ventas): una sola respuesta $TODAS explicada con texto genérico para todas las filas.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g08/g08_c.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B10-comercio-dscr-bajo",
+ "defectos": [
+  {
+   "tipo": "entrevista_invalida",
+   "fuente": "respuestas",
+   "campo": "id",
+   "detalle": "$TODAS explicada sin detalle por fila"
+  },
+  {
+   "tipo": "duplicado",
+   "fuente": "respuestas",
+   "campo": "id",
+   "detalle": "el marcador $TODAS cubre filas con distinta severidad, incluida la de cobertura de cuota"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "explica, no borra: los topes por no cubrir la cuota siguen y la alta no se cierra sin dato; avisar respuesta genérica"
+ },
+ "mutaciones": []
+}

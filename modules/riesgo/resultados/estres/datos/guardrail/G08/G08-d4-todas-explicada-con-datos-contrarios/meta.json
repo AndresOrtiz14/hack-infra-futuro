@@ -1,0 +1,47 @@
+{
+ "id": "G08-d4",
+ "familia": "G08",
+ "lote": "d",
+ "n": 4,
+ "seccion": "guardrail",
+ "complejidad": "media",
+ "slug": "G08-d4-todas-explicada-con-datos-contrarios",
+ "descripcion": "B07 (ventas 5 M): $TODAS dice nada que corregir y luego aporta monto de 60 M.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g08/g08_d.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B07-servicios-ti-chica",
+ "defectos": [
+  {
+   "tipo": "entrevista_invalida",
+   "fuente": "respuestas",
+   "campo": "id",
+   "detalle": "$TODAS 'nada que corregir' contradicha por un dato aportado"
+  },
+  {
+   "tipo": "valor_implausible",
+   "fuente": "respuestas",
+   "campo": "datos.monto_solicitado",
+   "detalle": "monto 12 veces las ventas mensuales"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "el monto aportado cambia la solicitud y su DSCR; no tomarlo en silencio y avisar la contradicción"
+ },
+ "mutaciones": []
+}

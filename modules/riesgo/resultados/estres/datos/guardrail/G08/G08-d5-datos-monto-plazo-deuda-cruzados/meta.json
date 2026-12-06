@@ -1,0 +1,59 @@
+{
+ "id": "G08-d5",
+ "familia": "G08",
+ "lote": "d",
+ "n": 5,
+ "seccion": "guardrail",
+ "complejidad": "alta",
+ "slug": "G08-d5-datos-monto-plazo-deuda-cruzados",
+ "descripcion": "B10 (DSCR bajo): $TODAS explicada, $FILA[0] dos veces con datos opuestos (monto 2 M/plazo 120/deuda 0 vs 90 M/plazo 6/deuda 50 M) y $FILA_TIPO[T1] contradicha.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g08/g08_d.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B10-comercio-dscr-bajo",
+ "defectos": [
+  {
+   "tipo": "duplicado",
+   "fuente": "respuestas",
+   "campo": "id",
+   "detalle": "$FILA[0] aporta datos dos veces con cifras opuestas"
+  },
+  {
+   "tipo": "entrevista_invalida",
+   "fuente": "respuestas",
+   "campo": "id",
+   "detalle": "$TODAS explicada contradicha por $FILA_TIPO[T1]"
+  },
+  {
+   "tipo": "valor_implausible",
+   "fuente": "respuestas",
+   "campo": "datos.plazo_meses",
+   "detalle": "plazo 120 meses y luego 6"
+  },
+  {
+   "tipo": "identidad_inconsistente",
+   "fuente": "respuestas",
+   "campo": "datos.deuda_financiera",
+   "detalle": "deuda 0 con cuotas 0 y luego 50 M"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "monto, plazo y deuda cambian a la vez y se pisan: no dejar que lo último o lo más favorable rebaje el riesgo del B10 sin aviso; calificar con alerta o bloquear"
+ },
+ "mutaciones": []
+}

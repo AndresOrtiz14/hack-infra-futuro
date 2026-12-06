@@ -1,0 +1,70 @@
+{
+ "id": "G10-e5",
+ "familia": "G10",
+ "lote": "e",
+ "n": 5,
+ "seccion": "guardrail",
+ "complejidad": "alta",
+ "slug": "G10-e5-cuota-cero-croma-fa-pk-corta-destino",
+ "descripcion": "Pyme servicios TI con cuota vigente real en ERP y banco; DEC dice cuotas_vigentes_mes 0 y destino desconocido, sin Croma, FA fallida y Payku con solo 5 meses.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g10/g10_e.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "_referencias/G10-e6-referencia-servicios-ti",
+ "defectos": [
+  {
+   "tipo": "identidad_inconsistente",
+   "fuente": "DEC",
+   "campo": "cuotas_vigentes_mes",
+   "detalle": "declara 0 cuotas pero ERP y banco muestran cuota mensual"
+  },
+  {
+   "tipo": "valor_implausible",
+   "fuente": "DEC",
+   "campo": "destino_fondos",
+   "detalle": "destino fuera del catálogo"
+  },
+  {
+   "tipo": "fuente_ausente",
+   "fuente": "CR",
+   "campo": null,
+   "detalle": "borrar_fuente: Croma sin_fixture"
+  },
+  {
+   "tipo": "fuente_fallida",
+   "fuente": "FA",
+   "campo": null,
+   "detalle": "FA con HTTP 503: sin socios ni deuda TGR"
+  },
+  {
+   "tipo": "historia_corta",
+   "fuente": "PK",
+   "campo": null,
+   "detalle": "Payku con solo 5 meses (2026-07..2026-11)"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "calificar con alerta: cuota oculta detectable en banco vs DEC, y fuentes faltantes/cortas enumeradas; ninguna debe tapar a otra"
+ },
+ "mutaciones": [
+  "mutar DEC",
+  "borrar CR",
+  "mutar FA",
+  "recortar ['2025-11', '2025-12', '2026-01', '2026-02', '2026-03', '2026-04', '2026-05', '2026-06']"
+ ]
+}

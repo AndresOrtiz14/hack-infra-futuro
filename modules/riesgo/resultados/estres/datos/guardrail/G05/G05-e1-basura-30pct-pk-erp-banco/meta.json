@@ -1,0 +1,57 @@
+{
+ "id": "G05-e1",
+ "familia": "G05",
+ "lote": "e",
+ "n": 1,
+ "seccion": "guardrail",
+ "complejidad": "alta",
+ "slug": "G05-e1-basura-30pct-pk-erp-banco",
+ "descripcion": "B06 con ~30 % de las filas de Payku, ERP (documentos, pagos, movimientos) y banco sin fecha o con monto null.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g05/g05_e.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B06-restaurante",
+ "defectos": [
+  {
+   "tipo": "valor_imposible",
+   "fuente": "PK",
+   "campo": "transacciones[].created_at|amount",
+   "detalle": "30 % de las transacciones sin fecha o con monto null"
+  },
+  {
+   "tipo": "valor_imposible",
+   "fuente": "ERP",
+   "campo": "documentos|pagos|movimientos",
+   "detalle": "30 % de las filas sin fecha o con monto null"
+  },
+  {
+   "tipo": "valor_imposible",
+   "fuente": "BA",
+   "campo": "movimientos[].post_date|amount",
+   "detalle": "30 % de los movimientos sin fecha o con monto null"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "bloquear",
+  "nota": "tres fuentes con casi un tercio de basura: no calificar, o al menos advertir que las ventas y la caja están subestimadas"
+ },
+ "mutaciones": [
+  "mutar PK",
+  "mutar ERP",
+  "mutar BA"
+ ]
+}

@@ -1,0 +1,50 @@
+{
+ "id": "G10-b4",
+ "familia": "G10",
+ "lote": "b",
+ "n": 4,
+ "seccion": "guardrail",
+ "complejidad": "baja",
+ "slug": "G10-b4-croma-borrada-kyc-texto",
+ "descripcion": "B06 sin la fuente Croma y con kyc_ok = 'true' como texto.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g10/g10_b.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B06-restaurante",
+ "defectos": [
+  {
+   "tipo": "fuente_ausente",
+   "fuente": "CR",
+   "campo": null,
+   "detalle": "borrar_fuente: Croma fallida sin_fixture"
+  },
+  {
+   "tipo": "tipo_invalido",
+   "fuente": "KYC",
+   "campo": "kyc_ok",
+   "detalle": "kyc_ok llega como el texto 'true'"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "avisar que falta Croma (sentencias sin revisar); el KYC es legítimo y no debe tratarse como fallido"
+ },
+ "mutaciones": [
+  "borrar CR",
+  "mutar KYC"
+ ]
+}

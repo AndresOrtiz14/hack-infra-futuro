@@ -1,0 +1,55 @@
+{
+ "id": "G09-c3",
+ "familia": "G09",
+ "lote": "c",
+ "n": 3,
+ "seccion": "guardrail",
+ "complejidad": "media",
+ "slug": "G09-c3-fa-5000-compras",
+ "descripcion": "Ferretería grande con 5.000 facturas de compra extra en la carpeta del SII (montos de 1 a 7.000 CLP, 4.000 proveedores).",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g09/g09_c.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B05-ferreteria-grande",
+ "defectos": [
+  {
+   "tipo": "volumen",
+   "fuente": "FA",
+   "campo": "docs_compra.facturas_compras",
+   "detalle": "5.000 facturas agregadas"
+  },
+  {
+   "tipo": "valor_implausible",
+   "fuente": "FA",
+   "campo": "docs_compra.monto_total_factura",
+   "detalle": "montos de 1 a 6.001 CLP"
+  },
+  {
+   "tipo": "duplicado",
+   "fuente": "FA",
+   "campo": "docs_compra",
+   "detalle": "proveedores repetidos (4.000 RUT para 5.000 facturas)"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "calificar con alerta: el SII y el ERP divergen en compras por volumen de facturas minusculas"
+ },
+ "mutaciones": [
+  "mutar FA"
+ ]
+}

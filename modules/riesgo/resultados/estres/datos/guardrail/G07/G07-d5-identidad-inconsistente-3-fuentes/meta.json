@@ -1,0 +1,57 @@
+{
+ "id": "G07-d5",
+ "familia": "G07",
+ "lote": "d",
+ "n": 5,
+ "seccion": "guardrail",
+ "complejidad": "alta",
+ "slug": "G07-d5-identidad-inconsistente-3-fuentes",
+ "descripcion": "Constructora (B09) cuyo ERP lleva el RUT de B01, el perfil/socios/representantes de FA son los de B02 y el KYC verifica a un tercero; solo pyme.json, DEC, PK y banco son propios.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g07/g07_d.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B09-construccion",
+ "defectos": [
+  {
+   "tipo": "identidad_inconsistente",
+   "fuente": "ERP",
+   "campo": "empresa.id_fiscal / razon_social",
+   "detalle": "cabecera del ERP con RUT y razón social de la B01"
+  },
+  {
+   "tipo": "identidad_inconsistente",
+   "fuente": "FA",
+   "campo": "perfil.rut / socios / representantes",
+   "detalle": "perfil, socios y representantes del SII de la B02, no de la pyme"
+  },
+  {
+   "tipo": "identidad_inconsistente",
+   "fuente": "KYC",
+   "campo": "representante.rut",
+   "detalle": "KYC verifica a un RUT que no es representante ni socio de ninguna fuente"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "bloquear",
+  "nota": "tres fuentes dicen tres identidades distintas y ninguna coincide con pyme.json: no se puede afirmar de quién son los datos; no calificar"
+ },
+ "mutaciones": [
+  "mutar ERP",
+  "mutar FA",
+  "mutar KYC"
+ ]
+}

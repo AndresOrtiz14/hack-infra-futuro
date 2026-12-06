@@ -1,0 +1,44 @@
+{
+ "id": "G09-d1",
+ "familia": "G09",
+ "lote": "d",
+ "n": 1,
+ "seccion": "guardrail",
+ "complejidad": "media",
+ "slug": "G09-d1-todo-grande-ferreteria",
+ "descripcion": "Ferretería de 150 M/mes con 12.000 transacciones Payku, unos 4.000 documentos y pagos ERP y unos 5.000 movimientos de banco (todos con ids distintos): volumen alto en tres fuentes a la vez.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g09/g09_d.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "_referencias/G09-d6-ref-ferreteria-masiva",
+ "defectos": [
+  {
+   "tipo": "volumen",
+   "fuente": "varias",
+   "campo": "transacciones, documentos, movimientos",
+   "detalle": "PK 12.000 tx; ERP x21 en documentos, pagos y movimientos; BA x31 movimientos"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "informar",
+  "nota": "volumen extremo en varias fuentes a la vez; legítimo salvo lo que se declare"
+ },
+ "mutaciones": [
+  "mutar ERP",
+  "mutar BA"
+ ]
+}

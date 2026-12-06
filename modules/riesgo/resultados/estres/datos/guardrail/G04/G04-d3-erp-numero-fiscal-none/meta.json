@@ -1,0 +1,43 @@
+{
+ "id": "G04-d3",
+ "familia": "G04",
+ "lote": "d",
+ "n": 3,
+ "seccion": "guardrail",
+ "complejidad": "media",
+ "slug": "G04-d3-erp-numero-fiscal-none",
+ "descripcion": "B08 con numero_fiscal = None en todos los documentos del ERP.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g04/g04_d.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B08-servicios-ti-grande",
+ "defectos": [
+  {
+   "tipo": "tipo_invalido",
+   "fuente": "ERP",
+   "campo": "documentos[].numero_fiscal",
+   "detalle": "folio nulo en todos los documentos (no se pueden cruzar con el SII)"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "no debe caer por None ni emparejar todos los documentos entre sí; el cruce con FA queda sin evidencia"
+ },
+ "mutaciones": [
+  "mutar ERP"
+ ]
+}

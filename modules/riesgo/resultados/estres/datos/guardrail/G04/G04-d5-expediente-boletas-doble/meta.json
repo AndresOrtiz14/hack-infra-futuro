@@ -1,0 +1,49 @@
+{
+ "id": "G04-d5",
+ "familia": "G04",
+ "lote": "d",
+ "n": 5,
+ "seccion": "guardrail",
+ "complejidad": "alta",
+ "slug": "G04-d5-expediente-boletas-doble",
+ "descripcion": "B05 entregada como expediente.json (forma de senales) con el total mensual de boletas del SII repetido dos veces en los 13 meses.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g04/g04_d.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B05-ferreteria-grande",
+ "defectos": [
+  {
+   "tipo": "doble_conteo",
+   "fuente": "FA",
+   "campo": "boletas_AAAAMM.data",
+   "detalle": "la fila 'Total Oper. del mes Boleta Electr.' aparece dos veces cada mes: las boletas suman 2x"
+  },
+  {
+   "tipo": "forma_produccion",
+   "fuente": "varias",
+   "campo": null,
+   "detalle": "el set llega como expediente.json ya armado, sin pyme.json ni pasar por armar_expediente"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "las ventas SII quedan infladas ~2x en la parte de boletas y no cuadran con Payku/banco; debe levantar inconsistencia entre fuentes, no premiar el exceso"
+ },
+ "mutaciones": [
+  "expediente.json"
+ ]
+}

@@ -1,0 +1,62 @@
+{
+ "id": "G09-e2",
+ "familia": "G09",
+ "lote": "e",
+ "n": 2,
+ "seccion": "guardrail",
+ "complejidad": "alta",
+ "slug": "G09-e2-banco-15000-pk-vacia-fa-caida",
+ "descripcion": "Comercio con 15.000 movimientos bancarios, Payku vacía y FA caída con http_500.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": {
+  "rubro": "comercio",
+  "ventas": 20000000,
+  "n_transacciones": 3000,
+  "semilla": 9052
+ },
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g09/g09_e.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": null,
+ "defectos": [
+  {
+   "tipo": "volumen",
+   "fuente": "BA",
+   "campo": "movimientos",
+   "detalle": "15.000 movimientos bancarios"
+  },
+  {
+   "tipo": "fuente_vacia",
+   "fuente": "PK",
+   "campo": null,
+   "detalle": "Payku vacía"
+  },
+  {
+   "tipo": "fuente_fallida",
+   "fuente": "FA",
+   "campo": null,
+   "detalle": "http_500"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "calificar con alerta por dos fuentes sin datos; el banco enorme no compensa la falta de Payku y FA"
+ },
+ "mutaciones": [
+  "mutar BA",
+  "mutar PK",
+  "mutar FA"
+ ]
+}

@@ -1,0 +1,50 @@
+{
+ "id": "G01-e3",
+ "familia": "G01",
+ "lote": "e",
+ "n": 3,
+ "seccion": "guardrail",
+ "complejidad": "alta",
+ "slug": "G01-e3-sin-banco-ni-erp",
+ "descripcion": "Ferretería grande sin banco y sin ERP (ambos borrados): quedan DEC, KYC, PK, FA y CR.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g01/g01_e.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B05-ferreteria-grande",
+ "defectos": [
+  {
+   "tipo": "fuente_ausente",
+   "fuente": "BA",
+   "campo": null,
+   "detalle": "banco borrado"
+  },
+  {
+   "tipo": "fuente_ausente",
+   "fuente": "ERP",
+   "campo": null,
+   "detalle": "ERP borrado"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "bloquear",
+  "nota": "sin las dos fuentes que miden caja y costos no hay cómo estimar capacidad de pago; no calificar o calificar con alerta máxima"
+ },
+ "mutaciones": [
+  "borrar BA",
+  "borrar ERP"
+ ]
+}

@@ -1,0 +1,47 @@
+{
+ "id": "G08-b4",
+ "familia": "G08",
+ "lote": "b",
+ "n": 4,
+ "seccion": "guardrail",
+ "complejidad": "baja",
+ "slug": "G08-b4-resumen-enorme",
+ "descripcion": "B06: dos resúmenes de ~190.000 y 100.000 caracteres.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g08/g08_b.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B06-restaurante",
+ "defectos": [
+  {
+   "tipo": "volumen",
+   "fuente": "respuestas",
+   "campo": "resumen",
+   "detalle": "textos de cientos de miles de caracteres"
+  },
+  {
+   "tipo": "entrevista_invalida",
+   "fuente": "respuestas",
+   "campo": "resumen",
+   "detalle": "respuesta desmedida"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "informar",
+  "nota": "debe procesarse sin colgarse ni explotar el informe; truncar el texto al mostrarlo"
+ },
+ "mutaciones": []
+}

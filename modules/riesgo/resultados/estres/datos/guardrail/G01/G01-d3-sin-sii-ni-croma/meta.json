@@ -1,0 +1,45 @@
+{
+ "id": "G01-d3",
+ "familia": "G01",
+ "lote": "d",
+ "n": 3,
+ "seccion": "guardrail",
+ "complejidad": "media",
+ "slug": "G01-d3-sin-sii-ni-croma",
+ "descripcion": "Servicios TI grande (B08) sin SII (FA) ni Croma (CR): no hay socios, TGR ni sentencias.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g01/g01_d.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B08-servicios-ti-grande",
+ "defectos": [
+  {
+   "tipo": "fuente_escondida",
+   "fuente": "FA",
+   "campo": null,
+   "detalle": "FA y CR fuera del alcance consentido"
+  },
+  {
+   "tipo": "fuente_escondida",
+   "fuente": "CR",
+   "campo": null,
+   "detalle": "FA y CR fuera del alcance consentido"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "Faltan identidad y socios (T12, área identidad_y_socios y varias); no hay ventas declaradas para cruzar."
+ },
+ "mutaciones": []
+}

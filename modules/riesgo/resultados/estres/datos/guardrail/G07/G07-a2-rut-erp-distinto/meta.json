@@ -1,0 +1,43 @@
+{
+ "id": "G07-a2",
+ "familia": "G07",
+ "lote": "a",
+ "n": 2,
+ "seccion": "guardrail",
+ "complejidad": "baja",
+ "slug": "G07-a2-rut-erp-distinto",
+ "descripcion": "B03: el ERP declara id_fiscal 77111222-K; pyme y FA mantienen el original.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g07/g07_a.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B03-panaderia",
+ "defectos": [
+  {
+   "tipo": "identidad_inconsistente",
+   "fuente": "ERP",
+   "campo": "empresa.id_fiscal",
+   "detalle": "RUT del ERP distinto al de pyme y FA"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "bloquear",
+  "nota": "el ERP es de otra empresa; sus cifras no sirven para esta pyme"
+ },
+ "mutaciones": [
+  "mutar ERP"
+ ]
+}

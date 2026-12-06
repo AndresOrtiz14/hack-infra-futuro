@@ -1,0 +1,49 @@
+{
+ "id": "G02-c1",
+ "familia": "G02",
+ "lote": "c",
+ "n": 1,
+ "seccion": "guardrail",
+ "complejidad": "media",
+ "slug": "G02-c1-fa-socios-representantes-vacios",
+ "descripcion": "B03 con FA conectada pero las partes socios y representantes vacías (sin datos).",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g02/g02_c.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B03-panaderia",
+ "defectos": [
+  {
+   "tipo": "parte_vacia",
+   "fuente": "FA",
+   "campo": "socios",
+   "detalle": "socios vacío con la fuente conectada"
+  },
+  {
+   "tipo": "parte_vacia",
+   "fuente": "FA",
+   "campo": "representantes",
+   "detalle": "representantes vacío con la fuente conectada"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "sin socios ni representantes no se puede cruzar con Croma ni con KYC; calificar con alerta de que la verificación de personas quedó incompleta"
+ },
+ "mutaciones": [
+  "mutar FA"
+ ]
+}

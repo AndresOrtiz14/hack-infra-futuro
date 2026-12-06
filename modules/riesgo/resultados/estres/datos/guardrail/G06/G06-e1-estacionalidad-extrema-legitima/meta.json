@@ -1,0 +1,41 @@
+{
+ "id": "G06-e1",
+ "familia": "G06",
+ "lote": "e",
+ "n": 1,
+ "seccion": "guardrail",
+ "complejidad": "alta",
+ "slug": "G06-e1-estacionalidad-extrema-legitima",
+ "descripcion": "Heladería con estacionalidad extrema (invierno muy bajo, verano muy alto), todas las fuentes coherentes entre sí.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g06/g06_e.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "_referencias/G06-e6-ref-heladeria",
+ "defectos": [
+  {
+   "tipo": "valor_implausible",
+   "fuente": "varias",
+   "campo": "VENTA.total_neto",
+   "detalle": "razón verano/invierno muy alta pero legítima; no es un defecto real"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "informar",
+  "nota": "caso raro pero legítimo: no bloquear ni tratar como fraude; una nota de estacionalidad basta"
+ },
+ "mutaciones": []
+}

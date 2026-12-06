@@ -1,0 +1,43 @@
+{
+ "id": "G02-d4",
+ "familia": "G02",
+ "lote": "d",
+ "n": 4,
+ "seccion": "guardrail",
+ "complejidad": "media",
+ "slug": "G02-d4-croma-no-consultada-parcial",
+ "descripcion": "B06 con Croma conectada pero solo consultó la razón social; representante y socios figuran no_consultada con resultados vacíos.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g02/g02_d.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B06-restaurante",
+ "defectos": [
+  {
+   "tipo": "parte_vacia",
+   "fuente": "CR",
+   "campo": "busquedas",
+   "detalle": "busquedas de representante y socio con estado=no_consultada; partes correspondientes vacia"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "ausencia de resultados en representante y socios no es 'limpio': avisar que no se consultaron sanciones ni sentencias de las personas"
+ },
+ "mutaciones": [
+  "mutar CR"
+ ]
+}

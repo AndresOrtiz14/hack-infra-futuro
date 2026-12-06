@@ -1,0 +1,43 @@
+{
+ "id": "G04-c1",
+ "familia": "G04",
+ "lote": "c",
+ "n": 1,
+ "seccion": "guardrail",
+ "complejidad": "media",
+ "slug": "G04-c1-pk-fechas-barra",
+ "descripcion": "B06 con todos los created_at de Payku como '2025/11/29 20:13:00' (barras en vez de guiones).",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g04/g04_c.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B06-restaurante",
+ "defectos": [
+  {
+   "tipo": "formato_fecha",
+   "fuente": "PK",
+   "campo": "transacciones[].created_at",
+   "detalle": "fecha con barras 'YYYY/MM/DD hh:mm:ss'"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "no debe perder todas las ventas Payku por no parsear la fecha en silencio: normalizar o avisar"
+ },
+ "mutaciones": [
+  "mutar PK"
+ ]
+}

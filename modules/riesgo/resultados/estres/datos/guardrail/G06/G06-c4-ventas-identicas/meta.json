@@ -1,0 +1,41 @@
+{
+ "id": "G06-c4",
+ "familia": "G06",
+ "lote": "c",
+ "n": 4,
+ "seccion": "guardrail",
+ "complejidad": "media",
+ "slug": "G06-c4-ventas-identicas",
+ "descripcion": "Servicios TI con contrato fijo: ventas netas idénticas los 13 meses, sin tendencia ni estacionalidad ni ruido.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g06/g06_c.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "_referencias/G06-c6-ventas-planas",
+ "defectos": [
+  {
+   "tipo": "valor_implausible",
+   "fuente": "varias",
+   "campo": "VENTA.total_neto / documentos[venta].neto",
+   "detalle": "ventas idénticas todos los meses (legítimo: contrato de servicio fijo)"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "informar",
+  "nota": "dato raro pero legítimo: calificar con normalidad; a lo más informar que no hay variación mensual"
+ },
+ "mutaciones": []
+}

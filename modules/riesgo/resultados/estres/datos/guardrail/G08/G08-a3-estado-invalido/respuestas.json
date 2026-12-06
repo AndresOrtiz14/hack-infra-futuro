@@ -1,0 +1,1 @@
+[{"id":"$FILA[0]","estado":"resuelta_ok","resumen":"estado que no existe"},{"id":"$FILA[1]","estado":null,"resumen":"estado nulo"},{"id":"$FILA[2]","estado":"EXPLICADA","resumen":"mayúsculas, tampoco es válido"}]

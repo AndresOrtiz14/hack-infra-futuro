@@ -1,0 +1,68 @@
+{
+ "id": "G10-e4",
+ "familia": "G10",
+ "lote": "e",
+ "n": 4,
+ "seccion": "guardrail",
+ "complejidad": "alta",
+ "slug": "G10-e4-sin-pk-fa-sin-monto-banco-dup-deuda-neg",
+ "descripcion": "B10 (DSCR bajo legítimo) con Payku y FA fuera del alcance, sin monto solicitado, deuda negativa, 1 de cada 4 movimientos del banco repetido y 1 de cada 5 movimientos ERP con fecha DD/MM/AAAA.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g10/g10_e.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B10-comercio-dscr-bajo",
+ "defectos": [
+  {
+   "tipo": "fuente_escondida",
+   "fuente": "varias",
+   "campo": "alcance",
+   "detalle": "Payku y FA fuera del alcance consentido"
+  },
+  {
+   "tipo": "sin_monto",
+   "fuente": "DEC",
+   "campo": "monto_solicitado",
+   "detalle": "la declaración no trae monto"
+  },
+  {
+   "tipo": "monto_cero_o_negativo",
+   "fuente": "DEC",
+   "campo": "deuda_financiera",
+   "detalle": "deuda financiera negativa"
+  },
+  {
+   "tipo": "duplicado",
+   "fuente": "BA",
+   "campo": "movimientos",
+   "detalle": "~25 % de movimientos repetidos"
+  },
+  {
+   "tipo": "formato_fecha",
+   "fuente": "ERP",
+   "campo": "movimientos[].fecha",
+   "detalle": "~20 % de fechas como DD/MM/AAAA"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "bloquear",
+  "nota": "sin monto no hay DSCR; deuda negativa imposible; avisar fuentes no consentidas, doble conteo del banco y fechas mal formadas (no perderlas en silencio)"
+ },
+ "mutaciones": [
+  "mutar DEC",
+  "mutar DEC",
+  "mutar BA",
+  "mutar ERP"
+ ]
+}

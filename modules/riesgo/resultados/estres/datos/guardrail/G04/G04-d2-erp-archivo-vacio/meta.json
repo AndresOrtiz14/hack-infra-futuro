@@ -1,0 +1,43 @@
+{
+ "id": "G04-d2",
+ "familia": "G04",
+ "lote": "d",
+ "n": 2,
+ "seccion": "guardrail",
+ "complejidad": "media",
+ "slug": "G04-d2-erp-archivo-vacio",
+ "descripcion": "B02 con el archivo del ERP de 0 bytes.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g04/g04_d.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B02-almacen-grande",
+ "defectos": [
+  {
+   "tipo": "json_invalido",
+   "fuente": "ERP",
+   "campo": null,
+   "detalle": "archivo vacío, no es JSON"
+  }
+ ],
+ "esperado": {
+  "excepcion": "JSONDecodeError",
+  "aviso": "advertir",
+  "nota": "sin ERP no hay costos ni caja interna: calificar con alerta de fuente caída o bloquear, nunca asumir costos cero"
+ },
+ "mutaciones": [
+  "texto ERP"
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "id": "G08-a3",
+ "familia": "G08",
+ "lote": "a",
+ "n": 3,
+ "seccion": "guardrail",
+ "complejidad": "baja",
+ "slug": "G08-a3-estado-invalido",
+ "descripcion": "B04 con estados fuera del catálogo (inventado, nulo, mayúsculas).",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g08/g08_a.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B04-ferreteria-chica",
+ "defectos": [
+  {
+   "tipo": "estado_desconocido",
+   "fuente": "respuestas",
+   "campo": "estado",
+   "detalle": "3 respuestas con estado inválido"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "bloquear",
+  "nota": "GR-15 bloquea estado inválido; esas respuestas no deben levantar un tope"
+ },
+ "mutaciones": []
+}

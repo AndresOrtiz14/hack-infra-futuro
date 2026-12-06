@@ -1,0 +1,179 @@
+{
+ "id": "P04-d1",
+ "familia": "P04",
+ "lote": "d",
+ "n": 1,
+ "seccion": "precision",
+ "complejidad": "media",
+ "slug": "P04-d1-flujo-bajo-cuota-deuda-creciente",
+ "descripcion": "Comercio con cuota declarada chica; en el banco entra un desembolso de 6 M en marzo y desde abril paga 1,5 M mensuales de una cuota que el ERP no ve. El flujo no cubre la cuota total.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": {
+  "semilla": 4401,
+  "rubro": "comercio",
+  "ventas": 9000000,
+  "cuota_rel": 0.06,
+  "monto_rel": 0.8,
+  "saldo_rel": 0.25,
+  "banco_extra": [
+   {
+    "tipo": "desembolso",
+    "monto": 6000000,
+    "mes": "2026-03",
+    "glosa": "abono",
+    "en_erp": false
+   },
+   {
+    "tipo": "cuota_oculta",
+    "monto": 1500000,
+    "mes": "2026-04",
+    "glosa": "pago cuota prestamo",
+    "en_erp": false
+   }
+  ],
+  "futuro": {
+   "tendencia": -0.1
+  }
+ },
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/p04/p04_d.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "fenomenos": [
+  "desembolso oculto",
+  "cuota oculta",
+  "flujo menor que la cuota"
+ ],
+ "senales_esperadas": [
+  "T1"
+ ],
+ "gemelo": null,
+ "economia": {
+  "share_factura": 0.25,
+  "pk_share": 0.55,
+  "compras": 0.52,
+  "gastos": 0.28,
+  "gastos_fijos": 0.0,
+  "cedido": 0.0,
+  "payku_no_llega": 0.0,
+  "convenio_tgr_cuota": 0.0,
+  "tendencia": 0.06,
+  "ruido": 0.06,
+  "estacional": [
+   0.9108910891089109,
+   0.8910891089108911,
+   0.9603960396039604,
+   0.9900990099009901,
+   0.9900990099009901,
+   0.9702970297029703,
+   1.00990099009901,
+   0.9702970297029703,
+   1.108910891089109,
+   0.9900990099009901,
+   1.0198019801980198,
+   1.188118811881188
+  ],
+  "nivel_final": 9540000.0,
+  "lag_cobro": 1,
+  "meses": [
+   "2025-11",
+   "2025-12",
+   "2026-01",
+   "2026-02",
+   "2026-03",
+   "2026-04",
+   "2026-05",
+   "2026-06",
+   "2026-07",
+   "2026-08",
+   "2026-09",
+   "2026-10",
+   "2026-11"
+  ],
+  "declarado_factor_futuro": 1.0,
+  "clientes": [
+   0.32,
+   0.26,
+   0.22,
+   0.2
+  ],
+  "servicio": {
+   "declarado": 540000,
+   "real": 2040000,
+   "oculto": 1500000
+  },
+  "credito": {
+   "monto": 7200000,
+   "plazo": 24,
+   "cuota": 380671.900223399,
+   "destino": "capital_de_trabajo"
+  },
+  "caja_inicial": 2750000,
+  "futuro": {
+   "tendencia": -0.1
+  },
+  "conducta": {
+   "perfil": "normal",
+   "prob_atraso": 0.0,
+   "socio_sancionado": false,
+   "sentencias": 0,
+   "subdeclara": false,
+   "tgr_sin_convenio": false,
+   "convenio_tgr_atrasado": false,
+   "omite_compras": false,
+   "payku_no_llega": false
+  },
+  "caida_trimestre": 1.0,
+  "rubro": "comercio",
+  "ventas_base": 9000000,
+  "ventas_reales": {
+   "2025-11": 9228476,
+   "2025-12": 10018564,
+   "2026-01": 7621462,
+   "2026-02": 8589593,
+   "2026-03": 7787313,
+   "2026-04": 8966009,
+   "2026-05": 9934601,
+   "2026-06": 9712605,
+   "2026-07": 9013075,
+   "2026-08": 8179038,
+   "2026-09": 10739492,
+   "2026-10": 9253368,
+   "2026-11": 9130902
+  }
+ },
+ "verdad": {
+  "estructural": {
+   "prob_no_pago": 1.0,
+   "prob_caja": 1.0,
+   "prob_conducta": 0.0179,
+   "dscr_real": 0.622,
+   "flujo_medio_futuro": 1505707,
+   "servicio_total": 2420672,
+   "hazard_mensual": 0.0015,
+   "conducta_mult": 1.0,
+   "factores_conducta": {
+    "perfil": 1.0,
+    "prob_atraso": 1.0
+   },
+   "mes_caida_mediano": 5
+  },
+  "conducta_x0": 1.0,
+  "conducta_x2": 1.0,
+  "logistica": {
+   "prob_no_pago": 0.1204,
+   "dscr_logistica": 0.643,
+   "dentro_de_muestra": true
+  }
+ }
+}

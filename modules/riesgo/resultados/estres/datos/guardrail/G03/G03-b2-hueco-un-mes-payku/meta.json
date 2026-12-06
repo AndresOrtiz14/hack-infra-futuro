@@ -1,0 +1,47 @@
+{
+ "id": "G03-b2",
+ "familia": "G03",
+ "lote": "b",
+ "n": 2,
+ "seccion": "guardrail",
+ "complejidad": "baja",
+ "slug": "G03-b2-hueco-un-mes-payku",
+ "descripcion": "Pyme de almacen limpia con un hueco de 1 mes (2026-06) en Payku.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": {
+  "rubro": "almacen",
+  "ventas": 4000000,
+  "semilla": 332
+ },
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g03/g03_b.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": null,
+ "defectos": [
+  {
+   "tipo": "hueco_meses",
+   "fuente": "PK",
+   "campo": null,
+   "detalle": "se borra 2026-06 (mes intermedio de 13) en Payku; el resto de la historia queda intacto"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "Payku sin 2026-06 mientras las otras fuentes lo tienen: advertir inconsistencia entre fuentes y no tratar el mes como venta cero"
+ },
+ "mutaciones": [
+  "recortar ['2026-06']"
+ ]
+}

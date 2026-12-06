@@ -1,0 +1,55 @@
+{
+ "id": "G09-c4",
+ "familia": "G09",
+ "lote": "c",
+ "n": 4,
+ "seccion": "guardrail",
+ "complejidad": "media",
+ "slug": "G09-c4-banco-15000-micromovimientos",
+ "descripcion": "Almacén grande con 15.000 movimientos bancarios extra de +1 / -1 CLP (microabonos y microcargos).",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g09/g09_c.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B02-almacen-grande",
+ "defectos": [
+  {
+   "tipo": "volumen",
+   "fuente": "BA",
+   "campo": "movimientos",
+   "detalle": "15.000 movimientos agregados"
+  },
+  {
+   "tipo": "valor_implausible",
+   "fuente": "BA",
+   "campo": "movimientos.amount",
+   "detalle": "montos de +1 y -1 CLP alternados"
+  },
+  {
+   "tipo": "ventana_desalineada",
+   "fuente": "BA",
+   "campo": "movimientos.post_date",
+   "detalle": "fechas repartidas ene-sep 2026 sin respaldo en ERP"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "no debe cambiar el flujo neto (suma cero) ni romperse; avisar del volumen y de movimientos sin respaldo"
+ },
+ "mutaciones": [
+  "mutar BA"
+ ]
+}

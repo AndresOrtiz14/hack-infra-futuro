@@ -1,0 +1,44 @@
+{
+ "id": "G06-a2",
+ "familia": "G06",
+ "lote": "a",
+ "n": 2,
+ "seccion": "guardrail",
+ "complejidad": "baja",
+ "slug": "G06-a2-ventas-cero-todo-el-ano",
+ "descripcion": "B01 con ventas 0 en los 13 meses del SII y del ERP, pero pide crédito.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g06/g06_a.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B01-almacen-chico",
+ "defectos": [
+  {
+   "tipo": "valor_implausible",
+   "fuente": "varias",
+   "campo": "VENTA.total_neto / documentos[venta].neto",
+   "detalle": "ventas 0 todo el año en SII y ERP aunque hay compras y banco activos"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "bloquear",
+  "nota": "sin ventas no hay capacidad de pago medible; no calificar ni dar puntaje alto"
+ },
+ "mutaciones": [
+  "mutar FA",
+  "mutar ERP"
+ ]
+}

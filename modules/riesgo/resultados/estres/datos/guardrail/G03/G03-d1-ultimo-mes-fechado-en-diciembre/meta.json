@@ -1,0 +1,50 @@
+{
+ "id": "G03-d1",
+ "familia": "G03",
+ "lote": "d",
+ "n": 1,
+ "seccion": "guardrail",
+ "complejidad": "media",
+ "slug": "G03-d1-ultimo-mes-fechado-en-diciembre",
+ "descripcion": "Panadería limpia donde todas las filas de nov-2026 de Payku y del ERP llevan fecha de dic-2026 (posterior al corte); el banco y el SII siguen en nov-2026.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g03/g03_d.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B03-panaderia",
+ "defectos": [
+  {
+   "tipo": "fecha_fuera_de_corte",
+   "fuente": "PK",
+   "campo": "created_at",
+   "detalle": "transacciones y conciliaciones de nov-2026 fechadas en 2026-12"
+  },
+  {
+   "tipo": "fecha_fuera_de_corte",
+   "fuente": "ERP",
+   "campo": "fecha",
+   "detalle": "documentos, pagos y movimientos de nov-2026 fechados en 2026-12"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "fechas futuras respecto del corte: no deben contarse como último mes ni inflar el flujo; avisar que hay datos posteriores al corte"
+ },
+ "mutaciones": [
+  "mutar PK",
+  "mutar ERP"
+ ]
+}

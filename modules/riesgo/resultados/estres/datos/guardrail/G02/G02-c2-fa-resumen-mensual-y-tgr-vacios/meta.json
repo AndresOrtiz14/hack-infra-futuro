@@ -1,0 +1,49 @@
+{
+ "id": "G02-c2",
+ "familia": "G02",
+ "lote": "c",
+ "n": 2,
+ "seccion": "guardrail",
+ "complejidad": "media",
+ "slug": "G02-c2-fa-resumen-mensual-y-tgr-vacios",
+ "descripcion": "B06 con FA conectada, pero resumen_mensual y tgr_deuda vacíos: no hay ventas SII ni se sabe si hay deuda con la TGR.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g02/g02_c.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B06-restaurante",
+ "defectos": [
+  {
+   "tipo": "parte_vacia",
+   "fuente": "FA",
+   "campo": "resumen_mensual",
+   "detalle": "resumen mensual de ventas y compras vacío"
+  },
+  {
+   "tipo": "parte_vacia",
+   "fuente": "FA",
+   "campo": "tgr_deuda",
+   "detalle": "deuda TGR vacía: no se distingue 'sin deuda' de 'no se pudo leer'"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "sin resumen mensual no hay ventas del SII para cruzar con ERP y banco; no debe leerse como ventas cero ni como 'sin deuda TGR'; alerta fuerte"
+ },
+ "mutaciones": [
+  "mutar FA"
+ ]
+}

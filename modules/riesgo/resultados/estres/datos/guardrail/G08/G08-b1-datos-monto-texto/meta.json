@@ -1,0 +1,41 @@
+{
+ "id": "G08-b1",
+ "familia": "G08",
+ "lote": "b",
+ "n": 1,
+ "seccion": "guardrail",
+ "complejidad": "baja",
+ "slug": "G08-b1-datos-monto-texto",
+ "descripcion": "B03: respuesta con datos.monto_solicitado como texto libre.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g08/g08_b.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B03-panaderia",
+ "defectos": [
+  {
+   "tipo": "tipo_invalido",
+   "fuente": "respuestas",
+   "campo": "datos.monto_solicitado",
+   "detalle": "monto como texto, no número"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "no debe romper ni usar el texto como monto; ignorar el dato o avisar que no se pudo leer"
+ },
+ "mutaciones": []
+}

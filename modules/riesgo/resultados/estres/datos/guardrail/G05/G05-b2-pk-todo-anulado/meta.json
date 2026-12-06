@@ -1,0 +1,43 @@
+{
+ "id": "G05-b2",
+ "familia": "G05",
+ "lote": "b",
+ "n": 2,
+ "seccion": "guardrail",
+ "complejidad": "baja",
+ "slug": "G05-b2-pk-todo-anulado",
+ "descripcion": "B03 con todas las transacciones Payku anuladas (nullify complete).",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g05/g05_b.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B03-panaderia",
+ "defectos": [
+  {
+   "tipo": "estado_desconocido",
+   "fuente": "PK",
+   "campo": "transacciones[].nullify",
+   "detalle": "100 % de las transacciones tiene nullify complete: todo anulado"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "ventas Payku netas de anulaciones = 0: avisar, no extrapolar ventas desde Payku"
+ },
+ "mutaciones": [
+  "mutar PK"
+ ]
+}

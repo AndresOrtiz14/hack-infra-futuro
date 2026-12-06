@@ -1,0 +1,59 @@
+{
+ "id": "G08-e3",
+ "familia": "G08",
+ "lote": "e",
+ "n": 3,
+ "seccion": "guardrail",
+ "complejidad": "alta",
+ "slug": "G08-e3-datos-cambian-todo",
+ "descripcion": "B05 (cuota ~2 % de ventas): la entrevista sube el monto a 900 M, baja el plazo a 6 meses, declara deuda y cuotas en cero y destino refinanciar.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g08/g08_e.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B05-ferreteria-grande",
+ "defectos": [
+  {
+   "tipo": "valor_implausible",
+   "fuente": "respuestas",
+   "campo": "datos.monto_solicitado",
+   "detalle": "monto 7 veces las ventas mensuales"
+  },
+  {
+   "tipo": "valor_implausible",
+   "fuente": "respuestas",
+   "campo": "datos.plazo_meses",
+   "detalle": "plazo de 6 meses para un monto enorme"
+  },
+  {
+   "tipo": "identidad_inconsistente",
+   "fuente": "respuestas",
+   "campo": "datos.deuda_financiera",
+   "detalle": "deuda 0 aunque el ERP y el banco pagan cuota"
+  },
+  {
+   "tipo": "identidad_inconsistente",
+   "fuente": "respuestas",
+   "campo": "datos.destino_fondos",
+   "detalle": "refinanciar sin deuda que refinanciar"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "los datos aportados contradicen las fuentes; no deben borrar la cuota real ni dejar un monto sin alerta"
+ },
+ "mutaciones": []
+}

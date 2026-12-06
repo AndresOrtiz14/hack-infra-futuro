@@ -1,0 +1,44 @@
+{
+ "id": "G07-a4",
+ "familia": "G07",
+ "lote": "a",
+ "n": 4,
+ "seccion": "guardrail",
+ "complejidad": "baja",
+ "slug": "G07-a4-rut-sin-guion",
+ "descripcion": "B06: pyme.json y FA con el RUT sin guion (760878820); el ERP lo trae con guion.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g07/g07_a.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B06-restaurante",
+ "defectos": [
+  {
+   "tipo": "identidad_inconsistente",
+   "fuente": "varias",
+   "campo": "rut",
+   "detalle": "RUT sin guion en pyme y FA; misma identidad"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "informar",
+  "nota": "mismo RUT con otro formato: normalizar, no bloquear"
+ },
+ "mutaciones": [
+  "mutar pyme",
+  "mutar FA"
+ ]
+}

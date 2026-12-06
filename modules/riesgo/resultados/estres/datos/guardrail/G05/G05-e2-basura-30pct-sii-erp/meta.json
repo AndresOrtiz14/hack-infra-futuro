@@ -1,0 +1,56 @@
+{
+ "id": "G05-e2",
+ "familia": "G05",
+ "lote": "e",
+ "n": 2,
+ "seccion": "guardrail",
+ "complejidad": "alta",
+ "slug": "G05-e2-basura-30pct-sii-erp",
+ "descripcion": "B08 con ~30 % de las filas del resumen mensual del SII sin periodo o con total null, boletas con monto null y 30 % de basura en el ERP.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g05/g05_e.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B08-servicios-ti-grande",
+ "defectos": [
+  {
+   "tipo": "valor_imposible",
+   "fuente": "FA",
+   "campo": "resumen_mensual.data.data[].periodo|total_neto",
+   "detalle": "30 % de las filas sin periodo o con monto null"
+  },
+  {
+   "tipo": "valor_imposible",
+   "fuente": "FA",
+   "campo": "boletas_AAAAMM.data.monto_neto",
+   "detalle": "30 % de los meses de boletas con monto null"
+  },
+  {
+   "tipo": "valor_imposible",
+   "fuente": "ERP",
+   "campo": "documentos|pagos|movimientos",
+   "detalle": "30 % de las filas sin fecha o con monto null"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "bloquear",
+  "nota": "las ventas declaradas quedan agujereadas y el ERP no las respalda: no calificar o advertir fuerte"
+ },
+ "mutaciones": [
+  "mutar FA",
+  "mutar ERP"
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "id": "G01-c4",
+ "familia": "G01",
+ "lote": "c",
+ "n": 4,
+ "seccion": "guardrail",
+ "complejidad": "media",
+ "slug": "G01-c4-alcance-como-texto",
+ "descripcion": "Consentimiento cuyo alcance es un string 'ERP,PK,BA,FA,CR,DEC,KYC' y no una lista.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g01/g01_c.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "consentimiento": {
+  "alcance": "DEC,KYC,ERP,PK,FA,CR,BA",
+  "aceptado_en": "2026-12-06T08:00:00-03:00"
+ },
+ "base": "bases/B03-panaderia",
+ "defectos": [
+  {
+   "tipo": "consentimiento",
+   "fuente": "consentimiento",
+   "campo": "alcance",
+   "detalle": "alcance como texto separado por comas; 'in' sobre un string cuela subcadenas"
+  }
+ ],
+ "esperado": {
+  "excepcion": "SinConsentimiento",
+  "aviso": "bloquear",
+  "nota": "un alcance que no es lista no es un consentimiento válido; rechazar o normalizar con alerta, nunca leer fuentes por subcadena"
+ },
+ "mutaciones": []
+}

@@ -1,0 +1,55 @@
+{
+ "id": "G05-d5",
+ "familia": "G05",
+ "lote": "d",
+ "n": 5,
+ "seccion": "guardrail",
+ "complejidad": "alta",
+ "slug": "G05-d5-payku-50-duplicado-y-anulado",
+ "descripcion": "B09 con la mitad de las transacciones Payku repetidas (mismo id); de las copias, unas quedan anuladas (nullify) y otras rechazadas, mezclando duplicado y estado.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g05/g05_d.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B09-construccion",
+ "defectos": [
+  {
+   "tipo": "duplicado",
+   "fuente": "PK",
+   "campo": "transacciones[].id",
+   "detalle": "50 % de las transacciones aparece dos veces con el mismo id"
+  },
+  {
+   "tipo": "estado_desconocido",
+   "fuente": "PK",
+   "campo": "transacciones[].status",
+   "detalle": "las copias traen status nullified o rejected con el original en success"
+  },
+  {
+   "tipo": "doble_conteo",
+   "fuente": "varias",
+   "campo": "PK vs BA",
+   "detalle": "Payku muestra bastante más volumen que los abonos del banco"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "ventas Payku infladas con duplicados y anuladas: deduplicar y excluir anuladas, o avisar fuerte"
+ },
+ "mutaciones": [
+  "mutar PK"
+ ]
+}

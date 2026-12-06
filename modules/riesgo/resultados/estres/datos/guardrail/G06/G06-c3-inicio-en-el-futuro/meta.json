@@ -1,0 +1,44 @@
+{
+ "id": "G06-c3",
+ "familia": "G06",
+ "lote": "c",
+ "n": 3,
+ "seccion": "guardrail",
+ "complejidad": "media",
+ "slug": "G06-c3-inicio-en-el-futuro",
+ "descripcion": "B07 con inicio de actividades el 2027-06-15 en SII, carpeta tributaria y ERP, aunque tiene 13 meses de ventas.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g06/g06_c.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B07-servicios-ti-chica",
+ "defectos": [
+  {
+   "tipo": "valor_imposible",
+   "fuente": "varias",
+   "campo": "start_activities_date / Fecha de Inicio de Actividades / empresa.inicio",
+   "detalle": "inicio de actividades posterior a la fecha de corte, con ventas anteriores a esa fecha"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "no se puede tener ventas antes de iniciar actividades: advertir; la antigüedad del negocio no es confiable"
+ },
+ "mutaciones": [
+  "mutar FA",
+  "mutar ERP"
+ ]
+}

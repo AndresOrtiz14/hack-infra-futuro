@@ -1,0 +1,57 @@
+{
+ "id": "G09-d3",
+ "familia": "G09",
+ "lote": "d",
+ "n": 3,
+ "seccion": "guardrail",
+ "complejidad": "media",
+ "slug": "G09-d3-banco-masivo-truncado",
+ "descripcion": "Constructora con ERP x9 y banco con unos 10.000 movimientos marcado truncado=true: mucho volumen, pero el banco avisa que no está completo.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g09/g09_d.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B09-construccion",
+ "defectos": [
+  {
+   "tipo": "volumen",
+   "fuente": "BA",
+   "campo": "movimientos",
+   "detalle": "BA x61 movimientos"
+  },
+  {
+   "tipo": "volumen",
+   "fuente": "ERP",
+   "campo": "documentos",
+   "detalle": "ERP x9 documentos, pagos y movimientos"
+  },
+  {
+   "tipo": "fuente_fallida",
+   "fuente": "BA",
+   "campo": "truncado",
+   "detalle": "truncado=true con historia aparentemente completa"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "calificar con alerta: el banco declara estar truncado además del volumen"
+ },
+ "mutaciones": [
+  "mutar ERP",
+  "mutar BA",
+  "mutar BA"
+ ]
+}

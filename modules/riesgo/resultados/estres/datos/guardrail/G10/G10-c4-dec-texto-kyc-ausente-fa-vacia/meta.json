@@ -1,0 +1,63 @@
+{
+ "id": "G10-c4",
+ "familia": "G10",
+ "lote": "c",
+ "n": 4,
+ "seccion": "guardrail",
+ "complejidad": "media",
+ "slug": "G10-c4-dec-texto-kyc-ausente-fa-vacia",
+ "descripcion": "B10 (DSCR bajo) con monto en texto con puntos y plazo '12 meses', KYC ausente y el SII conectado pero con socios, representantes, deuda TGR y resumen mensual vacíos. El texto del monto parece el único problema.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g10/g10_c.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B10-comercio-dscr-bajo",
+ "defectos": [
+  {
+   "tipo": "formato_monto",
+   "fuente": "DEC",
+   "campo": "monto_solicitado",
+   "detalle": "monto como texto con puntos"
+  },
+  {
+   "tipo": "tipo_invalido",
+   "fuente": "DEC",
+   "campo": "plazo_meses",
+   "detalle": "plazo '12 meses' como texto"
+  },
+  {
+   "tipo": "fuente_ausente",
+   "fuente": "KYC",
+   "campo": null,
+   "detalle": "kyc.json borrado (fallida sin_fixture)"
+  },
+  {
+   "tipo": "parte_vacia",
+   "fuente": "FA",
+   "campo": "socios/representantes/tgr/resumen_mensual",
+   "detalle": "SII conectado con partes clave vacías"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "bloquear",
+  "nota": "sin KYC no se califica; no debe asumir monto=0 ni plazo por defecto sin avisar, ni tratar el SII vacío como 'sin deudas con TGR'"
+ },
+ "mutaciones": [
+  "mutar DEC",
+  "borrar KYC",
+  "mutar FA"
+ ]
+}

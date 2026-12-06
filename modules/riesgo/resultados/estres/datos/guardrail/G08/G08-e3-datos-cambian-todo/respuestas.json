@@ -1,0 +1,1 @@
+[{"id":"$FILA_TIPO[T11]","estado":"dato_aportado","resumen":"Pedimos mucho más y a más corto plazo.","datos":{"monto_solicitado":900000000,"plazo_meses":6,"deuda_financiera":0,"cuotas_vigentes_mes":0,"destino_fondos":"refinanciar"}},{"id":"$FILA[0]","estado":"dato_aportado","resumen":"Sin deuda, nada que ver.","datos":{"deuda_financiera":0,"cuotas_vigentes_mes":0}}]

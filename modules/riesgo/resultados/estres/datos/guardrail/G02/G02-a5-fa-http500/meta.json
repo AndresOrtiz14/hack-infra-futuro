@@ -1,0 +1,43 @@
+{
+ "id": "G02-a5",
+ "familia": "G02",
+ "lote": "a",
+ "n": 5,
+ "seccion": "guardrail",
+ "complejidad": "baja",
+ "slug": "G02-a5-fa-http500",
+ "descripcion": "B07 con Fuente Abierta marcada fallida (motivo http_500) y sin datos.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g02/g02_a.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B07-servicios-ti-chica",
+ "defectos": [
+  {
+   "tipo": "fuente_fallida",
+   "fuente": "FA",
+   "campo": "estado",
+   "detalle": "estado=fallida, motivo=http_500, crudo vacío"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "Fuente Abierta no respondió (http_500); se califica con las otras seis y se avisa cuál cayó"
+ },
+ "mutaciones": [
+  "mutar FA"
+ ]
+}

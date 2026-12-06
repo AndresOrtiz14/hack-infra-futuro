@@ -1,0 +1,43 @@
+{
+ "id": "G06-d1",
+ "familia": "G06",
+ "lote": "d",
+ "n": 1,
+ "seccion": "guardrail",
+ "complejidad": "media",
+ "slug": "G06-d1-saldo-banco-negativo-enorme",
+ "descripcion": "B06 (ventas 12M/mes) con saldo de cuenta corriente de -4.800.000.000 CLP (400 veces las ventas mensuales).",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g06/g06_d.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B06-restaurante",
+ "defectos": [
+  {
+   "tipo": "valor_implausible",
+   "fuente": "BA",
+   "campo": "cuentas[].balance",
+   "detalle": "saldo disponible y contable de -4.800 millones, sin linea de credito (limit 0)"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "un sobregiro de ese tamano es imposible sin linea; no usar el saldo como caja y alertar"
+ },
+ "mutaciones": [
+  "mutar BA"
+ ]
+}

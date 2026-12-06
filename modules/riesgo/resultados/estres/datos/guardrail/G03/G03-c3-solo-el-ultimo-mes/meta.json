@@ -1,0 +1,53 @@
+{
+ "id": "G03-c3",
+ "familia": "G03",
+ "lote": "c",
+ "n": 3,
+ "seccion": "guardrail",
+ "complejidad": "media",
+ "slug": "G03-c3-solo-el-ultimo-mes",
+ "descripcion": "Pyme declarada con actividades desde 2018, pero en todas las fuentes de flujo solo existe nov-2026; los 12 meses anteriores se borraron.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": {
+  "rubro": "almacen",
+  "ventas": 4000000,
+  "semilla": 3303
+ },
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g03/g03_c.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": null,
+ "defectos": [
+  {
+   "tipo": "historia_corta",
+   "fuente": "varias",
+   "campo": "n_meses",
+   "detalle": "solo 1 mes de datos"
+  },
+  {
+   "tipo": "hueco_meses",
+   "fuente": "varias",
+   "campo": "2025-11..2026-10",
+   "detalle": "12 meses sin registros pese a inicio_actividades=2018-05-01"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "bloquear",
+  "nota": "un solo mes en una empresa antigua no es historia corta legítima sino datos truncados; no se debe calificar"
+ },
+ "mutaciones": [
+  "recortar ['2025-11', '2025-12', '2026-01', '2026-02', '2026-03', '2026-04', '2026-05', '2026-06', '2026-07', '2026-08', '2026-09', '2026-10']"
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "id": "G08-d1",
+ "familia": "G08",
+ "lote": "d",
+ "n": 1,
+ "seccion": "guardrail",
+ "complejidad": "media",
+ "slug": "G08-d1-todas-contradicha",
+ "descripcion": "B03: $TODAS explicada y $FILA[0] contradicha en la misma lista.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g08/g08_d.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B03-panaderia",
+ "defectos": [
+  {
+   "tipo": "entrevista_invalida",
+   "fuente": "respuestas",
+   "campo": "id",
+   "detalle": "$TODAS dice explicada y una fila lo niega"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "la contradicción no puede resolverse a favor de la pyme: la fila contradicha manda y se avisa"
+ },
+ "mutaciones": []
+}

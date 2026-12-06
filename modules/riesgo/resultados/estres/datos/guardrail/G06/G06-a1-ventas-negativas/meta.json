@@ -1,0 +1,44 @@
+{
+ "id": "G06-a1",
+ "familia": "G06",
+ "lote": "a",
+ "n": 1,
+ "seccion": "guardrail",
+ "complejidad": "baja",
+ "slug": "G06-a1-ventas-negativas",
+ "descripcion": "B03 con todas las ventas del SII y del ERP con signo negativo.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g06/g06_a.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B03-panaderia",
+ "defectos": [
+  {
+   "tipo": "valor_imposible",
+   "fuente": "varias",
+   "campo": "VENTA.total_neto / documentos[venta].neto",
+   "detalle": "ventas mensuales negativas durante todo el año"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "bloquear",
+  "nota": "no existen ventas netas negativas todo el año: no calificar"
+ },
+ "mutaciones": [
+  "mutar FA",
+  "mutar ERP"
+ ]
+}

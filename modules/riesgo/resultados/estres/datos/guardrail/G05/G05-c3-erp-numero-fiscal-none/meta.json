@@ -1,0 +1,43 @@
+{
+ "id": "G05-c3",
+ "familia": "G05",
+ "lote": "c",
+ "n": 3,
+ "seccion": "guardrail",
+ "complejidad": "media",
+ "slug": "G05-c3-erp-numero-fiscal-none",
+ "descripcion": "B08 con numero_fiscal=None en la mitad de los documentos de venta del ERP.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g05/g05_c.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B08-servicios-ti-grande",
+ "defectos": [
+  {
+   "tipo": "tipo_invalido",
+   "fuente": "ERP",
+   "campo": "documentos[].numero_fiscal",
+   "detalle": "la mitad de las facturas de venta no trae folio; no se pueden cruzar con el SII"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "sin folio no hay cruce ERP-SII: no debe fallar y conviene avisar"
+ },
+ "mutaciones": [
+  "mutar ERP"
+ ]
+}

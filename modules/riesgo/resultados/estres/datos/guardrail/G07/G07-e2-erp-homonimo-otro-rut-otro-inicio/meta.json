@@ -1,0 +1,49 @@
+{
+ "id": "G07-e2",
+ "familia": "G07",
+ "lote": "e",
+ "n": 2,
+ "seccion": "guardrail",
+ "complejidad": "alta",
+ "slug": "G07-e2-erp-homonimo-otro-rut-otro-inicio",
+ "descripcion": "B05: el ERP trae la misma razón social, pero id_fiscal 76090285-3 (no 76087785-9) e inicio de actividades 2016-03-01 (el SII dice 2018-05-01). Movimientos y documentos son coherentes con las ventas.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g07/g07_e.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B05-ferreteria-grande",
+ "defectos": [
+  {
+   "tipo": "identidad_inconsistente",
+   "fuente": "ERP",
+   "campo": "empresa.id_fiscal",
+   "detalle": "RUT del ERP distinto, mismo nombre"
+  },
+  {
+   "tipo": "identidad_inconsistente",
+   "fuente": "ERP",
+   "campo": "empresa.inicio",
+   "detalle": "fecha de inicio de actividades distinta a la del SII"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "bloquear",
+  "nota": "el ERP pertenece a otra empresa de igual nombre: dos desajustes de identidad; no calificar con esa fuente"
+ },
+ "mutaciones": [
+  "mutar ERP"
+ ]
+}

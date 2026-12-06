@@ -1,0 +1,41 @@
+{
+ "id": "G08-d2",
+ "familia": "G08",
+ "lote": "d",
+ "n": 2,
+ "seccion": "guardrail",
+ "complejidad": "media",
+ "slug": "G08-d2-todas-sin-respuesta-fila-explicada",
+ "descripcion": "B04: $TODAS sin_respuesta y $FILA[0] explicada.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g08/g08_d.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B04-ferreteria-chica",
+ "defectos": [
+  {
+   "tipo": "entrevista_invalida",
+   "fuente": "respuestas",
+   "campo": "id",
+   "detalle": "$TODAS sin respuesta contradicha por una fila explicada"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "el orden de las respuestas no debe cambiar el resultado en silencio; avisar la inconsistencia"
+ },
+ "mutaciones": []
+}

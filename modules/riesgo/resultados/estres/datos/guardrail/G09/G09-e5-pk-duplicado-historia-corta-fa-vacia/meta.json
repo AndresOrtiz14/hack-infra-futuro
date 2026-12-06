@@ -1,0 +1,69 @@
+{
+ "id": "G09-e5",
+ "familia": "G09",
+ "lote": "e",
+ "n": 5,
+ "seccion": "guardrail",
+ "complejidad": "alta",
+ "slug": "G09-e5-pk-duplicado-historia-corta-fa-vacia",
+ "descripcion": "Almacén con 10.000 transacciones Payku duplicadas exactas (20.000 filas, mismos ids), 6 meses de historia y FA vacía.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": {
+  "rubro": "almacen",
+  "ventas": 30000000,
+  "pk_share": 0.8,
+  "n_transacciones": 10000,
+  "n_meses": 6,
+  "semilla": 9055
+ },
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g09/g09_e.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": null,
+ "defectos": [
+  {
+   "tipo": "volumen",
+   "fuente": "PK",
+   "campo": "transacciones",
+   "detalle": "20.000 filas por duplicado"
+  },
+  {
+   "tipo": "duplicado",
+   "fuente": "PK",
+   "campo": "id",
+   "detalle": "cada transacción repetida con el mismo id"
+  },
+  {
+   "tipo": "historia_corta",
+   "fuente": "varias",
+   "campo": null,
+   "detalle": "n_meses=6"
+  },
+  {
+   "tipo": "fuente_vacia",
+   "fuente": "FA",
+   "campo": null,
+   "detalle": "FA vacía"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "el doble conteo infla las ventas Payku: alerta de duplicados, historia corta y FA sin datos"
+ },
+ "mutaciones": [
+  "mutar PK",
+  "mutar FA"
+ ]
+}

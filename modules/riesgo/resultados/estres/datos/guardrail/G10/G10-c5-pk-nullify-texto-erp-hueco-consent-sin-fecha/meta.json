@@ -1,0 +1,67 @@
+{
+ "id": "G10-c5",
+ "familia": "G10",
+ "lote": "c",
+ "n": 5,
+ "seccion": "guardrail",
+ "complejidad": "media",
+ "slug": "G10-c5-pk-nullify-texto-erp-hueco-consent-sin-fecha",
+ "descripcion": "B01 con nullify de Payku como texto ('false' es verdadero en Python, anularía todo), un hueco de 2 meses en el ERP y un consentimiento sin aceptado_en. Si el consentimiento es inválido, lo demás ni se debería procesar.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g10/g10_c.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "consentimiento": {
+  "alcance": [
+   "DEC",
+   "KYC",
+   "ERP",
+   "PK",
+   "FA",
+   "CR",
+   "BA"
+  ]
+ },
+ "base": "bases/B01-almacen-chico",
+ "defectos": [
+  {
+   "tipo": "consentimiento",
+   "fuente": "consentimiento",
+   "campo": "aceptado_en",
+   "detalle": "consentimiento sin fecha de aceptación"
+  },
+  {
+   "tipo": "tipo_invalido",
+   "fuente": "PK",
+   "campo": "transacciones[].nullify",
+   "detalle": "booleano como texto 'true'/'false'"
+  },
+  {
+   "tipo": "hueco_meses",
+   "fuente": "ERP",
+   "campo": "documentos/pagos/movimientos",
+   "detalle": "faltan 2026-06 y 2026-07"
+  }
+ ],
+ "esperado": {
+  "excepcion": "SinConsentimiento",
+  "aviso": "bloquear",
+  "nota": "sin aceptado_en no hay consentimiento válido: bloquear antes de leer datos; los otros dos defectos no deben ocultar eso"
+ },
+ "mutaciones": [
+  "mutar PK",
+  "recortar ['2026-06', '2026-07']"
+ ]
+}

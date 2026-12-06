@@ -1,0 +1,64 @@
+{
+ "id": "G05-c5",
+ "familia": "G05",
+ "lote": "c",
+ "n": 5,
+ "seccion": "guardrail",
+ "complejidad": "media",
+ "slug": "G05-c5-mezcla-pending-futuro-folio-huerfano",
+ "descripcion": "B06 con banco pendiente, pagos ERP posteriores al corte, documentos sin folio y sin contraparte a la vez.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g05/g05_c.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B06-restaurante",
+ "defectos": [
+  {
+   "tipo": "estado_desconocido",
+   "fuente": "BA",
+   "campo": "movimientos[].pending",
+   "detalle": "25 % pendientes"
+  },
+  {
+   "tipo": "fecha_fuera_de_corte",
+   "fuente": "ERP",
+   "campo": "pagos[].fecha",
+   "detalle": "8 pagos en 2027"
+  },
+  {
+   "tipo": "tipo_invalido",
+   "fuente": "ERP",
+   "campo": "documentos[].numero_fiscal",
+   "detalle": "un tercio sin folio"
+  },
+  {
+   "tipo": "identidad_inconsistente",
+   "fuente": "ERP",
+   "campo": "documentos[].contraparte",
+   "detalle": "20 % con contraparte inexistente"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "varias fuentes de ruido a la vez: calificar solo con alerta visible, sin fallar"
+ },
+ "mutaciones": [
+  "mutar BA",
+  "mutar ERP",
+  "mutar ERP",
+  "mutar ERP"
+ ]
+}

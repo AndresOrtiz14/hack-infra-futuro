@@ -1,0 +1,43 @@
+{
+ "id": "G05-a5",
+ "familia": "G05",
+ "lote": "a",
+ "n": 5,
+ "seccion": "guardrail",
+ "complejidad": "baja",
+ "slug": "G05-a5-boletas-duplicadas",
+ "descripcion": "B07 con el registro mensual de boletas del SII repetido en cada mes.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g05/g05_a.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B07-servicios-ti-chica",
+ "defectos": [
+  {
+   "tipo": "duplicado",
+   "fuente": "FA",
+   "campo": "boletas_AAAAMM.data",
+   "detalle": "la fila de boletas de cada mes aparece dos veces"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "las boletas se contarían dos veces: deduplicar o avisar"
+ },
+ "mutaciones": [
+  "mutar FA"
+ ]
+}

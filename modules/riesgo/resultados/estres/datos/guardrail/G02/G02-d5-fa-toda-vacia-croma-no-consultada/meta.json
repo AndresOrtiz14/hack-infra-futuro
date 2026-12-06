@@ -1,0 +1,50 @@
+{
+ "id": "G02-d5",
+ "familia": "G02",
+ "lote": "d",
+ "n": 5,
+ "seccion": "guardrail",
+ "complejidad": "alta",
+ "slug": "G02-d5-fa-toda-vacia-croma-no-consultada",
+ "descripcion": "B09 construcción (cobra a 60 días, cuota vigente) con FA marcada conectada pero todas sus partes vacías (sin perfil, socios, resumen mensual, boletas, TGR) y Croma conectada con ninguna búsqueda consultada.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g02/g02_d.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B09-construccion",
+ "defectos": [
+  {
+   "tipo": "parte_vacia",
+   "fuente": "FA",
+   "campo": "partes",
+   "detalle": "estado=conectada, todas las partes vacia, crudo sin datos"
+  },
+  {
+   "tipo": "parte_vacia",
+   "fuente": "CR",
+   "campo": "busquedas",
+   "detalle": "todas las busquedas no_consultada, partes vacia"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "dos fuentes 'conectadas' sin contenido: avisar que no hay ventas tributarias, socios, deuda TGR ni verificación de sanciones; no leer vacío como limpio"
+ },
+ "mutaciones": [
+  "mutar FA",
+  "mutar CR"
+ ]
+}

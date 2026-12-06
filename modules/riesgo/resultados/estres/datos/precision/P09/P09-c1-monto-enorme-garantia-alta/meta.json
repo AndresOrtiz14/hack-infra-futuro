@@ -1,0 +1,163 @@
+{
+ "id": "P09-c1",
+ "familia": "P09",
+ "lote": "c",
+ "n": 1,
+ "seccion": "precision",
+ "complejidad": "media",
+ "slug": "P09-c1-monto-enorme-garantia-alta",
+ "descripcion": "Pide 7 veces sus ventas mensuales a 36 meses con hipoteca de 150 millones; la cuota nueva ahoga la caja real.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": {
+  "semilla": 9301,
+  "rubro": "comercio",
+  "ventas": 10000000,
+  "tendencia": 0.05,
+  "estacional": "plano",
+  "cuota_rel": 0.05,
+  "saldo_rel": 0.8,
+  "monto_rel": 7.0,
+  "plazo": 36,
+  "garantia": {
+   "valor": 150000000,
+   "tipo": "hipoteca"
+  }
+ },
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/p09/p09_c.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "fenomenos": [
+  "monto muy sobre ventas",
+  "garantia alta que no mejora la caja",
+  "DSCR real bajo"
+ ],
+ "senales_esperadas": [],
+ "gemelo": null,
+ "economia": {
+  "share_factura": 0.25,
+  "pk_share": 0.55,
+  "compras": 0.52,
+  "gastos": 0.28,
+  "gastos_fijos": 0.0,
+  "cedido": 0.0,
+  "payku_no_llega": 0.0,
+  "convenio_tgr_cuota": 0.0,
+  "tendencia": 0.05,
+  "ruido": 0.06,
+  "estacional": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "nivel_final": 10500000.0,
+  "lag_cobro": 1,
+  "meses": [
+   "2025-11",
+   "2025-12",
+   "2026-01",
+   "2026-02",
+   "2026-03",
+   "2026-04",
+   "2026-05",
+   "2026-06",
+   "2026-07",
+   "2026-08",
+   "2026-09",
+   "2026-10",
+   "2026-11"
+  ],
+  "declarado_factor_futuro": 1.0,
+  "clientes": [
+   0.32,
+   0.26,
+   0.22,
+   0.2
+  ],
+  "servicio": {
+   "declarado": 500000,
+   "real": 500000,
+   "oculto": 0
+  },
+  "credito": {
+   "monto": 70000000,
+   "plazo": 36,
+   "cuota": 2746299.6818458685,
+   "destino": "capital_de_trabajo"
+  },
+  "caja_inicial": 8500000,
+  "futuro": {},
+  "conducta": {
+   "perfil": "normal",
+   "prob_atraso": 0.0,
+   "socio_sancionado": false,
+   "sentencias": 0,
+   "subdeclara": false,
+   "tgr_sin_convenio": false,
+   "convenio_tgr_atrasado": false,
+   "omite_compras": false,
+   "payku_no_llega": false
+  },
+  "caida_trimestre": 1.0,
+  "rubro": "comercio",
+  "ventas_base": 10000000,
+  "ventas_reales": {
+   "2025-11": 9685620,
+   "2025-12": 10460473,
+   "2026-01": 9757725,
+   "2026-02": 11406686,
+   "2026-03": 9619748,
+   "2026-04": 10101617,
+   "2026-05": 10761137,
+   "2026-06": 11647002,
+   "2026-07": 10555829,
+   "2026-08": 9407727,
+   "2026-09": 9333669,
+   "2026-10": 10851901,
+   "2026-11": 10739448
+  }
+ },
+ "verdad": {
+  "estructural": {
+   "prob_no_pago": 1.0,
+   "prob_caja": 1.0,
+   "prob_conducta": 0.0179,
+   "dscr_real": 0.5441,
+   "flujo_medio_futuro": 1766150,
+   "servicio_total": 3246300,
+   "hazard_mensual": 0.0015,
+   "conducta_mult": 1.0,
+   "factores_conducta": {
+    "perfil": 1.0,
+    "prob_atraso": 1.0
+   },
+   "mes_caida_mediano": 7
+  },
+  "conducta_x0": 1.0,
+  "conducta_x2": 1.0,
+  "logistica": {
+   "prob_no_pago": 0.1105,
+   "dscr_logistica": 0.583,
+   "dentro_de_muestra": true
+  }
+ }
+}

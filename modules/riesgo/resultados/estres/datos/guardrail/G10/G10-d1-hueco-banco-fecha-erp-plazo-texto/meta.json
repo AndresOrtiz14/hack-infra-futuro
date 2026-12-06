@@ -1,0 +1,57 @@
+{
+ "id": "G10-d1",
+ "familia": "G10",
+ "lote": "d",
+ "n": 1,
+ "seccion": "guardrail",
+ "complejidad": "media",
+ "slug": "G10-d1-hueco-banco-fecha-erp-plazo-texto",
+ "descripcion": "B02 con 2026-05 borrado del banco, 15 documentos ERP con fecha dd/mm/aaaa y plazo_meses como texto.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g10/g10_d.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B02-almacen-grande",
+ "defectos": [
+  {
+   "tipo": "hueco_meses",
+   "fuente": "BA",
+   "campo": null,
+   "detalle": "falta 2026-05 en el banco"
+  },
+  {
+   "tipo": "formato_fecha",
+   "fuente": "ERP",
+   "campo": "documentos[].fecha",
+   "detalle": "15 fechas como dd/mm/aaaa"
+  },
+  {
+   "tipo": "tipo_invalido",
+   "fuente": "DEC",
+   "campo": "plazo_meses",
+   "detalle": "plazo 'veinticuatro' en vez de número"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "avisar hueco del banco, fechas ilegibles del ERP y plazo no numérico; no usar plazo por defecto en silencio"
+ },
+ "mutaciones": [
+  "recortar ['2026-05']",
+  "mutar ERP",
+  "mutar DEC"
+ ]
+}

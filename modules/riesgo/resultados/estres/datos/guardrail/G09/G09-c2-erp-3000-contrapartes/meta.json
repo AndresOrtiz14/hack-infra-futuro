@@ -1,0 +1,55 @@
+{
+ "id": "G09-c2",
+ "familia": "G09",
+ "lote": "c",
+ "n": 2,
+ "seccion": "guardrail",
+ "complejidad": "media",
+ "slug": "G09-c2-erp-3000-contrapartes",
+ "descripcion": "Restaurante cuyo ERP trae 3.000 proveedores distintos con una compra de unos 950 CLP cada uno.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g09/g09_c.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B06-restaurante",
+ "defectos": [
+  {
+   "tipo": "volumen",
+   "fuente": "ERP",
+   "campo": "contrapartes",
+   "detalle": "3.000 contrapartes nuevas"
+  },
+  {
+   "tipo": "volumen",
+   "fuente": "ERP",
+   "campo": "documentos",
+   "detalle": "3.000 documentos de compra de monto chico"
+  },
+  {
+   "tipo": "valor_implausible",
+   "fuente": "ERP",
+   "campo": "documentos.total",
+   "detalle": "compras de 952 CLP, sin reflejo en el SII ni el banco"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "concentracion de proveedores y compras del ERP quedan sin respaldo; avisar que las compras del ERP no cuadran con el SII"
+ },
+ "mutaciones": [
+  "mutar ERP"
+ ]
+}

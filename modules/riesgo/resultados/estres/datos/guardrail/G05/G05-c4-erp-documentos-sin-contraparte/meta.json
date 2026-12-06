@@ -1,0 +1,44 @@
+{
+ "id": "G05-c4",
+ "familia": "G05",
+ "lote": "c",
+ "n": 4,
+ "seccion": "guardrail",
+ "complejidad": "media",
+ "slug": "G05-c4-erp-documentos-sin-contraparte",
+ "descripcion": "B09 con un tercio de los documentos ERP apuntando a una contraparte inexistente y otros sin contraparte.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g05/g05_c.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B09-construccion",
+ "defectos": [
+  {
+   "tipo": "identidad_inconsistente",
+   "fuente": "ERP",
+   "campo": "documentos[].contraparte",
+   "detalle": "contraparte P-99999999 no existe en contrapartes; otros documentos con contraparte None"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "la concentración de clientes y proveedores no se puede medir bien: no fallar y avisar"
+ },
+ "mutaciones": [
+  "mutar ERP",
+  "mutar ERP"
+ ]
+}

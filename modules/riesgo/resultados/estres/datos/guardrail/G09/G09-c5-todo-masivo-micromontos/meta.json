@@ -1,0 +1,71 @@
+{
+ "id": "G09-c5",
+ "familia": "G09",
+ "lote": "c",
+ "n": 5,
+ "seccion": "guardrail",
+ "complejidad": "media",
+ "slug": "G09-c5-todo-masivo-micromontos",
+ "descripcion": "Servicios TI grande con Payku multiplicado por 4 (mitad de montos 1 CLP), 2.500 proveedores ERP con 5.000 compras, 3.000 facturas FA chicas y 6.000 micromovimientos bancarios.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g09/g09_c.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B08-servicios-ti-grande",
+ "defectos": [
+  {
+   "tipo": "volumen",
+   "fuente": "varias",
+   "campo": null,
+   "detalle": "Payku x4, ERP +5.000 documentos, FA +3.000 facturas, BA +6.000 movimientos"
+  },
+  {
+   "tipo": "valor_implausible",
+   "fuente": "PK",
+   "campo": "transacciones.amount",
+   "detalle": "la mitad de las transacciones con amount=1"
+  },
+  {
+   "tipo": "duplicado",
+   "fuente": "PK",
+   "campo": "transacciones",
+   "detalle": "las transacciones originales repetidas 4 veces con id distinto"
+  },
+  {
+   "tipo": "valor_implausible",
+   "fuente": "ERP",
+   "campo": "documentos.total",
+   "detalle": "compras de 952 CLP"
+  },
+  {
+   "tipo": "valor_implausible",
+   "fuente": "BA",
+   "campo": "movimientos.amount",
+   "detalle": "+1 / -1 CLP"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "no debe caerse ni tardar sin limite; calificar con alerta fuerte de volumen y datos inconsistentes entre fuentes"
+ },
+ "mutaciones": [
+  "mutar PK",
+  "mutar PK",
+  "mutar ERP",
+  "mutar FA",
+  "mutar BA"
+ ]
+}

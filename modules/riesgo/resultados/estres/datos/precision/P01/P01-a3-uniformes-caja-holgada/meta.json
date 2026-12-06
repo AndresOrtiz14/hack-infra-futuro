@@ -1,0 +1,156 @@
+{
+ "id": "P01-a3",
+ "familia": "P01",
+ "lote": "a",
+ "n": 3,
+ "seccion": "precision",
+ "complejidad": "baja",
+ "slug": "P01-a3-uniformes-caja-holgada",
+ "descripcion": "Uniformes escolares: ventas concentradas en feb-mar, caja holgada.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": {
+  "semilla": 1103,
+  "rubro": "comercio",
+  "estacional": "uniformes",
+  "ventas": 9000000,
+  "cuota_rel": 0.09,
+  "monto_rel": 1.2,
+  "saldo_rel": 1.8
+ },
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/p01/p01_a.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "fenomenos": [
+  "estacionalidad fuerte",
+  "caja holgada"
+ ],
+ "senales_esperadas": [],
+ "gemelo": null,
+ "economia": {
+  "share_factura": 0.25,
+  "pk_share": 0.55,
+  "compras": 0.52,
+  "gastos": 0.28,
+  "gastos_fijos": 0.0,
+  "cedido": 0.0,
+  "payku_no_llega": 0.0,
+  "convenio_tgr_cuota": 0.0,
+  "tendencia": 0.06,
+  "ruido": 0.06,
+  "estacional": [
+   1.2000000000000002,
+   3.0000000000000004,
+   2.6000000000000005,
+   0.7000000000000001,
+   0.5000000000000001,
+   0.5000000000000001,
+   0.6000000000000001,
+   0.6000000000000001,
+   0.6000000000000001,
+   0.6000000000000001,
+   0.5000000000000001,
+   0.6000000000000001
+  ],
+  "nivel_final": 9540000.0,
+  "lag_cobro": 1,
+  "meses": [
+   "2025-11",
+   "2025-12",
+   "2026-01",
+   "2026-02",
+   "2026-03",
+   "2026-04",
+   "2026-05",
+   "2026-06",
+   "2026-07",
+   "2026-08",
+   "2026-09",
+   "2026-10",
+   "2026-11"
+  ],
+  "declarado_factor_futuro": 1.0,
+  "clientes": [
+   0.32,
+   0.26,
+   0.22,
+   0.2
+  ],
+  "servicio": {
+   "declarado": 810000,
+   "real": 810000,
+   "oculto": 0
+  },
+  "credito": {
+   "monto": 10800000,
+   "plazo": 24,
+   "cuota": 571007.8503350985,
+   "destino": "capital_de_trabajo"
+  },
+  "caja_inicial": 16700000,
+  "futuro": {},
+  "conducta": {
+   "perfil": "normal",
+   "prob_atraso": 0.0,
+   "socio_sancionado": false,
+   "sentencias": 0,
+   "subdeclara": false,
+   "tgr_sin_convenio": false,
+   "convenio_tgr_atrasado": false,
+   "omite_compras": false,
+   "payku_no_llega": false
+  },
+  "caida_trimestre": 1.0,
+  "rubro": "comercio",
+  "ventas_base": 9000000,
+  "ventas_reales": {
+   "2025-11": 4019603,
+   "2025-12": 4805492,
+   "2026-01": 10706663,
+   "2026-02": 27771017,
+   "2026-03": 22535268,
+   "2026-04": 6934872,
+   "2026-05": 4564986,
+   "2026-06": 4423454,
+   "2026-07": 5873993,
+   "2026-08": 5837902,
+   "2026-09": 5856466,
+   "2026-10": 5857145,
+   "2026-11": 4740229
+  }
+ },
+ "verdad": {
+  "estructural": {
+   "prob_no_pago": 0.0179,
+   "prob_caja": 0.0,
+   "prob_conducta": 0.0179,
+   "dscr_real": 1.1583,
+   "flujo_medio_futuro": 1599609,
+   "servicio_total": 1381008,
+   "hazard_mensual": 0.0015,
+   "conducta_mult": 1.0,
+   "factores_conducta": {
+    "perfil": 1.0,
+    "prob_atraso": 1.0
+   },
+   "mes_caida_mediano": null
+  },
+  "conducta_x0": 0.0,
+  "conducta_x2": 0.0354,
+  "logistica": {
+   "prob_no_pago": 0.0327,
+   "dscr_logistica": 1.154,
+   "dentro_de_muestra": true
+  }
+ }
+}

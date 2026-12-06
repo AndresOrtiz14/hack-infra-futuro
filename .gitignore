@@ -30,7 +30,12 @@ Thumbs.db
 # Se regeneran en local: python3 modules/riesgo/diagramas/generar_interactivo.py
 modules/riesgo/diagramas/modelo-interactivo.html
 modules/riesgo/investigacion/distribuciones-estocasticas.md
-modules/riesgo/resultados/
+modules/riesgo/resultados/*
+# Excepción: los 500 datasets del estrés de V6 sí se suben, sin comprimir (pedido de Marco, 06-12).
+# Son entradas con su verdad (meta.json), no salidas del modelo; las salidas y la copia de V6 siguen fuera.
+!modules/riesgo/resultados/estres/
+modules/riesgo/resultados/estres/*
+!modules/riesgo/resultados/estres/datos/
 demo/fixtures/pymes/*/esperado.json
 
 # Dataset sintético de riesgo: se regenera con python3 pruebas/riesgo/generar_sinteticas.py

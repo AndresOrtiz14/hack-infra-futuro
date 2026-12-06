@@ -1,0 +1,57 @@
+{
+ "id": "G10-d2",
+ "familia": "G10",
+ "lote": "d",
+ "n": 2,
+ "seccion": "guardrail",
+ "complejidad": "media",
+ "slug": "G10-d2-pk-fallida-monto-simbolo-banco-doble",
+ "descripcion": "B05 con Payku fallida, monto '$72.000.000' como texto y 1 de cada 4 movimientos del banco repetido con otro id.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g10/g10_d.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B05-ferreteria-grande",
+ "defectos": [
+  {
+   "tipo": "fuente_fallida",
+   "fuente": "PK",
+   "campo": null,
+   "detalle": "estado fallida por timeout"
+  },
+  {
+   "tipo": "formato_monto",
+   "fuente": "DEC",
+   "campo": "monto_solicitado",
+   "detalle": "monto con '$' y puntos como texto"
+  },
+  {
+   "tipo": "doble_conteo",
+   "fuente": "BA",
+   "campo": "movimientos[]",
+   "detalle": "~25 % de movimientos repetidos con id distinto: ingresos inflados"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "avisar Payku caída y la posible doble cuenta del banco; el monto debe leerse 72.000.000 o avisar"
+ },
+ "mutaciones": [
+  "mutar PK",
+  "mutar DEC",
+  "mutar BA"
+ ]
+}

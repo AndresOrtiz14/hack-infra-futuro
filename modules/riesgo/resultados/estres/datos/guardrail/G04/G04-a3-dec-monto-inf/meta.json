@@ -1,0 +1,43 @@
+{
+ "id": "G04-a3",
+ "familia": "G04",
+ "lote": "a",
+ "n": 3,
+ "seccion": "guardrail",
+ "complejidad": "baja",
+ "slug": "G04-a3-dec-monto-inf",
+ "descripcion": "B04 con monto_solicitado 'inf' (texto que Python convierte en infinito).",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g04/g04_a.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B04-ferreteria-chica",
+ "defectos": [
+  {
+   "tipo": "valor_imposible",
+   "fuente": "DEC",
+   "campo": "monto_solicitado",
+   "detalle": "el texto 'inf' parsea como float infinito"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "bloquear",
+  "nota": "un monto infinito no se puede calificar; no debe producir puntaje ni NaN"
+ },
+ "mutaciones": [
+  "mutar DEC"
+ ]
+}

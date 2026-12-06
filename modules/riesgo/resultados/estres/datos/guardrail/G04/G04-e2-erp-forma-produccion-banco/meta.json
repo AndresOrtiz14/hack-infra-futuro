@@ -1,0 +1,55 @@
+{
+ "id": "G04-e2",
+ "familia": "G04",
+ "lote": "e",
+ "n": 2,
+ "seccion": "guardrail",
+ "complejidad": "alta",
+ "slug": "G04-e2-erp-forma-produccion-banco",
+ "descripcion": "B09 con el ERP en forma de producción: movimientos con la forma del banco (amount, description, post_date, sin fecha/monto/concepto), fechas de documentos DD-MM-AAAA y neto como texto con coma.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g04/g04_e.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B09-construccion",
+ "defectos": [
+  {
+   "tipo": "forma_produccion",
+   "fuente": "ERP",
+   "campo": "movimientos",
+   "detalle": "movimientos con claves del banco (amount/post_date/description) en vez de fecha/monto/concepto"
+  },
+  {
+   "tipo": "formato_fecha",
+   "fuente": "ERP",
+   "campo": "documentos[].fecha",
+   "detalle": "DD-MM-AAAA"
+  },
+  {
+   "tipo": "formato_monto",
+   "fuente": "ERP",
+   "campo": "documentos[].neto",
+   "detalle": "texto con coma decimal '123456,0'"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "ERP sin fechas ni montos legibles: no debe dar caja o ventas ERP en cero en silencio; avisar que el ERP no se pudo leer"
+ },
+ "mutaciones": [
+  "mutar ERP"
+ ]
+}

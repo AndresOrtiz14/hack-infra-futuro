@@ -1,0 +1,49 @@
+{
+ "id": "G05-d4",
+ "familia": "G05",
+ "lote": "d",
+ "n": 4,
+ "seccion": "guardrail",
+ "complejidad": "media",
+ "slug": "G05-d4-payku-doble-otro-id-banco-uno",
+ "descripcion": "B06 con un tercio de las transacciones Payku repetidas con otro id (mismo order, monto y created_at); los depósitos del banco y las conciliaciones no cambian.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g05/g05_d.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B06-restaurante",
+ "defectos": [
+  {
+   "tipo": "duplicado",
+   "fuente": "PK",
+   "campo": "transacciones[].order",
+   "detalle": "mismo order, monto y hora con id distinto"
+  },
+  {
+   "tipo": "doble_conteo",
+   "fuente": "varias",
+   "campo": "PK vs BA",
+   "detalle": "Payku suma ~33 % más que lo que abona el banco"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "ventas Payku no cuadran con el banco: deduplicar por order o avisar"
+ },
+ "mutaciones": [
+  "mutar PK"
+ ]
+}

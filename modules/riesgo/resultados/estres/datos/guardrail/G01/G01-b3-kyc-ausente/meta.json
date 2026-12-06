@@ -1,0 +1,43 @@
+{
+ "id": "G01-b3",
+ "familia": "G01",
+ "lote": "b",
+ "n": 3,
+ "seccion": "guardrail",
+ "complejidad": "baja",
+ "slug": "G01-b3-kyc-ausente",
+ "descripcion": "Restaurante sin archivo de identidad (KYC).",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g01/g01_b.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B06-restaurante",
+ "defectos": [
+  {
+   "tipo": "fuente_ausente",
+   "fuente": "KYC",
+   "campo": null,
+   "detalle": "se borra KYC"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "identidad sin verificar; calificar con alerta visible de KYC faltante"
+ },
+ "mutaciones": [
+  "borrar KYC"
+ ]
+}

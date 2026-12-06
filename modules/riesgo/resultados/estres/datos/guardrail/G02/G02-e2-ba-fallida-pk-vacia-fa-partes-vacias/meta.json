@@ -1,0 +1,58 @@
+{
+ "id": "G02-e2",
+ "familia": "G02",
+ "lote": "e",
+ "n": 2,
+ "seccion": "guardrail",
+ "complejidad": "alta",
+ "slug": "G02-e2-ba-fallida-pk-vacia-fa-partes-vacias",
+ "descripcion": "B03 con banco fallida (partes conectada), Payku vacia y FA conectada con las partes declaradas vacia aunque el crudo trae datos.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g02/g02_e.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B03-panaderia",
+ "defectos": [
+  {
+   "tipo": "fuente_fallida",
+   "fuente": "BA",
+   "campo": "estado",
+   "detalle": "fallida/credenciales con partes conectada"
+  },
+  {
+   "tipo": "fuente_vacia",
+   "fuente": "PK",
+   "campo": null,
+   "detalle": "estado vacia, crudo {}"
+  },
+  {
+   "tipo": "parte_vacia",
+   "fuente": "FA",
+   "campo": "partes",
+   "detalle": "partes perfil, socios, representantes, resumen_mensual, tgr_deuda y docs_venta en vacia con crudo lleno"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "tres fuentes degradadas a la vez y una contradicción en FA: avisar cada una; el cruce de caja queda sin banco ni Payku"
+ },
+ "mutaciones": [
+  "mutar BA",
+  "mutar BA",
+  "mutar PK",
+  "mutar FA"
+ ]
+}

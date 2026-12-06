@@ -1,0 +1,50 @@
+{
+ "id": "G07-d1",
+ "familia": "G07",
+ "lote": "d",
+ "n": 1,
+ "seccion": "guardrail",
+ "complejidad": "media",
+ "slug": "G07-d1-pk-y-erp-de-dos-pymes",
+ "descripcion": "Ferretería chica (B04) con el Payku de un restaurante (B06) y el ERP de una servicios TI (B07): FA, banco, KYC y DEC propios.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g07/g07_d.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B04-ferreteria-chica",
+ "defectos": [
+  {
+   "tipo": "identidad_inconsistente",
+   "fuente": "PK",
+   "campo": null,
+   "detalle": "PK completo de otra pyme (restaurante, escala distinta)"
+  },
+  {
+   "tipo": "identidad_inconsistente",
+   "fuente": "ERP",
+   "campo": "empresa.id_fiscal",
+   "detalle": "ERP completo de otra empresa (RUT y rubro distintos al de pyme.json y FA)"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "bloquear",
+  "nota": "dos fuentes de empresas distintas mezcladas con las propias; el RUT del ERP no coincide y Payku no cuadra con banco ni FA: no calificar"
+ },
+ "mutaciones": [
+  "escribir PK",
+  "escribir ERP"
+ ]
+}

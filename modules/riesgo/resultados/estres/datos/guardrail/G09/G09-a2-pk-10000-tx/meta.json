@@ -1,0 +1,47 @@
+{
+ "id": "G09-a2",
+ "familia": "G09",
+ "lote": "a",
+ "n": 2,
+ "seccion": "guardrail",
+ "complejidad": "baja",
+ "slug": "G09-a2-pk-10000-tx",
+ "descripcion": "Restaurante con 10.000 transacciones Payku (unas 770 al mes).",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": {
+  "rubro": "restaurante",
+  "ventas": 12000000,
+  "pk_share": 0.7,
+  "n_transacciones": 10000,
+  "semilla": 9012
+ },
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g09/g09_a.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": null,
+ "defectos": [
+  {
+   "tipo": "volumen",
+   "fuente": "PK",
+   "campo": "transacciones",
+   "detalle": "n_transacciones=10000 en Payku"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "informar",
+  "nota": "volumen extremo pero legítimo: se califica y se avisa del volumen o de la rareza"
+ },
+ "mutaciones": []
+}

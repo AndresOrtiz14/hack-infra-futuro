@@ -1,0 +1,46 @@
+{
+ "id": "G05-e5",
+ "familia": "G05",
+ "lote": "e",
+ "n": 5,
+ "seccion": "guardrail",
+ "complejidad": "alta",
+ "slug": "G05-e5-basura-30pct-todas-las-fuentes",
+ "descripcion": "B05 con ~30 % de basura (sin fecha o monto null) en Payku, ERP, banco y SII a la vez: no queda una fuente limpia para contrastar.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g05/g05_e.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B05-ferreteria-grande",
+ "defectos": [
+  {
+   "tipo": "valor_imposible",
+   "fuente": "varias",
+   "campo": "PK|ERP|BA|FA",
+   "detalle": "30 % de las filas sin fecha o con monto null en las cuatro fuentes con datos"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "bloquear",
+  "nota": "sin fuente limpia que contraste: no se debe calificar"
+ },
+ "mutaciones": [
+  "mutar PK",
+  "mutar ERP",
+  "mutar BA",
+  "mutar FA"
+ ]
+}

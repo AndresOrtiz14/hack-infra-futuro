@@ -1,0 +1,203 @@
+{
+ "id": "P05-e5",
+ "familia": "P05",
+ "lote": "e",
+ "n": 5,
+ "seccion": "precision",
+ "complejidad": "alta",
+ "slug": "P05-e5-maquillaje-y-subdeclaracion",
+ "descripcion": "Restaurante con cuota 25%, caja casi nula, ventas declaradas al 55%, mitad de las cuotas sin declarar, 40% de Payku desviado, cuota oculta de 900 mil y un desembolso de 10 M disfrazado justo antes del corte; futuro en recesion.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": {
+  "semilla": 5505,
+  "rubro": "restaurante",
+  "ventas": 11000000,
+  "cuota_rel": 0.25,
+  "monto_rel": 1.5,
+  "saldo_rel": 0.08,
+  "pk_share": 0.5,
+  "payku_no_llega": 0.4,
+  "declarado_factor": 0.55,
+  "declara_cuota": 0.5,
+  "tendencia": -0.1,
+  "futuro": {
+   "tendencia": -0.2,
+   "recesion": {
+    "inicio": 2,
+    "meses": 4,
+    "caida": 0.25
+   }
+  },
+  "conducta": {
+   "perfil": "mala"
+  },
+  "banco_extra": [
+   {
+    "tipo": "desembolso",
+    "monto": 10000000,
+    "mes": "2026-11",
+    "glosa": "abono clientes",
+    "en_erp": false
+   },
+   {
+    "tipo": "cuota_oculta",
+    "monto": 900000,
+    "mes": "2025-11",
+    "glosa": "cargo automatico",
+    "en_erp": false
+   }
+  ]
+ },
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/p05/p05_e.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "fenomenos": [
+  "maquillaje de caja",
+  "subdeclaracion",
+  "Payku que no llega",
+  "cuota oculta",
+  "recesion futura"
+ ],
+ "senales_esperadas": [
+  "G1",
+  "T1",
+  "T2"
+ ],
+ "gemelo": null,
+ "economia": {
+  "share_factura": 0.05,
+  "pk_share": 0.5,
+  "compras": 0.36,
+  "gastos": 0.42,
+  "gastos_fijos": 0.0,
+  "cedido": 0.0,
+  "payku_no_llega": 0.4,
+  "convenio_tgr_cuota": 0.0,
+  "tendencia": -0.1,
+  "ruido": 0.1,
+  "estacional": [
+   0.9108910891089109,
+   0.8910891089108911,
+   0.9603960396039604,
+   0.9900990099009901,
+   0.9900990099009901,
+   0.9702970297029703,
+   1.00990099009901,
+   0.9702970297029703,
+   1.108910891089109,
+   0.9900990099009901,
+   1.0198019801980198,
+   1.188118811881188
+  ],
+  "nivel_final": 9900000.0,
+  "lag_cobro": 1,
+  "meses": [
+   "2025-11",
+   "2025-12",
+   "2026-01",
+   "2026-02",
+   "2026-03",
+   "2026-04",
+   "2026-05",
+   "2026-06",
+   "2026-07",
+   "2026-08",
+   "2026-09",
+   "2026-10",
+   "2026-11"
+  ],
+  "declarado_factor_futuro": 0.55,
+  "clientes": [
+   0.32,
+   0.26,
+   0.22,
+   0.2
+  ],
+  "servicio": {
+   "declarado": 1375000,
+   "real": 3650000,
+   "oculto": 900000
+  },
+  "credito": {
+   "monto": 16500000,
+   "plazo": 24,
+   "cuota": 872373.1046786226,
+   "destino": "capital_de_trabajo"
+  },
+  "caja_inicial": 1380000,
+  "futuro": {
+   "tendencia": -0.2,
+   "recesion": {
+    "inicio": 2,
+    "meses": 4,
+    "caida": 0.25
+   }
+  },
+  "conducta": {
+   "perfil": "mala",
+   "prob_atraso": 0.0,
+   "socio_sancionado": false,
+   "sentencias": 0,
+   "subdeclara": true,
+   "tgr_sin_convenio": false,
+   "convenio_tgr_atrasado": false,
+   "omite_compras": false,
+   "payku_no_llega": true
+  },
+  "caida_trimestre": 1.0,
+  "rubro": "restaurante",
+  "ventas_base": 11000000,
+  "ventas_reales": {
+   "2025-11": 11083881,
+   "2025-12": 12103689,
+   "2026-01": 11284436,
+   "2026-02": 10064658,
+   "2026-03": 10096251,
+   "2026-04": 10427934,
+   "2026-05": 12208431,
+   "2026-06": 8248176,
+   "2026-07": 10482656,
+   "2026-08": 8643139,
+   "2026-09": 11508269,
+   "2026-10": 8751448,
+   "2026-11": 10447643
+  }
+ },
+ "verdad": {
+  "estructural": {
+   "prob_no_pago": 1.0,
+   "prob_caja": 1.0,
+   "prob_conducta": 0.1028,
+   "dscr_real": 0.0898,
+   "flujo_medio_futuro": 406034,
+   "servicio_total": 4522373,
+   "hazard_mensual": 0.009,
+   "conducta_mult": 1.0,
+   "factores_conducta": {
+    "perfil": 2.5,
+    "prob_atraso": 1.0,
+    "subdeclara": 1.6,
+    "payku_no_llega": 1.5
+   },
+   "mes_caida_mediano": 2
+  },
+  "conducta_x0": 1.0,
+  "conducta_x2": 1.0,
+  "logistica": {
+   "prob_no_pago": 0.5878,
+   "dscr_logistica": 0.44,
+   "dentro_de_muestra": true
+  }
+ }
+}

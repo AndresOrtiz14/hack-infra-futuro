@@ -1,0 +1,43 @@
+{
+ "id": "G05-c2",
+ "familia": "G05",
+ "lote": "c",
+ "n": 2,
+ "seccion": "guardrail",
+ "complejidad": "media",
+ "slug": "G05-c2-erp-pagos-post-corte",
+ "descripcion": "B04 con los últimos 12 pagos del ERP fechados en 2027, después del corte de nov-2026.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g05/g05_c.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B04-ferreteria-chica",
+ "defectos": [
+  {
+   "tipo": "fecha_fuera_de_corte",
+   "fuente": "ERP",
+   "campo": "pagos[].fecha",
+   "detalle": "12 pagos con fecha ene-jun 2027, posterior al corte"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "pagos futuros no pueden contar como caja ni como historia: ignorar y avisar"
+ },
+ "mutaciones": [
+  "mutar ERP"
+ ]
+}

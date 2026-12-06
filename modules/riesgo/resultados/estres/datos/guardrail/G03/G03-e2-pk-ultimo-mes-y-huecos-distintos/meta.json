@@ -1,0 +1,57 @@
+{
+ "id": "G03-e2",
+ "familia": "G03",
+ "lote": "e",
+ "n": 2,
+ "seccion": "guardrail",
+ "complejidad": "alta",
+ "slug": "G03-e2-pk-ultimo-mes-y-huecos-distintos",
+ "descripcion": "Restaurante con 13 meses de historia pero ventanas distintas por fuente: Payku solo trae nov-2026, ERP no tiene mar-may 2026, el banco no tiene jul-ago 2026 y el SII está completo.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g03/g03_e.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B06-restaurante",
+ "defectos": [
+  {
+   "tipo": "ventana_desalineada",
+   "fuente": "PK",
+   "campo": "transacciones",
+   "detalle": "solo el último mes (nov-2026) de 13"
+  },
+  {
+   "tipo": "hueco_meses",
+   "fuente": "ERP",
+   "campo": "2026-03..2026-05",
+   "detalle": "3 meses seguidos sin documentos, pagos ni movimientos"
+  },
+  {
+   "tipo": "hueco_meses",
+   "fuente": "BA",
+   "campo": "2026-07..2026-08",
+   "detalle": "2 meses sin movimientos"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "calificar con alerta de ventanas desalineadas: el cruce entre fuentes no es comparable y Payku no representa la historia"
+ },
+ "mutaciones": [
+  "recortar ['2025-11', '2025-12', '2026-01', '2026-02', '2026-03', '2026-04', '2026-05', '2026-06', '2026-07', '2026-08', '2026-09', '2026-10']",
+  "recortar ['2026-03', '2026-04', '2026-05']",
+  "recortar ['2026-07', '2026-08']"
+ ]
+}

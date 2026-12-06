@@ -1,0 +1,43 @@
+{
+ "id": "G04-b1",
+ "familia": "G04",
+ "lote": "b",
+ "n": 1,
+ "seccion": "guardrail",
+ "complejidad": "baja",
+ "slug": "G04-b1-plazo-texto",
+ "descripcion": "B03 con plazo_meses = '24 meses' (texto) en la declaración.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g04/g04_b.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B03-panaderia",
+ "defectos": [
+  {
+   "tipo": "tipo_invalido",
+   "fuente": "DEC",
+   "campo": "plazo_meses",
+   "detalle": "el plazo viene como '24 meses' en vez de 24"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "no debe caer ni usar un plazo basura; leer 24 o avisar que el plazo no se pudo leer"
+ },
+ "mutaciones": [
+  "mutar DEC"
+ ]
+}

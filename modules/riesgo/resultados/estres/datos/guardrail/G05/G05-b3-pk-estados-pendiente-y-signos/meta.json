@@ -1,0 +1,43 @@
+{
+ "id": "G05-b3",
+ "familia": "G05",
+ "lote": "b",
+ "n": 3,
+ "seccion": "guardrail",
+ "complejidad": "baja",
+ "slug": "G05-b3-pk-estados-pendiente-y-signos",
+ "descripcion": "B01 con 3 de cada 10 transacciones Payku con status 'pendiente', '??', 'PENDING' o vacío.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g05/g05_b.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B01-almacen-chico",
+ "defectos": [
+  {
+   "tipo": "estado_desconocido",
+   "fuente": "PK",
+   "campo": "transacciones[].status",
+   "detalle": "30 % de estados fuera del catálogo (success/rejected)"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "no contar lo desconocido como venta cobrada ni descartarlo en silencio: avisar cuántas filas"
+ },
+ "mutaciones": [
+  "mutar PK"
+ ]
+}

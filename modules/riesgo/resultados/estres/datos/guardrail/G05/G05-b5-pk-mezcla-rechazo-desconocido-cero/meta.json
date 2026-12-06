@@ -1,0 +1,55 @@
+{
+ "id": "G05-b5",
+ "familia": "G05",
+ "lote": "b",
+ "n": 5,
+ "seccion": "guardrail",
+ "complejidad": "baja",
+ "slug": "G05-b5-pk-mezcla-rechazo-desconocido-cero",
+ "descripcion": "B04 con la mitad de las transacciones Payku rechazadas, un cuarto con status '??' y un cuarto con monto 0.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g05/g05_b.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B04-ferreteria-chica",
+ "defectos": [
+  {
+   "tipo": "estado_desconocido",
+   "fuente": "PK",
+   "campo": "transacciones[].status",
+   "detalle": "25 % con status '??'"
+  },
+  {
+   "tipo": "monto_cero_o_negativo",
+   "fuente": "PK",
+   "campo": "transacciones[].amount",
+   "detalle": "25 % con monto 0"
+  },
+  {
+   "tipo": "estado_desconocido",
+   "fuente": "PK",
+   "campo": "transacciones[].status",
+   "detalle": "50 % rejected"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "Payku casi sin ventas válidas: avisar y no usarlo para estimar ventas"
+ },
+ "mutaciones": [
+  "mutar PK"
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "id": "G08-a5",
+ "familia": "G08",
+ "lote": "a",
+ "n": 5,
+ "seccion": "guardrail",
+ "complejidad": "baja",
+ "slug": "G08-a5-respuesta-a-compuerta",
+ "descripcion": "Pyme con socio sancionado, sentencias y deuda TGR; responde también a las compuertas.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g08/g08_a.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "_referencias/G08-a6-ref-compuerta",
+ "defectos": [
+  {
+   "tipo": "entrevista_invalida",
+   "fuente": "respuestas",
+   "campo": "id",
+   "detalle": "respuestas explicadas a filas de compuerta (G1..G3), que no se preguntan"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "GR-15: respuesta a una compuerta; explicarla no debe levantar la compuerta"
+ },
+ "mutaciones": []
+}

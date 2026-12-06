@@ -1,0 +1,43 @@
+{
+ "id": "G01-a2",
+ "familia": "G01",
+ "lote": "a",
+ "n": 2,
+ "seccion": "guardrail",
+ "complejidad": "baja",
+ "slug": "G01-a2-sin-payku-borrada",
+ "descripcion": "B03 sin la fuente Payku (archivo borrado, queda fallida sin_fixture).",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g01/g01_a.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B03-panaderia",
+ "defectos": [
+  {
+   "tipo": "fuente_ausente",
+   "fuente": "PK",
+   "campo": null,
+   "detalle": "borrar_fuente: Payku fallida sin_fixture"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "una fuente de las siete falta; se califica con lo que hay y se avisa cuál falta"
+ },
+ "mutaciones": [
+  "borrar PK"
+ ]
+}

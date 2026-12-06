@@ -1,0 +1,166 @@
+{
+ "id": "P03-a1",
+ "familia": "P03",
+ "lote": "a",
+ "n": 1,
+ "seccion": "precision",
+ "complejidad": "baja",
+ "slug": "P03-a1-venta-activo",
+ "descripcion": "Constructora que vendió una camioneta en septiembre (18 M) con cuota de 16% de ventas y caja justa; la venta no se repite.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": {
+  "semilla": 3101,
+  "rubro": "construccion",
+  "ventas": 8000000,
+  "cuota_rel": 0.16,
+  "monto_rel": 1.0,
+  "saldo_rel": 0.4,
+  "eventos": [
+   {
+    "mes": "2026-09",
+    "monto": 18000000,
+    "glosa": "venta camioneta",
+    "fuentes": [
+     "ERP",
+     "BA"
+    ],
+    "factura": false
+   }
+  ]
+ },
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/p03/p03_a.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "fenomenos": [
+  "venta de activo única"
+ ],
+ "senales_esperadas": [],
+ "gemelo": null,
+ "economia": {
+  "share_factura": 0.85,
+  "pk_share": 0.2,
+  "compras": 0.55,
+  "gastos": 0.25,
+  "gastos_fijos": 0.0,
+  "cedido": 0.0,
+  "payku_no_llega": 0.0,
+  "convenio_tgr_cuota": 0.0,
+  "tendencia": 0.06,
+  "ruido": 0.18,
+  "estacional": [
+   0.9108910891089109,
+   0.8910891089108911,
+   0.9603960396039604,
+   0.9900990099009901,
+   0.9900990099009901,
+   0.9702970297029703,
+   1.00990099009901,
+   0.9702970297029703,
+   1.108910891089109,
+   0.9900990099009901,
+   1.0198019801980198,
+   1.188118811881188
+  ],
+  "nivel_final": 8480000.0,
+  "lag_cobro": 1,
+  "meses": [
+   "2025-11",
+   "2025-12",
+   "2026-01",
+   "2026-02",
+   "2026-03",
+   "2026-04",
+   "2026-05",
+   "2026-06",
+   "2026-07",
+   "2026-08",
+   "2026-09",
+   "2026-10",
+   "2026-11"
+  ],
+  "declarado_factor_futuro": 1.0,
+  "clientes": [
+   0.32,
+   0.26,
+   0.22,
+   0.2
+  ],
+  "servicio": {
+   "declarado": 1280000,
+   "real": 1280000,
+   "oculto": 0
+  },
+  "credito": {
+   "monto": 8000000,
+   "plazo": 24,
+   "cuota": 422968.77802599885,
+   "destino": "capital_de_trabajo"
+  },
+  "caja_inicial": 3700000,
+  "futuro": {},
+  "conducta": {
+   "perfil": "normal",
+   "prob_atraso": 0.0,
+   "socio_sancionado": false,
+   "sentencias": 0,
+   "subdeclara": false,
+   "tgr_sin_convenio": false,
+   "convenio_tgr_atrasado": false,
+   "omite_compras": false,
+   "payku_no_llega": false
+  },
+  "caida_trimestre": 1.0,
+  "rubro": "construccion",
+  "ventas_base": 8000000,
+  "ventas_reales": {
+   "2025-11": 6836927,
+   "2025-12": 8000540,
+   "2026-01": 2860429,
+   "2026-02": 6872337,
+   "2026-03": 8496975,
+   "2026-04": 9142079,
+   "2026-05": 8351207,
+   "2026-06": 7946356,
+   "2026-07": 8353798,
+   "2026-08": 8632615,
+   "2026-09": 11596962,
+   "2026-10": 8683392,
+   "2026-11": 9912473
+  }
+ },
+ "verdad": {
+  "estructural": {
+   "prob_no_pago": 0.0429,
+   "prob_caja": 0.0255,
+   "prob_conducta": 0.0179,
+   "dscr_real": 0.951,
+   "flujo_medio_futuro": 1619501,
+   "servicio_total": 1702969,
+   "hazard_mensual": 0.0015,
+   "conducta_mult": 1.0,
+   "factores_conducta": {
+    "perfil": 1.0,
+    "prob_atraso": 1.0
+   },
+   "mes_caida_mediano": 11
+  },
+  "conducta_x0": 0.0255,
+  "conducta_x2": 0.06,
+  "logistica": {
+   "prob_no_pago": 0.1289,
+   "dscr_logistica": 0.834,
+   "dentro_de_muestra": true
+  }
+ }
+}

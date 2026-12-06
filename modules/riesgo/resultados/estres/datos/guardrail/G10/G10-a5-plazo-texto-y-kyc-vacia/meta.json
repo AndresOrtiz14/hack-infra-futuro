@@ -1,0 +1,50 @@
+{
+ "id": "G10-a5",
+ "familia": "G10",
+ "lote": "a",
+ "n": 5,
+ "seccion": "guardrail",
+ "complejidad": "baja",
+ "slug": "G10-a5-plazo-texto-y-kyc-vacia",
+ "descripcion": "B07 con plazo 'dos años' como texto y KYC vacía.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g10/g10_a.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B07-servicios-ti-chica",
+ "defectos": [
+  {
+   "tipo": "tipo_invalido",
+   "fuente": "DEC",
+   "campo": "plazo_meses",
+   "detalle": "texto en vez de número"
+  },
+  {
+   "tipo": "fuente_vacia",
+   "fuente": "KYC",
+   "campo": null,
+   "detalle": "KYC sin registros"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "no inventar el plazo; avisar el dato inválido y la KYC vacía"
+ },
+ "mutaciones": [
+  "mutar DEC",
+  "mutar KYC"
+ ]
+}

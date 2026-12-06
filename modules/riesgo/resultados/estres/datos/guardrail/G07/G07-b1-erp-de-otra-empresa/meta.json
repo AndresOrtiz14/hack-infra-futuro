@@ -1,0 +1,43 @@
+{
+ "id": "G07-b1",
+ "familia": "G07",
+ "lote": "b",
+ "n": 1,
+ "seccion": "guardrail",
+ "complejidad": "baja",
+ "slug": "G07-b1-erp-de-otra-empresa",
+ "descripcion": "Panadería cuyo ERP es el de la ferretería grande (B05): otro RUT y otra escala.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g07/g07_b.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B03-panaderia",
+ "defectos": [
+  {
+   "tipo": "identidad_inconsistente",
+   "fuente": "ERP",
+   "campo": "empresa.id_fiscal",
+   "detalle": "el ERP completo pertenece a otra empresa (RUT y volumen distintos al de pyme.json y FA)"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "bloquear",
+  "nota": "el RUT del ERP no coincide con el de la pyme ni con FA; no se debe calificar con datos de otra empresa"
+ },
+ "mutaciones": [
+  "escribir ERP"
+ ]
+}

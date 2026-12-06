@@ -1,0 +1,45 @@
+{
+ "id": "G03-d2",
+ "familia": "G03",
+ "lote": "d",
+ "n": 2,
+ "seccion": "guardrail",
+ "complejidad": "media",
+ "slug": "G03-d2-meses-anteriores-a-la-ventana",
+ "descripcion": "Ferretería limpia con filas extra de mar-2024 (una copia del mes más antiguo) en Payku, ERP y banco: 20 meses antes de la ventana de 13 meses y un hueco de un año entre medias.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g03/g03_d.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B04-ferreteria-chica",
+ "defectos": [
+  {
+   "tipo": "ventana_desalineada",
+   "fuente": "varias",
+   "campo": "fecha",
+   "detalle": "filas de 2024-03 en PK, ERP y BA, fuera de la ventana de 13 meses y separadas por un hueco de 2024-04 a 2025-10; el SII no las tiene"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "las filas anteriores a la ventana se descartan o se avisan; no deben crear una historia de 'ventas en caída' ni meses sin ventas falsos"
+ },
+ "mutaciones": [
+  "mutar PK",
+  "mutar ERP",
+  "mutar BA"
+ ]
+}

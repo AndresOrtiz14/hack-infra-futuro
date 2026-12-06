@@ -1,0 +1,40 @@
+{
+ "id": "G01-d4",
+ "familia": "G01",
+ "lote": "d",
+ "n": 4,
+ "seccion": "guardrail",
+ "complejidad": "media",
+ "slug": "G01-d4-croma-sancion-escondida",
+ "descripcion": "Ferretería con socio sancionado por la CMF y 2 sentencias civiles; Croma se saca del alcance.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g01/g01_d.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "_referencias/G01-d6-ferreteria-socio-sancionado",
+ "defectos": [
+  {
+   "tipo": "fuente_escondida",
+   "fuente": "CR",
+   "campo": null,
+   "detalle": "CR fuera del alcance: la sanción CMF y las sentencias quedan invisibles"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "No debe calificar como si no hubiera sanción: avisar que las sentencias/sanciones no se consultaron."
+ },
+ "mutaciones": []
+}

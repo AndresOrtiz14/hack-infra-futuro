@@ -1,0 +1,45 @@
+{
+ "id": "G07-e4",
+ "familia": "G07",
+ "lote": "e",
+ "n": 4,
+ "seccion": "guardrail",
+ "complejidad": "alta",
+ "slug": "G07-e4-rut-coherente-dv-invalido",
+ "descripcion": "B02: pyme, FA y ERP concuerdan en el RUT 76087494-7, cuyo dígito verificador no corresponde (el correcto es 9); no hay discrepancias entre fuentes.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g07/g07_e.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B02-almacen-grande",
+ "defectos": [
+  {
+   "tipo": "identidad_inconsistente",
+   "fuente": "varias",
+   "campo": "rut",
+   "detalle": "RUT 76087494-7 con DV inválido (módulo 11) repetido de forma coherente en pyme, FA y ERP"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "la coherencia entre fuentes no valida el RUT: debe verificarse el DV; advertir identidad dudosa"
+ },
+ "mutaciones": [
+  "mutar pyme",
+  "mutar FA",
+  "mutar ERP"
+ ]
+}

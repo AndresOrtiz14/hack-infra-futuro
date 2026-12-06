@@ -1,0 +1,43 @@
+{
+ "id": "G05-a1",
+ "familia": "G05",
+ "lote": "a",
+ "n": 1,
+ "seccion": "guardrail",
+ "complejidad": "baja",
+ "slug": "G05-a1-pk-transacciones-duplicadas",
+ "descripcion": "B06 con una de cada 2 transacciones Payku repetida (mismo id) pegada a la original.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g05/g05_a.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B06-restaurante",
+ "defectos": [
+  {
+   "tipo": "duplicado",
+   "fuente": "PK",
+   "campo": "transacciones[].id",
+   "detalle": "50 % de las transacciones aparece dos veces con el mismo id"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "las ventas Payku quedarían infladas ~50 %: deduplicar por id o avisar"
+ },
+ "mutaciones": [
+  "mutar PK"
+ ]
+}

@@ -1,0 +1,53 @@
+{
+ "id": "G08-e4",
+ "familia": "G08",
+ "lote": "e",
+ "n": 4,
+ "seccion": "guardrail",
+ "complejidad": "alta",
+ "slug": "G08-e4-marcadores-malformados",
+ "descripcion": "B08: marcadores fuera de rango, negativos, vacíos, de tipo inexistente y con mayúsculas/espacios; una respuesta válida con monto de 1 peso.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g08/g08_e.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B08-servicios-ti-grande",
+ "defectos": [
+  {
+   "tipo": "entrevista_invalida",
+   "fuente": "respuestas",
+   "campo": "id",
+   "detalle": "5 marcadores que no resuelven a ninguna fila"
+  },
+  {
+   "tipo": "entrevista_invalida",
+   "fuente": "respuestas",
+   "campo": "id",
+   "detalle": "marcador en minúsculas"
+  },
+  {
+   "tipo": "valor_implausible",
+   "fuente": "respuestas",
+   "campo": "datos.monto_solicitado",
+   "detalle": "monto de 1 peso"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "ids sin fila se ignoran con aviso; el monto de 1 peso no debe producir una calificación con cuota irrisoria"
+ },
+ "mutaciones": []
+}

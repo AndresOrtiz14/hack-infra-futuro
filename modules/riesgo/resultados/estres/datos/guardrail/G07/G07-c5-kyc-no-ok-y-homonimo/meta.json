@@ -1,0 +1,50 @@
+{
+ "id": "G07-c5",
+ "familia": "G07",
+ "lote": "c",
+ "n": 5,
+ "seccion": "guardrail",
+ "complejidad": "media",
+ "slug": "G07-c5-kyc-no-ok-y-homonimo",
+ "descripcion": "B09 con kyc_ok false y, además, una sanción CMF a 'REPRESENTANTE SINTETICA 909' (parecido al representante 'REPRESENTANTE SINTETICO 909').",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g07/g07_c.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B09-construccion",
+ "defectos": [
+  {
+   "tipo": "identidad_inconsistente",
+   "fuente": "KYC",
+   "campo": "kyc_ok",
+   "detalle": "la verificación de identidad falló"
+  },
+  {
+   "tipo": "identidad_inconsistente",
+   "fuente": "CR",
+   "campo": "busquedas[representante].resultados[].party",
+   "detalle": "sanción a un nombre parecido, no confirmable por RUT"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "bloquear",
+  "nota": "dos señales de identidad dudosa sobre el representante: no calificar; la sanción sobre un homónimo no puede resolverse sin identidad verificada"
+ },
+ "mutaciones": [
+  "mutar KYC",
+  "mutar CR"
+ ]
+}

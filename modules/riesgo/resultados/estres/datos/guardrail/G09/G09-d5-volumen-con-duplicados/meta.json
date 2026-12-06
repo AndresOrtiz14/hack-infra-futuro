@@ -1,0 +1,51 @@
+{
+ "id": "G09-d5",
+ "familia": "G09",
+ "lote": "d",
+ "n": 5,
+ "seccion": "guardrail",
+ "complejidad": "alta",
+ "slug": "G09-d5-volumen-con-duplicados",
+ "descripcion": "Ferretería grande con PK x21, ERP x16 y banco x26 donde las copias son duplicados exactos (mismos ids, mismos montos): el volumen oculta duplicación masiva que infla ventas, pagos y flujo.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g09/g09_d.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B05-ferreteria-grande",
+ "defectos": [
+  {
+   "tipo": "volumen",
+   "fuente": "varias",
+   "campo": "transacciones, documentos, movimientos",
+   "detalle": "decenas de miles de filas en PK, ERP y BA"
+  },
+  {
+   "tipo": "duplicado",
+   "fuente": "varias",
+   "campo": "id",
+   "detalle": "cada fila repetida 15 a 25 veces con el mismo id y monto en PK, ERP y BA"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "calificar con alerta o bloquear: los duplicados exactos inflan los ingresos; no debe tomarse el flujo inflado como verdad"
+ },
+ "mutaciones": [
+  "mutar ERP",
+  "mutar BA",
+  "mutar PK"
+ ]
+}

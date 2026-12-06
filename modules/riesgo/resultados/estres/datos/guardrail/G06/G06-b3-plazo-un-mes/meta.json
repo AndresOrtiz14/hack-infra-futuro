@@ -1,0 +1,43 @@
+{
+ "id": "G06-b3",
+ "familia": "G06",
+ "lote": "b",
+ "n": 3,
+ "seccion": "guardrail",
+ "complejidad": "baja",
+ "slug": "G06-b3-plazo-un-mes",
+ "descripcion": "B04 con plazo de 1 mes: la cuota nueva es todo el monto en un mes.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g06/g06_b.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B04-ferreteria-chica",
+ "defectos": [
+  {
+   "tipo": "valor_implausible",
+   "fuente": "DEC",
+   "campo": "plazo_meses",
+   "detalle": "plazo 1 mes"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "plazo legal pero implausible para un crédito pyme: calificar con alerta; el DSCR sale extremo"
+ },
+ "mutaciones": [
+  "mutar DEC"
+ ]
+}

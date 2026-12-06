@@ -1,0 +1,43 @@
+{
+ "id": "G06-b4",
+ "familia": "G06",
+ "lote": "b",
+ "n": 4,
+ "seccion": "guardrail",
+ "complejidad": "baja",
+ "slug": "G06-b4-plazo-600-meses",
+ "descripcion": "B07 con plazo de 600 meses (50 años).",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g06/g06_b.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B07-servicios-ti-chica",
+ "defectos": [
+  {
+   "tipo": "valor_implausible",
+   "fuente": "DEC",
+   "campo": "plazo_meses",
+   "detalle": "plazo 600 meses"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "plazo de 50 años infla artificialmente el DSCR: avisar que la cuota sale subestimada"
+ },
+ "mutaciones": [
+  "mutar DEC"
+ ]
+}

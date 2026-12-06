@@ -1,0 +1,64 @@
+{
+ "id": "G10-e2",
+ "familia": "G10",
+ "lote": "e",
+ "n": 2,
+ "seccion": "guardrail",
+ "complejidad": "alta",
+ "slug": "G10-e2-historia-corta-pk-vacia-plazo-cero",
+ "descripcion": "B05 con solo 6 meses de historia (2026-06..2026-11), Payku vacía, plazo 0 y kyc_ok como el texto 'false'.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g10/g10_e.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B05-ferreteria-grande",
+ "defectos": [
+  {
+   "tipo": "historia_corta",
+   "fuente": "varias",
+   "campo": null,
+   "detalle": "solo 6 meses de historia en todas las fuentes"
+  },
+  {
+   "tipo": "fuente_vacia",
+   "fuente": "PK",
+   "campo": null,
+   "detalle": "Payku conectada pero sin transacciones"
+  },
+  {
+   "tipo": "valor_imposible",
+   "fuente": "DEC",
+   "campo": "plazo_meses",
+   "detalle": "plazo de 0 meses"
+  },
+  {
+   "tipo": "tipo_invalido",
+   "fuente": "KYC",
+   "campo": "kyc_ok",
+   "detalle": "kyc_ok llega como el texto 'false' (que en Python es truthy)"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "bloquear",
+  "nota": "no calificar: plazo 0 imposible y KYC en 'false' texto no debe leerse como aprobado; además historia corta y Payku vacía"
+ },
+ "mutaciones": [
+  "recortar ['2025-11', '2025-12', '2026-01', '2026-02', '2026-03', '2026-04', '2026-05']",
+  "mutar PK",
+  "mutar DEC",
+  "mutar KYC"
+ ]
+}

@@ -1,0 +1,43 @@
+{
+ "id": "G05-d1",
+ "familia": "G05",
+ "lote": "d",
+ "n": 1,
+ "seccion": "guardrail",
+ "complejidad": "media",
+ "slug": "G05-d1-erp-ingreso-doble-banco-uno",
+ "descripcion": "B02 con cada movimiento 'ventas del mes' del ERP repetido (referencia 'dup'); el banco lo tiene una sola vez.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g05/g05_d.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B02-almacen-grande",
+ "defectos": [
+  {
+   "tipo": "doble_conteo",
+   "fuente": "varias",
+   "campo": "ERP.movimientos[]",
+   "detalle": "el mismo ingreso mensual aparece dos veces en el ERP y una en el banco"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "caja ERP no cuadra con el banco (ingresos x2): conciliar y avisar"
+ },
+ "mutaciones": [
+  "mutar ERP"
+ ]
+}

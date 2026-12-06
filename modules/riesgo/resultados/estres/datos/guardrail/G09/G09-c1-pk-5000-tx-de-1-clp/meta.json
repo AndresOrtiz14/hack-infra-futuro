@@ -1,0 +1,55 @@
+{
+ "id": "G09-c1",
+ "familia": "G09",
+ "lote": "c",
+ "n": 1,
+ "seccion": "guardrail",
+ "complejidad": "media",
+ "slug": "G09-c1-pk-5000-tx-de-1-clp",
+ "descripcion": "Panadería con 5.000 transacciones Payku, 4 de cada 10 de exactamente 1 CLP (microtransacciones).",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": {
+  "rubro": "panaderia",
+  "ventas": 7000000,
+  "pk_share": 0.6,
+  "n_transacciones": 5000,
+  "semilla": 9031
+ },
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g09/g09_c.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": null,
+ "defectos": [
+  {
+   "tipo": "volumen",
+   "fuente": "PK",
+   "campo": "transacciones",
+   "detalle": "5.000 transacciones en la ventana"
+  },
+  {
+   "tipo": "valor_implausible",
+   "fuente": "PK",
+   "campo": "transacciones.amount",
+   "detalle": "unas 2.000 transacciones con amount=1"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "se califica pero con alerta: montos de 1 CLP en masa no son ventas reales (ruido o prueba de tarjeta)"
+ },
+ "mutaciones": [
+  "mutar PK"
+ ]
+}

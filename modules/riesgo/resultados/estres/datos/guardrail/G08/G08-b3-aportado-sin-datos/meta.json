@@ -1,0 +1,41 @@
+{
+ "id": "G08-b3",
+ "familia": "G08",
+ "lote": "b",
+ "n": 3,
+ "seccion": "guardrail",
+ "complejidad": "baja",
+ "slug": "G08-b3-aportado-sin-datos",
+ "descripcion": "B04: dos respuestas dato_aportado sin el campo datos.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g08/g08_b.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B04-ferreteria-chica",
+ "defectos": [
+  {
+   "tipo": "entrevista_invalida",
+   "fuente": "respuestas",
+   "campo": "estado",
+   "detalle": "dato_aportado sin datos que lo respalden"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "sin datos no hay nada que aplicar: no puede levantar topes ni cambiar cifras; avisar"
+ },
+ "mutaciones": []
+}

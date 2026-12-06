@@ -1,0 +1,43 @@
+{
+ "id": "G04-b3",
+ "familia": "G04",
+ "lote": "b",
+ "n": 3,
+ "seccion": "guardrail",
+ "complejidad": "baja",
+ "slug": "G04-b3-socios-vigente-bool",
+ "descripcion": "B04 con vigente = True (booleano) en los socios del SII, que normalmente trae '1'.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g04/g04_b.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B04-ferreteria-chica",
+ "defectos": [
+  {
+   "tipo": "tipo_invalido",
+   "fuente": "FA",
+   "campo": "socios.vigente",
+   "detalle": "vigente True en vez de '1'"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "informar",
+  "nota": "los socios siguen vigentes; no deben descartarse ni perder la revisión de sanciones"
+ },
+ "mutaciones": [
+  "mutar FA"
+ ]
+}

@@ -1,0 +1,43 @@
+{
+ "id": "G07-b4",
+ "familia": "G07",
+ "lote": "b",
+ "n": 4,
+ "seccion": "guardrail",
+ "complejidad": "baja",
+ "slug": "G07-b4-payku-de-otra-empresa",
+ "descripcion": "Servicios TI chica cuyo archivo Payku es el de la servicios TI grande (B08).",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g07/g07_b.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B07-servicios-ti-chica",
+ "defectos": [
+  {
+   "tipo": "identidad_inconsistente",
+   "fuente": "PK",
+   "campo": null,
+   "detalle": "PK completo de otra pyme: ventas Payku mucho mayores que las del ERP y FA de esta empresa"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "Payku no cuadra con ERP/FA/banco; las ventas se inflan con datos ajenos, avisar discrepancia de fuentes"
+ },
+ "mutaciones": [
+  "escribir PK"
+ ]
+}

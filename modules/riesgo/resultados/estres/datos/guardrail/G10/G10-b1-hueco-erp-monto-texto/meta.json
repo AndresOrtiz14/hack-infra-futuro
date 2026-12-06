@@ -1,0 +1,50 @@
+{
+ "id": "G10-b1",
+ "familia": "G10",
+ "lote": "b",
+ "n": 1,
+ "seccion": "guardrail",
+ "complejidad": "baja",
+ "slug": "G10-b1-hueco-erp-monto-texto",
+ "descripcion": "B01 con 2026-04 borrado del ERP y monto_solicitado como texto '3.500.000'.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g10/g10_b.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B01-almacen-chico",
+ "defectos": [
+  {
+   "tipo": "hueco_meses",
+   "fuente": "ERP",
+   "campo": null,
+   "detalle": "falta 2026-04 en el ERP"
+  },
+  {
+   "tipo": "formato_monto",
+   "fuente": "DEC",
+   "campo": "monto_solicitado",
+   "detalle": "monto '3.500.000' como texto con puntos"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "avisar el hueco del ERP; el monto debe leerse como 3.500.000 o avisar que no se pudo, nunca 3,5 CLP"
+ },
+ "mutaciones": [
+  "recortar ['2026-04']",
+  "mutar DEC"
+ ]
+}

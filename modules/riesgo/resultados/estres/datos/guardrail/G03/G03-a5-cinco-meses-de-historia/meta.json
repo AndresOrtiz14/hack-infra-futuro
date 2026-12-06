@@ -1,0 +1,48 @@
+{
+ "id": "G03-a5",
+ "familia": "G03",
+ "lote": "a",
+ "n": 5,
+ "seccion": "guardrail",
+ "complejidad": "baja",
+ "slug": "G03-a5-cinco-meses-de-historia",
+ "descripcion": "Pyme de ferreteria que inició actividades el 2026-07-01: solo 5 mes(es) de historia en todas las fuentes, sin otro defecto.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": {
+  "rubro": "ferreteria",
+  "ventas": 7000000,
+  "n_meses": 5,
+  "inicio_actividades": "2026-07-01",
+  "tendencia": 0.0,
+  "semilla": 305
+ },
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g03/g03_a.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": null,
+ "defectos": [
+  {
+   "tipo": "historia_corta",
+   "fuente": "varias",
+   "campo": "n_meses",
+   "detalle": "5 mes(es) de datos en ERP, Payku, banco y SII; coherente con inicio_actividades=2026-07-01"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "informar",
+  "nota": "historia legítima de 5 mes(es): calificar con alerta de historia insuficiente, sin tratarla como error de datos"
+ },
+ "mutaciones": []
+}

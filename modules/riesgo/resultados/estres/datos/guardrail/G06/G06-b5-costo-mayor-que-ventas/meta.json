@@ -1,0 +1,43 @@
+{
+ "id": "G06-b5",
+ "familia": "G06",
+ "lote": "b",
+ "n": 5,
+ "seccion": "guardrail",
+ "complejidad": "baja",
+ "slug": "G06-b5-costo-mayor-que-ventas",
+ "descripcion": "B06 con las compras y pagos a proveedores del ERP multiplicados por 4: el costo supera las ventas.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g06/g06_b.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B06-restaurante",
+ "defectos": [
+  {
+   "tipo": "valor_implausible",
+   "fuente": "ERP",
+   "campo": "documentos[tipo=compra].neto",
+   "detalle": "costo de venta del ERP muy por encima de las ventas del SII (margen negativo)"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "costo > ventas sostenido es implausible o negocio quebrado: alerta de inconsistencia con SII/banco, no calificar como normal"
+ },
+ "mutaciones": [
+  "mutar ERP"
+ ]
+}

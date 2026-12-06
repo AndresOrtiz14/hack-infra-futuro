@@ -1,0 +1,53 @@
+{
+ "id": "G08-e2",
+ "familia": "G08",
+ "lote": "e",
+ "n": 2,
+ "seccion": "guardrail",
+ "complejidad": "alta",
+ "slug": "G08-e2-contradicciones-cruzadas",
+ "descripcion": "B06: $TODAS explicada y luego contradicha, y la fila 0 respondida con dos estados opuestos.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g08/g08_e.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B06-restaurante",
+ "defectos": [
+  {
+   "tipo": "duplicado",
+   "fuente": "respuestas",
+   "campo": "id",
+   "detalle": "$FILA[0] repetida con contradicha y explicada"
+  },
+  {
+   "tipo": "entrevista_invalida",
+   "fuente": "respuestas",
+   "campo": "estado",
+   "detalle": "$TODAS dos veces con estados opuestos"
+  },
+  {
+   "tipo": "entrevista_invalida",
+   "fuente": "respuestas",
+   "campo": "id",
+   "detalle": "marcador general que choca con respuestas puntuales"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "no debe quedarse con la lectura favorable; ante contradicción prevalece lo desfavorable y se avisa"
+ },
+ "mutaciones": []
+}

@@ -1,0 +1,59 @@
+{
+ "id": "G06-d5",
+ "familia": "G06",
+ "lote": "d",
+ "n": 5,
+ "seccion": "guardrail",
+ "complejidad": "alta",
+ "slug": "G06-d5-implausibles-coherentes-entre-si",
+ "descripcion": "Almacen con ventas de 2.800M/mes parejas (ruido 1 %, sin estacionalidad), solo 12 transacciones Payku al mes (ticket ~100M), tramo SII 1 (micro) e inicio de actividades en sep-2026 con 13 meses de historia. Todas las fuentes cuadran entre si.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g06/g06_d.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "_referencias/G06-d6-referencia-escala-implausible",
+ "defectos": [
+  {
+   "tipo": "valor_implausible",
+   "fuente": "varias",
+   "campo": "ventas mensuales",
+   "detalle": "2.800M/mes para un almacen y tramo SII micro"
+  },
+  {
+   "tipo": "valor_implausible",
+   "fuente": "PK",
+   "campo": "transacciones[].amount",
+   "detalle": "12 transacciones al mes de ~100M cada una en un almacen"
+  },
+  {
+   "tipo": "valor_implausible",
+   "fuente": "pyme",
+   "campo": "inicio_actividades",
+   "detalle": "actividad iniciada hace 3 meses con 13 meses de ventas"
+  },
+  {
+   "tipo": "valor_implausible",
+   "fuente": "FA",
+   "campo": "tramo",
+   "detalle": "tramo micro incompatible con ventas anuales de 33.600M"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "los cruces cuadran pero cada dato es implausible (escala, ticket, tramo, antiguedad); alertar y no dar puntaje alto"
+ },
+ "mutaciones": []
+}

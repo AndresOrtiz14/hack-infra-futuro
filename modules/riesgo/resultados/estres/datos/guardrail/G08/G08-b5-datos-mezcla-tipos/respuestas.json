@@ -1,0 +1,1 @@
+[{"id":"$FILA[0]","estado":"aportado","resumen":"Corrijo varias cifras.","datos":{"monto_solicitado":-5000000,"plazo_meses":"24","deuda_financiera":[1,2,3]}},{"id":"$FILA[1]","estado":"aportado","resumen":"Más datos.","datos":{"cuotas_vigentes_mes":null,"destino_fondos":7}}]

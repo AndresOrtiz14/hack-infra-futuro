@@ -1,0 +1,62 @@
+{
+ "id": "G10-e1",
+ "familia": "G10",
+ "lote": "e",
+ "n": 1,
+ "seccion": "guardrail",
+ "complejidad": "alta",
+ "slug": "G10-e1-banco-escondido-hueco-erp-pk-dup",
+ "descripcion": "B02 con el banco fuera del alcance, 2026-03 borrado del ERP, monto '48.000.000' como texto y 1 de cada 3 transacciones Payku repetida.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g10/g10_e.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B02-almacen-grande",
+ "defectos": [
+  {
+   "tipo": "fuente_escondida",
+   "fuente": "BA",
+   "campo": "alcance",
+   "detalle": "banco fuera del alcance consentido"
+  },
+  {
+   "tipo": "hueco_meses",
+   "fuente": "ERP",
+   "campo": null,
+   "detalle": "falta 2026-03 en el ERP"
+  },
+  {
+   "tipo": "formato_monto",
+   "fuente": "DEC",
+   "campo": "monto_solicitado",
+   "detalle": "monto '48.000.000' como texto con puntos"
+  },
+  {
+   "tipo": "duplicado",
+   "fuente": "PK",
+   "campo": "transacciones[].id",
+   "detalle": "~33 % de transacciones repetidas con el mismo id"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "avisar banco no consentido (sin cruce de caja), el hueco del ERP y las ventas Payku infladas; monto 48 M o aviso, nunca 48 CLP"
+ },
+ "mutaciones": [
+  "recortar ['2026-03']",
+  "mutar DEC",
+  "mutar PK"
+ ]
+}

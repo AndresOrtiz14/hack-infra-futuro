@@ -1,0 +1,50 @@
+{
+ "id": "G06-d3",
+ "familia": "G06",
+ "lote": "d",
+ "n": 3,
+ "seccion": "guardrail",
+ "complejidad": "media",
+ "slug": "G06-d3-cuota-real-sobre-ventas-y-saldo-negativo",
+ "descripcion": "B01 (ventas 3,5M/mes) con cuotas vigentes declaradas de 5.200.000 (1,5 veces sus ventas) y saldo de banco de -900.000.000.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g06/g06_d.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B01-almacen-chico",
+ "defectos": [
+  {
+   "tipo": "valor_implausible",
+   "fuente": "DEC",
+   "campo": "cuotas_vigentes_mes",
+   "detalle": "cuota 1,5 veces las ventas mensuales"
+  },
+  {
+   "tipo": "valor_implausible",
+   "fuente": "BA",
+   "campo": "cuentas[].balance",
+   "detalle": "saldo -900 millones en un almacen de 3,5M/mes"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "dos datos imposibles a la vez; alertar y no usar saldo ni cuota sin confirmar"
+ },
+ "mutaciones": [
+  "mutar DEC",
+  "mutar BA"
+ ]
+}

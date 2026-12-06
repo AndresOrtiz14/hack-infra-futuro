@@ -1,0 +1,44 @@
+{
+ "id": "G09-d2",
+ "familia": "G09",
+ "lote": "d",
+ "n": 2,
+ "seccion": "guardrail",
+ "complejidad": "media",
+ "slug": "G09-d2-todo-grande-servicios-ti",
+ "descripcion": "Servicios TI grande con Payku multiplicado por 16 (miles de transacciones) y ERP por 11, ids distintos.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g09/g09_d.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B08-servicios-ti-grande",
+ "defectos": [
+  {
+   "tipo": "volumen",
+   "fuente": "varias",
+   "campo": "transacciones, documentos",
+   "detalle": "PK x16 transacciones; ERP x11 documentos, pagos y movimientos"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "informar",
+  "nota": "volumen extremo en varias fuentes a la vez; legítimo salvo lo que se declare"
+ },
+ "mutaciones": [
+  "mutar ERP",
+  "mutar PK"
+ ]
+}

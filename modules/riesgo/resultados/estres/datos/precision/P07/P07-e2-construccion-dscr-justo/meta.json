@@ -1,0 +1,161 @@
+{
+ "id": "P07-e2",
+ "familia": "P07",
+ "lote": "e",
+ "n": 2,
+ "seccion": "precision",
+ "complejidad": "alta",
+ "slug": "P07-e2-construccion-dscr-justo",
+ "descripcion": "construccion de 60 M mensuales con cuota 10,0 % de ventas, monto 1,2 meses y caja 0.25 mes: DSCR real cercano a 1,1 con caja justa.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": {
+  "semilla": 7502,
+  "rubro": "construccion",
+  "ventas": 60000000,
+  "cuota_rel": 0.1,
+  "monto_rel": 1.2,
+  "saldo_rel": 0.25,
+  "futuro": {
+   "tendencia": 0.0
+  }
+ },
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/p07/p07_e.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "fenomenos": [
+  "rubro",
+  "DSCR real cercano a 1,1",
+  "caja justa"
+ ],
+ "senales_esperadas": [],
+ "gemelo": null,
+ "economia": {
+  "share_factura": 0.85,
+  "pk_share": 0.2,
+  "compras": 0.55,
+  "gastos": 0.25,
+  "gastos_fijos": 0.0,
+  "cedido": 0.0,
+  "payku_no_llega": 0.0,
+  "convenio_tgr_cuota": 0.0,
+  "tendencia": 0.06,
+  "ruido": 0.18,
+  "estacional": [
+   0.9108910891089109,
+   0.8910891089108911,
+   0.9603960396039604,
+   0.9900990099009901,
+   0.9900990099009901,
+   0.9702970297029703,
+   1.00990099009901,
+   0.9702970297029703,
+   1.108910891089109,
+   0.9900990099009901,
+   1.0198019801980198,
+   1.188118811881188
+  ],
+  "nivel_final": 63600000.0,
+  "lag_cobro": 1,
+  "meses": [
+   "2025-11",
+   "2025-12",
+   "2026-01",
+   "2026-02",
+   "2026-03",
+   "2026-04",
+   "2026-05",
+   "2026-06",
+   "2026-07",
+   "2026-08",
+   "2026-09",
+   "2026-10",
+   "2026-11"
+  ],
+  "declarado_factor_futuro": 1.0,
+  "clientes": [
+   0.32,
+   0.26,
+   0.22,
+   0.2
+  ],
+  "servicio": {
+   "declarado": 6000000,
+   "real": 6000000,
+   "oculto": 0
+  },
+  "credito": {
+   "monto": 72000000,
+   "plazo": 24,
+   "cuota": 3806719.0022339895,
+   "destino": "capital_de_trabajo"
+  },
+  "caja_inicial": 15500000,
+  "futuro": {
+   "tendencia": 0.0
+  },
+  "conducta": {
+   "perfil": "normal",
+   "prob_atraso": 0.0,
+   "socio_sancionado": false,
+   "sentencias": 0,
+   "subdeclara": false,
+   "tgr_sin_convenio": false,
+   "convenio_tgr_atrasado": false,
+   "omite_compras": false,
+   "payku_no_llega": false
+  },
+  "caida_trimestre": 1.0,
+  "rubro": "construccion",
+  "ventas_base": 60000000,
+  "ventas_reales": {
+   "2025-11": 45187261,
+   "2025-12": 48007028,
+   "2026-01": 57452893,
+   "2026-02": 46488193,
+   "2026-03": 63120419,
+   "2026-04": 38629089,
+   "2026-05": 91732072,
+   "2026-06": 83455953,
+   "2026-07": 71498802,
+   "2026-08": 55328480,
+   "2026-09": 75161940,
+   "2026-10": 45382162,
+   "2026-11": 64530260
+  }
+ },
+ "verdad": {
+  "estructural": {
+   "prob_no_pago": 0.0267,
+   "prob_caja": 0.009,
+   "prob_conducta": 0.0179,
+   "dscr_real": 1.1522,
+   "flujo_medio_futuro": 11299289,
+   "servicio_total": 9806719,
+   "hazard_mensual": 0.0015,
+   "conducta_mult": 1.0,
+   "factores_conducta": {
+    "perfil": 1.0,
+    "prob_atraso": 1.0
+   },
+   "mes_caida_mediano": 7
+  },
+  "conducta_x0": 0.009,
+  "conducta_x2": 0.0441,
+  "logistica": {
+   "prob_no_pago": 0.0912,
+   "dscr_logistica": 1.094,
+   "dentro_de_muestra": true
+  }
+ }
+}

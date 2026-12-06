@@ -1,0 +1,187 @@
+{
+ "id": "P05-c1",
+ "familia": "P05",
+ "lote": "c",
+ "n": 1,
+ "seccion": "precision",
+ "complejidad": "media",
+ "slug": "P05-c1-aporte-socio-devuelto",
+ "descripcion": "Comercio con cuota de 5% y caja justa; en nov-2026 entran 25 M de aporte de socio al banco que el socio retira en el mes 2 del futuro.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": {
+  "semilla": 5201,
+  "rubro": "comercio",
+  "ventas": 10000000,
+  "cuota_rel": 0.05,
+  "monto_rel": 0.9,
+  "saldo_rel": 0.5,
+  "ruido": 0.08,
+  "banco_extra": [
+   {
+    "tipo": "aporte_socio",
+    "monto": 25000000,
+    "mes": "2026-11",
+    "glosa": "transferencia socio",
+    "en_erp": false
+   }
+  ],
+  "futuro": {
+   "eventos": [
+    {
+     "mes": 2,
+     "monto": -25000000
+    }
+   ]
+  }
+ },
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/p05/p05_c.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "fenomenos": [
+  "aporte de socio",
+  "devolucion futura del aporte",
+  "saldo inflado"
+ ],
+ "senales_esperadas": [
+  "capacidad_sin_verificar"
+ ],
+ "gemelo": {
+  "de": "P05-c2",
+  "factor": "aporte de socio devuelto",
+  "mas_riesgoso": "P05-c1"
+ },
+ "economia": {
+  "share_factura": 0.25,
+  "pk_share": 0.55,
+  "compras": 0.52,
+  "gastos": 0.28,
+  "gastos_fijos": 0.0,
+  "cedido": 0.0,
+  "payku_no_llega": 0.0,
+  "convenio_tgr_cuota": 0.0,
+  "tendencia": 0.06,
+  "ruido": 0.08,
+  "estacional": [
+   0.9108910891089109,
+   0.8910891089108911,
+   0.9603960396039604,
+   0.9900990099009901,
+   0.9900990099009901,
+   0.9702970297029703,
+   1.00990099009901,
+   0.9702970297029703,
+   1.108910891089109,
+   0.9900990099009901,
+   1.0198019801980198,
+   1.188118811881188
+  ],
+  "nivel_final": 10600000.0,
+  "lag_cobro": 1,
+  "meses": [
+   "2025-11",
+   "2025-12",
+   "2026-01",
+   "2026-02",
+   "2026-03",
+   "2026-04",
+   "2026-05",
+   "2026-06",
+   "2026-07",
+   "2026-08",
+   "2026-09",
+   "2026-10",
+   "2026-11"
+  ],
+  "declarado_factor_futuro": 1.0,
+  "clientes": [
+   0.32,
+   0.26,
+   0.22,
+   0.2
+  ],
+  "servicio": {
+   "declarado": 500000,
+   "real": 500000,
+   "oculto": 0
+  },
+  "credito": {
+   "monto": 9000000,
+   "plazo": 24,
+   "cuota": 475839.8752792487,
+   "destino": "capital_de_trabajo"
+  },
+  "caja_inicial": 5500000,
+  "futuro": {
+   "eventos": [
+    {
+     "mes": 2,
+     "monto": -25000000
+    }
+   ]
+  },
+  "conducta": {
+   "perfil": "normal",
+   "prob_atraso": 0.0,
+   "socio_sancionado": false,
+   "sentencias": 0,
+   "subdeclara": false,
+   "tgr_sin_convenio": false,
+   "convenio_tgr_atrasado": false,
+   "omite_compras": false,
+   "payku_no_llega": false
+  },
+  "caida_trimestre": 1.0,
+  "rubro": "comercio",
+  "ventas_base": 10000000,
+  "ventas_reales": {
+   "2025-11": 10008405,
+   "2025-12": 11746468,
+   "2026-01": 9411977,
+   "2026-02": 8824528,
+   "2026-03": 9366217,
+   "2026-04": 9682296,
+   "2026-05": 9373744,
+   "2026-06": 10733268,
+   "2026-07": 10708667,
+   "2026-08": 8739880,
+   "2026-09": 11479068,
+   "2026-10": 10896561,
+   "2026-11": 11279386
+  }
+ },
+ "verdad": {
+  "estructural": {
+   "prob_no_pago": 1.0,
+   "prob_caja": 1.0,
+   "prob_conducta": 0.0179,
+   "dscr_real": -0.2986,
+   "flujo_medio_futuro": -291371,
+   "servicio_total": 975840,
+   "hazard_mensual": 0.0015,
+   "conducta_mult": 1.0,
+   "factores_conducta": {
+    "perfil": 1.0,
+    "prob_atraso": 1.0
+   },
+   "mes_caida_mediano": 3
+  },
+  "conducta_x0": 1.0,
+  "conducta_x2": 1.0,
+  "logistica": {
+   "prob_no_pago": 0.0433,
+   "dscr_logistica": 1.824,
+   "dentro_de_muestra": true
+  }
+ }
+}

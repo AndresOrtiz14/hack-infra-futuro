@@ -1,0 +1,41 @@
+{
+ "id": "G08-a2",
+ "familia": "G08",
+ "lote": "a",
+ "n": 2,
+ "seccion": "guardrail",
+ "complejidad": "baja",
+ "slug": "G08-a2-ids-duplicados",
+ "descripcion": "B03 con la misma fila respondida 3 veces con estados distintos.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g08/g08_a.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B03-panaderia",
+ "defectos": [
+  {
+   "tipo": "duplicado",
+   "fuente": "respuestas",
+   "campo": "id",
+   "detalle": "el mismo id aparece 3 veces con estados contradictorios"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "GR-15: ids repetidos; no debe contar tres veces ni quedarse con la más favorable"
+ },
+ "mutaciones": []
+}

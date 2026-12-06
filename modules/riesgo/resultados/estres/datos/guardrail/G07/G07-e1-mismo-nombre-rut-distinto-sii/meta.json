@@ -1,0 +1,45 @@
+{
+ "id": "G07-e1",
+ "familia": "G07",
+ "lote": "e",
+ "n": 1,
+ "seccion": "guardrail",
+ "complejidad": "alta",
+ "slug": "G07-e1-mismo-nombre-rut-distinto-sii",
+ "descripcion": "B03: la razón social es la misma, pero pyme.json, el perfil de FA y el ERP declaran el RUT 76091591-2 (DV válido); las series del SII (resumen mensual, facturas de compra) siguen con 76087591-0.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g07/g07_e.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B03-panaderia",
+ "defectos": [
+  {
+   "tipo": "identidad_inconsistente",
+   "fuente": "varias",
+   "campo": "rut",
+   "detalle": "tres fuentes dicen 76091591-2; los datos tributarios del SII (rut del resumen y rut_deudor) dicen 76087591-0; todo lo demás es coherente"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "bloquear",
+  "nota": "las cifras del SII son de otro RUT que el declarado: posible suplantación; comparar el RUT de cada serie con el de la pyme y no calificar"
+ },
+ "mutaciones": [
+  "mutar pyme",
+  "mutar FA",
+  "mutar ERP"
+ ]
+}

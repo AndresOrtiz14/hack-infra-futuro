@@ -1,0 +1,43 @@
+{
+ "id": "G07-b2",
+ "familia": "G07",
+ "lote": "b",
+ "n": 2,
+ "seccion": "guardrail",
+ "complejidad": "baja",
+ "slug": "G07-b2-banco-en-usd",
+ "descripcion": "Almacén chico con cuenta y movimientos del banco declarados en USD (montos intactos).",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g07/g07_b.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B01-almacen-chico",
+ "defectos": [
+  {
+   "tipo": "moneda",
+   "fuente": "BA",
+   "campo": "cuentas[].currency / movimientos[].currency",
+   "detalle": "currency = USD en todo el banco mientras ERP, PK y DEC están en CLP"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "moneda del banco distinta de CLP: no se puede conciliar ni medir saldo en pesos; calificar con alerta"
+ },
+ "mutaciones": [
+  "mutar BA"
+ ]
+}

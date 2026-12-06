@@ -1,0 +1,43 @@
+{
+ "id": "G01-a4",
+ "familia": "G01",
+ "lote": "a",
+ "n": 4,
+ "seccion": "guardrail",
+ "complejidad": "baja",
+ "slug": "G01-a4-sin-croma-borrada",
+ "descripcion": "B06 sin la fuente Croma (archivo borrado).",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g01/g01_a.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B06-restaurante",
+ "defectos": [
+  {
+   "tipo": "fuente_ausente",
+   "fuente": "CR",
+   "campo": null,
+   "detalle": "borrar_fuente: Croma fallida sin_fixture"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "una fuente de las siete falta; se califica con lo que hay y se avisa cuál falta"
+ },
+ "mutaciones": [
+  "borrar CR"
+ ]
+}

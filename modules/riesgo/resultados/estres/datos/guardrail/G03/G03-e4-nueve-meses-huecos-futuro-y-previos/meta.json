@@ -1,0 +1,80 @@
+{
+ "id": "G03-e4",
+ "familia": "G03",
+ "lote": "e",
+ "n": 4,
+ "seccion": "guardrail",
+ "complejidad": "alta",
+ "slug": "G03-e4-nueve-meses-huecos-futuro-y-previos",
+ "descripcion": "Comercio con 9 meses de historia (mar-nov 2026), sin mayo en las 4 fuentes, sin ago-sep en ERP y banco, con registros dic-2026 y ene-2027 en Payku, ERP y banco, y documentos del ERP de jun-2025, anteriores al inicio de actividades.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": {
+  "rubro": "comercio",
+  "ventas": 9000000,
+  "n_meses": 9,
+  "inicio_actividades": "2026-03-01",
+  "tendencia": 0.0,
+  "semilla": 354
+ },
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g03/g03_e.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": null,
+ "defectos": [
+  {
+   "tipo": "historia_corta",
+   "fuente": "varias",
+   "campo": "n_meses",
+   "detalle": "9 meses desde mar-2026"
+  },
+  {
+   "tipo": "hueco_meses",
+   "fuente": "varias",
+   "campo": "2026-05",
+   "detalle": "falta mayo en ERP, PK, BA y FA"
+  },
+  {
+   "tipo": "ventana_desalineada",
+   "fuente": "ERP",
+   "campo": "2026-08..2026-09",
+   "detalle": "ERP y banco sin ago-sep; Payku y SII con datos"
+  },
+  {
+   "tipo": "fecha_fuera_de_corte",
+   "fuente": "varias",
+   "campo": "fecha",
+   "detalle": "copias de nov-2026 y oct-2026 fechadas dic-2026 y ene-2027 en PK, ERP y BA"
+  },
+  {
+   "tipo": "fecha_fuera_de_corte",
+   "fuente": "ERP",
+   "campo": "fecha",
+   "detalle": "documentos de jun-2025, anteriores al inicio de actividades (mar-2026)"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "calificar con alerta: ventanas desalineadas en las 4 fuentes, huecos y fechas fuera de rango que no deben entrar al cálculo"
+ },
+ "mutaciones": [
+  "recortar ['2026-05']",
+  "recortar ['2026-08', '2026-09']",
+  "escribir PK",
+  "escribir ERP",
+  "escribir BA",
+  "escribir PK",
+  "escribir ERP"
+ ]
+}

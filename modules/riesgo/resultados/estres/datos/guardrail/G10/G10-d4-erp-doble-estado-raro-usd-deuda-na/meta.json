@@ -1,0 +1,64 @@
+{
+ "id": "G10-d4",
+ "familia": "G10",
+ "lote": "d",
+ "n": 4,
+ "seccion": "guardrail",
+ "complejidad": "media",
+ "slug": "G10-d4-erp-doble-estado-raro-usd-deuda-na",
+ "descripcion": "B09 con documentos ERP duplicados (mismo numero_fiscal), 20 documentos con estado desconocido, 1 de cada 5 movimientos del banco en USD y deuda_financiera 'n/a'.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g10/g10_d.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B09-construccion",
+ "defectos": [
+  {
+   "tipo": "doble_conteo",
+   "fuente": "ERP",
+   "campo": "documentos[]",
+   "detalle": "1 de cada 3 documentos repetido con otro id y el mismo numero_fiscal"
+  },
+  {
+   "tipo": "estado_desconocido",
+   "fuente": "ERP",
+   "campo": "documentos[].estado",
+   "detalle": "20 documentos con estado 'pendiente_revision_zeta'"
+  },
+  {
+   "tipo": "moneda",
+   "fuente": "BA",
+   "campo": "movimientos[].currency",
+   "detalle": "20 % de los movimientos en USD sin conversión"
+  },
+  {
+   "tipo": "tipo_invalido",
+   "fuente": "DEC",
+   "campo": "deuda_financiera",
+   "detalle": "deuda como texto 'n/a'"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "avisar cada uno; no sumar USD como CLP ni la deuda como cero en silencio"
+ },
+ "mutaciones": [
+  "mutar ERP",
+  "mutar ERP",
+  "mutar BA",
+  "mutar DEC"
+ ]
+}
