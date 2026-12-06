@@ -34,6 +34,12 @@ const DOCUMENTO_POR_DISPARADOR: Record<string, TipoDocumento | null> = {
   T3: 'otro', T7: 'otro', T8: 'otro', T9: 'otro', T10: 'otro',
   T6: 'convenio_tesoreria', T11: null, T12: null, T13: null,
 };
+/** Las compuertas del modelo no vienen en `disparadores`: sin esto, el resumen decía "hay 2 cosas que aclarar: g1;". */
+const NOMBRE_COMPUERTA: Record<string, string> = {
+  G1: 'Quién representa a la empresa',
+  G2: 'Quiénes son los socios',
+  G3: 'Cuánto tiempo lleva vendiendo',
+};
 const ORDEN: Record<Severidad, number> = { alta: 0, media: 1, baja: 2 };
 const severidad = (s: unknown): Severidad => (s === 'alta' || s === 'baja' ? s : 'media');
 const millones = (n: number) => `${(n / 1e6).toFixed(1).replace('.', ',')} M`;
@@ -79,7 +85,7 @@ export function detectarRuido(e: EvaluacionRiesgo, x: ExpedienteRiesgo, declarad
       origen: 'modelo',
       area: String(f.area ?? d?.area ?? ''),
       severidad: severidad(f.severidad),
-      titulo: String(d?.nombre ?? disparador),
+      titulo: String(d?.nombre ?? NOMBRE_COMPUERTA[disparador] ?? disparador),
       queNoCalza: [ev.valor, ev.referencia].filter(Boolean).join('. '),
       fuente: ev.fuente ?? '',
       objetivo: f.pregunta_objetivo ?? '',

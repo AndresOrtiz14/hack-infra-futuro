@@ -40,8 +40,9 @@ export function App() {
         <Route path="pyme/orientacion" element={<PymeOrientacion />} />
         {config.ladoBanco && <Route path="banco" element={<BancoBuscar />} />}
         {config.ladoBanco && <Route path="banco/:id" element={<BancoFicha />} />}
-        <Route path="mockups" element={<Mockups />} />
-        <Route path="estilos" element={<Estilos />} />
+        {/* Pantallas de trabajo del equipo: solo en desarrollo, no en el sitio publicado. */}
+        {import.meta.env.DEV && <Route path="mockups" element={<Mockups />} />}
+        {import.meta.env.DEV && <Route path="estilos" element={<Estilos />} />}
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
     </Routes>
