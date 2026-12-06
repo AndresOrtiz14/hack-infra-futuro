@@ -1,17 +1,18 @@
 // PLANTILLA: pendiente de validación de Danilo.
 //
 // ÚNICO lugar donde la interfaz lee datos. Hoy todo sale de fixtures locales:
-//   - fixtures/modelo/*.json  salida real del modelo de Marco (modules/riesgo v0.4.0), generada con
+//   - fixtures/modelo/*.json  salida real del modelo de Marco, un escenario por monto y plazo (modules/riesgo v0.4.0), generada con
 //                             `npm run fixtures` (no se sube al repo: pruebas ciegas).
-//   - fixtures/pyme.json, entrevista.json, banco-pymes.json  escritos a mano (marcados _plantilla).
+//   - fixtures/pyme.json, entrevista.json, banco-pymes.json, fuentes-ejemplo.json  escritos a mano (marcados _plantilla).
 // Para conectar los adaptadores reales (juntarDatos, riesgo por HTTP, ElevenLabs), se cambia solo
 // este archivo: las pantallas usan las funciones de abajo y sus tipos, nunca los JSON directo.
 
 import type { CodigoFuente } from './config'
-import { fechaCorta, rangoMeses } from './formato'
+import { fechaCorta, millones, pct, rangoMeses } from './formato'
 import pymeFx from './fixtures/pyme.json'
 import entrevistaFx from './fixtures/entrevista.json'
 import bancoFx from './fixtures/banco-pymes.json'
+import extraFx from './fixtures/fuentes-ejemplo.json'
 
 // ---------- Forma de la salida del modelo de Marco (solo lo que usa la interfaz) ----------
 // Detalle completo en modules/riesgo/CLAUDE.md, "Formas que cruzan el módulo".
@@ -93,10 +94,24 @@ export interface FichaModelo {
 }
 
 // Los JSON del modelo pueden no existir (si no se corrió `npm run fixtures`): se cargan con glob.
+// Hay un escenario por monto y plazo (scripts/generar_fixtures.py): m<millones>-p<meses>-primera|segunda.json.
 const modelo = import.meta.glob<EvaluacionModelo>('./fixtures/modelo/*.json', { eager: true, import: 'default' })
-const primera = modelo['./fixtures/modelo/evaluacion.json']
-const segunda = modelo['./fixtures/modelo/segunda.json']
-export const hayModelo = Boolean(primera && segunda)
+const base = modelo['./fixtures/modelo/m15-p24-primera.json']
+export const hayModelo = Boolean(base)
+
+/** Lo que la pyme pide: elige el escenario del modelo. */
+export interface Pedido {
+  monto: number
+  plazoMeses: number
+}
+
+function escenario(pd: Pedido): { primera: EvaluacionModelo; segunda: EvaluacionModelo } {
+  const k = `./fixtures/modelo/m${Math.round(pd.monto / 1_000_000)}-p${pd.plazoMeses}`
+  const primera = modelo[`${k}-primera.json`]
+  const segunda = modelo[`${k}-segunda.json`]
+  if (!primera || !segunda) throw new Error(`No hay escenario del modelo para ${pd.monto} a ${pd.plazoMeses} meses: corre npm run fixtures.`)
+  return { primera, segunda }
+}
 
 // ---------- Lo que ven las pantallas ----------
 
@@ -141,6 +156,15 @@ export interface Socio {
   porcentaje: number
   fuente: Fuente
   alerta: { texto: string; fuente: Fuente } | null
+}
+
+export interface AnalisisFuente {
+  fuente: CodigoFuente
+  /** Lo más importante que encontramos, en una línea. */
+  resumen: string
+  filas: { etiqueta: string; valor: string }[]
+  /** true si los datos no vienen del modelo de Marco (ej.: Fintoc). */
+  ejemplo: boolean
 }
 
 export interface FilaCruce {
@@ -251,7 +275,7 @@ function textoQuePulir(q: QuePulir): string {
 }
 
 const TITULO_DUDA: Record<string, string> = {
-  T1: 'Payku cobró más de lo declarado al SII',
+  T1: 'Tu pasarela de pago cobró más de lo declarado al SII',
   T10: 'Cómo vas a pagar la cuota',
 }
 
@@ -260,7 +284,7 @@ function evidenciaSimple(f: FaltanteModelo): string {
   const v = f.evidencia.valor
   if (f.disparador === 'T1') {
     const m = v.match(/Payku ([\d,]+) M.*SII ([\d,]+) M/)
-    if (m) return `Por Payku cobraste $${m[1]} M y al SII declaraste $${m[2]} M en esos meses`
+    if (m) return `Por tu pasarela de pago cobraste $${m[1]} M y al SII declaraste $${m[2]} M en esos meses`
   }
   if (f.disparador === 'T10') {
     const m = v.match(/DSCR = ([\d,]+)/)
@@ -297,7 +321,7 @@ function pyme(): Pyme {
     noRepresentante: p.no_representante_de_prueba,
     contacto: p.contacto,
     socios: p.socios.map((s) => {
-      const inf = s.alerta ? primera?.informe.find((i) => i.id === s.alerta) : undefined
+      const inf = s.alerta ? base?.informe.find((i) => i.id === s.alerta) : undefined
       return {
         nombre: s.nombre,
         tipo: s.tipo as Socio['tipo'],
@@ -317,7 +341,7 @@ function dudas(ev: EvaluacionModelo): Duda[] {
       id: f.id,
       titulo: TITULO_DUDA[f.disparador] ?? f.pregunta_objetivo,
       evidencia: evidenciaSimple(f),
-      evidenciaTecnica: f.evidencia.valor,
+      evidenciaTecnica: f.evidencia.valor.replaceAll('Payku', 'la pasarela de pago'),
       fuente: fuenteDe(f.evidencia.fuente, rangoMeses(f.evidencia.referencia).replace('promedio 12 meses; ', 'prom. 12 meses; ')),
       estado: estadoDuda(f.estado),
       respuesta: f.resumen,
@@ -337,14 +361,14 @@ function areas(ev: EvaluacionModelo, quePulir: QuePulir[]): Area[] {
   })
 }
 
-function datosClave(ev: EvaluacionModelo, p: Pyme): Dato[] {
+function datosClave(ev: EvaluacionModelo, p: Pyme, pd: Pedido): Dato[] {
   const per = p.periodo
   const v = (c: string) => Number(variable(ev, c)?.valor ?? 0)
   return [
     { etiqueta: 'Ventas al mes', valor: v('ventas_nivel'), formato: 'millones', fuente: fuenteDe('FA', `prom. ${per}`) },
-    { etiqueta: 'Antigüedad', valor: v('antiguedad_meses') / 12, formato: 'texto', texto: `${Math.floor(v('antiguedad_meses') / 12)} años`, fuente: fuenteDe('FA', 'inicio de actividades') },
-    { etiqueta: 'Cuota del crédito al mes', valor: v('cuota_estimada'), formato: 'millones', fuente: fuenteDe('DEC', `calculada con ${p.pide.plazoMeses} meses`) },
-    { etiqueta: 'Lo que te queda cubre la cuota', valor: v('cobertura_cuota'), formato: 'veces', fuente: fuenteDe('ERP', `prom. ${per}`) },
+    { etiqueta: 'Pides', valor: pd.monto, formato: 'texto', texto: `${millones(pd.monto, 0)} · ${pd.plazoMeses} m`, fuente: fuenteDe('DEC', 'hoy') },
+    { etiqueta: 'Cuota al mes', valor: v('cuota_estimada'), formato: 'millones', fuente: fuenteDe('CALC', `modelo de riesgo, ${pd.plazoMeses} meses`) },
+    { etiqueta: 'Cubres la cuota', valor: v('cobertura_cuota'), formato: 'veces', fuente: fuenteDe('ERP', `prom. ${per}`) },
   ]
 }
 
@@ -354,50 +378,141 @@ export async function leerPyme(): Promise<Pyme> {
   return pyme()
 }
 
-/** Cruce de fuentes: ventas al mes según cada fuente, promedio del período. */
+/** Cruce de fuentes: ventas al mes según cada fuente, promedio del período. No depende del monto. */
 export async function leerCruce(): Promise<{ filas: FilaCruce[]; duda: Duda | null }> {
-  if (!primera) return { filas: [], duda: null }
-  const sii = Number(variable(primera, 'ventas_nivel')?.valor ?? 0)
-  const pk = Number(variable(primera, 'x_payku_vs_sii')?.valor ?? 0) * sii
-  const erp = Number(variable(primera, 'x_erp_vs_sii')?.valor ?? 0) * sii
+  if (!base) return { filas: [], duda: null }
+  const sii = Number(variable(base, 'ventas_nivel')?.valor ?? 0)
+  const pk = Number(variable(base, 'x_payku_vs_sii')?.valor ?? 0) * sii
+  const ventas = Number(variable(base, 'x_erp_vs_sii')?.valor ?? 0) * sii
   const per = pyme().periodo
   const filas: FilaCruce[] = [
     { fuente: 'FA', etiqueta: 'SII', monto: sii, detalle: `boletas y facturas · prom. ${per}` },
-    { fuente: 'ERP', etiqueta: 'Sistema de ventas', monto: erp, detalle: `prom. ${per}` },
-    { fuente: 'PK', etiqueta: 'Payku', monto: pk, detalle: `cobros · prom. ${per}` },
+    { fuente: 'VENTAS', etiqueta: 'Sistema de ventas', monto: ventas, detalle: `prom. ${per}` },
+    { fuente: 'BANCO', etiqueta: 'Banco (abonos)', monto: extraFx.banco.abonos_mes, detalle: `prom. ${per} · ejemplo` },
+    { fuente: 'PK', etiqueta: 'Pasarela de pago', monto: pk, detalle: `cobros · prom. ${per}` },
   ]
-  const duda = dudas(primera).find((d) => d.id.startsWith('T1-')) ?? null
+  const duda = dudas(base).find((d) => d.id.startsWith('T1-')) ?? null
   return { filas, duda }
 }
 
+/** Lo que encontramos en cada fuente conectada (pantalla Revisión). */
+export async function leerAnalisisFuentes(): Promise<AnalisisFuente[]> {
+  if (!base) return []
+  const v = (c: string) => Number(variable(base, c)?.valor ?? 0)
+  const sii = v('ventas_nivel')
+  const t1 = dudas(base).find((d) => d.id.startsWith('T1-'))
+  const b = extraFx.banco
+  return [
+    {
+      fuente: 'FA',
+      resumen: `Vendes ${millones(sii)} al mes y llevas ${Math.floor(v('antiguedad_meses') / 12)} años.`,
+      filas: [
+        { etiqueta: 'Ventas al mes', valor: millones(sii) },
+        { etiqueta: 'Antigüedad', valor: `${Math.floor(v('antiguedad_meses') / 12)} años` },
+        { etiqueta: 'Deuda con Tesorería', valor: millones(v('deuda_tgr')).replace('$0 mil', '$0') },
+      ],
+      ejemplo: false,
+    },
+    {
+      fuente: 'PK',
+      resumen: t1 ? `Cobra más de lo declarado al SII de ${t1.fuente.detalle}.` : 'Calza con el SII.',
+      filas: [
+        { etiqueta: 'Cobros al mes', valor: millones(v('x_payku_vs_sii') * sii) },
+        { etiqueta: 'Anulaciones', valor: pct(v('tasa_anulacion'), 1) },
+      ],
+      ejemplo: false,
+    },
+    {
+      fuente: 'BANCO',
+      resumen: `Depositas ${millones(b.efectivo_mes)} en efectivo al mes y no usas sobregiro.`,
+      filas: [
+        { etiqueta: 'Abonos al mes', valor: millones(b.abonos_mes) },
+        { etiqueta: 'Saldo promedio', valor: millones(b.saldo_promedio) },
+        { etiqueta: 'Meses con sobregiro', valor: String(b.meses_sobregiro) },
+      ],
+      ejemplo: true,
+    },
+    {
+      fuente: 'VENTAS',
+      resumen: `Registra ${pct(v('x_erp_vs_sii') - 1)} más ventas que el SII.`,
+      filas: [
+        { etiqueta: 'Ventas al mes', valor: millones(v('x_erp_vs_sii') * sii) },
+        { etiqueta: 'Meses sin ventas', valor: String(v('meses_sin_ventas')) },
+      ],
+      ejemplo: false,
+    },
+    {
+      fuente: 'ERP',
+      resumen: `Te quedan ${millones(v('flujo_neto_mes'))} al mes después de tus gastos.`,
+      filas: [
+        { etiqueta: 'Margen bruto', valor: pct(v('margen_bruto')) },
+        { etiqueta: 'Caja hoy', valor: millones(v('caja_hoy')) },
+        { etiqueta: 'Días para cobrar', valor: String(Math.round(v('dso'))) },
+      ],
+      ejemplo: false,
+    },
+  ]
+}
+
 /** Perfil de la pyme. momento 'primera' = antes de aclarar dudas; 'segunda' = después. */
-export async function leerPerfil(momento: 'primera' | 'segunda'): Promise<Perfil | null> {
+export async function leerPerfil(momento: 'primera' | 'segunda', pd: Pedido): Promise<Perfil> {
+  const { primera, segunda } = escenario(pd)
   const ev = momento === 'segunda' ? segunda : primera
-  if (!ev || !segunda) return null
-  const p = pyme()
   return {
     version: ev.version_modelo,
-    corte: ev.corte ?? primera!.corte, // aplicar_respuestas no trae corte
+    corte: ev.corte ?? primera.corte, // aplicar_respuestas no trae corte
     global: ev.calificacion.global,
     semaforo: ev.calificacion.semaforo,
     areas: areas(ev, segunda.salidas?.pyme.que_pulir ?? []),
     dudas: dudas(ev),
-    datos: datosClave(primera!, p),
+    datos: datosClave(primera, pyme(), pd),
   }
 }
 
-export async function leerEntrevista(): Promise<Entrevista> {
+/**
+ * La entrevista grabada del caso. Deja solo los turnos de las dudas que hay con este monto
+ * (y junta los tiempos), y llena {cuota}, {vigentes} y {cubre} con lo que calcula el modelo.
+ */
+export async function leerEntrevista(pd: Pedido): Promise<Entrevista> {
   const e = entrevistaFx
-  return { audio: e.audio, duracion: e.duracion_s, agente: e.agente, pyme: e.pyme, turnos: e.turnos as Entrevista['turnos'], trace: e.trace as EventoTrace[] }
+  const { primera } = escenario(pd)
+  const ids = new Set(dudas(primera).map((d) => d.id))
+  const v = (c: string) => Number(variable(primera, c)?.valor ?? 0)
+  const llenar = (t: string) =>
+    t
+      .replace('{cuota}', millones(v('cuota_estimada')).replace('$', '').replace(' mil', ' mil pesos').replace(' M', ' millones'))
+      .replace('{vigentes}', millones(v('servicio_deuda_vigente')).replace('$', '').replace(' mil', ' mil'))
+      .replace('{cosas}', ids.size === 1 ? 'una cosa' : 'dos cosas')
+      .replace('{cubre}', v('cobertura_cuota').toLocaleString('es-CL', { maximumFractionDigits: 1 }))
+  type Ev = { t: number; duda?: string }
+  const queda = (x: Ev) => !x.duda || ids.has(x.duda)
+  // Cada instante se quita solo si todo lo que pasa en él se quita; el tramo quitado va hasta
+  // el instante siguiente. Lo que viene después se corre hacia atrás.
+  const todos: Ev[] = [...e.turnos, ...e.trace]
+  const instantes = [...new Set(todos.map((x) => x.t))].sort((a, b) => a - b)
+  const tramos = instantes.flatMap((t, i) => {
+    const quitado = todos.filter((x) => x.t === t).every((x) => !queda(x))
+    return quitado ? [[t, instantes[i + 1] ?? e.duracion_s] as const] : []
+  })
+  const corrimiento = (t: number) => t - tramos.filter(([, hasta]) => hasta <= t).reduce((s, [desde, hasta]) => s + (hasta - desde), 0)
+  return {
+    audio: ids.size === 2 ? e.audio : null, // el audio grabado es del caso con las dos dudas
+    duracion: corrimiento(e.duracion_s),
+    agente: e.agente,
+    pyme: e.pyme,
+    turnos: (e.turnos as Entrevista['turnos']).filter(queda).map((x) => ({ ...x, t: corrimiento(x.t), texto: llenar(x.texto) })),
+    trace: (e.trace as EventoTrace[]).filter(queda).map((x) => ({ ...x, t: corrimiento(x.t), detalle: llenar(x.detalle) })),
+  }
 }
 
 /** Pymes que aceptaron compartir. `compartida` = si la panadería ya compartió en esta demo. */
-export async function buscarPymes(filtro: { rubro: string; region: string; montoMax: number }, compartida: boolean): Promise<FilaBanco[]> {
+export async function buscarPymes(filtro: { rubro: string; region: string; montoMax: number }, compartida: boolean, pd: Pedido): Promise<FilaBanco[]> {
   const p = pyme()
   const filas: FilaBanco[] = bancoFx.pymes.flatMap((f): FilaBanco[] => {
     if ('desde_modelo' in f) {
-      if (!compartida || !primera) return []
-      return [{ id: p.idAnonimo, rubro: p.rubro, region: p.region, ventasMes: Number(variable(primera, 'ventas_nivel')?.valor ?? 0), pide: p.pide.monto, plazoMeses: p.pide.plazoMeses, dudasAbiertas: (segunda ? dudas(segunda) : []).filter((d) => d.estado === 'abierta').length, ejemplo: false }]
+      if (!compartida) return []
+      const { primera, segunda } = escenario(pd)
+      return [{ id: p.idAnonimo, rubro: p.rubro, region: p.region, ventasMes: Number(variable(primera, 'ventas_nivel')?.valor ?? 0), pide: pd.monto, plazoMeses: pd.plazoMeses, dudasAbiertas: dudas(segunda).filter((d) => d.estado === 'abierta').length, ejemplo: false }]
     }
     return [{ id: f.id, rubro: f.rubro!, region: f.region!, ventasMes: f.ventas_mes!, pide: f.pide!, plazoMeses: f.plazo_meses!, dudasAbiertas: f.dudas_abiertas!, ejemplo: true }]
   })
@@ -406,10 +521,12 @@ export async function buscarPymes(filtro: { rubro: string; region: string; monto
   )
 }
 
-export async function leerFicha(id: string): Promise<Ficha | null> {
+export async function leerFicha(id: string, pd: Pedido): Promise<Ficha | null> {
   const p = pyme()
-  const f = segunda?.salidas?.banco
-  if (id !== p.idAnonimo || !f || !segunda || !primera) return null
+  if (id !== p.idAnonimo) return null
+  const { primera, segunda } = escenario(pd)
+  const f = segunda.salidas?.banco
+  if (!f) return null
   return {
     id,
     version: f.version_modelo,
@@ -419,10 +536,7 @@ export async function leerFicha(id: string): Promise<Ficha | null> {
     semaforo: f.calificacion.semaforo,
     rubro: p.rubro,
     region: p.region,
-    datos: [
-      ...datosClave(primera, p).map((d) => (d.formato === 'veces' ? { ...d, etiqueta: 'Cobertura de la cuota (DSCR)' } : d)),
-      { etiqueta: 'Pide', valor: p.pide.monto, formato: 'millones', fuente: p.pide.fuente },
-    ],
+    datos: datosClave(primera, p, pd).map((d) => (d.formato === 'veces' ? { ...d, etiqueta: 'Cobertura de la cuota (DSCR)' } : d)),
     areas: areas({ ...segunda, areas: f.areas }, segunda.salidas?.pyme.que_pulir ?? []),
     dudas: dudas({ ...segunda, faltantes: f.dudas.map((d) => ({ ...d, tipo: 'duda' })) as FaltanteModelo[] }),
     socios: p.socios.map((s) => ({ tipo: s.tipo === 'empresa' ? 'Empresa' : 'Persona', porcentaje: s.porcentaje, alerta: s.alerta ? 'Sanción CMF' : null })),
@@ -434,10 +548,12 @@ export async function leerFicha(id: string): Promise<Ficha | null> {
 
 export const NOMBRE_FUENTE: Record<string, string> = {
   FA: 'SII',
-  PK: 'Payku',
-  ERP: 'Sistema de ventas',
-  BANCO: 'Banco',
+  PK: 'Pasarela de pago',
+  BANCO: 'Banco (Fintoc)',
+  VENTAS: 'Sistema de ventas',
+  ERP: 'ERP',
   CR: 'CMF (Croma)',
   KYC: 'ClaveÚnica',
   DEC: 'Declarado por la pyme',
+  CALC: 'Calculada',
 }

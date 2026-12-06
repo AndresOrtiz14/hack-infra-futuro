@@ -8,7 +8,7 @@
     {
       "t": 0,
       "quien": "agente",
-      "texto": "Hola, Carolina. Revisé tus fuentes y hay dos cosas que el banco te va a preguntar. Son dos minutos. ¿Partimos?"
+      "texto": "Hola, Carolina. Revisé tus fuentes y hay {cosas} que el banco te va a preguntar. Son dos minutos. ¿Partimos?"
     },
     {
       "t": 7,
@@ -18,13 +18,14 @@
     {
       "t": 10,
       "quien": "agente",
-      "texto": "Entre marzo y junio cobraste 34,3 millones por Payku, pero al SII declaraste 26,3. ¿Qué pasó esos meses?",
+      "texto": "Entre marzo y junio cobraste 34,3 millones por tu pasarela de pago, pero al SII declaraste 26,3. ¿Qué pasó esos meses?",
       "duda": "T1-2026-03-06"
     },
     {
       "t": 20,
       "quien": "pyme",
-      "texto": "Fue un cliente de banquetería que me pagó por adelantado. Las facturas las hice en julio y agosto, cuando entregué."
+      "texto": "Fue un cliente de banquetería que me pagó por adelantado. Las facturas las hice en julio y agosto, cuando entregué.",
+      "duda": "T1-2026-03-06"
     },
     {
       "t": 30,
@@ -36,24 +37,31 @@
     {
       "t": 37,
       "quien": "pyme",
-      "texto": "Sí, del mismo. Están todas en el SII."
+      "texto": "Sí, del mismo. Están todas en el SII.",
+      "duda": "T1-2026-03-06"
     },
     {
       "t": 42,
       "quien": "agente",
-      "texto": "Con la cuota del crédito, unos 790 mil al mes, más los 180 mil del leasing, hoy tu flujo cubre 0,8 veces lo que pagarías. ¿Con qué la vas a pagar?",
+      "texto": "Con la cuota del crédito, unos {cuota} al mes, más los {vigentes} del leasing, hoy tu flujo cubre {cubre} veces lo que pagarías. ¿Con qué la vas a pagar?",
       "duda": "T10"
     },
     {
       "t": 54,
       "quien": "pyme",
-      "texto": "El horno nuevo es para la línea de pastelería. Ya firmé contratos con cafeterías y el flujo neto sube a cerca de 1,2 millones al mes."
+      "texto": "El horno nuevo es para la línea de pastelería. Ya firmé contratos con cafeterías y el flujo neto sube a cerca de 1,2 millones al mes.",
+      "duda": "T10"
     },
     {
       "t": 65,
       "quien": "agente",
-      "texto": "Anotado. Sube esos contratos a tu perfil: es lo primero que el banco va a pedir. Listo, ya tengo lo que necesitaba.",
+      "texto": "Anotado. Sube esos contratos a tu perfil: es lo primero que el banco va a pedir.",
       "duda": "T10"
+    },
+    {
+      "t": 70,
+      "quien": "agente",
+      "texto": "Listo, ya tengo lo que necesitaba. Tus respuestas quedan en tu perfil."
     }
   ],
   "trace": [
@@ -72,23 +80,27 @@
       "t": 9,
       "tipo": "tool",
       "nombre": "leer_cruce",
-      "detalle": "PK vs FA · 2026-03 a 2026-06"
+      "detalle": "pasarela vs SII · 2026-03 a 2026-06",
+      "duda": "T1-2026-03-06"
     },
     {
       "t": 10,
       "tipo": "ojo",
-      "detalle": "→ Payku 34,3 M / SII 26,3 M · cociente 1,31"
+      "detalle": "→ pasarela 34,3 M / SII 26,3 M · cociente 1,31",
+      "duda": "T1-2026-03-06"
     },
     {
       "t": 29,
       "tipo": "tool",
       "nombre": "buscar_facturas",
-      "detalle": "FA · jul–ago 2026 · mismo receptor"
+      "detalle": "FA · jul–ago 2026 · mismo receptor",
+      "duda": "T1-2026-03-06"
     },
     {
       "t": 30,
       "tipo": "ok",
-      "detalle": "→ 2 facturas encontradas"
+      "detalle": "→ 2 facturas encontradas",
+      "duda": "T1-2026-03-06"
     },
     {
       "t": 40,
@@ -102,12 +114,14 @@
       "t": 41,
       "tipo": "tool",
       "nombre": "leer_variable",
-      "detalle": "cobertura_cuota"
+      "detalle": "cobertura_cuota",
+      "duda": "T10"
     },
     {
       "t": 42,
       "tipo": "ojo",
-      "detalle": "→ DSCR 0,80 · cuota 0,79 M + vigentes 0,18 M"
+      "detalle": "→ cubre {cubre} veces · cuota {cuota}",
+      "duda": "T10"
     },
     {
       "t": 64,
@@ -121,7 +135,8 @@
       "t": 65,
       "tipo": "tool",
       "nombre": "pedir_respaldo",
-      "detalle": "(\"contratos con cafeterías\")"
+      "detalle": "(\"contratos con cafeterías\")",
+      "duda": "T10"
     },
     {
       "t": 72,

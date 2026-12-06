@@ -1,0 +1,9 @@
+{
+  "_plantilla": "PLANTILLA: pendiente de validación de Danilo. DATOS DE EJEMPLO: el modelo de Marco no trae banco (Fintoc). Reemplazar por la respuesta real del adaptador de Fintoc (modo de prueba).",
+  "banco": {
+    "abonos_mes": 9100000,
+    "efectivo_mes": 1400000,
+    "saldo_promedio": 7800000,
+    "meses_sobregiro": 0
+  }
+}

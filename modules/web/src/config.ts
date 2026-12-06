@@ -2,7 +2,7 @@
 // Lo que depende de las 7 preguntas abiertas de docs/financiamiento/flujo-de-inicio-a-fin.md.
 // No lo decide la interfaz: cuando el equipo cierre una pregunta, se cambia aquí y nada más.
 
-export type CodigoFuente = 'FA' | 'PK' | 'ERP' | 'BANCO' | 'CR' | 'KYC' | 'DEC'
+export type CodigoFuente = 'FA' | 'PK' | 'BANCO' | 'VENTAS' | 'ERP' | 'CR' | 'KYC' | 'DEC'
 
 export const config = {
   /** P1 · ¿La entrevista es solo cuando algo no calza o falta (true) o para todas (false)? */
@@ -11,10 +11,13 @@ export const config = {
   mostrarAgentePagado: false,
   /** P3 · ¿El banco ve la ficha sin nombre ni RUT hasta que la pyme acepta? */
   fichaAnonimaHastaAceptar: true,
-  /** P6 · Fuentes que la pyme conecta en el guion, en orden. 'BANCO' (Fintoc) no está en el modelo de Marco. */
-  fuentesDelGuion: ['FA', 'PK', 'ERP'] as CodigoFuente[],
+  /** P6 · Fuentes que la pyme conecta, en orden. 'BANCO' (Fintoc) no está en el modelo de Marco: sus datos son de ejemplo. */
+  fuentesDelGuion: ['FA', 'PK', 'BANCO', 'VENTAS', 'ERP'] as CodigoFuente[],
   /** P7 · ¿Puede compartir su perfil con dudas abiertas (se ven como abiertas)? */
   compartirConDudasAbiertas: true,
+  /** Montos (en millones) y plazos que la pyme puede elegir. Deben calzar con scripts/generar_fixtures.py. */
+  montosM: [5, 10, 15, 20, 25],
+  plazos: [12, 24, 36],
   /** Velocidad de la entrevista grabada (1 = tiempo real). */
   velocidadEntrevista: 1,
 }

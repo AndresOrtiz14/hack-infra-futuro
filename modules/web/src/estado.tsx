@@ -17,6 +17,8 @@ export interface EstadoDemo {
   pymeAcepto: boolean
   pymeRechazo: boolean
   siguiendo: boolean
+  monto: number
+  plazoMeses: number
 }
 
 const INICIAL: EstadoDemo = {
@@ -30,6 +32,8 @@ const INICIAL: EstadoDemo = {
   pymeAcepto: false,
   pymeRechazo: false,
   siguiendo: false,
+  monto: 15_000_000,
+  plazoMeses: 24,
 }
 
 const CLAVE = 'apta-demo-v1'
@@ -44,7 +48,8 @@ function leer(): EstadoDemo {
 
 interface Ctx {
   estado: EstadoDemo
-  cambiar: (parcial: Partial<EstadoDemo>) => void
+  /** Acepta un objeto o una función del estado anterior (para cambios seguidos). */
+  cambiar: (parcial: Partial<EstadoDemo> | ((prev: EstadoDemo) => Partial<EstadoDemo>)) => void
   reiniciar: () => void
 }
 
@@ -61,9 +66,9 @@ export function ProveedorEstado({ children }: { children: ReactNode }) {
     return () => window.removeEventListener('storage', alCambiar)
   }, [])
 
-  const cambiar = useCallback((parcial: Partial<EstadoDemo>) => {
+  const cambiar = useCallback((parcial: Partial<EstadoDemo> | ((prev: EstadoDemo) => Partial<EstadoDemo>)) => {
     setEstado((prev) => {
-      const nuevo = { ...prev, ...parcial }
+      const nuevo = { ...prev, ...(typeof parcial === 'function' ? parcial(prev) : parcial) }
       localStorage.setItem(CLAVE, JSON.stringify(nuevo))
       return nuevo
     })

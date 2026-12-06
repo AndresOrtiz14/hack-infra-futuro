@@ -27,7 +27,7 @@ export function BancoBuscar() {
 
   const buscar = async () => {
     setBuscando(true)
-    const [r] = await Promise.all([buscarPymes({ rubro, region, montoMax }, estado.compartido), new Promise((ok) => setTimeout(ok, 450))])
+    const [r] = await Promise.all([buscarPymes({ rubro, region, montoMax }, estado.compartido, { monto: estado.monto, plazoMeses: estado.plazoMeses }), new Promise((ok) => setTimeout(ok, 450))])
     setFilas(r)
     setBuscando(false)
   }

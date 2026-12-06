@@ -5,6 +5,7 @@ import { Marco } from './componentes/Marco'
 import { BancoBuscar } from './pantallas/BancoBuscar'
 import { BancoFicha } from './pantallas/BancoFicha'
 import { hayModelo } from './datos'
+import { Mockups } from './pantallas/Mockups'
 import { Portada } from './pantallas/Portada'
 import { PymeConectar } from './pantallas/PymeConectar'
 import { PymePerfil } from './pantallas/PymePerfil'
@@ -28,6 +29,7 @@ export function App() {
         <Route path="pyme/perfil" element={<PymePerfil />} />
         <Route path="banco" element={<BancoBuscar />} />
         <Route path="banco/:id" element={<BancoFicha />} />
+        <Route path="mockups" element={<Mockups />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
     </Routes>

@@ -4,13 +4,13 @@
 // Si un banco pidió avanzar, aquí mismo aparece "Aceptar".
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { Cargando, Chip, Contador, Fuente, Pasos, Tarjeta } from '../componentes/piezas'
+import { Cargando, Chip, Contador, Fuente, Navegacion, Pasos, Tarjeta } from '../componentes/piezas'
 import { config, type CodigoFuente } from '../config'
 import { leerPerfil, leerPyme, NOMBRE_FUENTE, type Dato } from '../datos'
 import { useDemo } from '../estado'
 import { millones, veces } from '../formato'
 import { useCargar } from '../hooks'
-import { PASOS_PYME } from './PymeRevision'
+import { PASOS_PYME, RUTAS_PYME } from './PymeRevision'
 
 const FUENTES_COMPARTIBLES: CodigoFuente[] = [...config.fuentesDelGuion, 'CR']
 
@@ -24,7 +24,8 @@ export function PymePerfil() {
   const { estado, cambiar } = useDemo()
   const navegar = useNavigate()
   const momento = estado.entrevistaVista ? 'segunda' : 'primera'
-  const perfil = useCargar(() => leerPerfil(momento), [momento])
+  const pd = { monto: estado.monto, plazoMeses: estado.plazoMeses }
+  const perfil = useCargar(() => leerPerfil(momento, pd), [momento, pd.monto, pd.plazoMeses])
   const pyme = useCargar(leerPyme)
   const [elegidas, setElegidas] = useState<CodigoFuente[]>(FUENTES_COMPARTIBLES)
 
@@ -37,7 +38,7 @@ export function PymePerfil() {
 
   return (
     <div style={{ display: 'grid', gap: 24 }}>
-      <Pasos actual={2} nombres={PASOS_PYME} />
+      <Pasos actual={2} nombres={PASOS_PYME} rutas={RUTAS_PYME} />
 
       {pidiendo && (
         <div className="aviso aparecer" role="alert">
@@ -62,18 +63,18 @@ export function PymePerfil() {
       <div className="aparecer">
         <h1 style={{ fontSize: 'var(--text-3xl)' }}>Tu perfil para pedir crédito</h1>
         <p className="nota">
-          {pyme.razonSocial} · pides <span className="num">{millones(pyme.pide.monto, 0)}</span> a {pyme.pide.plazoMeses} meses para {pyme.pide.paraQue.toLowerCase()}
+          {pyme.razonSocial} · para {pyme.pide.paraQue.toLowerCase()}
         </p>
       </div>
 
-      <div style={{ display: 'grid', gap: 16, gridTemplateColumns: 'repeat(auto-fit, minmax(min(220px, 100%), 1fr))' }}>
+      <div style={{ display: 'grid', gap: 16, gridTemplateColumns: 'repeat(auto-fit, minmax(min(200px, 100%), 1fr))' }}>
         {perfil.datos.map((d, i) => (
           <Tarjeta key={d.etiqueta} i={i}>
             <div className="etiqueta">{d.etiqueta}</div>
-            <div className="dato-valor">
+            <div className="dato-valor" style={{ marginBottom: 4 }}>
               <ValorDato d={d} />
             </div>
-            <Fuente fuente={d.fuente} />
+            <Fuente fuente={d.fuente} simple />
           </Tarjeta>
         ))}
       </div>
@@ -179,6 +180,8 @@ export function PymePerfil() {
           </div>
         )
       )}
+
+      <Navegacion atras={{ a: '/pyme/revision', texto: '2. Revisión' }} />
     </div>
   )
 }

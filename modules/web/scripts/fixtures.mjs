@@ -9,7 +9,7 @@ for (const py of ['python3', 'python', 'py']) {
   if (r.status === 0) process.exit(0)
   if (r.error?.code !== 'ENOENT' && r.status !== 9009) {
     // Python existe pero el modelo falló: si ya hay fixtures, se sigue con esos.
-    if (existsSync(new URL('../src/fixtures/modelo/evaluacion.json', import.meta.url))) {
+    if (existsSync(new URL('../src/fixtures/modelo/m15-p24-primera.json', import.meta.url))) {
       console.warn('No se pudo regenerar la salida del modelo; se usan los fixtures que ya estaban.')
       process.exit(0)
     }

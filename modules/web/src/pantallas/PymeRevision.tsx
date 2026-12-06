@@ -1,42 +1,53 @@
 // PLANTILLA: pendiente de validación de Danilo.
-// 2. Revisión: cruce de fuentes, socios con sus alertas y, si algo no calza, la entrevista
-// grabada con el agente (audio + transcripción; sin trace: la pyme no ve datos técnicos). Botón primario: "Aclarar con el agente"
-// mientras no termina; después, "Ver mi perfil".
+// 2. Revisión: lo que encontramos en cada fuente conectada, el cruce de ventas, socios con sus
+// alertas y, si algo no calza, la entrevista grabada con el agente (audio + transcripción; sin
+// trace: la pyme no ve datos técnicos). Botón primario: "Aclarar con el agente" mientras no
+// termina; después, "Ver mi perfil". Abajo: volver a Conectar y avanzar a Mi perfil.
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { Cargando, Chip, Contador, Fuente, Pasos, Tarjeta } from '../componentes/piezas'
+import { IconoFuente } from '../componentes/Iconos'
+import { Cargando, Chip, Contador, Fuente, Navegacion, Pasos, Tarjeta } from '../componentes/piezas'
 import { config } from '../config'
-import { estadoDuda, leerCruce, leerEntrevista, leerPerfil, leerPyme, type Duda, type Entrevista } from '../datos'
+import { estadoDuda, leerAnalisisFuentes, leerCruce, leerEntrevista, leerPerfil, leerPyme, NOMBRE_FUENTE, type Duda, type Entrevista } from '../datos'
 import { useDemo } from '../estado'
 import { millones, rangoMeses } from '../formato'
 import { useCargar, useReloj } from '../hooks'
 
 export const PASOS_PYME = ['Conectar', 'Revisión', 'Mi perfil']
+export const RUTAS_PYME = ['/pyme', '/pyme/revision', '/pyme/perfil']
 
 const TINTA_BARRA: Record<string, string> = {
   FA: 'var(--color-fuente-sii)',
   PK: 'var(--color-fuente-payku)',
-  ERP: 'var(--color-fuente-ventas)',
+  VENTAS: 'var(--color-fuente-ventas)',
+  ERP: 'var(--color-tinta-suave)',
   BANCO: 'var(--color-fuente-banco)',
   DEC: 'var(--color-fuente-declarado)',
 }
 
 export function PymeRevision() {
   const navegar = useNavigate()
+  const { estado } = useDemo()
+  const pd = { monto: estado.monto, plazoMeses: estado.plazoMeses }
+  const clave = `${pd.monto}-${pd.plazoMeses}`
   const pyme = useCargar(leerPyme)
   const cruce = useCargar(leerCruce)
-  const perfil = useCargar(() => leerPerfil('primera'))
-  const entrevista = useCargar(leerEntrevista)
+  const analisis = useCargar(leerAnalisisFuentes)
+  const perfil = useCargar(() => leerPerfil('primera', pd), [clave])
+  const entrevista = useCargar(() => leerEntrevista(pd), [clave])
 
-  if (!pyme || !cruce || !perfil || !entrevista) return <Cargando texto="Cruzando tus fuentes" />
+  if (!pyme || !cruce || !analisis || !perfil || !entrevista) return <Cargando texto="Cruzando tus fuentes" />
 
+  // Si se llegó directo (sin conectar), se muestran todas las fuentes.
+  const conectadas = estado.conectadas.length > 0 ? estado.conectadas : config.fuentesDelGuion
+  const filas = cruce.filas.filter((f) => conectadas.includes(f.fuente))
   const hayDudas = perfil.dudas.length > 0
   const conAgente = hayDudas || !config.entrevistaSoloConDudas
-  const maximo = Math.max(...cruce.filas.map((f) => f.monto))
+  const maximo = Math.max(...filas.map((f) => f.monto), 1)
 
   return (
     <div style={{ display: 'grid', gap: 24 }}>
-      <Pasos actual={1} nombres={PASOS_PYME} />
+      <Pasos actual={1} nombres={PASOS_PYME} rutas={RUTAS_PYME} />
       <div className="aparecer">
         <h1 style={{ fontSize: 'var(--text-3xl)' }}>Lo que encontramos en tus datos</h1>
         <p className="nota">
@@ -44,10 +55,31 @@ export function PymeRevision() {
         </p>
       </div>
 
+      <div style={{ display: 'grid', gap: 16, gridTemplateColumns: 'repeat(auto-fit, minmax(min(260px, 100%), 1fr))' }}>
+        {analisis
+          .filter((a) => conectadas.includes(a.fuente))
+          .map((a, i) => (
+            <Tarjeta key={a.fuente} i={i}>
+              <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
+                <IconoFuente fuente={a.fuente} />
+                <b>{NOMBRE_FUENTE[a.fuente]}</b>
+              </div>
+              <p style={{ margin: '12px 0 8px' }}>{a.resumen}</p>
+              {a.filas.map((f) => (
+                <div key={f.etiqueta} style={{ display: 'flex', justifyContent: 'space-between', gap: 12, padding: '4px 0' }}>
+                  <span className="nota">{f.etiqueta}</span>
+                  <b className="num">{f.valor}</b>
+                </div>
+              ))}
+              {a.ejemplo && <div className="etiqueta" style={{ marginTop: 6 }}>Datos de ejemplo</div>}
+            </Tarjeta>
+          ))}
+      </div>
+
       <div style={{ display: 'grid', gap: 16, gridTemplateColumns: 'repeat(auto-fit, minmax(min(340px, 100%), 1fr))' }}>
-        <Tarjeta i={1}>
+        <Tarjeta i={5}>
           <div className="etiqueta">Ventas al mes según cada fuente</div>
-          {cruce.filas.map((f, i) => (
+          {filas.map((f, i) => (
             <div key={f.fuente} className="cruce-fila">
               <span>
                 {f.etiqueta}
@@ -65,7 +97,7 @@ export function PymeRevision() {
               </span>
             </div>
           ))}
-          {cruce.duda && (
+          {cruce.duda && conectadas.includes('PK') && (
             <div className="diferencia aparecer" style={{ ['--i' as string]: 5 }}>
               <b>No calza de {rangoMeses(cruce.duda.fuente.detalle)}:</b> {cruce.duda.evidencia}. El agente te va a preguntar por qué.
               <br />
@@ -74,7 +106,7 @@ export function PymeRevision() {
           )}
         </Tarjeta>
 
-        <Tarjeta i={2}>
+        <Tarjeta i={6}>
           <div className="etiqueta">Quién representa a la empresa y sus socios de más de 10%</div>
           <div className="duda" style={{ borderTop: 0 }}>
             <div>
@@ -107,7 +139,7 @@ export function PymeRevision() {
       </div>
 
       {conAgente ? (
-        <SeccionAgente entrevista={entrevista} dudas={perfil.dudas} alTerminar={() => navegar('/pyme/perfil')} />
+        <SeccionAgente key={clave} entrevista={entrevista} dudas={perfil.dudas} alTerminar={() => navegar('/pyme/perfil')} />
       ) : (
         <div className="aviso aviso-validado aparecer">
           <span>
@@ -116,6 +148,11 @@ export function PymeRevision() {
           <button className="btn btn-primario" onClick={() => navegar('/pyme/perfil')}>Ver mi perfil</button>
         </div>
       )}
+
+      <Navegacion
+        atras={{ a: '/pyme', texto: '1. Conectar' }}
+        adelante={conAgente && !estado.entrevistaVista ? { a: '/pyme/perfil', texto: '3. Mi perfil' } : undefined}
+      />
     </div>
   )
 }
@@ -168,7 +205,7 @@ function SeccionAgente({ entrevista, dudas, alTerminar }: { entrevista: Entrevis
     <section style={{ display: 'grid', gap: 16 }}>
       <div className="aparecer" style={{ ['--i' as string]: 3 }}>
         <h2 style={{ fontSize: 'var(--text-xl)' }}>
-          Hay {dudas.length} cosas que el banco te va a preguntar{' '}
+          {dudas.length === 1 ? 'Hay 1 cosa' : `Hay ${dudas.length} cosas`} que el banco te va a preguntar{' '}
           {config.mostrarAgentePagado && <span className="chip chip-abierta" style={{ verticalAlign: 'middle' }}>Plan pagado</span>}
         </h2>
         <p className="nota">El agente de voz pregunta solo por lo que no calza. La conversación en vivo dura más de un minuto: aquí está grabada.</p>

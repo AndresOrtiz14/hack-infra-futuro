@@ -20,11 +20,13 @@ npm run build      # tsc + vite build (también corre `npm run fixtures`)
 
 **Animaciones**: entrada escalonada de cada tarjeta, cifras que cuentan, barras que crecen, chips que saltan al cambiar de estado, el ✓ del logo que se dibuja, la onda del audio y un resguardo (`Resguardo.tsx`) para que un error nunca deje la pantalla en blanco. Con "reducir movimiento" activado en el sistema, no se anima nada.
 
+Los pasos de arriba (Conectar, Revisión, Mi perfil) se pueden tocar para ir y volver.
+
 | Pantalla | Botón primario → destino | Otros |
 |---|---|---|
 | Portada `/` | Soy una pyme → `/pyme` | Soy un banco → `/banco` |
-| 1. Conectar `/pyme` | Entrar con ClaveÚnica (simulada) → en la misma pantalla: Conectar y revisar → `/pyme/revision` | Probar con alguien que no es representante (no entra) |
-| 2. Revisión `/pyme/revision` | Aclarar con el agente (reproduce la entrevista grabada) → al terminar: Ver mi perfil → `/pyme/perfil` | Saltar al final; sin dudas va directo al perfil |
+| 1. Conectar `/pyme` | Entrar con ClaveÚnica (simulada) → en la misma pantalla: Revisar mis datos → `/pyme/revision` | Probar con alguien que no es representante (no entra) · Conectar (cada fuente) · Conectar todas · elegir monto ($5 a $25 M) y plazo (12, 24 o 36 meses) |
+| 2. Revisión `/pyme/revision` | Aclarar con el agente (reproduce la entrevista grabada) → al terminar: Ver mi perfil → `/pyme/perfil` | Lo que encontramos en cada fuente · Saltar al final · ← 1. Conectar · 3. Mi perfil → |
 | 3. Mi perfil `/pyme/perfil` | Compartir con bancos (consentimiento por fuente en la misma pantalla). Si un banco pidió avanzar: Aceptar | No por ahora · Ver como banco |
 | Banco `/banco` | Buscar | Abrir ficha → `/banco/pyme_017` |
 | Ficha `/banco/:id` | Pedir avanzar | Seguir cada semana · Volver |
@@ -34,7 +36,8 @@ El estado de la demo (qué conectó, si compartió, si el banco pidió avanzar, 
 ## De dónde salen los datos (`src/datos.ts`, el único archivo que lee datos)
 | Dato | Fixture | Formato |
 |---|---|---|
-| Áreas, dudas, calificación, ficha del banco, variables | `fixtures/modelo/evaluacion.json` y `segunda.json` | **Real**: salida de `evaluar_pyme` y `aplicar_respuestas` de `modules/riesgo` (ver su `CLAUDE.md`) |
+| Áreas, dudas, calificación, ficha del banco, variables | `fixtures/modelo/m<M>-p<P>-primera.json` y `-segunda.json`, uno por monto (5 a 25 M) y plazo (12, 24, 36) | **Real**: salida de `evaluar_pyme` y `aplicar_respuestas` de `modules/riesgo` (ver su `CLAUDE.md`). Al elegir otro monto, la interfaz usa ese escenario: no recalcula nada |
+| Banco (Fintoc) | `fixtures/fuentes-ejemplo.json` | **Ejemplo**: el modelo no trae banco; se marca "Datos de ejemplo" en pantalla |
 | Identidad, socios, lo que pide | `fixtures/pyme.json` | **Inventado** (ver abajo), desde `demo/fixtures/pymes/panaderia-los-aromos/fa.json` y `kyc.json` |
 | Entrevista: transcripción y trace | `fixtures/entrevista.json` | **Inventado** (ver abajo), escrito desde las dudas T1 y T10 del modelo y `respuestas-buenas.json` |
 | Lista del banco | `fixtures/banco-pymes.json` | **Inventado**; `pyme_017` sale del modelo, el resto es ejemplo |
@@ -45,7 +48,11 @@ Las pantallas solo usan las funciones async de `datos.ts` (`leerPyme`, `leerCruc
 - **`pyme.json`**: `{id_anonimo, razon_social, rut, rubro, region, periodo: {desde, hasta}, contacto: {correo, telefono}, representante: {nombre, rut, fuente, fecha}, socios: [{nombre, tipo: persona|empresa, porcentaje, fuente, alerta: id del informe del modelo | null}], pide: {monto, plazo_meses, para_que, fuente}}`.
 - **`entrevista.json`**: `{audio: url | null, duracion_s, agente, pyme, turnos: [{t (s), quien: agente|pyme, texto, repregunta?, duda? (id del faltante)}], trace: [{t, tipo: tool|ok|ojo, nombre?, detalle}]}`. Si `audio` trae una URL, el reproductor usa ese audio; si es `null`, avanza con un reloj.
 - **Estados de duda**: el modelo usa `abierta | explicada | contradicha | sin_respuesta | dato_aportado`; la interfaz muestra 3: `dato_aportado` → validada (azul), `explicada` → explicada por la pyme (rosado), el resto → abierta (borde punteado).
-- **Fuentes**: códigos del modelo (`FA` = SII, `PK` = Payku, `ERP` = sistema de ventas, `CR` = CMF vía Croma, `KYC` = ClaveÚnica, `DEC` = declarado por la pyme); combinados con `+`.
+- **Fuentes**: `FA` = SII, `PK` = pasarela de pago (Payku por dentro; en pantalla se dice "pasarela de pago"), `BANCO` = banco vía Fintoc, `VENTAS` = sistema de ventas, `ERP` = ERP, `CR` = CMF vía Croma, `KYC` = ClaveÚnica, `DEC` = declarado por la pyme, `CALC` = calculado por el modelo; combinados con `+`. En los fixtures del modelo, "sistema de ventas" y "ERP" salen de la misma fuente `ERP` de Marco: ventas para el primero, márgenes y caja para el segundo.
+- **Entrevista**: `entrevista.json` trae `{cuota}`, `{vigentes}`, `{cubre}` y `{cosas}`, que se llenan con el escenario elegido. Si con ese monto una duda no existe (por ejemplo T10 con $10 M a 36 meses), sus turnos se sacan y el resto se corre en el tiempo.
+
+## Propuestas para elegir: `/mockups`
+Página fuera de la navegación con opciones A, B y C para íconos, lista de conexiones, "conectar todas", elegir el monto, gráfico del cruce, tarjeta de dato, estado de una duda y moverse entre pasos. Marcada con ★ la que está hoy en la app. Los íconos son propios: los logos reales de Payku, Fintoc o el SII necesitan permiso de cada marca.
 
 ## Preguntas abiertas → `src/config.ts`
 Las 7 preguntas de `docs/financiamiento/flujo-de-inicio-a-fin.md` no las decide la interfaz. Lo que depende de ellas está en `config.ts`: entrevista solo con dudas (P1), mostrar que el agente es pagado (P2), ficha anónima hasta que la pyme acepta (P3), fuentes del guion (P6) y compartir con dudas abiertas (P7).

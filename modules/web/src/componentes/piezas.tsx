@@ -1,6 +1,7 @@
 // PLANTILLA: pendiente de validación de Danilo.
 // Piezas de docs/diseno/vista-previa.html como componentes de React.
 import { useEffect, useState, type ReactNode } from 'react'
+import { Link } from 'react-router-dom'
 import { NOMBRE_FUENTE, type EstadoDuda, type EventoTrace, type Fuente as TFuente } from '../datos'
 import { useContar } from '../hooks'
 
@@ -22,7 +23,8 @@ export function Logo({ grande = false, latir = false }: { grande?: boolean; lati
 const TINTA: Record<string, string> = {
   FA: 'var(--color-fuente-sii)',
   PK: 'var(--color-fuente-payku)',
-  ERP: 'var(--color-fuente-ventas)',
+  VENTAS: 'var(--color-fuente-ventas)',
+  ERP: 'var(--color-tinta-suave)',
   BANCO: 'var(--color-fuente-banco)',
   DEC: 'var(--color-fuente-declarado)',
   CR: 'var(--color-tinta-ligera)',
@@ -30,7 +32,7 @@ const TINTA: Record<string, string> = {
 }
 
 /** Chip de fuente: siempre al lado del dato. Acepta combinaciones como "PK+FA". */
-export function Fuente({ fuente }: { fuente: TFuente }) {
+export function Fuente({ fuente, simple = false }: { fuente: TFuente; simple?: boolean }) {
   const partes = String(fuente.codigo).split('+')
   return (
     <span className="fuente-tinta">
@@ -38,7 +40,7 @@ export function Fuente({ fuente }: { fuente: TFuente }) {
         <i key={p} style={{ background: TINTA[p] ?? 'var(--color-tinta-ligera)' }} />
       ))}
       {partes.map((p) => NOMBRE_FUENTE[p] ?? p).join(' + ')}
-      {fuente.detalle ? ` · ${fuente.detalle}` : ''}
+      {fuente.detalle && !simple ? ` · ${fuente.detalle}` : ''}
     </span>
   )
 }
@@ -54,18 +56,47 @@ export function Chip({ estado, texto }: { estado: EstadoDuda; texto?: string }) 
   )
 }
 
-export function Pasos({ actual, nombres }: { actual: number; nombres: string[] }) {
+export function Pasos({ actual, nombres, rutas }: { actual: number; nombres: string[]; rutas?: string[] }) {
   return (
-    <div className="pasos" aria-label="Pasos">
+    <nav className="pasos" aria-label="Pasos">
       {nombres.map((n, i) => {
-        const clase = i < actual ? 'hecho' : i === actual ? 'actual' : ''
-        return (
-          <span key={n} className={`paso ${clase}`} aria-current={i === actual ? 'step' : undefined}>
+        const clase = `paso ${i < actual ? 'hecho' : i === actual ? 'actual' : ''}`
+        const contenido = (
+          <>
             <b>{i < actual ? '✓' : i + 1}</b>
             {n}
+          </>
+        )
+        return rutas && i !== actual ? (
+          <Link key={n} to={rutas[i]} className={clase}>
+            {contenido}
+          </Link>
+        ) : (
+          <span key={n} className={clase} aria-current={i === actual ? 'step' : undefined}>
+            {contenido}
           </span>
         )
       })}
+    </nav>
+  )
+}
+
+/** Botones de abajo para volver y avanzar entre los pasos de la pyme. Nunca son el primario. */
+export function Navegacion({ atras, adelante }: { atras?: { a: string; texto: string }; adelante?: { a: string; texto: string } }) {
+  return (
+    <div className="navegacion">
+      {atras ? (
+        <Link to={atras.a} className="btn btn-fantasma" style={{ paddingLeft: 0 }}>
+          ← {atras.texto}
+        </Link>
+      ) : (
+        <span />
+      )}
+      {adelante && (
+        <Link to={adelante.a} className="btn btn-secundario">
+          {adelante.texto} →
+        </Link>
+      )}
     </div>
   )
 }

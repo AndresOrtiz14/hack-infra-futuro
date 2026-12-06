@@ -11,12 +11,12 @@ import { pct, veces } from '../formato'
 import { useCargar } from '../hooks'
 import { ValorDato } from './PymePerfil'
 
-const SIEMPRE_VISIBLES = ['DEC', 'KYC']
+const SIEMPRE_VISIBLES = ['DEC', 'KYC', 'CALC']
 
 export function BancoFicha() {
   const { id = '' } = useParams()
   const { estado, cambiar } = useDemo()
-  const carga = useCargar(async () => ({ ficha: await leerFicha(id) }), [id])
+  const carga = useCargar(async () => ({ ficha: await leerFicha(id, { monto: estado.monto, plazoMeses: estado.plazoMeses }) }), [id, estado.monto, estado.plazoMeses])
 
   if (!carga) return <Cargando texto="Abriendo la ficha" />
   const { ficha } = carga
@@ -41,7 +41,7 @@ export function BancoFicha() {
   const compartida = (codigo: string) => String(codigo).split('+').some((c) => SIEMPRE_VISIBLES.includes(c) || estado.compartirFuentes.includes(c as CodigoFuente))
   const revelado = estado.pymeAcepto || !config.fichaAnonimaHastaAceptar
   const esperando = estado.bancoPidio && !estado.pymeAcepto && !estado.pymeRechazo
-  const noCompartidas = (['FA', 'PK', 'ERP', 'CR'] as CodigoFuente[]).filter((f) => !estado.compartirFuentes.includes(f))
+  const noCompartidas = ([...config.fuentesDelGuion, 'CR'] as CodigoFuente[]).filter((f) => !estado.compartirFuentes.includes(f))
 
   return (
     <div style={{ display: 'grid', gap: 24 }}>
