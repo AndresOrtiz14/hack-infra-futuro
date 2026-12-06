@@ -38,6 +38,7 @@ import { aperturaGenerica } from './config-elevenlabs.ts';
 import { HERRAMIENTAS, ejecutar } from './herramientas.ts';
 import { casoReal, demoActiva } from './caso-real.ts';
 import { ErrorConexion, conectarFapro, conectarHigestio, revisarFapro } from './conexiones.ts';
+import { documentoParaDuda } from './pendientes.ts';
 import { TERMINOS_SII } from './terminos.ts';
 import { armarCarpeta, enviarCarpeta } from './carpeta.ts';
 import { armarPaquete } from './paquete.ts';
@@ -147,8 +148,20 @@ async function orientacionDe(s: Sesion) {
   const lista = cargarFinancistas();
   const guia = cargarGuiaDocumentos();
   const { segmento, opciones } = ordenarFinancistas(lista, perfilFinancistas(d, s.caso));
+  // Lo que se paga es orientación sobre la documentación: de cada duda abierta, el papel que la respalda ante un
+  // banco. Las que se cierran solo conversando quedan para el agente (gratis). Sin las de conexión (T12): son
+  // fuentes que la pyme decidió no conectar, no algo que le falte (Danilo, 06-12).
+  const porConseguir: { titulo: string; paraQue: string; duda: string }[] = [];
+  let soloConversando = 0;
+  for (const x of s.dudas.filter((x) => x.estado === 'abierta' && !/^T12(\b|-)/.test(x.id))) {
+    const doc = documentoParaDuda(x, s.caso);
+    if (!doc) soloConversando++;
+    else if (!porConseguir.some((p) => p.titulo === doc.titulo)) porConseguir.push({ titulo: doc.titulo, paraQue: doc.paraQue.replace(/\s*Cierra la duda «[^»]*»\.$/, ''), duda: x.titulo });
+  }
   return {
     segmento,
+    porConseguir,
+    soloConversando,
     financistas: opciones.slice(0, 3).map((o) => {
       const f = lista.find((x) => x.id === o.id);
       return { ...o, ficha: f ? fichaDe(f, guia) : null };
