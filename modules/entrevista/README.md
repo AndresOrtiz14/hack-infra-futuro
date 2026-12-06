@@ -186,7 +186,7 @@ npm run elevenlabs -- bajar <conv_id>    # guarda una conversación real (texto 
 - **Configuración del agente.** Está en `src/config-elevenlabs.ts`, y `npm run config` la deja legible en `config/`.
 - **Prompt.** Es `prompt.md`. Si lo cambias, corre `npm run config` y después `actualizar`.
 - **Voces de la biblioteca.** El agente solo puede usarlas si están en "My Voices", así que `crear` y `actualizar` las agregan solas.
-- **Probar desde el dashboard.** El botón *Test AI agent* usa la sesión `demo`. Para ver en vivo sus dudas y su trace, abre http://localhost:8790/?sesion=demo.
+- **Probar desde el dashboard.** El botón *Test AI agent* usa la sesión `demo`. Para ver en vivo sus dudas y su trace, abre http://localhost:8790/prueba?sesion=demo.
 
 ## Herramientas (webhooks `POST /tools/:nombre`)
 
@@ -237,7 +237,7 @@ Todas responden 200 con el contrato del equipo, `{ok, data, error, source, ms}`,
 ## Desplegado en Dokploy
 
 - **Dónde.** App `entrevista` del proyecto `hackaton` en el Dokploy de Danilo: https://antesala.higestio.com (`/salud` dice si está viva). Pasa por Cloudflare, con el comodín de higestio.com. También responde en https://antesala.64.176.27.203.sslip.io, pero la red del evento bloquea sslip.io.
-- **Cómo se construye.** Con el `Dockerfile` de esta carpeta (en Dokploy: Docker File `modules/entrevista/Dockerfile`, contexto `.`). Trae `senales`, `analista` y `riesgo`. «Create Environment File» está apagado, para que ninguna llave quede dentro de la imagen.
+- **Cómo se construye.** Con el `Dockerfile` de esta carpeta (en Dokploy: Docker File `modules/entrevista/Dockerfile`, contexto `.`). Trae `senales`, `analista` y `riesgo`, y construye el front (`modules/web`), que el servidor sirve en `/`; la pantalla de prueba queda en `/prueba`. «Create Environment File» está apagado, para que ninguna llave quede dentro de la imagen.
 - **Cómo se sube un cambio.** La cuenta de GitHub de Dokploy no ve este repo, así que se sube un zip (proveedor Drop). Primero haz commit, después corre `npm run dokploy:zip` y, en Dokploy, ve a entrevista → General → Drop, sube el zip y aprieta Deploy. El zip lleva solo lo que está en el último commit.
 - **Variables.** `ELEVENLABS_AGENT_ID` y `URL_PUBLICA` no son secretas. `ELEVENLABS_API_KEY` y `TOOL_SECRET` las pega Danilo en Dokploy y nunca van en el código. Si cambia una variable, hay que volver a apretar Deploy.
 - **ElevenLabs.** Para que el agente llame al despliegue: `URL_PUBLICA=https://antesala.higestio.com npm run elevenlabs -- actualizar`, con la key en `.env`. Es una acción hacia afuera: pide el visto bueno de Danilo antes.

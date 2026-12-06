@@ -336,7 +336,7 @@ describe('servidor: seguridad, pago y token', () => {
       assert.equal(typeof e.name, 'string');
       assert.ok('detail' in e);
     }
-    const html = await fetch(`${base}/`);
+    const html = await fetch(`${base}/prueba`);
     assert.equal(html.status, 200);
     assert.match(await html.text(), /antesala/i);
     const salud = await getJson('/salud');

@@ -1,19 +1,22 @@
 // Servidor chico del asistente financiero (Node 22.6+, sin framework).
-//   POST /api/sesion        crea la sesión de la pyme y su cobro en Payku (aclarar dudas es pagado)
+//   POST /api/sesion        crea la sesión de la pyme y su cobro en Payku (aclarar dudas es pagado); el
+//                           cuerpo puede traer {monto, plazoMeses} que eligió en la pantalla
 //   GET  /api/sesion/:id    dudas, pendientes, trace y estado del pago, para la pantalla
 //   POST /api/sesion/:id/pendientes/:pid/documento   sube un documento (PDF o foto) para algo marcado en la cuenta
 //   GET  /api/sesion/:id/informe                     el informe financiero en JSON (GET /informe?sesion= lo muestra)
 //   GET  /api/token?sesion= token WebRTC de ElevenLabs, solo si la sesión está pagada; sin key → usarGrabacion
 //   GET  /api/grabacion     la entrevista de respaldo (respaldo/entrevista.json)
-//   POST /api/sesion/grabada  sesión con las herramientas de la entrevista grabada ya corridas (para subir y ver el informe)
+//   POST /api/sesion/grabada  sesión con las herramientas de la entrevista grabada ya corridas (mismo cuerpo)
 //   GET  /tools             las herramientas y sus parámetros
 //   POST /tools/:nombre     webhook que llama ElevenLabs (header x-tool-secret)
 //   GET  /salud             modo, herramientas y si faltan claves (sin mostrarlas)
-//   GET  /                  pantalla de prueba (public/index.html)
+//   GET  /                  el front del equipo (modules/web, ya construido en modules/web/dist)
+//   GET  /prueba            pantalla de prueba (public/index.html); es la de / si el front no está construido
 //   GET  /demo/:archivo     documentos ficticios de la demo (public/demo/)
 import { createServer } from 'node:http';
 import type { IncomingMessage, Server, ServerResponse } from 'node:http';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, statSync } from 'node:fs';
+import { extname, join, normalize, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { timingSafeEqual } from 'node:crypto';
 import { elevenlabs, modo, payku } from '../../senales/src/index.ts';
@@ -27,6 +30,36 @@ import type { Sesion } from './sesiones.ts';
 
 const aqui = (ruta: string) => fileURLToPath(new URL(ruta, import.meta.url));
 const precio = () => Number(process.env.PRECIO_DUDAS_CLP) || 50_000;
+const WEB = aqui('../../web/dist');
+const TIPOS_WEB: Record<string, string> = {
+  '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
+  '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.ico': 'image/x-icon', '.json': 'application/json',
+  '.woff2': 'font/woff2', '.webmanifest': 'application/manifest+json', '.txt': 'text/plain; charset=utf-8',
+};
+
+/** El front (modules/web/dist): archivos tal cual y, para sus rutas (/pyme/…, /banco/…), su index.html. */
+function servirWeb(res: ServerResponse, ruta: string): boolean {
+  if (!existsSync(join(WEB, 'index.html'))) return false;
+  const pedido = normalize(join(WEB, decodeURIComponent(ruta)));
+  const archivo = pedido.startsWith(WEB + sep) && existsSync(pedido) && statSync(pedido).isFile() ? pedido : null;
+  if (!archivo && extname(ruta)) return false; // un archivo que no existe es 404, no la pantalla
+  const final = archivo ?? join(WEB, 'index.html');
+  const cache = final.includes(`${sep}assets${sep}`) ? 'public, max-age=31536000, immutable' : 'no-cache';
+  res.writeHead(200, { 'Content-Type': TIPOS_WEB[extname(final)] ?? 'application/octet-stream', 'Cache-Control': cache }).end(readFileSync(final));
+  return true;
+}
+
+/** El monto y el plazo que eligió la pyme en el front. Solo en la demo: el caso privado trae su pedido. */
+function casoConPedido(b: Record<string, unknown>) {
+  const caso = casoActivo();
+  if (modoPrivado()) return caso;
+  const monto = Number(b.monto);
+  const plazoMeses = Number(b.plazoMeses);
+  const pedido = { ...caso.pedido };
+  if (Number.isInteger(monto) && monto >= 1_000_000 && monto <= 30_000_000) pedido.monto = monto;
+  if (Number.isInteger(plazoMeses) && plazoMeses >= 6 && plazoMeses <= 60) pedido.plazoMeses = plazoMeses;
+  return { ...caso, pedido };
+}
 
 function json(res: ServerResponse, status: number, cuerpo: unknown): void {
   res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' }).end(JSON.stringify(cuerpo));
@@ -112,7 +145,7 @@ export function crearServidor(): Server {
         });
       }
 
-      if (req.method === 'GET' && (ruta === '/' || ruta === '/index.html')) {
+      if (req.method === 'GET' && (ruta === '/prueba' || ((ruta === '/' || ruta === '/index.html') && !existsSync(join(WEB, 'index.html'))))) {
         res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' }).end(readFileSync(aqui('../public/index.html')));
         return;
       }
@@ -131,7 +164,7 @@ export function crearServidor(): Server {
       }
 
       if (req.method === 'POST' && ruta === '/api/sesion') {
-        const s = crearSesion();
+        const s = crearSesion(casoConPedido(await leer(req).catch(() => ({}))));
         const datos = datosDe(s).catch(() => undefined); // Fapro real tarda ~20 s: que parta ya.
         if (s.caso.analista) {
           // Con el analista se sabe antes de cobrar si hay algo que aclarar: si todo calza, no se cobra ni se conversa.
@@ -150,7 +183,7 @@ export function crearServidor(): Server {
         const archivo = aqui('../respaldo/entrevista.json');
         if (!existsSync(archivo)) return json(res, 404, { error: 'falta grabar el respaldo: npm run respaldo' });
         const g = JSON.parse(readFileSync(archivo, 'utf8')) as { pasos: { quien: string; nombre?: string; args?: Record<string, unknown> }[] };
-        const s = crearSesion();
+        const s = crearSesion(casoConPedido(await leer(req).catch(() => ({}))));
         for (const p of g.pasos) if (p.quien === 'herramienta' && p.nombre) await ejecutar(p.nombre, { ...p.args, sesion_id: s.id }, s, null);
         await recalcular(s);
         return json(res, 201, vistaSesion(s));
@@ -230,6 +263,9 @@ export function crearServidor(): Server {
           return json(res, 200, await ejecutar(nombre, b, s, conversacion));
         }
       }
+
+      // Lo demás que se pide con GET es del front (sus pantallas y sus archivos).
+      if (req.method === 'GET' && !ruta.startsWith('/api/') && servirWeb(res, ruta)) return;
 
       json(res, 404, { error: 'ruta no existe' });
     } catch (e) {

@@ -7,6 +7,6 @@
 set -e
 destino="${1:-/tmp/antesala-dokploy.zip}"
 cd "$(git rev-parse --show-toplevel)"
-git archive --format=zip -o "$destino" HEAD README.md modules/riesgo modules/senales modules/analista modules/entrevista ':(exclude)modules/riesgo/diagramas'
+git archive --format=zip -o "$destino" HEAD README.md modules/riesgo modules/senales modules/analista modules/entrevista modules/web demo/fixtures/pymes ':(exclude)modules/riesgo/diagramas'
 echo "Listo: $destino (commit $(git rev-parse --short HEAD))."
 echo "En Dokploy: entrevista → General → Drop → sube el zip → Deploy."
