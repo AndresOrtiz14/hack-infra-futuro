@@ -140,6 +140,32 @@ class TestCompuertas(unittest.TestCase):
         self.assertIn("G3-verificable", ids)
         self.assertIn("G1-representante", ids)
 
+    def _persona_natural(self, rut_kyc):
+        # Persona natural con giro: el SII no le lista representantes.
+        self.exp["pyme"]["rut"] = "12345678-5"
+        self.exp["fuentes"]["KYC"]["crudo"]["representante"]["rut"] = rut_kyc
+        fa = self.exp["fuentes"]["FA"]
+        fa["crudo"]["representantes"] = {"status": "success", "code": 1, "data": {"representantes": []}}
+        fa["partes"]["representantes"] = VACIA
+        return riesgo.evaluar_pyme(self.exp)
+
+    def test_persona_natural_que_entra_con_su_rut_se_representa(self):
+        ev = self._persona_natural("12.345.678-5")
+        self.assertTrue(ev["compuertas"]["G1"]["pasa"])
+        self.assertNotIn("G1-representante", [f["id"] for f in ev["faltantes"]])
+
+    def test_persona_natural_con_el_rut_de_otro_no_pasa(self):
+        ev = self._persona_natural("9999999-9")
+        self.assertFalse(ev["compuertas"]["G1"]["pasa"])
+
+    def test_empresa_sin_representantes_no_pasa_aunque_entre_con_su_rut(self):
+        self.exp["fuentes"]["KYC"]["crudo"]["representante"]["rut"] = self.exp["pyme"]["rut"]
+        fa = self.exp["fuentes"]["FA"]
+        fa["crudo"]["representantes"] = {"status": "success", "code": 1, "data": {"representantes": []}}
+        fa["partes"]["representantes"] = VACIA
+        ev = riesgo.evaluar_pyme(self.exp)
+        self.assertFalse(ev["compuertas"]["G1"]["pasa"])
+
     def test_kyc_de_otra_persona(self):
         self.exp["fuentes"]["KYC"]["crudo"]["representante"]["rut"] = "9999999-9"
         ev = riesgo.evaluar_pyme(self.exp)
