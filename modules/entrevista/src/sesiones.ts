@@ -259,6 +259,9 @@ export function vistaSesion(s: Sesion) {
   };
 }
 
+/** Todas las sesiones vivas (el lado del banco busca entre las que comparten). */
+export const todasLasSesiones = (): Sesion[] => [...sesiones.values()];
+
 /** Solo para las pruebas. */
 export function olvidarSesiones(): void {
   sesiones.clear();
