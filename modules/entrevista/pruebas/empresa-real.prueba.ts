@@ -310,24 +310,25 @@ describe('empresa real: informe, voz y carpeta', () => {
     assert.equal((await pedir(`/api/sesion/${id}/carpeta?financista=no-existe`)).status, 404);
     assert.equal((await pedir(`/api/sesion/${id}/orientacion`, {})).body.pagado, true, 'Payku de prueba: se aprueba solo');
 
-    const c = await pedir(`/api/sesion/${id}/carpeta?financista=corfo-credito-mipyme`);
+    const c = await pedir(`/api/sesion/${id}/carpeta?financista=bancoestado-credito-comercio-micro`);
     assert.equal(c.status, 200);
     assert.match(c.headers.get('content-type') ?? '', /text\/html/);
     for (const t of ['Carpeta para', 'Requisitos de', 'Documentos y cómo conseguirlos', 'Sistema de ventas (ERP)', 'Almacén La Esquina SpA']) assert.ok(c.body.includes(t), t);
     // La guía de documentos la mantiene otra sesión: lo esperado sale de los mismos datos, no de un texto fijo.
-    const f = cargarFinancistas().find((x) => x.id === 'corfo-credito-mipyme')!;
-    for (const doc of fichaDe(f, cargarGuiaDocumentos()).documentos ?? []) {
+    const f = cargarFinancistas().find((x) => x.id === 'bancoestado-credito-comercio-micro')!;
+    const docs = fichaDe(f, cargarGuiaDocumentos()).documentos ?? [];
+    for (const doc of docs) {
       assert.ok(c.body.includes(escHtml(doc.nombre)), doc.nombre);
       if (doc.como) assert.ok(c.body.includes(`Lo emite: ${escHtml(doc.como.quien_lo_emite)}`), `quién emite ${doc.nombre}`);
     }
     assert.ok(!c.body.includes('<script'), 'sin scripts');
-    const d = await pedir(`/api/sesion/${id}/carpeta?financista=corfo-credito-mipyme&descargar=1`);
-    assert.match(d.headers.get('content-disposition') ?? '', /attachment; filename="carpeta-corfo-credito-mipyme.html"/);
+    const d = await pedir(`/api/sesion/${id}/carpeta?financista=bancoestado-credito-comercio-micro&descargar=1`);
+    assert.match(d.headers.get('content-disposition') ?? '', /attachment; filename="carpeta-bancoestado-credito-comercio-micro.html"/);
 
-    const sinCorreo = await pedir(`/api/sesion/${id}/carpeta/enviar`, { financista: 'corfo-credito-mipyme', correo: 'ejecutivo@example.com' });
+    const sinCorreo = await pedir(`/api/sesion/${id}/carpeta/enviar`, { financista: 'bancoestado-credito-comercio-micro', correo: 'ejecutivo@example.com' });
     assert.equal(sinCorreo.status, 503, 'sin Resend configurado no se finge que salió');
     entorno({ ...conHiGestio, ...conFapro, RESEND_API_KEY: 're_de_prueba', CORREO_REMITENTE: 'Apta <apta@example.com>' });
-    assert.equal((await pedir(`/api/sesion/${id}/carpeta/enviar`, { financista: 'corfo-credito-mipyme', correo: 'no-es-correo' })).status, 400);
+    assert.equal((await pedir(`/api/sesion/${id}/carpeta/enviar`, { financista: 'bancoestado-credito-comercio-micro', correo: 'no-es-correo' })).status, 400);
     let enviado: any = null;
     let auth = '';
     resend = (init) => {
@@ -335,19 +336,19 @@ describe('empresa real: informe, voz y carpeta', () => {
       auth = (init?.headers as Record<string, string>).Authorization;
       return respuesta(200, { id: 'email_123' });
     };
-    const ok = await pedir(`/api/sesion/${id}/carpeta/enviar`, { financista: 'corfo-credito-mipyme', correo: 'ejecutivo@example.com' });
+    const ok = await pedir(`/api/sesion/${id}/carpeta/enviar`, { financista: 'bancoestado-credito-comercio-micro', correo: 'ejecutivo@example.com' });
     assert.equal(ok.status, 200, JSON.stringify(ok.body));
     assert.deepEqual(ok.body, { enviado: true, a: 'ejecutivo@example.com', id: 'email_123' });
     assert.equal(auth, 'Bearer re_de_prueba');
     assert.deepEqual(enviado.to, ['ejecutivo@example.com']);
     assert.equal(enviado.from, 'Apta <apta@example.com>');
     assert.equal(enviado.reply_to, 'rosa@example.com', 'el banco le responde a la empresa');
-    assert.equal(enviado.attachments[0].filename, 'carpeta-corfo-credito-mipyme.html');
+    assert.equal(enviado.attachments[0].filename, 'carpeta-bancoestado-credito-comercio-micro.html');
     assert.match(Buffer.from(enviado.attachments[0].content, 'base64').toString('utf8'), /Carpeta para/);
     assert.ok(!JSON.stringify(ok.body).includes('re_de_prueba'), 'la key no vuelve');
 
     resend = () => respuesta(422, { message: 'dominio sin verificar' });
-    const falla = await pedir(`/api/sesion/${id}/carpeta/enviar`, { financista: 'corfo-credito-mipyme', correo: 'ejecutivo@example.com' });
+    const falla = await pedir(`/api/sesion/${id}/carpeta/enviar`, { financista: 'bancoestado-credito-comercio-micro', correo: 'ejecutivo@example.com' });
     assert.equal(falla.status, 502);
     assert.match(falla.body.error, /Resend respondió 422 \(dominio sin verificar\)/);
   });
