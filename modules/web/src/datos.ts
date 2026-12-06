@@ -343,8 +343,8 @@ function datosClave(ev: EvaluacionModelo, p: Pyme): Dato[] {
   return [
     { etiqueta: 'Ventas al mes', valor: v('ventas_nivel'), formato: 'millones', fuente: fuenteDe('FA', `prom. ${per}`) },
     { etiqueta: 'Antigüedad', valor: v('antiguedad_meses') / 12, formato: 'texto', texto: `${Math.floor(v('antiguedad_meses') / 12)} años`, fuente: fuenteDe('FA', 'inicio de actividades') },
-    { etiqueta: 'Cuota estimada', valor: v('cuota_estimada'), formato: 'millones', fuente: fuenteDe('DEC', `${p.pide.plazoMeses} meses`) },
-    { etiqueta: 'Tu flujo cubre la cuota', valor: v('cobertura_cuota'), formato: 'veces', fuente: fuenteDe('ERP', `prom. ${per}`) },
+    { etiqueta: 'Cuota del crédito al mes', valor: v('cuota_estimada'), formato: 'millones', fuente: fuenteDe('DEC', `calculada con ${p.pide.plazoMeses} meses`) },
+    { etiqueta: 'Lo que te queda cubre la cuota', valor: v('cobertura_cuota'), formato: 'veces', fuente: fuenteDe('ERP', `prom. ${per}`) },
   ]
 }
 
@@ -377,7 +377,7 @@ export async function leerPerfil(momento: 'primera' | 'segunda'): Promise<Perfil
   const p = pyme()
   return {
     version: ev.version_modelo,
-    corte: ev.corte,
+    corte: ev.corte ?? primera!.corte, // aplicar_respuestas no trae corte
     global: ev.calificacion.global,
     semaforo: ev.calificacion.semaforo,
     areas: areas(ev, segunda.salidas?.pyme.que_pulir ?? []),

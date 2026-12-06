@@ -4,6 +4,7 @@ import { Route, Routes } from 'react-router-dom'
 import { Marco } from './componentes/Marco'
 import { hayModelo } from './datos'
 import { Portada } from './pantallas/Portada'
+import { PymePerfil } from './pantallas/PymePerfil'
 import { PymeRevision } from './pantallas/PymeRevision'
 
 export function App() {
@@ -20,6 +21,7 @@ export function App() {
       <Route element={<Marco />}>
         <Route index element={<Portada />} />
         <Route path="pyme/revision" element={<PymeRevision />} />
+        <Route path="pyme/perfil" element={<PymePerfil />} />
       </Route>
     </Routes>
   )

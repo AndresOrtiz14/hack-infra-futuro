@@ -13,7 +13,7 @@ export function pct(fraccion: number, d = 0): string {
 }
 
 export function veces(n: number): string {
-  return `${dec(n, 2)}×`
+  return `${dec(n, 2)} veces`
 }
 
 export function entero(n: number): string {

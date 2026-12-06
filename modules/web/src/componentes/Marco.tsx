@@ -3,6 +3,7 @@
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { useDemo } from '../estado'
 import { Logo } from './piezas'
+import { Resguardo } from './Resguardo'
 
 export function Marco() {
   const { reiniciar } = useDemo()
@@ -28,7 +29,9 @@ export function Marco() {
         </nav>
       </header>
       <main key={pathname} className="contenedor pantalla">
-        <Outlet />
+        <Resguardo>
+          <Outlet />
+        </Resguardo>
       </main>
     </>
   )
