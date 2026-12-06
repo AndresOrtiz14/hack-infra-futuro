@@ -14,6 +14,8 @@ Los más peligrosos son Xepelin (modelo de IA con datos operacionales, ingresos 
 
 Finameri no aparece en fuentes públicas: confirmar el nombre.
 
+**Nuevo con datos de treg (6-dic, noche):** apareció un rival directo que no teníamos, **Trantor** (Santiago, 2022, 2-10 personas): lee la carpeta tributaria con IA y entrega una evaluación de crédito B2B al instante. Es el más parecido a nuestro puntaje explicado, pero es chico y le sirve a quien vende a crédito, no a financistas. Además, **Floid** se declara en LinkedIn con especialidades "Creditscoring" y "Perfil de Riesgo": ya no es solo una tubería de datos. Ver la sección "Datos de treg".
+
 ## 1. Verificación y antecedentes
 
 | Empresa | Qué vende, a quién, precio | Tamaño y financiamiento | Cubre | No cubre |
@@ -47,13 +49,44 @@ Finameri no aparece en fuentes públicas: confirmar el nombre.
 
 Mercado: 107.688 usuarios de financiamiento fintech en 2025; 92% de las operaciones fue factoring; 87% había sido rechazado por un banco ([FinteChile vía DF](https://www.df.cl/mercados/banca-fintech/negocio-de-factoring-de-fintech-financio-a-mas-de-100-mil-empresas-en-2025)).
 
+## Datos de treg (6 de diciembre, 22:30)
+
+Consultados con treg.to: LinkedIn (empleados y seguidores), tráfico orgánico estimado en Google Chile (DataForSEO, visitas/mes, estimación) y volumen de búsqueda en Chile (Serpstat). Costo total ≈ USD 0,05. Las cifras de tráfico son estimaciones de modelo, sirven para comparar entre ellos, no como cifra exacta.
+
+| Empresa | Personas (LinkedIn) | Seguidores | Clientes que declaran | Tráfico orgánico CL/mes | Búsquedas de su marca CL/mes |
+|---|---|---|---|---|---|
+| Xepelin | 577 (501-1.000) | 107.000 | +60.000 empresas; +US$445 M levantados (deuda + capital) | ~3.100 | 6.600 |
+| Cumplo | 281 | 21.600 | 3.381 pymes, US$892 M prestados (texto de LinkedIn, puede estar desactualizado) | ~120 | sin dato |
+| Fintoc | 51-200 | 26.600 | +1.300 empresas en Chile y México | ~2.900 | sin dato |
+| Duemint | 45 | 7.000 | +1.000 empresas | ~3.600 | sin dato |
+| Chipax | 35 | 16.200 | +1.800 pymes; único que paga anuncios en Google (~850 clics/mes) | ~3.000 | 4.400 |
+| Floid | 28 (fundada 2019) | 8.500 | Especialidades: "Creditscoring", "Evaluación Crediticia", "Perfil de Riesgo" | ~40 | sin dato |
+| Maxxa (gomaxxa.com) | ~19 | sin dato | Financiamiento pyme; blog muy fuerte | ~49.000 | sin dato |
+| Trantor | 2-10 (fundada 2022) | sin dato | IA sobre documentos tributarios → evaluación de crédito B2B | ~100.000 (*) | sin dato |
+| Credex | ~4 | sin dato | "Tecnología para evaluación, riesgo y decisiones crediticias" | ~0 | sin dato |
+| DeQuiénEs | sin dato | sin dato | Consultas por RUT | ~21.000 | sin dato |
+| Equifax Chile | grande | sin dato | Informe comercial (Dicom) | ~23.500 + anuncios | sin dato |
+| Mercado Pago | grande | sin dato | | ~57.000 | sin dato |
+| Chapi, Sumsub | sin dato | sin dato | | Chapi ~10, Sumsub ~0 en Chile | sin dato |
+
+(*) El tráfico de Trantor parece inflado por páginas de consulta tributaria; tomarlo con cautela.
+Finameri: finameri.com y finameri.cl no tienen tráfico ni ficha. Sigue sin confirmarse que exista con ese nombre.
+
+**Demanda en Google Chile (búsquedas/mes):** factoring 5.400, "crédito pyme" 720, "crédito para empresas" 590, "financiamiento pyme" 170. El clic en "factoring" cuesta ~US$2,7, el más caro de la lista: los financistas pagan caro por encontrar pymes. "Score crediticio", "informe comercial empresa" y "capital de trabajo pyme" no tienen volumen medible: la pyme no busca "puntaje", busca plata.
+
+**Qué cambia para nosotros**
+1. **Trantor y Credex son rivales directos chicos.** Trantor hace casi lo mismo que nuestro puntaje sobre el SII, pero solo con documentos tributarios y para el que vende a crédito. Nosotros sumamos KYC/KYB, ERP, cobros y la llegada a muchos financistas.
+2. **Floid se mueve hacia el scoring.** Hay que decir "Floid trae datos y una evaluación para el banco que lo contrata; nosotros somos el puntaje que la pyme lleva a cualquier financista". Sigue siendo posible proveedor.
+3. **Tamaños para la lámina:** Xepelin tiene unas 20 veces más personas que Floid, Chipax o Duemint. El hueco neutral lo ocupan hoy empresas de 2 a 30 personas: nadie grande lo está atacando.
+4. **El lado del financista paga.** El clic en "factoring" vale ~US$2,7 y Equifax y Chipax compran anuncios. Vender pymes ya puntuadas a financistas ahorra ese costo de adquisición: es un argumento de modelo de negocio.
+
 ## Matriz de posicionamiento
 
 Eje X: qué mide de la pyme (solo identidad → identidad + operación + pagos). Eje Y: a quién sirve el puntaje (prestamista con su propia plata → neutral, muchos financistas). Posiciones = lectura nuestra.
 
 ```
  Neutral  | Sumsub   Chapi                 |                 NOSOTROS
-          |      DeQuiénEs   Floid         |   (hueco: completo y neutral)
+          |      DeQuiénEs   Floid  Trantor|   (hueco: completo y neutral)
           |--------------------------------+-------------------------------
           |               Cumplo           |   Mercado Pago
 Prestam.  |                                |              Xepelin
@@ -82,6 +115,7 @@ Disposición a pagar: Payku ya gasta ~USD 3.500/mes en Sumsub solo por identidad
 
 - **¿Y si Xepelin lo hace?** Su puntaje es su ventaja para prestar; abrirlo ayuda a sus competidores, que son nuestros clientes.
 - **¿Por qué no Dicom/Equifax?** Mira sobre todo deudas impagas por RUT; no ve flujo, facturas, cobros ni socios verificados (lectura nuestra, no revisada a fondo).
-- **¿Floid no hace esto?** Trae datos al banco, pero no pone nota ni hace KYB. Es posible proveedor.
+- **¿Floid no hace esto?** Trae datos y una evaluación al banco que lo contrata (se declara en "Creditscoring"), pero no hace KYB ni lleva la pyme a varios financistas. Es posible proveedor.
+- **¿Y Trantor?** Lee la carpeta tributaria con IA para decidir crédito entre empresas. Es la pieza SII de lo nuestro; nos falta ver su precio. No verifica identidad ni ofrece carteras a financistas.
 - **¿Mercado Pago ya vende carteras?** Sí, y eso valida el modelo; pero solo con sus vendedores.
 - **¿Es legal?** Puntaje de pyme identificada a terceros = asesoría crediticia (Ley 21.521, registro CMF). Vender créditos = securitización o financiamiento colectivo. En el demo el financista solo ve carteras anónimas.
