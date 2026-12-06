@@ -22,6 +22,8 @@ export const config = {
   plazos: [12, 24, 36],
   /** Estilo visual: 'neu' = neumorphism con botones glass (elegido en /estilos), 'apta' = el de docs/diseno. */
   tema: 'neu' as 'neu' | 'apta',
+  /** Fondo con destellos de color detrás de toda la app (pedido por Danilo). */
+  fondoDestellos: true,
   /** Velocidad de la entrevista grabada (1 = tiempo real). */
   velocidadEntrevista: 1,
 }

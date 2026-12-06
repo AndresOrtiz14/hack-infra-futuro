@@ -8,6 +8,7 @@ import { ProveedorEstado } from './estado'
 import './index.css'
 
 document.documentElement.dataset.tema = config.tema
+if (config.fondoDestellos) document.documentElement.dataset.destellos = ''
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

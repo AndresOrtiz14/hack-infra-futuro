@@ -122,3 +122,25 @@
   [data-tema="neu"] .btn, [data-tema="neu"] .tarjeta, [data-tema="neu"] .opcion { transition: none; }
   [data-tema="neu"] .btn:active, [data-tema="neu"] .btn:hover { transform: none !important; }
 }
+
+/* ---------- Fondo con destellos de color (el de A · Glassmorphism), pedido por Danilo ----------
+ * Se prende con config.fondoDestellos (<html data-destellos>). Es una capa fija detrás de todo:
+ * las tarjetas siguen opacas, así el relieve no cambia y los destellos se ven entre ellas. */
+:root[data-destellos] body::before {
+  content: ""; position: fixed; inset: -10%; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(38% 42% at 12% 8%, rgba(43, 80, 240, .5), transparent 70%),
+    radial-gradient(34% 40% at 92% 45%, rgba(255, 79, 163, .42), transparent 70%),
+    radial-gradient(40% 38% at 35% 98%, rgba(201, 211, 255, .8), transparent 70%);
+  filter: blur(30px);
+  animation: destellos 22s ease-in-out infinite alternate;
+}
+@keyframes destellos {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(3%, 2%) scale(1.08); }
+}
+/* La barra de arriba deja pasar los destellos como vidrio. */
+:root[data-destellos] .barra { background: rgba(230, 234, 240, .65); backdrop-filter: blur(16px) saturate(150%); -webkit-backdrop-filter: blur(16px) saturate(150%); }
+@media (prefers-reduced-motion: reduce) {
+  :root[data-destellos] body::before { animation: none; }
+}
