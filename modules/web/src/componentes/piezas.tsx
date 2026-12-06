@@ -76,9 +76,9 @@ export function Contador({ valor, formato, ms }: { valor: number; formato: (n: n
   return <span className="num">{formato(v)}</span>
 }
 
-export function Cargando({ texto = 'Cargando' }: { texto?: string }) {
+export function Cargando({ texto = 'Cargando', heredar = false }: { texto?: string; heredar?: boolean }) {
   return (
-    <span className="etiqueta" style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }} role="status">
+    <span className={heredar ? '' : 'etiqueta'} style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }} role="status">
       {texto}
       <span className="cargando" aria-hidden>
         <span />
