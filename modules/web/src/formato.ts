@@ -4,6 +4,8 @@
 const dec = (n: number, d = 1) => n.toLocaleString('es-CL', { minimumFractionDigits: d, maximumFractionDigits: d })
 
 export function millones(clp: number, d = 1): string {
+  // Los negativos con el signo antes del peso: −$1,7 M (y no $-1,7 M).
+  if (clp < 0) return '−' + millones(-clp, d)
   if (Math.abs(clp) < 1_000_000) return `$${Math.round(clp / 1000).toLocaleString('es-CL')} mil`
   return `$${dec(clp / 1_000_000, d)} M`
 }
