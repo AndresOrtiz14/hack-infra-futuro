@@ -347,8 +347,9 @@ function CargaCheck() {
   ) : (
     <div style={{ display: 'flex', alignItems: 'center', gap: 10 }} className="mk-caer">
       <span className="logo-marca">
-        <svg className="mk-trazar" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-          <path d="M5 12.5l4.5 4.5L19 7.5" pathLength={1} />
+        <svg className="mk-trazar" width="22" height="22" viewBox="17 15 76 76" fill="none" stroke="#fff" strokeWidth="10" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+          <circle cx="41" cy="55" r="16" />
+          <path d="M57 37 V71 L80 33" pathLength={1} />
         </svg>
       </span>
       <b>Listo: tus 5 fuentes están cruzadas</b>
