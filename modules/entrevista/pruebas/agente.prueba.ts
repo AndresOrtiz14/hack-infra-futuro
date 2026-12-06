@@ -17,7 +17,7 @@ import { dudasDelGuion, dudasIniciales, revisarSocio, revisarTesoreria, revisarV
 import { casoActivo } from '../src/caso-privado.ts';
 import { correrGuion } from '../src/guion.ts';
 import { aperturaGenerica, configAgente, configHerramientas, configTests, leerPrompt } from '../src/config-elevenlabs.ts';
-import { cargarFinancistas, ordenarFinancistas, segmentoDe } from '../src/financistas.ts';
+import { cargarFinancistas, cargarGuiaDocumentos, guiaDe, ordenarFinancistas, segmentoDe } from '../src/financistas.ts';
 import { juntarDatos } from '../../senales/src/index.ts';
 import { revisarDocumento, aNombreDeLaEmpresa } from '../src/documentos.ts';
 import { analizarDocumento } from '../src/analisis.ts';
@@ -27,7 +27,7 @@ import type { Pendiente, TipoDocumento } from '../src/pendientes.ts';
 
 const VARIABLES = ['USE_MOCKS', 'MODO_FAPRO', 'MODO_PAYKU', 'MODO_FINTOC', 'MODO_CROMA', 'MODO_ELEVENLABS', 'MODO_HIGESTIO', 'FAPRO_EMAIL', 'FAPRO_PASSWORD',
   'PAYKU_TOKEN_PUBLICO', 'FINTOC_SECRET_KEY', 'FINTOC_PUBLIC_KEY', 'CROMA_API_KEY', 'ELEVENLABS_API_KEY', 'ELEVENLABS_AGENT_ID', 'GRABAR', 'TOOL_SECRET',
-  'HIGESTIO_API_URL', 'HIGESTIO_FINANCIAMIENTO_LLAVE', 'PRECIO_DUDAS_CLP', 'CASO', 'MODO_CLAUDE', 'ANTHROPIC_API_KEY', 'ANTHROPIC_AUTH_TOKEN', 'ANALISIS_MODELO'];
+  'HIGESTIO_API_URL', 'HIGESTIO_FINANCIAMIENTO_LLAVE', 'PRECIO_DUDAS_CLP', 'PRECIO_ORIENTACION_CLP', 'FINANCISTAS_JSON', 'FUENTES_DOCUMENTOS_JSON', 'CASO', 'MODO_CLAUDE', 'ANTHROPIC_API_KEY', 'ANTHROPIC_AUTH_TOKEN', 'ANALISIS_MODELO'];
 const aqui = (r: string) => fileURLToPath(new URL(r, import.meta.url));
 
 function entorno(vars: Record<string, string> = {}) {
@@ -258,6 +258,22 @@ describe('financistas', () => {
     assert.equal(segmentoDe(2_400), 'micro');
     assert.equal(segmentoDe(2_401), 'pequena');
   });
+
+  test('cada documento que pide un financista dice cómo conseguirlo si la guía lo tiene; si no, null', () => {
+    const guia = cargarGuiaDocumentos();
+    assert.equal(guia.length, 12);
+    const id = (n: string) => guiaDe(n, guia)?.id ?? null;
+    assert.equal(id('Carpeta tributaria al día (secundaria)'), 'carpeta_tributaria_creditos');
+    assert.equal(id('Últimas 2 declaraciones de Renta (F22)'), 'carpeta_tributaria_creditos');
+    assert.equal(id('Declaraciones de IVA (F29)'), 'carpeta_tributaria_creditos');
+    assert.equal(id('Certificado de vigencia de poderes'), 'escritura_vigencia_poderes');
+    assert.equal(id('Historial crediticio'), 'informe_deudas_cmf_empresa');
+    assert.equal(id('Patente municipal'), 'patente_municipal');
+    assert.equal(id('Cédula de identidad vigente'), null);
+    assert.equal(id('Últimos 2 balances tributarios'), null);
+    const c = guiaDe('Patente municipal', guia);
+    assert.deepEqual(Object.keys(c ?? {}).sort(), ['como_obtenerlo', 'costo', 'documento', 'id', 'quien_lo_emite', 'vigencia']);
+  });
 });
 
 describe('servidor: seguridad, entrevista gratis, orientación pagada y token', () => {
@@ -295,10 +311,10 @@ describe('servidor: seguridad, entrevista gratis, orientación pagada y token', 
     const s = await getJson('/api/sesion', { method: 'POST' });
     const antes = await getJson(`/api/sesion/${s.body.id}/orientacion`);
     assert.equal(antes.status, 200);
-    assert.deepEqual(antes.body, { pagado: false, precio: 50_000, cobro: null, contenido: null });
+    assert.deepEqual(antes.body, { pagado: false, precio: 35_990, cobro: null, contenido: null });
     const c = await getJson(`/api/sesion/${s.body.id}/orientacion`, { method: 'POST' });
     assert.equal(c.status, 201);
-    assert.equal(c.body.cobro.monto, 50_000);
+    assert.equal(c.body.cobro.monto, 35_990);
     assert.equal(c.body.cobro.simulado, true);
     assert.equal(c.body.pagado, true, 'Payku grabado: el pago de prueba se aprueba solo');
     const otra = await getJson(`/api/sesion/${s.body.id}/orientacion`, { method: 'POST' });
@@ -310,6 +326,18 @@ describe('servidor: seguridad, entrevista gratis, orientación pagada y token', 
     assert.match(o.body.contenido.aviso, /cada institución decide/);
     assert.deepEqual(o.body.contenido.financistas.map((f: any) => f.id), ['bancoestado-credito-comercio-micro', 'bancoestado-fogape', 'corfo-credito-mipyme']);
     for (const f of o.body.contenido.financistas) for (const k of ['corto', 'tipo', 'porQue', 'ojo', 'documentos', 'canal']) assert.ok(k in f, k);
+    // Cada uno con su ficha completa: el banco y todos los requisitos que pide (Danilo, 06-12).
+    for (const f of o.body.contenido.financistas) {
+      assert.deepEqual(Object.keys(f.ficha).sort(), ['campos_no_verificados', 'canal', 'documentos', 'fuentes', 'garantias', 'monto_uf_max', 'plazo_meses_max', 'requisitos', 'tiempo_aprobacion', 'verificado']);
+      for (const k of ['otros', 'sin_morosidad', 'antiguedad_meses_min', 'ventas_uf_max', 'inicio_actividades']) assert.ok(k in f.ficha.requisitos, k);
+      for (const fu of f.ficha.fuentes) assert.deepEqual(Object.keys(fu).sort(), ['tipo', 'url']);
+    }
+    const [comercio, fogape, corfo] = o.body.contenido.financistas;
+    assert.equal(comercio.ficha.documentos[0].nombre, 'Cédula de identidad vigente');
+    assert.equal(comercio.ficha.documentos[0].como, null);
+    assert.equal(fogape.ficha.documentos, null, 'sin documentos publicados: null, no se inventan');
+    assert.equal(corfo.ficha.documentos[0].como.id, 'carpeta_tributaria_creditos');
+    assert.equal(corfo.ficha.documentos[0].como.quien_lo_emite, 'SII');
     const v = await getJson(`/api/sesion/${s.body.id}`);
     assert.equal(v.body.traza.filter((e: any) => e.name === 'payku_crear_cobro').length, 1);
     assert.equal((await getJson('/api/sesion/s_noexiste/orientacion')).status, 404);

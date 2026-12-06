@@ -11,7 +11,7 @@
     "respaldo": "node --experimental-strip-types --no-warnings scripts/grabar-respaldo.ts",
     "config": "node --experimental-strip-types --no-warnings scripts/armar-config.ts",
     "elevenlabs": "node --experimental-strip-types --no-warnings --env-file-if-exists=../senales/.env --env-file-if-exists=.env scripts/elevenlabs.ts",
-    "financistas": "cp ../../demo/fixtures/requisitos-credito/financistas.json datos/financistas.json",
+    "financistas": "cp ../../demo/fixtures/requisitos-credito/financistas.json ../../demo/fixtures/requisitos-credito/fuentes_documentos.json datos/",
     "tipos": "tsc -p tsconfig.json",
     "cotizacion-demo": "node --experimental-strip-types --no-warnings scripts/armar-cotizacion-demo.ts",
     "dokploy:zip": "sh scripts/zip-dokploy.sh"

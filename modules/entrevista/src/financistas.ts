@@ -19,14 +19,52 @@ export interface Financista {
     ventas_uf_max: number | null;
     ventas_clp_mes_min: number | null;
     ser_cliente: boolean | null;
+    antiguedad_rubro_meses_min: number | null;
+    sin_morosidad: string | null;
+    edad_min_socios: number | null;
     otros: string[];
   };
   documentos: string[] | null;
   monto_uf_max: number | null;
   plazo_meses_max: number | null;
+  garantias: string[] | null;
   canal: string | null;
+  tiempo_aprobacion: string | null;
   cuando_recomendar: string;
+  fuentes: { url: string | null; tipo: string; fecha: string | null; nota?: string }[];
   verificado: boolean;
+  /** Campos tomados de una fuente secundaria aunque el financista esté verificado. */
+  campos_no_verificados: string[];
+}
+
+/** Cómo conseguir un documento (demo/fixtures/requisitos-credito/fuentes_documentos.json). */
+export interface FuenteDocumento {
+  id: string;
+  documento: string;
+  quien_lo_emite: string;
+  como_obtenerlo: string | null;
+  costo: string | null;
+  vigencia: string | null;
+}
+
+/** Un documento que pide el financista y, si la guía lo tiene, cómo conseguirlo. */
+export interface DocumentoConGuia {
+  nombre: string;
+  como: Pick<FuenteDocumento, 'id' | 'documento' | 'quien_lo_emite' | 'como_obtenerlo' | 'costo' | 'vigencia'> | null;
+}
+
+/** La ficha completa del financista, para la orientación pagada. `null` = no se encontró el dato (no se inventa). */
+export interface Ficha {
+  requisitos: Financista['requisitos'];
+  documentos: DocumentoConGuia[] | null;
+  monto_uf_max: number | null;
+  plazo_meses_max: number | null;
+  garantias: string[] | null;
+  tiempo_aprobacion: string | null;
+  canal: string | null;
+  fuentes: { url: string | null; tipo: string }[];
+  verificado: boolean;
+  campos_no_verificados: string[];
 }
 
 export interface PerfilParaFinancistas {
@@ -67,6 +105,46 @@ export function nombreCorto(f: Pick<Financista, 'producto' | 'nombre'>): string 
 export function cargarFinancistas(): Financista[] {
   const ruta = process.env.FINANCISTAS_JSON ?? fileURLToPath(new URL('../datos/financistas.json', import.meta.url));
   return JSON.parse(readFileSync(ruta, 'utf8')) as Financista[];
+}
+
+export function cargarGuiaDocumentos(): FuenteDocumento[] {
+  const ruta = process.env.FUENTES_DOCUMENTOS_JSON ?? fileURLToPath(new URL('../datos/fuentes_documentos.json', import.meta.url));
+  return JSON.parse(readFileSync(ruta, 'utf8')) as FuenteDocumento[];
+}
+
+// Los financistas nombran los documentos en texto libre; la guía tiene 12. Cada regla dice qué entrada sirve.
+// El F29 y el F22 vienen dentro de la carpeta tributaria. Lo que no calza (cédula, balances, flujos) queda sin guía.
+const GUIA_POR_TEXTO: [RegExp, string][] = [
+  [/carpeta tributaria|\bf ?29\b|\bf ?22\b|declaraci[oó]n(es)? (anual )?de (iva|renta)|pagos de iva|iniciaci[oó]n de actividades/i, 'carpeta_tributaria_creditos'],
+  [/historial crediticio|informe de deudas|deudas? (en|de) la cmf/i, 'informe_deudas_cmf_empresa'],
+  [/tesorer[ií]a|\btgr\b|deuda fiscal/i, 'certificado_deuda_tgr'],
+  [/previred|cotizaciones/i, 'previred_cotizaciones'],
+  [/dicom|equifax/i, 'dicom_equifax'],
+  [/bolet[ií]n comercial/i, 'boletin_comercial_ccs'],
+  [/escritura|poderes|registro de comercio|vigencia del cbr|extracto/i, 'escritura_vigencia_poderes'],
+  [/patente municipal/i, 'patente_municipal'],
+];
+
+/** "Carpeta tributaria al día (secundaria)" → la entrada de la carpeta tributaria; "Cédula vigente" → null. */
+export function guiaDe(nombre: string, guia: FuenteDocumento[]): DocumentoConGuia['como'] {
+  const id = GUIA_POR_TEXTO.find(([re]) => re.test(nombre))?.[1];
+  const g = id ? guia.find((x) => x.id === id) : undefined;
+  return g ? { id: g.id, documento: g.documento, quien_lo_emite: g.quien_lo_emite, como_obtenerlo: g.como_obtenerlo, costo: g.costo, vigencia: g.vigencia } : null;
+}
+
+export function fichaDe(f: Financista, guia: FuenteDocumento[]): Ficha {
+  return {
+    requisitos: f.requisitos,
+    documentos: f.documentos ? f.documentos.map((nombre) => ({ nombre, como: guiaDe(nombre, guia) })) : null,
+    monto_uf_max: f.monto_uf_max,
+    plazo_meses_max: f.plazo_meses_max,
+    garantias: f.garantias ?? null,
+    tiempo_aprobacion: f.tiempo_aprobacion ?? null,
+    canal: f.canal,
+    fuentes: (f.fuentes ?? []).map(({ url, tipo }) => ({ url, tipo })),
+    verificado: f.verificado,
+    campos_no_verificados: f.campos_no_verificados ?? [],
+  };
 }
 
 /** Tamaño por ventas anuales (Ley 20.416): micro hasta UF 2.400, pequeña hasta 25.000, mediana hasta 100.000. */

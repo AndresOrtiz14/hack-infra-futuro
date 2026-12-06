@@ -26,14 +26,14 @@ import { casoActivo, modoPrivado } from './caso-privado.ts';
 import { ErrorDocumento, MAX_BYTES, recibirDocumento } from './documentos.ts';
 import { aperturaGenerica } from './config-elevenlabs.ts';
 import { HERRAMIENTAS, ejecutar } from './herramientas.ts';
-import { cargarFinancistas, ordenarFinancistas, perfilFinancistas } from './financistas.ts';
+import { cargarFinancistas, cargarGuiaDocumentos, fichaDe, ordenarFinancistas, perfilFinancistas } from './financistas.ts';
 import { armarInforme } from './informe.ts';
 import { ID_VALIDO, anotar, buscarSesion, crearSesion, datosDe, recalcular, vistaSesion } from './sesiones.ts';
 import type { Sesion } from './sesiones.ts';
 
 const aqui = (ruta: string) => fileURLToPath(new URL(ruta, import.meta.url));
 /** Lo que se paga es la orientación sobre la documentación financiera (Danilo, 06-12); la entrevista es gratis. */
-const precio = () => Number(process.env.PRECIO_ORIENTACION_CLP ?? process.env.PRECIO_DUDAS_CLP) || 50_000;
+const precio = () => Number(process.env.PRECIO_ORIENTACION_CLP ?? process.env.PRECIO_DUDAS_CLP) || 35_990;
 const WEB = aqui('../../web/dist');
 const TIPOS_WEB: Record<string, string> = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
@@ -121,13 +121,22 @@ async function cobrar(s: Sesion): Promise<{ ok: boolean; error?: string }> {
 const vistaCobro = (s: Sesion) =>
   s.cobro ? { id: s.cobro.id, url: s.cobro.url, monto: s.cobro.monto, simulado: s.cobro.simulado, estado: s.cobro.estado } : null;
 
-/** Lo que trae la orientación pagada: los tres financistas que más calzan y el aviso. Ni la entrevista ni el informe los traen. */
+/**
+ * Lo que trae la orientación pagada: los tres financistas que más calzan, cada uno con su ficha completa
+ * (requisitos, documentos y cómo conseguir cada uno, montos, plazos, garantías, fuentes) y el aviso.
+ * Ni la entrevista ni el informe los traen.
+ */
 async function orientacionDe(s: Sesion) {
   const d = await datosDe(s);
-  const { segmento, opciones } = ordenarFinancistas(cargarFinancistas(), perfilFinancistas(d, s.caso));
+  const lista = cargarFinancistas();
+  const guia = cargarGuiaDocumentos();
+  const { segmento, opciones } = ordenarFinancistas(lista, perfilFinancistas(d, s.caso));
   return {
     segmento,
-    financistas: opciones.slice(0, 3),
+    financistas: opciones.slice(0, 3).map((o) => {
+      const f = lista.find((x) => x.id === o.id);
+      return { ...o, ficha: f ? fichaDe(f, guia) : null };
+    }),
     aviso: 'Es una guía según requisitos públicos: cada institución decide y nadie puede asegurar el crédito. La lista no depende de quién le paga a Apta.',
   };
 }
