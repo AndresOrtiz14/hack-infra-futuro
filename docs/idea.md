@@ -1,5 +1,7 @@
 # La idea
 
+> **Modelo de negocio: D-014 (dom 00:30), en `docs/negocio/modelo.md`.** Deja sin efecto D-012: el banco busca en una base de pymes que aceptaron compartir sus datos. Lo legal se da por resuelto.
+>
 > **D-013 en propuesta (sáb 23:40).** Tras la entrevista con el gerente de riesgo de Itaú, el cliente principal pasa a ser la pyme: la preparamos para pedir crédito. **Danilo y Marco confirman** qué cambia en lo que ya construyen; mientras tanto, lo que se reutiliza está marcado abajo. La versión anterior (D-011 + D-012) está en el commit `43e5d1a`.
 
 ## Cómo se llegó
@@ -28,9 +30,12 @@
   3. **Flujo de caja**: se arma solo con los cobros reales de Payku (12 meses de ingresos, estacionalidad, anulaciones). Se reutiliza `senales`.
   4. **Entrevista de voz** (ElevenLabs, nuevo): el agente entrevista al dueño como un analista de crédito: para qué quiere la plata, cómo la va a pagar, preguntas propias de su industria y su visión del negocio. Si lo que dice no calza con sus cobros, lo repregunta.
   5. **Informe de preparación**: puntaje por área (flujo de caja, uso de fondos y capacidad de pago, industria y negocio, gestión y visión, identidad y socios), qué le falta y las respuestas listas para las preguntas que hará el banco.
-- **Qué recibe el banco**:
-  - Un panel con pymes preparadas, agrupadas por rubro, cada una con su informe por áreas y **sin datos personales** (D-012 se mantiene).
-  - **Doble consentimiento**: la pyme decide compartir su informe para una evaluación más rápida, y el banco firma que no procesará datos personales y que solo recibe el informe con puntajes. La identidad se revela solo si la pyme acepta avanzar con ese banco.
+- **Qué es gratis y qué se paga** (D-014, detalle en `docs/negocio/modelo.md`):
+  - Pyme gratis: centraliza su información y recibe el resumen "¿estoy lista para buscar crédito? ¿qué me falta?".
+  - Pyme pagado: bancos donde tiene más chance, informe de qué pulir y la entrevista de voz como práctica.
+- **Qué recibe el banco** (pagado, D-014; D-012 queda sin efecto):
+  - Acceso a una base de pymes que **aceptaron compartir sus datos**, ya analizadas: rubro, tamaño, flujo de caja, puntaje por áreas y cuánto necesitan (estilo Apollo/Lusha).
+  - Seguimiento semanal con los datos actualizados de las pymes que sigue (va en los términos del contrato).
   - Prestar es siempre decisión del banco: nosotros no aprobamos ni prestamos.
 - **Con qué sistema real se conecta**:
   - ElevenLabs (agente de voz, plan Creator del evento): la entrevista.
@@ -49,18 +54,14 @@
 | `senales` | Flujo de caja de 12 meses y señales a partir de los cobros en Payku | Danilo | ahora el foco es el flujo de caja |
 | `entrevista` (nuevo) | Agente de voz de ElevenLabs con las preguntas de un analista de crédito, por industria; guarda la transcripción y las respuestas estructuradas | Danilo | nuevo |
 | `riesgo` | Puntaje por área (0 a 100 cada una), qué falta y las preguntas que hará el banco; números de cada cartera | Marco | de un puntaje único a puntaje por áreas |
-| `carteras` | Panel del banco: pymes preparadas por rubro, informes sin datos personales, doble consentimiento | Danilo | se muestra el informe por áreas (anónimo) en vez de solo promedios |
+| `carteras` | Base del banco: búsqueda de pymes que aceptaron compartir, su ficha analizada y seguimiento semanal (D-014) | Danilo | ya no son carteras anónimas: búsqueda y ficha por pyme |
 | `agente` | Orquesta todo, con guardarraíles y trace visible | Danilo | igual |
 | interfaz del demo | Pantalla de la pyme (consentimiento, entrevista, informe) y panel del banco | Danilo | se suma la entrevista |
 
 Comercial (validación, modelo de negocio, pitch): Martín, con Andrés de apoyo. Roles completos en `CLAUDE.md`.
 
-## Pendiente legal (lo investiga otra sesión)
-- [ ] ¿Es legal entregar al banco el informe con puntajes con el doble consentimiento descrito? ¿Cuenta como "asesoría crediticia" (Ley Fintec 21.521) y exige registro en la CMF?
-- [ ] ¿Qué debe decir el consentimiento de la pyme (Ley 19.628) y qué firma el banco?
-- [ ] ¿La grabación de voz de la entrevista es un dato sensible? ¿Cuánto tiempo se guarda?
-
-Cuando haya respuesta, se resume aquí y en `docs/problema-scoring.md`.
+## Legal
+Se da por resuelto (D-014): operamos con registro en la CMF y el seguimiento semanal va en los términos y condiciones del contrato. En el pitch: "no vendemos datos de pymes; vendemos acceso a los datos que la pyme decidió compartir".
 
 ## Fuera de alcance
 - Verificación facial real: en la demo va simulada (dato biométrico).

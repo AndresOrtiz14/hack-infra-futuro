@@ -21,9 +21,9 @@ Roles (detalle en `CLAUDE.md`): **Martín** comercial y pitch · **Andrés** apo
 - [ ] [Danilo + Marco] confirmar D-013 (entrevista de voz + informe por áreas) y decir qué cambia en lo que ya construyeron
 - [ ] [Danilo · entrevista] agente de voz de ElevenLabs con las preguntas de un analista de crédito (panadería) que lee el flujo de caja y repregunta; grabar una entrevista buena de respaldo
 - [ ] [Marco · riesgo] puntaje por área (flujo de caja, uso de fondos y capacidad de pago, industria, gestión y visión, identidad y socios) con lo que falta
-- [ ] [? · legal] responder el "Pendiente legal" de `docs/idea.md` (otra sesión lo investiga)
+- [ ] [Danilo · carteras] pasar el panel del banco a búsqueda de pymes que aceptaron compartir + ficha analizada (D-014)
+- [ ] [Martín] lámina del modelo de negocio desde `docs/negocio/modelo.md`
 Idea nueva (D-011). Lo del fiado (`plata`, cobranza, sobres) queda sin efecto.
-- [ ] [Martín] modelo de negocio en `docs/negocio/`: quién paga (financista por cartera o suscripción; pyme gratis) y cuánto
 - [ ] [Martín + Andrés] esqueleto del pitch en `docs/pitch/` con las cifras de `docs/problema-scoring.md`
 - [ ] [Andrés] 3 a 5 entrevistas a pymes y 1 a 2 a financistas en el evento (`docs/validacion/`); publicar la evidencia en redes (requisito de entrega)
 - [ ] [Marco + Danilo] confirmar el contrato de `riesgo` en `shared/CONTRATOS.md` y decidir D-001 para lo nuevo
@@ -39,6 +39,7 @@ Idea nueva (D-011). Lo del fiado (`plata`, cobranza, sobres) queda sin efecto.
 - [ ] [Martín] anotar en `docs/evento.md` la rúbrica, la URL y los modelos de Velum, y el hotspot de respaldo
 
 ## Hecho
+- [x] [Andrés · negocio] modelo de negocio en `docs/negocio/modelo.md` y D-014 (deja sin efecto D-012)
 - [x] [Martín · docs] roles y dueños por carpeta en `CLAUDE.md`; borrador del contrato de `riesgo` en `shared/CONTRATOS.md`
 - [x] [Kuro · docs] guion y casos ajustados a carteras anónimas para el financista (D-012)
 - [x] [Kuro · docs] idea, guion y casos rehechos para KYC/KYB y puntaje (D-011 aceptada)

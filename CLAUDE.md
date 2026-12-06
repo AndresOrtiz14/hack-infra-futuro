@@ -32,7 +32,7 @@ Puntos de contacto (dónde se cruzan los trabajos):
 
 ## Leer antes de trabajar (en este orden)
 1. `docs/evento.md`: tracks, horario, sponsors, premios y dónde corre lo nuestro.
-2. `docs/idea.md`: qué construimos, para quién y el momento "wow" (D-013 en propuesta: preparamos a la pyme para pedir crédito con su flujo de caja, una entrevista de voz y un informe por áreas; el banco recibe informes sin datos personales). Problema, validación y riesgos en `docs/problema-scoring.md`.
+2. `docs/idea.md`: qué construimos, para quién y el momento "wow" (D-013 en propuesta: preparamos a la pyme para pedir crédito con su flujo de caja, una entrevista de voz y un informe por áreas; el banco paga por buscar pymes que aceptaron compartir sus datos, D-014 en `docs/negocio/modelo.md`). Problema, validación y riesgos en `docs/problema-scoring.md`.
 3. `docs/demo-guion.md`: los 90 segundos que ve el jurado. Si no está en el guion, no se construye.
 4. `DECISIONS.md`: decisiones tomadas. **No las contradigas**; si crees que hay que cambiar una, pregunta al humano.
 5. `TODO.md`: quién hace qué ahora.
