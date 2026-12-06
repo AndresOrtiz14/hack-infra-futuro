@@ -30,7 +30,7 @@ El agente nunca promete un crédito: la decisión de prestar la toma siempre una
   - Claude Sonnet 5.5 con temperatura 0;
   - la voz *Catalina - Chilean Spanish*, con `eleven_v4_turbo`;
   - español, hora de Santiago y un máximo de 15 minutos por llamada.
-- El servidor y el túnel corren en el Mac de Danilo. Por el túnel, la herramienta responde 401 sin el secreto y 200 con él.
+- **Desplegado en Dokploy** (06-12, mañana) en https://antesala.higestio.com, siempre con la panadería ficticia. Ver «Desplegado en Dokploy», más abajo.
 - Las 38 pruebas pasan (`npm run probar`) y los tipos compilan (`npm run tipos`).
 - **Dudas desde el analista** (06-12, mañana): conectado en el servidor, la pantalla, el informe y el respaldo grabado. Con el visto bueno de Danilo, `actualizar` lo subió a ElevenLabs: el prompt nuevo, el saludo `{{apertura}}`, las dudas con id del analista (sin lista fija) y los datos post-llamada `dudas_estados` y `todo_calzaba` (revisado con la API).
 - **Lo que falta subir, los documentos y el informe** andan (06-12, mañana). El agente en ElevenLabs ya tiene las 6 herramientas, con `pedir_documento`, y el prompt nuevo: lo subió `actualizar` con el visto bueno de Danilo.
@@ -160,7 +160,7 @@ Ninguna llave va en el código. `npm run servidor` y `npm run elevenlabs` leen p
 | `ELEVENLABS_AGENT_ID` | `.env` | La escribe `crear`. |
 | `ELEVENLABS_VOICE_ID` | `.env` | La voz. Para buscar otra: `npm run elevenlabs -- voces chilean`. |
 | `ELEVENLABS_LLM` | `.env` | `claude-sonnet-5-5`. |
-| `URL_PUBLICA` | `.env` | La dirección https del túnel. |
+| `URL_PUBLICA` | `.env` | La dirección https a la que llama ElevenLabs: https://antesala.higestio.com (Dokploy) o la del túnel, si pruebas en el Mac. |
 | `TOOL_SECRET` | `.env` | Lo que ElevenLabs manda en el header `x-tool-secret`. En ElevenLabs vive como secreto del workspace (`antesala_tool_secret`). |
 | `USE_MOCKS`, `MODO_<FUENTE>` | `.env` | Fapro, Payku, Fintoc, Croma y HiGestio van grabados; ElevenLabs va real. |
 | `PRECIO_DUDAS_CLP` | `.env` | Lo que paga la pyme por aclarar sus dudas. Por defecto, 50000. |
@@ -234,6 +234,16 @@ Todas responden 200 con el contrato del equipo, `{ok, data, error, source, ms}`,
 - **Adaptadores y analista:** se usan tal cual desde `../senales/src/index.ts` y `../analista/src/index.ts`, y no se editan, porque los mantiene otra sesión.
 - **IVA en el mes atípico:** el texto del analista dice "en diciembre de 2025 vendiste 8,57 millones" (sin IVA), y la tabla del informe muestra 10,2 en el SII (con IVA). Falta que el analista diga "sin IVA": se lo pedí a la sesión que lo mantiene.
 
+## Desplegado en Dokploy
+
+- **Dónde.** App `entrevista` del proyecto `hackaton` en el Dokploy de Danilo: https://antesala.higestio.com (`/salud` dice si está viva). Pasa por Cloudflare, con el comodín de higestio.com. También responde en https://antesala.64.176.27.203.sslip.io, pero la red del evento bloquea sslip.io.
+- **Cómo se construye.** Con el `Dockerfile` de esta carpeta (en Dokploy: Docker File `modules/entrevista/Dockerfile`, contexto `.`). Trae `senales`, `analista` y `riesgo`. «Create Environment File» está apagado, para que ninguna llave quede dentro de la imagen.
+- **Cómo se sube un cambio.** La cuenta de GitHub de Dokploy no ve este repo, así que se sube un zip (proveedor Drop). Primero haz commit, después corre `npm run dokploy:zip` y, en Dokploy, ve a entrevista → General → Drop, sube el zip y aprieta Deploy. El zip lleva solo lo que está en el último commit.
+- **Variables.** `ELEVENLABS_AGENT_ID` y `URL_PUBLICA` no son secretas. `ELEVENLABS_API_KEY` y `TOOL_SECRET` las pega Danilo en Dokploy y nunca van en el código. Si cambia una variable, hay que volver a apretar Deploy.
+- **ElevenLabs.** Para que el agente llame al despliegue: `URL_PUBLICA=https://antesala.higestio.com npm run elevenlabs -- actualizar`, con la key en `.env`. Es una acción hacia afuera: pide el visto bueno de Danilo antes.
+- **Qué corre.** Siempre la panadería, con `USE_MOCKS=1` y `MODO_CLAUDE=grabado`. `DESPLIEGUE=dokploy` apaga la prueba privada aunque alguien ponga `CASO=privado`.
+- **Si cambia el modelo de riesgo.** Corre `npm run respaldo` y `npm run probar`, haz commit y sube un zip nuevo.
+
 ## En el repo del equipo
 
-Desde el 06-12 vive en `modules/entrevista`, junto a `modules/senales` (los adaptadores) y `modules/analista`, que importa por su `src/index.ts`. El modelo de riesgo es `modules/riesgo`, del mismo repo. En Dokploy corre con el `Dockerfile` de esta carpeta (contexto: la raíz del repo), siempre con la panadería: la prueba privada no se despliega.
+Desde el 06-12 vive en `modules/entrevista`, junto a `modules/senales` (los adaptadores) y `modules/analista`, que importa por su `src/index.ts`. El modelo de riesgo es `modules/riesgo`, del mismo repo. Cómo corre en Dokploy: «Desplegado en Dokploy», arriba.

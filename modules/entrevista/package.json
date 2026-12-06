@@ -13,7 +13,8 @@
     "elevenlabs": "node --experimental-strip-types --no-warnings --env-file-if-exists=../senales/.env --env-file-if-exists=.env scripts/elevenlabs.ts",
     "financistas": "cp ../../demo/fixtures/requisitos-credito/financistas.json datos/financistas.json",
     "tipos": "tsc -p tsconfig.json",
-    "cotizacion-demo": "node --experimental-strip-types --no-warnings scripts/armar-cotizacion-demo.ts"
+    "cotizacion-demo": "node --experimental-strip-types --no-warnings scripts/armar-cotizacion-demo.ts",
+    "dokploy:zip": "sh scripts/zip-dokploy.sh"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.17.0",
