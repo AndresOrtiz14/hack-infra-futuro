@@ -1,0 +1,19 @@
+{
+  "name": "analista-antesala",
+  "private": true,
+  "type": "module",
+  "description": "El analista: corre el modelo de riesgo con los datos de la pyme, detecta lo que no calza y, si hay algo, Claude arma el informe y el guion de la entrevista. Sin ruido, no hay entrevista. Node 22.6 o más y Python 3.9 o más.",
+  "scripts": {
+    "analizar": "node --experimental-strip-types --no-warnings --env-file-if-exists=../senales/.env --env-file-if-exists=../entrevista/.env --env-file-if-exists=.env scripts/analizar.ts",
+    "probar": "node --experimental-strip-types --no-warnings --test pruebas/analista.prueba.ts",
+    "tipos": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "typescript": "^5.9.3"
+  }
+}
