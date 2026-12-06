@@ -26,7 +26,7 @@ import {
   type Pyme,
 } from '../datos'
 import { useDemo, type EstadoDemo } from '../estado'
-import { entero, millones } from '../formato'
+import { entero, millones, nota } from '../formato'
 import { useCargar } from '../hooks'
 import { PASOS_PYME, RUTAS_PYME } from './PymeRevision'
 
@@ -643,7 +643,7 @@ export function PymeOrientacion() {
                 <div className="etiqueta">Cómo te ve un banco</div>
                 {perfil.global != null && (
                   <span className="area-pts">
-                    <Contador valor={perfil.global} formato={(n) => `${Math.round(n)} / 100`} />
+                    <Contador valor={perfil.global} formato={(n) => `${nota(n)} / 100`} />
                   </span>
                 )}
               </div>

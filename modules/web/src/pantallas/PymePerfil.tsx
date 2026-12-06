@@ -9,7 +9,7 @@ import { Cargando, Chip, Contador, Fuente, Navegacion, Odometro, Pasos, Tarjeta 
 import { config } from '../config'
 import { compartirPerfil, dejarDeCompartir, leerCompartir, leerPerfil, leerPyme, responderSolicitud, type Dato, type EstadoCompartir, type FuenteCompartible } from '../datos'
 import { useDemo } from '../estado'
-import { millones, veces } from '../formato'
+import { millones, nota, veces } from '../formato'
 import { useCargar } from '../hooks'
 import { PASOS_PYME, RUTAS_PYME } from './PymeRevision'
 
@@ -180,7 +180,7 @@ export function PymePerfil() {
             </div>
             {perfil.global != null && (
               <span className="area-pts">
-                <Contador valor={perfil.global} formato={(n) => `${Math.round(n)} / 100`} />
+                <Contador valor={perfil.global} formato={(n) => `${nota(n)} / 100`} />
               </span>
             )}
           </div>
