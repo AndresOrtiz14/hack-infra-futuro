@@ -9,7 +9,7 @@ import type { CierreEntrevista, ResultadoAnalisis, ResultadoDuda } from '../../a
 import { casoActivo } from './caso-privado.ts';
 import { demoActiva, modosReales } from './caso-real.ts';
 import type { CasoPyme } from './caso-demo.ts';
-import { dudasDelGuion, dudasIniciales } from './dudas.ts';
+import { dudasDelGuion, dudasIniciales, ponerTextoDelGuion } from './dudas.ts';
 import type { Duda } from './dudas.ts';
 import type { Pendiente } from './pendientes.ts';
 
@@ -45,6 +45,8 @@ export interface Sesion {
   /** La segunda calificación, con cómo quedaron las dudas (cerrarEntrevista). Se recalcula cuando cambian. */
   cierre: CierreEntrevista | null;
   analizando: Promise<ResultadoAnalisis | null> | null;
+  /** La nota, sin esperar el texto de Claude (calificacionDe). */
+  calificando: Promise<ResultadoAnalisis | null> | null;
   cola: Promise<unknown>;
   firmaCierre: string | null;
 }
@@ -55,7 +57,7 @@ export const ID_VALIDO = /^[A-Za-z0-9_-]{1,64}$/;
 export function crearSesion(caso: CasoPyme = casoActivo(), id = `s_${randomUUID().slice(0, 8)}`): Sesion {
   const s: Sesion = {
     id, creada: new Date().toISOString(), caso, cobro: null, pagado: false, dudas: [], traza: [], trazaFuentes: [], conversaciones: [], pendientes: [],
-    archivos: new Map(), datos: null, analisis: null, cierre: null, analizando: null, cola: Promise.resolve(), firmaCierre: null,
+    archivos: new Map(), datos: null, analisis: null, cierre: null, analizando: null, calificando: null, cola: Promise.resolve(), firmaCierre: null,
   };
   sesiones.set(id, s);
   return s;
@@ -83,6 +85,7 @@ export function reiniciar(s: Sesion): void {
   s.datos = null;
   s.analisis = null;
   s.analizando = null;
+  s.calificando = null;
   s.cierre = null;
   s.firmaCierre = null;
   s.dudas = [];
@@ -102,8 +105,9 @@ export function datosDe(s: Sesion): Promise<DatosJuntados> {
     s.datos = datos.then(async (d) => {
       s.trazaFuentes = d.traza;
       // Con el analista, las dudas son lo que hace ruido en esta pyme (puede no haber ninguna). Si el analista
-      // falla, la entrevista sigue con las dudas del cruce.
-      const r = await analisisDe(s);
+      // falla, la entrevista sigue con las dudas del cruce. Basta la nota: el texto de Claude llega después y
+      // reemplaza el de la plantilla (analisisDe), así la pantalla no lo espera.
+      const r = (await calificacionDe(s)) && (s.analisis ?? null);
       if (!s.dudas.length) s.dudas = r ? dudasDelGuion(r.analisis.guion?.dudas ?? [], r.analisis.auditoria) : dudasIniciales(d, s.caso);
       return d;
     });
@@ -119,13 +123,22 @@ export function anotar(s: Sesion, e: Omit<EventoTraza, 't'>): void {
   s.traza.push({ t: new Date().toISOString(), ...e });
 }
 
-/** Corre el analista una sola vez por sesión. Nunca lanza: si falla, queda en el trace y devuelve null. */
+/**
+ * Corre el analista una sola vez por sesión y devuelve el resultado completo, con el guion de Claude. Nunca lanza:
+ * si falla, queda en el trace y devuelve null. La nota sale antes, con el texto de la plantilla (calificacionDe).
+ */
 export function analisisDe(s: Sesion): Promise<ResultadoAnalisis | null> {
   const c = s.caso;
   const an = c.analista;
   if (!an) return Promise.resolve(null);
   if (!s.analizando) {
-    s.analizando = enSesion(s, () => analizar(c.rut, {
+    let calificada: (r: ResultadoAnalisis | null) => void = () => {};
+    s.calificando = new Promise((ok) => {
+      calificada = ok;
+    });
+    // Si la sesión se reinició (se conectó otra fuente), lo que llega de esta vuelta ya no vale.
+    const vigente = () => s.analizando === propia;
+    const propia: Promise<ResultadoAnalisis | null> = enSesion(s, () => analizar(c.rut, {
       hoy: c.hoy,
       razonSocial: c.empresa,
       slug: an.slug,
@@ -139,24 +152,43 @@ export function analisisDe(s: Sesion): Promise<ResultadoAnalisis | null> {
         ventasMes: c.declaradoMes,
         cotizacion: c.pedido.cotizacion,
       },
+      alCalificar: (provisional) => {
+        if (vigente()) s.analisis = provisional;
+        calificada(provisional);
+      },
     })).then(
       (r) => {
-        s.analisis = r;
-        const a = r.analisis;
-        anotar(s, {
-          kind: 'tool_result',
-          name: 'analista',
-          detail: { calificacion: a.calificacion.global, semaforo: a.calificacion.semaforo, entrevista: a.requiereEntrevista, dudas: (a.guion?.dudas ?? []).map((x) => x.id), guion: a.redaccion?.source ?? null },
-        });
+        if (vigente()) {
+          s.analisis = r;
+          if (r.analisis.guion) ponerTextoDelGuion(s.dudas, r.analisis.guion.dudas);
+          const a = r.analisis;
+          anotar(s, {
+            kind: 'tool_result',
+            name: 'analista',
+            detail: { calificacion: a.calificacion.global, semaforo: a.calificacion.semaforo, entrevista: a.requiereEntrevista, dudas: (a.guion?.dudas ?? []).map((x) => x.id), guion: a.redaccion?.source ?? null },
+          });
+        }
+        calificada(r);
         return r;
       },
       (e: unknown) => {
         anotar(s, { kind: 'error', name: 'analista', detail: { error: e instanceof Error ? e.message : String(e), respaldo: 'dudas del cruce' } });
+        calificada(null);
         return null;
       },
     );
+    s.analizando = propia;
   }
   return s.analizando;
+}
+
+/**
+ * La nota del analista apenas el modelo de riesgo responde, sin esperar el texto de Claude (de 30 s a 2 min). Con
+ * dudas, el guion viene de la plantilla hasta que Claude termina; sin dudas, es el resultado completo. Nunca lanza.
+ */
+export function calificacionDe(s: Sesion): Promise<ResultadoAnalisis | null> {
+  const completo = analisisDe(s);
+  return s.calificando ?? completo;
 }
 
 /** Cómo quedó cada duda, para la segunda calificación. */

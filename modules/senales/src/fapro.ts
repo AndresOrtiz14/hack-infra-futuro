@@ -80,9 +80,34 @@ export type CarpetaTributaria = Record<string, any>;
 const base = () => process.env.FAPRO_BASE_URL ?? 'https://api.fapro.app';
 let sesion: { token: string; vence: number } | null = null;
 
-/** Para las pruebas: olvida el token guardado. */
+/** Para las pruebas: olvida el token guardado y lo que Fapro ya respondió. */
 export function olvidarSesion(): void {
   sesion = null;
+  recientes.clear();
+}
+
+// Lo que Fapro ya respondió bien, por cuenta y ruta, durante unos minutos. Una revisión pide lo mismo dos veces
+// seguidas (juntar los datos y después armar el expediente del analista) y la carpeta tributaria sola tarda de 20 a
+// 60 s: la segunda vez sale de acá (Danilo, 06-12). Dos pedidos iguales al mismo tiempo comparten la llamada. Un
+// error no se guarda, y vincular una empresa borra todo. Solo los datos de una empresa: el estado de la conexión y
+// la cartera cambian justo después de vincular y se piden siempre.
+const RECIENTE_MS = 5 * 60_000;
+const recientes = new Map<string, { vence: number; valor: Promise<unknown> }>();
+
+async function reciente(ruta: string, timeoutMs: number): Promise<any> {
+  const clave = `${process.env.FAPRO_EMAIL ?? ''} ${base()}${ruta}`;
+  const ahora = Date.now();
+  const hay = recientes.get(clave);
+  // Cada uno recibe su copia: si alguien ordena o cambia lo que recibió, la siguiente vuelta no lo ve.
+  if (hay && hay.vence > ahora) return structuredClone(await hay.valor);
+  const valor = get(ruta, timeoutMs);
+  recientes.set(clave, { vence: ahora + RECIENTE_MS, valor });
+  try {
+    return structuredClone(await valor);
+  } catch (e) {
+    if (recientes.get(clave)?.valor === valor) recientes.delete(clave);
+    throw e;
+  }
 }
 
 function revisar(json: any, que: string): any {
@@ -123,6 +148,8 @@ async function get(ruta: string, timeoutMs = 20_000): Promise<any> {
 }
 
 async function post(ruta: string, cuerpo: unknown, timeoutMs = 20_000): Promise<any> {
+  // Vincular cambia lo que Fapro tiene de la empresa: lo guardado ya no vale.
+  recientes.clear();
   for (let intento = 0; ; intento++) {
     const t = await token();
     try {
@@ -204,7 +231,7 @@ export function socios(rut: string): Promise<Resultado<SocioFapro[]>> {
   const r = normalizarRut(rut);
   return llamar({
     fuente: 'fapro', grabado: `fapro/${r}/socios`, faltan: credenciales(),
-    real: async () => (await get(`/api/v1.0/company/socios?rut=${q(r)}`))?.Socios ?? [],
+    real: async () => (await reciente(`/api/v1.0/company/socios?rut=${q(r)}`, 20_000))?.Socios ?? [],
   });
 }
 
@@ -212,7 +239,7 @@ export function representantes(rut: string): Promise<Resultado<RepresentanteFapr
   const r = normalizarRut(rut);
   return llamar({
     fuente: 'fapro', grabado: `fapro/${r}/representantes`, faltan: credenciales(),
-    real: async () => (await get(`/api/v1.0/company/representante?rut=${q(r)}`))?.representantes ?? [],
+    real: async () => (await reciente(`/api/v1.0/company/representante?rut=${q(r)}`, 20_000))?.representantes ?? [],
   });
 }
 
@@ -221,7 +248,7 @@ export function carpetaTributaria(rut: string): Promise<Resultado<CarpetaTributa
   const r = normalizarRut(rut);
   return llamar({
     fuente: 'fapro', grabado: `fapro/${r}/carpeta-tributaria`, faltan: credenciales(),
-    real: () => get(`/api/20240319/sii/carpeta-tributaria?rut=${q(r)}`, 60_000),
+    real: () => reciente(`/api/20240319/sii/carpeta-tributaria?rut=${q(r)}`, 60_000),
   });
 }
 
@@ -230,7 +257,7 @@ export function ventasPorMes(rut: string): Promise<Resultado<FilaConsolidada[]>>
   const r = normalizarRut(rut);
   return llamar({
     fuente: 'fapro', grabado: `fapro/${r}/ventas-por-mes`, faltan: credenciales(),
-    real: async () => (await get(`/api/v1.0/company/consolidated_summaries_month_closed?rut=${q(r)}`))?.data ?? [],
+    real: async () => (await reciente(`/api/v1.0/company/consolidated_summaries_month_closed?rut=${q(r)}`, 20_000))?.data ?? [],
   });
 }
 
@@ -239,7 +266,7 @@ export function boletasMes(rut: string, periodo: string): Promise<Resultado<Bole
   const r = normalizarRut(rut);
   return llamar({
     fuente: 'fapro', grabado: `fapro/${r}/boletas-${periodo}`, faltan: credenciales(),
-    real: async () => (await get(`/api/v1.0/company/boletas_venta?rut=${q(r)}&periodo=${encodeURIComponent(periodo)}`)) ?? [],
+    real: async () => (await reciente(`/api/v1.0/company/boletas_venta?rut=${q(r)}&periodo=${encodeURIComponent(periodo)}`, 20_000)) ?? [],
   });
 }
 
@@ -248,14 +275,14 @@ export function deudaTgr(rut: string): Promise<Resultado<DeudaTgr[]>> {
   const r = normalizarRut(rut);
   return llamar({
     fuente: 'fapro', grabado: `fapro/${r}/deuda-tgr`, faltan: credenciales(),
-    real: async () => (await get(`/api/v1.0/tgr/debt_certificate?rut=${q(r)}`))?.tgr_certificate_debt_agreements ?? [],
+    real: async () => (await reciente(`/api/v1.0/tgr/debt_certificate?rut=${q(r)}`, 20_000))?.tgr_certificate_debt_agreements ?? [],
   });
 }
 
 /** Categoría y tramo de ventas (dato público del SII). */
 export function categoria(rut: string): Promise<Resultado<CategoriaSii>> {
   const r = normalizarRut(rut);
-  return llamar({ fuente: 'fapro', grabado: `fapro/${r}/categoria`, faltan: credenciales(), real: () => get(`/api/v2/empresas/${q(r)}/categoria/sii`) });
+  return llamar({ fuente: 'fapro', grabado: `fapro/${r}/categoria`, faltan: credenciales(), real: () => reciente(`/api/v2/empresas/${q(r)}/categoria/sii`, 20_000) });
 }
 
 // ---------- De la respuesta de Fapro a lo que usan las pantallas y `riesgo` ----------

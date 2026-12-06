@@ -43,7 +43,7 @@ import { armarCarpeta, enviarCarpeta } from './carpeta.ts';
 import { armarPaquete } from './paquete.ts';
 import { cargarFinancistas, cargarGuiaDocumentos, fichaDe, ordenarFinancistas, perfilFinancistas } from './financistas.ts';
 import { armarInforme } from './informe.ts';
-import { ID_VALIDO, anotar, buscarSesion, crearSesion, datosDe, enSesion, recalcular, vistaSesion } from './sesiones.ts';
+import { ID_VALIDO, analisisDe, anotar, buscarSesion, crearSesion, datosDe, enSesion, recalcular, vistaSesion } from './sesiones.ts';
 import type { Sesion } from './sesiones.ts';
 
 const aqui = (ruta: string) => fileURLToPath(new URL(ruta, import.meta.url));
@@ -308,6 +308,8 @@ export function crearServidor(): Server {
         if (!r.ok || !r.data) return json(res, 200, { token: null, usarGrabacion: true, motivo: r.error, grabacion: '/api/grabacion' });
         // El navegador pasa estas variables a startSession: las tools las mandan de vuelta (sesion_id).
         await datosDe(s).catch(() => undefined);
+        // La apertura es de Claude: si todavía escribe el guion, se espera (la pantalla ya mostró la nota).
+        await analisisDe(s);
         const variables = { sesion_id: s.id, nombre: s.caso.nombre, empresa: s.caso.empresa, apertura: s.analisis?.analisis.guion?.apertura ?? aperturaGenerica(s.caso.nombre) };
         return json(res, 200, r.data.token ? { token: r.data.token, variables } : { token: null, usarGrabacion: true, grabacion: '/api/grabacion', motivo: r.respaldo ?? 'modo grabado', variables });
       }

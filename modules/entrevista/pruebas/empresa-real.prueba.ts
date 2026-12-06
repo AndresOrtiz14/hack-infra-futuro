@@ -8,7 +8,7 @@ import assert from 'node:assert/strict';
 import type { AddressInfo } from 'node:net';
 import type { Server } from 'node:http';
 import { crearServidor } from '../src/servidor.ts';
-import { buscarSesion, olvidarSesiones } from '../src/sesiones.ts';
+import { analisisDe, buscarSesion, olvidarSesiones } from '../src/sesiones.ts';
 import { unzipSync, strFromU8 } from 'fflate';
 import { olvidarIntentos } from '../src/conexiones.ts';
 import { olvidarEnvios } from '../src/carpeta.ts';
@@ -58,6 +58,8 @@ let higestioRut: string | null = RUT_EMPRESA;
 // El código que el dueño generó en HiGestio (Configuración → Conectar con Apta). HiGestio lo verifica.
 const CODIGO_DEL_DUENO = 'APTA-7KQ2-X9F4';
 let higestioCerrado = false;
+// Si una prueba lo pone, responde por Anthropic (por ejemplo, para que Claude se demore).
+let anthropic: ((init?: RequestInit) => Promise<Response>) | null = null;
 // Fapro simulado: Almacén La Esquina ya está en la cartera; la otra empresa entra con su Clave SII y queda
 // "sincronizando" hasta que la prueba diga que Fapro ya bajó sus datos.
 const RUT_SIN_FAPRO_NORMAL = '76333444-9';
@@ -104,6 +106,7 @@ globalThis.fetch = (async (url: string | URL | Request, init?: RequestInit) => {
     return respuesta(404, { status: 'error', message: 'no encontrado' });
   }
   if (u.hostname === 'api.resend.com' && p === '/emails') return resend(init);
+  if (u.hostname === 'api.anthropic.com' && anthropic) return anthropic(init);
   throw new Error(`red bloqueada en las pruebas: ${u.origin}`);
 }) as typeof fetch;
 
@@ -131,6 +134,7 @@ beforeEach(() => {
   enCartera.add(RUT_NORMAL);
   vinculadas.length = 0;
   resend = () => respuesta(200, { id: 'email_de_prueba' });
+  anthropic = null;
 });
 afterEach(() => entorno());
 
@@ -374,6 +378,48 @@ describe('empresa real: informe, voz y carpeta', () => {
     assert.equal(inf.status, 200, JSON.stringify(inf.body).slice(0, 300));
     assert.ok(llamadasAfuera.some((x) => x.url.includes('anthropic')), 'el analista le pide el guion a Claude');
     assert.ok(!llamadasAfuera.some((x) => /payku|fintoc/.test(x.url)), 'ni Payku ni Fintoc');
+  });
+
+  test('la nota sale sin esperar a Claude, y a Fapro se le pide cada dato una vez (Danilo, 06-12)', async () => {
+    // "el algoritmo puede demorarse menos": el modelo de riesgo tarda 0,15 s. Lo lento era pedirle todo dos veces a
+    // Fapro (juntar los datos y el expediente del analista) y esperar a que Claude escribiera el guion (30 s a 2 min).
+    entorno({ ...conHiGestio, ...conFapro, MODO_CLAUDE: 'real', ANTHROPIC_API_KEY: 'sk-ant-de-prueba' });
+    let llegoAClaude: () => void = () => {};
+    const llego = new Promise<void>((ok) => {
+      llegoAClaude = ok;
+    });
+    let soltarClaude: () => void = () => {};
+    anthropic = () => {
+      llegoAClaude();
+      return new Promise((ok) => {
+        soltarClaude = () => ok(respuesta(400, { type: 'error', error: { type: 'invalid_request_error', message: 'de prueba' } }));
+      });
+    };
+    const id = await conectarTodo();
+    let reloj: ReturnType<typeof setTimeout> | undefined;
+    const inf = await Promise.race([
+      pedir(`/api/sesion/${id}/informe`),
+      new Promise<never>((_, no) => {
+        // Si el informe espera a Claude, se suelta a Claude para que la prueba falle en vez de quedar colgada.
+        reloj = setTimeout(() => {
+          soltarClaude();
+          no(new Error('el informe se quedó esperando a Claude'));
+        }, 5_000);
+      }),
+    ]).finally(() => clearTimeout(reloj));
+    assert.equal(inf.status, 200, JSON.stringify(inf.body).slice(0, 300));
+    assert.equal(inf.body.calificacion.guion, 'plantilla', 'mientras Claude escribe, el texto es de la plantilla');
+    assert.ok(inf.body.calificacion.analisis.length > 0);
+    assert.equal(llamadasAfuera.filter((x) => x.url.includes('consolidated_summaries_month_closed')).length, 1, 'a Fapro se le pidió una vez');
+
+    const s = buscarSesion(id)!;
+    const dudas = s.dudas.length;
+    await llego;
+    soltarClaude();
+    const fin = await analisisDe(s);
+    assert.ok(fin!.analisis.redaccion!.avisos.some((x) => x.startsWith('Claude:')), 'el resultado completo llega cuando Claude termina');
+    assert.equal(s.analisis, fin);
+    assert.equal(s.dudas.length, dudas, 'las dudas son las mismas: solo cambia cómo se dicen');
   });
 
   test('la voz queda apagada para una empresa real hasta que Danilo la prenda', async () => {

@@ -9,7 +9,7 @@ import type { BoletasMes } from '../../senales/src/fapro.ts';
 import { revisarSocio, revisarTesoreria, revisarUso, revisarVentas, ventasErp } from './dudas.ts';
 import type { Duda, EstadoDuda, IdDuda, Revision } from './dudas.ts';
 import { fraseMarcado, marcarPendienteDeDuda, pedirDocumento } from './pendientes.ts';
-import { anotar, datosDe, recalcular, resumenDe } from './sesiones.ts';
+import { analisisDe, anotar, datosDe, recalcular, resumenDe } from './sesiones.ts';
 import type { Sesion } from './sesiones.ts';
 import { mesNombre, millones, numero, plata, resumir } from './texto.ts';
 
@@ -101,6 +101,8 @@ const cruzarFuentes: Herramienta = {
   esperaSegundos: 25,
   run: async (_args, s) => {
     const d = await datosDe(s);
+    // El agente conversa con el guion de Claude: si todavía lo escribe, se espera (la pantalla ya mostró la nota).
+    await analisisDe(s);
     const p = d.cruce.promedio;
     const fuentesUsadas = Object.values(d.fuentes).map((f) => f.source);
     const conRespaldo = Object.entries(d.fuentes).filter(([, f]) => f.respaldo).map(([n]) => n);
