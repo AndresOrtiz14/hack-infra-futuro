@@ -42,7 +42,8 @@ describe('lo que hace ruido lo decide el código', () => {
     const { expediente } = await armarExpediente('76.543.210-K', PANADERIA);
     const e = (await evaluar(expediente)).data!;
     const ruido = detectarRuido(e, expediente, PANADERIA.declarado);
-    const delModelo = e.faltantes.filter((f) => (f.estado ?? 'abierta') === 'abierta' && f.accionable !== false).map((f) => f.id);
+    // Todo lo abierto y accionable del modelo, menos las áreas sin datos para puntuar ("cobertura"), que no se conversan.
+    const delModelo = e.faltantes.filter((f) => (f.estado ?? 'abierta') === 'abierta' && f.accionable !== false && f.disparador !== 'cobertura').map((f) => f.id);
     assert.deepEqual(ruido.filter((r) => r.origen === 'modelo').map((r) => r.id).sort(), delModelo.sort());
     assert.deepEqual(ruido.filter((r) => r.origen === 'regla').map((r) => r.id).sort(), ['R-COTIZACION', 'R-SANCION-demo-cmf-0001']);
     const sancion = ruido.find((r) => r.id === 'R-SANCION-demo-cmf-0001')!;
@@ -124,6 +125,14 @@ describe('Claude redacta y el código revisa', () => {
     assert.deepEqual(detectarRuido(e, x, sinCotizacion).map((r) => r.id), ['G1-representante']);
     const persona = { ...x, pyme: { ...x.pyme, rut: '12.345.678-5' }, fuentes: { ...x.fuentes, KYC: { ...x.fuentes.KYC, crudo: { kyc_ok: true, representante: { rut: '12345678-5' } } } } };
     assert.deepEqual(detectarRuido(e, persona, sinCotizacion).map((r) => r.id), []);
+  });
+
+  test('un área sin datos para puntuarla (cobertura) no es una duda para la entrevista', async () => {
+    const { expediente: x } = await armarExpediente('76.543.210-K', PANADERIA);
+    const cobertura = { id: 'area-industria_y_negocio', area: 'industria_y_negocio', disparador: 'cobertura', severidad: 'media', accionable: true, estado: 'abierta', pregunta_objetivo: 'faltan datos para puntuar esta área', evidencia: { valor: '0.392' } };
+    const t10 = { id: 'T10', area: 'flujo_de_caja', disparador: 'T10', severidad: 'alta', accionable: true, estado: 'abierta', pregunta_objetivo: 'explicar con qué paga la cuota', evidencia: { fuente: 'banco' } };
+    const e = { faltantes: [cobertura, t10], disparadores: [], informe: [] } as unknown as Parameters<typeof detectarRuido>[0];
+    assert.deepEqual(detectarRuido(e, x, { ...PANADERIA.declarado, destinoFondos: 'capital_de_trabajo' }).map((r) => r.id), ['T10']);
   });
 
   test('las cifras: se aceptan en millones, miles o por ciento; las nuevas no', () => {

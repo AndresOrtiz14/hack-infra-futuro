@@ -9,10 +9,10 @@ from datetime import date
 from typing import Any, Dict, Optional
 
 from . import calificacion, compuertas, disparadores, estandar, estocastico, normalizar, scorecard, variables
-from .comun import ESTADOS, FUENTES, ExpedienteInvalido, SinConsentimiento
+from .comun import ESTADOS, FUENTES, FUENTES_OPCIONALES, ExpedienteInvalido, SinConsentimiento
 from .faltantes import DATO_FALTANTE, MEDIA, castigo_base, fila, ordenar
 
-VERSION_MODELO = "0.5.0"
+VERSION_MODELO = "0.5.2"
 SCORECARDS = scorecard.cargar_config()
 
 
@@ -33,6 +33,8 @@ def validar(expediente: Dict[str, Any]) -> None:
     _fecha(expediente["periodo"].get("hasta"), "periodo.hasta")
     for nombre in FUENTES:
         f = expediente["fuentes"].get(nombre)
+        if f is None and nombre in FUENTES_OPCIONALES:
+            continue
         if f is None or f.get("estado") not in ESTADOS:
             raise ExpedienteInvalido(f"fuente {nombre} sin estado válido")
 
@@ -96,11 +98,14 @@ def evaluar_pyme(expediente: Dict[str, Any], scorecards: Optional[Dict[str, Any]
         return dict(base, estado="sin_calificacion", variables=[], areas=[], disparadores=[],
                     calificacion=cal, informe=informe, faltantes=ordenar(faltantes, []),
                     requiere_entrevista=bool(faltantes), **extras({}, cfg))
-    vs = variables.calcular(n, cfg.get("estres"), cfg.get("estocastico"))
+    vs = variables.calcular(n, cfg.get("estres"), cfg.get("estocastico"), variables.umbrales_coherencia(cfg))
     por_codigo = {v["codigo"]: v for v in vs}
     areas = ajustar_historia(scorecard.puntuar(vs, cfg), len(n["meses"]), cfg)
     for a in areas:
-        if a["sin_dato"]:
+        # 0.5.1: si todo lo que le falta al área no existe para este negocio (las fuentes están, pero vende solo con
+        # boleta o no compra con factura: `castiga` falso), no hay nada que pedirle a la pyme y no se abre fila. El
+        # área igual queda "sin dato" y no cuenta para el global.
+        if a["sin_dato"] and any(x.get("castiga") for x in a["variables_sin_dato"]):
             faltantes.append(fila(f"area-{a['area']}", area=a["area"], tipo=DATO_FALTANTE, disparador="cobertura",
                                   variable=None, severidad=MEDIA, fuente="varias", valor=a["cobertura"],
                                   pregunta_objetivo="faltan datos para puntuar esta área: " +

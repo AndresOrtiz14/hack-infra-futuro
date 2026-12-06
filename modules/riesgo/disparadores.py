@@ -24,8 +24,10 @@ A1, A2, A3, A4, A5 = ("flujo_de_caja", "uso_de_fondos_y_capacidad_de_pago", "ind
 
 # id: (nombre, regla, severidad, tipo, area, variable principal)
 META = {
-    "T1": ("Payku por sobre el SII", "cobrado (PK, neto de IVA) > declarado (FA) en más del 10 % en 12 meses, "
-           "o en más del 25 % en algún mes (la evidencia suma la probabilidad por bootstrap de los días de Payku)", ALTA, DUDA, A1, "x_payku_vs_sii"),
+    "T1": ("Cobros por sobre el SII", "cobrado (PK, neto de IVA) > declarado (FA) en más del 10 % en 12 meses, "
+           "o en más del 25 % en algún mes (la evidencia suma la probabilidad por bootstrap de los días de Payku). "
+           "0.5.0: si Payku no lo muestra o no está, entradas del banco (BA, neto de IVA, sin traspasos propios ni "
+           "préstamos) > declarado en más del 20 % en 12 meses o del 40 % en algún mes", ALTA, DUDA, A1, "x_payku_vs_sii"),
     "T2": ("ERP frente al SII", "ventas del ERP / ventas declaradas fuera de [0,85 ; 1,15]", MEDIA, DUDA, A4,
            "x_erp_vs_sii"),
     "T3": ("Deuda oculta", "compras del SII que no están en el ERP > 10 % de las compras", ALTA, DUDA, A2,
@@ -52,7 +54,8 @@ META = {
     "T13": ("Contradicción interna", "margen negativo con flujo neto positivo, o caja negativa", BAJA, CONFIRMACION,
             A1, "margen_bruto"),
 }
-NOMBRE_FUENTE = {"ERP": "el ERP", "PK": "Payku", "FA": "Fapro (SII)", "CR": "Croma"}
+NOMBRE_FUENTE = {"ERP": "el ERP", "PK": "Payku", "FA": "Fapro (SII)", "CR": "Croma", "BA": "el banco (Fintoc)",
+                 "PK+BA": "Payku o el banco (Fintoc)"}
 
 Fila = Dict[str, Any]
 Resultado = Tuple[bool, str, List[Fila]]
@@ -102,9 +105,9 @@ def t1(n, v, e, c) -> Resultado:
     total, peor = v("x_payku_vs_sii"), v("x_payku_vs_sii_max_mes")
     por_total = total is not None and total > c["total_max"]
     por_mes = peor is not None and peor > c["mes_max"]
-    legible = f"12 meses: {_x(total)} · peor mes: {_x(peor)}"
+    legible = f"Payku: 12 meses {_x(total)} · peor mes {_x(peor)}"
     if not (por_total or por_mes):
-        return False, legible, []
+        return _t1_banco(n, v, c, legible)
     pk, fa = (n.get("pk") or {}).get("cobrado_mes") or {}, (n.get("fa") or {}).get("ventas_mes") or {}
     comunes = [m for m in n["meses"] if pk.get(m) and fa.get(m)]
     meses = [m for m in comunes if pk[m] / (1 + IVA) / fa[m] > c["mes_max"]] if por_mes else []
@@ -131,6 +134,35 @@ def t1(n, v, e, c) -> Resultado:
         valor=f"cobrado por Payku {_m(cobrado)} (neto de IVA), declarado al SII {_m(declarado)}" + texto_p,
         pregunta=f"explicar por qué lo cobrado por Payku supera a lo declarado al SII en {ref}")
     f["evidencia"]["distribucion"] = dist
+    return True, legible, [f]
+
+
+def _t1_banco(n, v, c, legible_pk: str) -> Resultado:
+    """0.5.0: lo mismo con las entradas del banco, cuando Payku no está o no muestra la diferencia (la pyme puede
+    cobrar por transferencia o en efectivo y depositarlo). Umbrales más anchos que los de Payku: en el banco pueden
+    quedar aportes del dueño o devoluciones. Sin bootstrap: el banco no trae días de venta."""
+    total, peor = v("x_banco_vs_sii"), v("x_banco_vs_sii_max_mes")
+    t_max, m_max = c.get("banco_total_max", 1.20), c.get("banco_mes_max", 1.40)
+    legible = f"{legible_pk} · banco: 12 meses {_x(total)} · peor mes {_x(peor)}"
+    por_total = total is not None and total > t_max
+    por_mes = peor is not None and peor > m_max
+    if not (por_total or por_mes):
+        return False, legible, []
+    ba, fa = (n.get("ba") or {}).get("entradas_mes") or {}, (n.get("fa") or {}).get("ventas_mes") or {}
+    comunes = [m for m in n["meses"] if ba.get(m) and fa.get(m)]
+    meses = [m for m in comunes if ba[m] / (1 + IVA) / fa[m] > m_max] if por_mes else []
+    if meses:
+        id_, ref = _id_meses("T1", meses), _rango(meses)
+    else:
+        meses, id_, ref = comunes, "T1-12m", "12 meses"
+    entro = sum(ba[m] for m in meses) / (1 + IVA)
+    declarado = sum(fa[m] for m in meses)
+    f = _fila(
+        "T1", id_, fuente="BA+FA", referencia=ref, variable="x_banco_vs_sii",
+        valor=f"entró al banco {_m(entro)} (neto de IVA, sin traspasos propios ni préstamos), "
+              f"declarado al SII {_m(declarado)}",
+        pregunta=f"explicar por qué lo que entró al banco supera a lo declarado al SII en {ref}")
+    f["evidencia"]["distribucion"] = None
     return True, legible, [f]
 
 
@@ -282,15 +314,28 @@ def t11(n, v, e, c) -> Resultado:
 
 
 def t12(n, v, e, c) -> Resultado:
+    """0.5.0: además de las fuentes esperadas una a una, grupos donde basta una (cobros: Payku o el banco)."""
     faltan = [f for f in c["fuentes_esperadas"] if e.get(f) != CONECTADA]
-    legible = ", ".join(f"{f}: {e.get(f)}" for f in c["fuentes_esperadas"])
-    if not faltan:
+    grupos = c.get("grupos_esperados") or {}
+    faltan_g = [g for g, fs in grupos.items() if not any(e.get(f) == CONECTADA for f in fs)]
+    legible = ", ".join([f"{f}: {e.get(f)}" for f in c["fuentes_esperadas"]] +
+                        [f"{g} ({' o '.join(fs)}): {'ninguna' if g in faltan_g else 'ok'}" for g, fs in grupos.items()])
+    if not faltan and not faltan_g:
         return False, legible, []
     motivos = n.get("motivos") or {}
-    return True, legible, [_fila(
+    filas = [_fila(
         "T12", f"T12-{f}", fuente=f, referencia="al corte", valor=f"{e.get(f)} ({motivos.get(f) or 'sin motivo'})",
         area=c["area_por_fuente"].get(f, AREA_VARIAS),
         pregunta=f"conectar {NOMBRE_FUENTE.get(f, f)} o explicar por qué no se puede") for f in faltan]
+    for g in faltan_g:
+        fs = grupos[g]
+        clave = "+".join(fs)
+        filas.append(_fila(
+            "T12", f"T12-{g}", fuente=clave, referencia="al corte",
+            valor=" · ".join(f"{f}: {e.get(f)} ({motivos.get(f) or 'sin motivo'})" for f in fs),
+            area=c["area_por_fuente"].get(g, AREA_VARIAS),
+            pregunta=f"conectar {NOMBRE_FUENTE.get(clave, ' o '.join(fs))} o explicar por qué no se puede"))
+    return True, legible, filas
 
 
 def t13(n, v, e, c) -> Resultado:

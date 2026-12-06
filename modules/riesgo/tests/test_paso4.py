@@ -81,7 +81,8 @@ class TestDisparadores(unittest.TestCase):
         ev = riesgo.evaluar_pyme(exp)
         fila = next(f for f in ev["faltantes"] if f["id"] == "T12-ERP")
         self.assertEqual(fila["tipo"], "dato_faltante")
-        self.assertIsNone(fila["impacto_puntos"])  # un dato faltante no castiga: ya baja la confianza
+        # 0.5.2: una fuente esperada sin conectar castiga `fuente_faltante` a su área (esconderla no conviene)
+        self.assertEqual(fila["impacto_puntos"], -15.0)
 
     def test_t11_sin_monto(self):
         ev = riesgo.evaluar_pyme(expediente_demo(declarado={"rubro": "panaderia"}))
@@ -135,8 +136,8 @@ class TestCalificacion(unittest.TestCase):
                  {"area": "b", "peso_global": 1, "puntaje_ajustado": 0, "confianza": 0.25},
                  {"area": "c", "peso_global": 1, "puntaje_ajustado": None, "confianza": 0.0}]
         c = calificacion.primera(areas, [], True, self.cfg)
-        # c no tiene dato: entra con 25 y la mitad de su peso (no cuenta como 0, pero tampoco desaparece)
-        self.assertEqual(c["global"], round((100 * 1 + 0 * 0.25 + 25 * 0.5) / (1 + 0.25 + 0.5), 1))
+        # c no tiene dato: no cuenta como 0 (lo que falta por la pyme lo cobra el piso de 0.5.0, no esta cuenta)
+        self.assertEqual(c["global"], round((100 * 1 + 0 * 0.25) / (1 + 0.25), 1))
         self.assertEqual(c["semaforo"], "verde")
 
     def test_semaforo_rojo_con_compuerta_caida(self):
@@ -155,7 +156,7 @@ class TestCalificacion(unittest.TestCase):
         self.assertGreater(c["global_sin_tope"], 50)  # sin el tope quedaría en tramo medio
         self.assertEqual((c["tramo"], c["semaforo"]), ("alto", "rojo"))
         area = next(a for a in ev["areas"] if a["area"] == "flujo_de_caja")
-        self.assertEqual(area["puntaje_ajustado"], round(area["puntaje"] - 10, 1))
+        self.assertEqual(area["puntaje_ajustado"], round(area["puntaje"] - 20, 1))  # 0.5.1: castigo alta 20 (antes 10)
 
 
 class TestEntrevista(unittest.TestCase):
@@ -190,7 +191,7 @@ class TestEntrevista(unittest.TestCase):
         self.assertEqual(r["calificacion"]["global"], self.ev["calificacion"]["global"])
         self.assertEqual(r["calificacion"]["semaforo"], "rojo")
         t1 = next(f for f in r["faltantes"] if f["disparador"] == "T1")
-        self.assertEqual(t1["impacto_puntos"], -5.0)  # recupera el 50 % y la alerta sigue visible
+        self.assertEqual(t1["impacto_puntos"], -10.0)  # recupera el 50 % de 20 (0.5.1; antes 10) y la alerta sigue visible
         self.assertEqual(t1["estado"], "explicada")
         self.assertTrue(r["filtro"]["pasa"])
         self.assertIsNotNone(r["salidas"]["banco"])
@@ -204,7 +205,7 @@ class TestEntrevista(unittest.TestCase):
         r = riesgo.aplicar_respuestas(ev, [{"id": "T1-2026-03-06", "estado": "contradicha", "resumen": ""}])
         self.assertEqual(r["estado"], "segunda_calificacion")
         t1 = next(f for f in r["faltantes"] if f["disparador"] == "T1")
-        self.assertEqual(t1["impacto_puntos"], -7.5)
+        self.assertEqual(t1["impacto_puntos"], -9.6)  # 0.5.1: media 6,4 (antes 5) × 1,5
 
     def test_dato_aportado_recalcula(self):
         exp = expediente_demo(declarado={"rubro": "panaderia"})

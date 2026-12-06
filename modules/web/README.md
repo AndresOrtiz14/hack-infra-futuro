@@ -10,7 +10,11 @@ cd modules/web
 npm install
 npm run dev        # http://localhost:5180 · corre antes `npm run fixtures`
 npm run build      # tsc + vite build (también corre `npm run fixtures`)
+
+# en otra terminal, el servidor que da los datos y la voz (vite le pasa /api, /informe y /demo):
+cd modules/entrevista && PUERTO=8791 npm run grabado
 ```
+Desplegado, el servidor de `modules/entrevista` sirve este front ya construido en https://apta.higestio.com (ver su README, «Desplegado en Dokploy»).
 `npm run fixtures` corre el modelo de Marco (`modules/riesgo`, Python 3, solo su punto de entrada) con los datos de prueba de la panadería y deja su salida en `src/fixtures/modelo/`. **No se sube al repo** (el `.gitignore` de la raíz protege las pruebas ciegas de riesgo). Para desplegar, la imagen de build necesita Python 3, o hay que decidir con Marco si estos JSON se pueden subir.
 
 ## Pantallas → botones → destino
@@ -26,7 +30,7 @@ Los pasos de arriba (Conectar, Revisión, Mi perfil) se pueden tocar para ir y v
 |---|---|---|
 | Portada `/` | Soy una pyme → `/pyme` | Soy un banco → `/banco` |
 | 1. Conectar `/pyme` | Entrar con ClaveÚnica (simulada) → en la misma pantalla: Revisar mis datos → `/pyme/revision` | Probar con alguien que no es representante (no entra) · Conectar (cada fuente) · Conectar todas · elegir monto ($5 a $25 M, u "Otro" para escribir de $1 a $30 M) y plazo (12, 24 o 36 meses) |
-| 2. Revisión `/pyme/revision` | Aclarar con el agente (reproduce la entrevista grabada) → al terminar: Ver mi perfil → `/pyme/perfil` | Lo que encontramos en cada fuente · Saltar al final · ← 1. Conectar · 3. Mi perfil → |
+| 2. Revisión `/pyme/revision` | Hablar con el agente (voz en vivo con ElevenLabs; si no hay voz, pasa la entrevista grabada) · Ver la entrevista grabada → al terminar: Ver mi perfil → `/pyme/perfil` | Lo que encontramos en cada fuente · Saltar al final · ← 1. Conectar · 3. Mi perfil → |
 | 3. Mi perfil `/pyme/perfil` | Compartir con bancos (consentimiento por fuente en la misma pantalla). Si un banco pidió avanzar: Aceptar | No por ahora · Ver como banco |
 | Banco `/banco` | Buscar | Abrir ficha → `/banco/pyme_017` |
 | Ficha `/banco/:id` | Pedir avanzar | Seguir cada semana · Volver |
@@ -34,6 +38,8 @@ Los pasos de arriba (Conectar, Revisión, Mi perfil) se pueden tocar para ir y v
 El estado de la demo (qué conectó, si compartió, si el banco pidió avanzar, si aceptó) vive en `localStorage` (`src/estado.tsx`): se puede abrir la pyme y el banco en dos ventanas y cada lado ve lo del otro al instante.
 
 ## De dónde salen los datos (`src/datos.ts`, el único archivo que lee datos)
+Desde el 06-12, `src/datos.ts` lee del servidor de `modules/entrevista`: crea la sesión con el monto y el plazo elegidos (`POST /api/sesion`), y de ahí salen las fuentes, las dudas, la calificación, el informe y la ficha del banco. La voz en vivo pide el token a `/api/token` y, mientras conversan, el estado de cada duda lo marca el servidor. Si el servidor no responde, cae a `src/datos-fixtures.ts`, los datos de prueba de abajo.
+
 | Dato | Fixture | Formato |
 |---|---|---|
 | Áreas, dudas, calificación, ficha del banco, variables | `fixtures/modelo/m<M>-p<P>-primera.json` y `-segunda.json`, uno por monto (1 a 30 M, de a 1 M) y plazo (12, 24, 36): 90 escenarios, ~8 MB, cargados solo cuando se piden. `npm run fixtures` no los regenera si nada de `modules/riesgo` ni de `demo/fixtures/pymes` cambió (forzar con `npm run fixtures -- --forzar`; generarlos toma ~40 s) | **Real**: salida de `evaluar_pyme` y `aplicar_respuestas` de `modules/riesgo` (ver su `CLAUDE.md`). Al elegir otro monto, la interfaz usa ese escenario: no recalcula nada |
@@ -64,6 +70,7 @@ Detrás de todo va el fondo con destellos de color del estilo A (pedido por Dani
 Las 7 preguntas de `docs/financiamiento/flujo-de-inicio-a-fin.md` no las decide la interfaz. Lo que depende de ellas está en `config.ts`: entrevista solo con dudas (P1), mostrar que el agente es pagado (P2), ficha anónima hasta que la pyme acepta (P3), fuentes del guion (P6) y compartir con dudas abiertas (P7).
 
 ## Verificado (06-12)
+- Con el servidor (`modules/entrevista`, modo grabado): portada → entrar → conectar → revisión con las 4 dudas del analista → «Hablar con el agente» sin voz cae a la grabada → las dudas cambian de estado → Mi perfil con la calificación final → compartir → el banco encuentra a `pyme_017` y abre su ficha. Otro monto crea otra sesión y la entrevista parte de cero. Sin errores en la consola. La voz en vivo se prueba en el despliegue, con la key de ElevenLabs.
 - `npm run build` sin errores de TypeScript.
 - Flujo completo en el navegador: portada → no representante no entra → representante entra → conecta 3 fuentes → revisión → entrevista (reproducir, saltar, repetir) → perfil → compartir → banco busca → ficha anónima → pedir avanzar → pyme acepta / no por ahora → ficha con nombre. Sin errores en la consola.
 - En todas las pantallas: nada bajo 14 px, ningún botón bajo 44 px, como mucho un primario. Sin desborde en 360 px de ancho.

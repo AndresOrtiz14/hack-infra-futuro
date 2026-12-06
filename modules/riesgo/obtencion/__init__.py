@@ -15,7 +15,7 @@ from datetime import date, timedelta
 from typing import Any, Dict, List, Optional
 
 from ..comun import FUENTES, UMBRAL_BENEFICIARIO_FINAL, SinConsentimiento, personas_fapro
-from . import croma, erp, fapro, payku
+from . import croma, erp, fapro, fintoc, payku
 from .fuente import CONECTADA, FALLIDA, VACIA, ahora_iso, fallida, resultado
 from .http import ClienteHTTP, enmascarar
 
@@ -38,6 +38,10 @@ class Conexiones:
     croma_api_key: str = field(default="", repr=False)
     croma_cache: Optional[str] = None
     adaptador_erp: Optional[erp.AdaptadorERP] = None
+    fintoc_base_url: str = ""
+    fintoc_llave_secreta: str = field(default="", repr=False)
+    fintoc_link_token: str = field(default="", repr=False)  # de la pyme, lo deja el widget de Fintoc
+    fintoc_cuenta_id: str = ""
 
     @classmethod
     def desde_entorno(cls, **de_la_pyme: Any) -> "Conexiones":
@@ -45,7 +49,9 @@ class Conexiones:
                    fapro_email=os.environ.get("FAPRO_EMAIL", ""),
                    fapro_password=os.environ.get("FAPRO_PASSWORD", ""),
                    croma_api_key=os.environ.get("CROMA_API_KEY", ""),
-                   croma_cache=os.environ.get("CROMA_CACHE"), **de_la_pyme)
+                   croma_cache=os.environ.get("CROMA_CACHE"),
+                   fintoc_base_url=os.environ.get("FINTOC_BASE_URL", ""),
+                   fintoc_llave_secreta=os.environ.get("FINTOC_SECRET_KEY", ""), **de_la_pyme)
 
 
 def periodo(corte: date) -> Dict[str, date]:
@@ -121,7 +127,7 @@ def armar_expediente(pyme: Dict[str, str], *, consentimiento: Dict[str, Any],
     fuentes: Dict[str, Any] = {}
 
     def fuera_de_alcance() -> Dict[str, Any]:
-        return resultado(VACIA, motivo="fuera_del_consentimiento")
+        return resultado(VACIA, motivo="fuera_del_consentimiento", mock=mocks)
 
     def de_la_pyme(nombre: str, datos: Optional[Dict[str, Any]], motivo: str) -> Dict[str, Any]:
         if nombre not in alcance:
@@ -169,8 +175,17 @@ def armar_expediente(pyme: Dict[str, str], *, consentimiento: Dict[str, Any],
             return fapro.obtener(sesion, pyme["rut"], pyme["razon_social"], rango["desde"],
                                  rango["hasta"], cx.clave_sii)
 
-        pool = ThreadPoolExecutor(max_workers=3)
-        futuros = {"ERP": pool.submit(obtener_erp), "PK": pool.submit(obtener_pk), "FA": pool.submit(obtener_fa)}
+        def obtener_ba() -> Dict[str, Any]:
+            if "BA" not in alcance:
+                return fuera_de_alcance()
+            if not (cx.fintoc_llave_secreta and cx.fintoc_link_token and cx.fintoc_cuenta_id):
+                return resultado(VACIA, motivo="banco_no_conectado")
+            return fintoc.obtener(http, cx.fintoc_base_url, cx.fintoc_llave_secreta, cx.fintoc_link_token,
+                                  cx.fintoc_cuenta_id, rango["desde"], rango["hasta"])
+
+        pool = ThreadPoolExecutor(max_workers=4)
+        futuros = {"ERP": pool.submit(obtener_erp), "PK": pool.submit(obtener_pk), "FA": pool.submit(obtener_fa),
+                   "BA": pool.submit(obtener_ba)}
         for nombre, futuro in futuros.items():
             fuentes[nombre] = _con_presupuesto(futuro, nombre)
         pool.shutdown(wait=False)  # una fuente colgada no retiene el expediente

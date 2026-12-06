@@ -121,8 +121,9 @@ class TestMontecarlo(unittest.TestCase):
 
     def test_calificacion_no_cambia(self):
         c = self.ev["calificacion"]
-        # las distribuciones no cambian el puntaje de las áreas; desde 0.5.0 P(DSCR < 1) sí activa el tope de capacidad
-        self.assertEqual(c["global_sin_tope"], 66.4)
+        # 0.5.1: 61,6 por la calibración. 0.5.2: la distribución sigue sin cambiar el puntaje de las áreas, pero
+        # P(DSCR < 1) > 50 % activa el tope de capacidad: el global queda bajo el tramo medio.
+        self.assertEqual(c["global_sin_tope"], 61.6)
         self.assertEqual([t["id"] for t in c["topes"]], ["no_cubre_cuota"])
         for nueva in ("ventas_cv_robusto", "ventas_equilibrio_cuota"):
             for a in SCORECARDS["areas"].values():

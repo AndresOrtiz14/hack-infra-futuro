@@ -17,7 +17,7 @@ Domingo 6 de diciembre, 05:30. Es la pieza entre los datos de la pyme y el agent
 
    Lo que no cuadra pasa a ser una duda con los meses que fallan.
 4. **Decide qué hace ruido.** Lo decide el código (`src/ruido.ts` y la auditoría), nunca Claude. Entran:
-   - las dudas abiertas del modelo (disparadores T1 a T13);
+   - las dudas abiertas del modelo (disparadores T1 a T13). No entran la compuerta G1 de una persona natural que entra con su propio RUT, ni un área sin datos para puntuarla ("cobertura", desde el modelo 0.5.1): no son cosas que la pyme aclare conversando;
    - tres reglas nuestras que el modelo todavía no tiene: lo declarado contra el SII (más de 15 % de diferencia), una sanción de la CMF a la empresa, su representante o un socio, y una inversión sin cotización.
 5. **Sin ruido,** el informe queda listo, sin entrevista ni documentos. No se llama a Claude.
 6. **Con ruido,** Claude escribe el informe y el guion de la entrevista en torno a eso (`src/redactar.ts`). El código revisa lo que vuelve:
@@ -61,7 +61,7 @@ const fin = await cerrarEntrevista(r, [{ id: 'T10', estado: 'explicada', resumen
 
 ## La panadería al 06-12
 
-63,8 de 100, amarillo. **La auditoría cuadra en los 7 controles.** Por ejemplo, en 12 meses:
+Con el modelo 0.5.1 (b3b57b8), 62,9 de 100, tramo medio, amarillo. Con el 0.4.0 daba 63,3. La cifra cambia con cada versión del modelo: `npm run analizar` da la de hoy. **La auditoría cuadra en los 7 controles.** Por ejemplo, en 12 meses:
 - el sistema de ventas y el SII dan 94,7 M;
 - la tarjeta y Payku, 66,0 M;
 - el efectivo es 28,8 M y los depósitos en el banco, 28,7 M;
@@ -77,5 +77,5 @@ Hacen ruido cuatro cosas:
 | Cotización | Regla | Pide 15 M para una inversión sin cotización | La cotización |
 
 - **Lo que ya no pregunta:** la duda de ventas del guion (declara 8 M y Payku dice 5,5 M). El SII, HiGestio y el banco la explican entre sí.
-- **Después de la entrevista:** con T10 y T5 explicadas, la sanción validada y la cotización abierta, sale 65,5, verde. La auditoría final dice "todavía no está listo": queda una duda abierta y falta subir un documento.
+- **Después de la entrevista:** con T10 y T5 explicadas, la sanción validada y la cotización abierta, sale 65,6, tramo medio, amarillo. Con el 0.4.0 daba 65,0, verde. La auditoría final dice "todavía no está listo": queda una duda abierta y falta subir un documento.
 - **El filtro de Marco pasa igual,** porque la cotización es regla nuestra y su modelo no la mira.

@@ -1,14 +1,14 @@
 // PLANTILLA: pendiente de validación de Danilo.
 // 2. Revisión: lo que encontramos en cada fuente conectada, el cruce de ventas, socios con sus
-// alertas y, si algo no calza, la entrevista grabada con el agente (audio + transcripción; sin
-// trace: la pyme no ve datos técnicos). Botón primario: "Aclarar con el agente" mientras no
+// alertas y, si algo no calza, la conversación con el agente: en vivo por voz (ElevenLabs) o, si no hay
+// voz, la entrevista grabada (transcripción; sin trace: la pyme no ve datos técnicos). Botón primario: "Aclarar con el agente" mientras no
 // termina; después, "Ver mi perfil". Abajo: volver a Conectar y avanzar a Mi perfil.
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { IconoFuente } from '../componentes/Iconos'
 import { Cargando, Chip, Contador, Fuente, Navegacion, Pasos, Tarjeta, Escribir } from '../componentes/piezas'
 import { config } from '../config'
-import { estadoDuda, leerAnalisisFuentes, leerCruce, leerEntrevista, leerPerfil, leerPyme, NOMBRE_FUENTE, type Duda, type Entrevista } from '../datos'
+import { estadoDuda, hablarConElAgente, leerAnalisisFuentes, leerCruce, leerEntrevista, leerPerfil, leerPyme, NOMBRE_FUENTE, usarEntrevistaGrabada, type Duda, type Entrevista, type Llamada, type Pedido } from '../datos'
 import { useDemo } from '../estado'
 import { millones, rangoMeses } from '../formato'
 import { useCargar, useReloj } from '../hooks'
@@ -139,7 +139,7 @@ export function PymeRevision() {
       </div>
 
       {conAgente ? (
-        <SeccionAgente key={clave} entrevista={entrevista} dudas={perfil.dudas} alTerminar={() => navegar('/pyme/perfil')} />
+        <SeccionAgente key={clave} entrevista={entrevista} dudas={perfil.dudas} pd={pd} alTerminar={() => navegar('/pyme/perfil')} />
       ) : (
         <div className="aviso aviso-validado aparecer">
           <span>
@@ -157,12 +157,21 @@ export function PymeRevision() {
   )
 }
 
-function SeccionAgente({ entrevista, dudas, alTerminar }: { entrevista: Entrevista; dudas: Duda[]; alTerminar: () => void }) {
+type EstadoVivo = 'conectando' | 'escucha' | 'habla' | 'termino'
+const TEXTO_VIVO: Record<EstadoVivo, string> = { conectando: 'Conectando…', escucha: 'Te escucha', habla: 'Habla el agente', termino: 'Terminó la conversación' }
+
+function SeccionAgente({ entrevista, dudas, pd, alTerminar }: { entrevista: Entrevista; dudas: Duda[]; pd: Pedido; alTerminar: () => void }) {
   const { estado, cambiar } = useDemo()
   const reloj = useReloj(entrevista.duracion, config.velocidadEntrevista)
   const audio = useRef<HTMLAudioElement>(null)
   const conv = useRef<HTMLDivElement>(null)
   const [empezo, setEmpezo] = useState(false)
+  // Voz en vivo: los turnos llegan de ElevenLabs y el estado de cada duda, del servidor.
+  const [vivo, setVivo] = useState<{ estado: EstadoVivo; turnos: { quien: 'agente' | 'pyme'; texto: string; repregunta?: boolean }[] } | null>(null)
+  const [estadosVivo, setEstadosVivo] = useState<Record<string, Duda['estado']>>({})
+  const [aviso, setAviso] = useState<string | null>(null)
+  const llamada = useRef<Llamada | null>(null)
+  useEffect(() => () => void llamada.current?.colgar(), [])
   const t = estado.entrevistaVista && !empezo ? entrevista.duracion : reloj.t
   const terminado = t >= entrevista.duracion
 
@@ -178,7 +187,7 @@ function SeccionAgente({ entrevista, dudas, alTerminar }: { entrevista: Entrevis
     if (terminado && empezo && !estado.entrevistaVista) cambiar({ entrevistaVista: true, revisado: true })
   }, [terminado, empezo, estado.entrevistaVista, cambiar])
 
-  const turnos = empezo || estado.entrevistaVista ? entrevista.turnos.filter((x) => x.t <= t) : []
+  const turnos = vivo ? vivo.turnos : empezo || estado.entrevistaVista ? entrevista.turnos.filter((x) => x.t <= t) : []
   useEffect(() => {
     conv.current?.scrollTo({ top: conv.current.scrollHeight, behavior: 'smooth' })
   }, [turnos.length])
@@ -197,9 +206,40 @@ function SeccionAgente({ entrevista, dudas, alTerminar }: { entrevista: Entrevis
     if (!empezo) {
       setEmpezo(true)
       reloj.fijar(0)
+      void usarEntrevistaGrabada(pd) // Mi perfil queda con las respuestas de la grabada
     }
     reloj.alternar()
   }
+
+  const enVivo = async () => {
+    setAviso(null)
+    setVivo({ estado: 'conectando', turnos: [] })
+    try {
+      const l = await hablarConElAgente(pd, {
+        turno: (quien, texto) => setVivo((v) => v && { ...v, turnos: [...v.turnos, { quien, texto }] }),
+        modo: (m) => setVivo((v) => v && v.estado !== 'termino' ? { ...v, estado: m } : v),
+        dudas: setEstadosVivo,
+        fin: () => {
+          llamada.current = null
+          setVivo((v) => v && { ...v, estado: 'termino' })
+          cambiar({ entrevistaVista: true, revisado: true })
+        },
+        error: (e) => setAviso(`Se cortó la conexión con el agente: ${e}`),
+      })
+      if (!l) {
+        setVivo(null)
+        setAviso('El agente en vivo no está disponible ahora: te mostramos la entrevista grabada.')
+        play()
+        return
+      }
+      llamada.current = l
+    } catch (e) {
+      setVivo(null)
+      setAviso(`No se pudo conectar con el agente (${e instanceof Error ? e.message : String(e)}). Puedes ver la entrevista grabada.`)
+    }
+  }
+  const colgar = () => void llamada.current?.colgar()
+  const terminoVivo = vivo?.estado === 'termino'
 
   return (
     <section style={{ display: 'grid', gap: 16 }}>
@@ -208,7 +248,7 @@ function SeccionAgente({ entrevista, dudas, alTerminar }: { entrevista: Entrevis
           {dudas.length === 1 ? 'Hay 1 cosa' : `Hay ${dudas.length} cosas`} que el banco te va a preguntar{' '}
           {config.mostrarAgentePagado && <span className="chip chip-abierta" style={{ verticalAlign: 'middle' }}>Plan pagado</span>}
         </h2>
-        <p className="nota">El agente de voz pregunta solo por lo que no calza. La conversación en vivo dura más de un minuto: aquí está grabada.</p>
+        <p className="nota">El agente de voz pregunta solo por lo que no calza. Habla con él en vivo (te pide el micrófono) o mira una entrevista grabada.</p>
       </div>
 
       <Tarjeta i={4}>
@@ -219,13 +259,38 @@ function SeccionAgente({ entrevista, dudas, alTerminar }: { entrevista: Entrevis
               <p>{d.evidencia}.</p>
               <Fuente fuente={d.fuente} />
             </div>
-            <Chip estado={estados[d.id] ?? d.estado} />
+            <Chip estado={estadosVivo[d.id] ?? estados[d.id] ?? d.estado} />
           </div>
         ))}
       </Tarjeta>
 
       <Tarjeta i={5}>
           {entrevista.audio && <audio ref={audio} src={entrevista.audio} preload="auto" />}
+          {aviso && <p className="nota" role="status">{aviso}</p>}
+          {vivo ? (
+            <div className="audio">
+              <span className={`onda ${vivo.estado === 'habla' ? 'sonando' : ''}`} aria-hidden>
+                {barras.slice(0, 48).map((h, i) => (
+                  <span key={i} className={vivo.estado === 'habla' ? 'sonado' : ''} style={{ height: `${h}%` }} />
+                ))}
+              </span>
+              <b role="status">{TEXTO_VIVO[vivo.estado]}</b>
+              {!terminoVivo && (
+                <button className="btn btn-secundario" onClick={colgar}>
+                  Colgar
+                </button>
+              )}
+            </div>
+          ) : !empezo && !estado.entrevistaVista ? (
+            <div className="audio" style={{ flexWrap: 'wrap' }}>
+              <button className="btn btn-primario" onClick={enVivo}>
+                🎙 Hablar con el agente
+              </button>
+              <button className="btn btn-fantasma" onClick={play}>
+                ▶ Ver la entrevista grabada
+              </button>
+            </div>
+          ) : (
           <div className="audio">
             <button
               className={`btn ${terminado ? 'btn-secundario' : 'btn-primario'}`}
@@ -243,26 +308,27 @@ function SeccionAgente({ entrevista, dudas, alTerminar }: { entrevista: Entrevis
               {mmss(t)} / {mmss(entrevista.duracion)}
             </span>
           </div>
+          )}
           <div ref={conv} className="conv" style={{ maxHeight: 380, overflowY: 'auto', paddingRight: 4 }}>
-            {turnos.length === 0 && <p className="nota">Dale play para escuchar cómo el agente aclara tus dudas.</p>}
+            {turnos.length === 0 && <p className="nota">{vivo ? 'Cuando conecte, el agente te saluda y te pregunta por lo que no calza.' : 'Habla con el agente o mira cómo aclara tus dudas en la entrevista grabada.'}</p>}
             {turnos.map((x, i) => (
               <div key={i} className={`burbuja aparecer ${x.quien === 'agente' ? 'b-agente' : 'b-pyme'} ${x.repregunta ? 'b-repregunta' : ''}`}>
                 <div className="quien">
                   {x.quien === 'agente' ? entrevista.agente : entrevista.pyme}
                   {x.repregunta ? ' · repregunta' : ''}
                 </div>
-                <Escribir texto={x.texto} activo={reloj.andando && i === turnos.length - 1} />
+                {vivo ? <p>{x.texto}</p> : <Escribir texto={x.texto} activo={reloj.andando && i === turnos.length - 1} />}
               </div>
             ))}
           </div>
-          {!terminado && empezo && (
+          {!vivo && !terminado && empezo && (
             <button className="btn btn-fantasma" style={{ marginTop: 8 }} onClick={reloj.saltarAlFinal}>
               Saltar al final
             </button>
           )}
       </Tarjeta>
 
-      {terminado && (
+      {(vivo ? terminoVivo : terminado) && (
         <div className="aviso aviso-validado aparecer">
           <span>
             <b>Listo.</b> Tus respuestas quedaron en tu perfil.

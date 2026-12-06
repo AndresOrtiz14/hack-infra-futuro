@@ -1,12 +1,12 @@
 """Paso 6 de MODELO.md: castigo de las dudas por área y primera calificación (global, PD, tramo, semáforo).
 
-- Global = Σ(peso × puntaje × confianza) / Σ(peso × confianza). Un área sin dato no cuenta como 0, pero tampoco
-  desaparece: entra con un puntaje conservador (`sin_dato.puntaje`) y un peso reducido (`sin_dato.confianza`), para
-  que esconder una fuente nunca suba la nota (0.5.0).
-- Topes (0.5.0): reglas de analista que el promedio no puede compensar. Si la pyme no cubre la cuota
-  (P(DSCR < 1) > `prob_max`, o DSCR puntual < 1 sin distribución), el global queda bajo el tramo medio; si sus
-  ventas caen (T4), no llega al tramo bajo; sin flujo de caja (sin ERP) la capacidad no se puede verificar y queda
-  igual que si no cubriera. Los topes miran datos, no dudas: explicar en la entrevista no los quita.
+- Global = Σ(peso × puntaje_ajustado × confianza) / Σ(peso × confianza), solo áreas con dato.
+- 0.5.0: lo que falta por algo de la pyme baja el global. Con c = Σ(peso × cobertura_castiga) / Σ peso (todas las
+  áreas), global = min(global_con_datos, c × global_con_datos + (1 − c) × piso). Sin faltas, c = 1 y no cambia.
+- 0.5.2, topes: reglas de analista que el promedio no puede compensar. Si la pyme no cubre la cuota
+  (P(DSCR < 1) > `prob_max`, o DSCR puntual < 1 sin distribución), el global queda bajo el tramo medio; sin flujo
+  de caja (ni ERP ni banco) la capacidad no se puede verificar y queda igual; si sus ventas caen (T4), no llega al
+  tramo bajo. Los topes miran datos, no dudas: explicar en la entrevista no los quita.
 - PD logística anclada: en el centro del tramo medio vale `pd_ancla` (4,91 %, CMF B-1); más global, menos PD.
 - Semáforo: rojo si falla una compuerta o el tramo es alto; verde si el tramo es bajo o medio y no hay
   filas abiertas en la base de faltantes; amarillo en otro caso.
@@ -91,13 +91,12 @@ def primera(areas: List[Dict[str, Any]], faltantes: List[Dict[str, Any]], compue
     if not den:
         return {"global": None, "confianza_global": conf_global, "pd": None, "tramo": None, "semaforo": AMARILLO,
                 "motivos": ["ninguna área tiene datos suficientes para puntuar"]}
-    num = sum(a["peso_global"] * a["puntaje_ajustado"] * a["confianza"] for a in con_dato)
-    sin_dato = [a for a in areas if a.get("puntaje_ajustado") is None or not a["confianza"]]
-    imp = c.get("sin_dato") or {}
-    if imp:
-        num += sum(a["peso_global"] * imp["puntaje"] * imp["confianza"] for a in sin_dato)
-        den += sum(a["peso_global"] * imp["confianza"] for a in sin_dato)
-    g = round(num / den, 1)
+    g = sum(a["peso_global"] * a["puntaje_ajustado"] * a["confianza"] for a in con_dato) / den
+    g = g_datos = round(g, 1)
+    cob = round(sum(a["peso_global"] * a.get("cobertura_castiga", 1.0) for a in areas) / peso_total, 3)
+    piso = (c.get("faltas") or {}).get("piso")
+    if piso is not None and cob < 1:
+        g = min(g_datos, round(cob * g_datos + (1 - cob) * piso, 1))
     sin_tope = g
     topes_activos = topes_activos or []
     if topes_activos:
@@ -105,6 +104,9 @@ def primera(areas: List[Dict[str, Any]], faltantes: List[Dict[str, Any]], compue
     tr, p = tramo(g, c), pd(g, c)
     altas = [f for f in faltantes if f["severidad"] in ("alta", "siempre")]
     motivos = [f"global {g} sobre 100 (confianza {conf_global}): tramo {tr}, PD {100 * p:.2f} %"]
+    if sin_tope < g_datos:
+        motivos.append(f"faltan datos que dependen de la pyme (cobertura {100 * cob:.0f} %): "
+                       f"el global baja de {g_datos} a {sin_tope}")
     for t in topes_activos:
         motivos.append(f"tope {t['id']}: {t['motivo']}; el global queda en {t['global_max']} como máximo"
                        + (f" (sin tope: {sin_tope})" if sin_tope > g else ""))
@@ -118,11 +120,12 @@ def primera(areas: List[Dict[str, Any]], faltantes: List[Dict[str, Any]], compue
         semaforo = AMARILLO
         motivos.append(f"{len(faltantes)} filas abiertas en la base de faltantes ({len(altas)} de severidad alta): "
                        + ", ".join(f["id"] for f in faltantes[:5]))
+    sin_dato = [a["area"] for a in areas if a.get("puntaje_ajustado") is None]
     if sin_dato:
-        motivos.append("áreas sin dato (no cuentan como 0" + (f"; entran con {imp['puntaje']} y peso reducido" if imp else "")
-                       + "): " + ", ".join(a["area"] for a in sin_dato))
-    return {"global": g, "global_sin_tope": sin_tope, "confianza_global": conf_global, "pd": round(p, 5), "tramo": tr,
-            "semaforo": semaforo, "topes": topes_activos, "motivos": motivos}
+        motivos.append("áreas sin dato (no cuentan como 0): " + ", ".join(sin_dato))
+    return {"global": g, "confianza_global": conf_global, "pd": round(p, 5), "tramo": tr, "semaforo": semaforo,
+            "motivos": motivos, "global_con_datos": g_datos, "cobertura_datos": cob,
+            "global_sin_tope": sin_tope, "topes": topes_activos}
 
 
 

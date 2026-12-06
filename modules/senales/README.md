@@ -120,7 +120,7 @@ const segunda = (await riesgo.aplicarRespuestas(e, respuestas, expediente)).data
   - **CR:** una búsqueda en Croma por la empresa, la representante y cada socio.
   - **KYC:** simulado. **DEC:** lo que declara la pyme.
 - **Mapeo de estados.** Validada pasa a `dato_aportado`, explicada a `explicada` y abierta a `sin_respuesta`.
-- **Con la panadería grabada.** Primera calificación 63,3, tramo medio, amarillo. Se activan T10 (no alcanza a pagar la cuota: DSCR 0,49) y T5 (diciembre y septiembre altos). Con las dos explicadas, la segunda calificación es 65, verde, y pasa el filtro. Lo que no calza con el guion está en `../riesgo-con-nuestros-datos.md`.
+- **Con la panadería grabada** (modelo 0.4.0; con el 0.5.1 de b3b57b8 da 62,9). Primera calificación 63,3, tramo medio, amarillo. Se activan T10 (no alcanza a pagar la cuota: DSCR 0,49) y T5 (diciembre y septiembre altos). Con las dos explicadas, la segunda calificación es 65, verde, y pasa el filtro. Lo que no calza con el guion está en `../riesgo-con-nuestros-datos.md`.
 
 ## Lo que falta decidir
 

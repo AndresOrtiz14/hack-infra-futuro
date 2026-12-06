@@ -35,3 +35,8 @@ demo/fixtures/pymes/*/esperado.json
 
 # Dataset sintético de riesgo: se regenera con python3 pruebas/riesgo/generar_sinteticas.py
 pruebas/riesgo/pymes/
+
+# Población sintética de riesgo: se regenera con python3 pruebas/riesgo/generar_poblacion.py
+pruebas/riesgo/poblacion/
+pruebas/riesgo/poblacion-*/
+pruebas/riesgo/calibracion/

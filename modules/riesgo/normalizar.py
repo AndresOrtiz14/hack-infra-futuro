@@ -7,6 +7,7 @@
 """
 from __future__ import annotations
 
+import re
 import statistics
 from datetime import date, datetime
 from typing import Any, Dict, Iterable, List, Optional, Tuple
@@ -118,10 +119,14 @@ def payku(f: Dict[str, Any], meses: List[str]) -> Dict[str, Any]:
         if len(dia) == 10:
             por_dia[dia] = por_dia.get(dia, 0) + (a_clp(t.get("amount")) or 0)
     bruto = comision = 0
+    depositado: Dict[str, int] = {}
     for c in crudo.get("conciliaciones") or []:
         for t in c.get("transaction") or []:
             bruto += a_clp(t.get("amount")) or 0
             comision += a_clp(t.get("fee")) or 0
+            mes_dep = mes_de(t.get("deposit_date"))
+            if mes_dep in meses:
+                depositado[mes_dep] = depositado.get(mes_dep, 0) + (a_clp(t.get("amount_deposit")) or 0)
     return {
         "cobrado_mes": alinear(cobrado, meses) if n_total else None,
         "meses_con_cobros": sum(1 for m in meses if cobrado.get(m)),
@@ -130,6 +135,71 @@ def payku(f: Dict[str, Any], meses: List[str]) -> Dict[str, Any]:
         "n_transacciones": n_total,
         "n_rechazadas_o_anuladas": n_malas,
         "comision_sobre_bruto": (comision / bruto) if bruto else None,
+        # lo que Payku dice que depositó, por mes del depósito (para cruzarlo con el banco)
+        "depositado_mes": alinear(depositado, meses) if depositado else None,
+    }
+
+
+_EFECTIVO = re.compile(r"dep(osito|\.)?\s*(en\s*)?efectivo", re.IGNORECASE)
+_PRESTAMO = re.compile(r"pr[eé]stamo|desembolso|cr[eé]dito\s+(comercial|de\s+consumo|fogape|corfo)|l[ií]nea\s+de\s+cr[eé]dito",
+                       re.IGNORECASE)
+
+
+def _rut(x: Any) -> str:
+    return re.sub(r"[^0-9K]", "", str(x or "").upper())
+
+
+def banco(f: Dict[str, Any], meses: List[str], rut_pyme: Optional[str] = None) -> Dict[str, Any]:
+    """Fintoc (0.5.0): entradas, salidas y flujo por mes de la cuenta conectada, más los abonos de Payku y los
+    depósitos en efectivo. Los movimientos pendientes no cuentan. Montos con signo: + entra, − sale.
+    No son ventas ni gastos: los traspasos entre cuentas de la misma pyme (el RUT de la contraparte es el suyo) no
+    cuentan en ningún lado, y los desembolsos de préstamos van aparte (`prestamos_mes`), fuera de las entradas."""
+    crudo = f.get("crudo") or {}
+    propio = _rut(rut_pyme)
+    entradas: Dict[str, int] = {}
+    salidas: Dict[str, int] = {}
+    payku_ab: Dict[str, int] = {}
+    efectivo: Dict[str, int] = {}
+    prestamos: Dict[str, int] = {}
+    n = 0
+    for mv in crudo.get("movimientos") or []:
+        if mv.get("pending"):
+            continue
+        mes = mes_de(mv.get("post_date") or mv.get("transaction_date"))
+        if mes not in meses:
+            continue
+        monto = a_clp(mv.get("amount")) or 0
+        n += 1
+        otra = (mv.get("sender_account") if monto >= 0 else mv.get("recipient_account")) or {}
+        if propio and _rut(otra.get("holder_id")) == propio:
+            continue  # traspaso entre cuentas propias
+        if monto >= 0 and _PRESTAMO.search(f"{mv.get('description') or ''} {mv.get('comment') or ''}"):
+            prestamos[mes] = prestamos.get(mes, 0) + monto
+            continue
+        if monto >= 0:
+            entradas[mes] = entradas.get(mes, 0) + monto
+            texto = f"{mv.get('description') or ''} {(mv.get('sender_account') or {}).get('holder_name') or ''}"
+            if "PAYKU" in texto.upper():
+                payku_ab[mes] = payku_ab.get(mes, 0) + monto
+            if _EFECTIVO.search(texto):
+                efectivo[mes] = efectivo.get(mes, 0) + monto
+        else:
+            salidas[mes] = salidas.get(mes, 0) - monto
+    saldos = [a_clp(((c.get("balance") or {}).get("current"))) for c in crudo.get("cuentas") or []]
+    saldos = [s for s in saldos if s is not None]
+    if not n:
+        return {"entradas_mes": None, "salidas_mes": None, "flujo_mes": None, "payku_mes": None, "efectivo_mes": None,
+                "prestamos_mes": None, "saldo": sum(saldos) if saldos else None, "meses_con_movimientos": 0}
+    ent, sal = alinear(entradas, meses), alinear(salidas, meses)
+    return {
+        "entradas_mes": ent,
+        "salidas_mes": sal,
+        "flujo_mes": {m: ent[m] - sal[m] for m in meses},
+        "payku_mes": alinear(payku_ab, meses),
+        "efectivo_mes": alinear(efectivo, meses),
+        "prestamos_mes": alinear(prestamos, meses),
+        "saldo": sum(saldos) if saldos else None,
+        "meses_con_movimientos": sum(1 for m in meses if entradas.get(m) or salidas.get(m)),
     }
 
 
@@ -398,11 +468,14 @@ def normalizar(expediente: Dict[str, Any]) -> Dict[str, Any]:
     pk = payku(fuentes["PK"], meses) if estados.get("PK") == CONECTADA else None
     fa = fapro(fuentes["FA"], meses, fa_partes) if estados.get("FA") != FALLIDA else None
     er = erp(fuentes["ERP"], meses, corte) if estados.get("ERP") == CONECTADA else None
-    meses = recortar_historia(meses, pk, fa, er)
+    ba = (banco(fuentes["BA"], meses, (expediente.get("pyme") or {}).get("rut"))
+          if estados.get("BA") == CONECTADA else None)
+    meses = recortar_historia(meses, pk, fa, er, ba)
     return {
         "corte": corte.isoformat(),
         "meses_con_datos": max((pk or {}).get("meses_con_cobros") or 0, (fa or {}).get("meses_con_ventas") or 0,
-                               (er or {}).get("meses_con_documentos") or 0),
+                               (er or {}).get("meses_con_documentos") or 0,
+                               (ba or {}).get("meses_con_movimientos") or 0),
         "meses": meses,
         "estados": estados,
         "motivos": {k: v.get("motivo") for k, v in fuentes.items()},
@@ -417,5 +490,6 @@ def normalizar(expediente: Dict[str, Any]) -> Dict[str, Any]:
         "pk": pk,
         "fa": fa,
         "erp": er,
+        "ba": ba,
         "cr": croma(fuentes["CR"]) if estados.get("CR") == CONECTADA else None,
     }

@@ -1,0 +1,182 @@
+{
+  "_nota": "Scorecards expertos iniciales (MODELO.md §1.4). Cada variable: peso interno y tramos ascendentes; el primer tramo cuyo 'hasta' es >= valor da los puntos (0 a 10); el último tramo, sin 'hasta', toma el resto. Se calibran con datos reales sin tocar el código.",
+  "version": "0.5.1",
+  "calidad": {"verificado": 1.0, "derivado": 0.8, "declarado": 0.6},
+  "cobertura_minima": 0.4,
+  "disparadores": {
+    "_nota": "Umbrales iniciales de MODELO.md §3; se calibran con datos reales sin tocar el código.",
+    "T1":  {"total_max": 1.10, "mes_max": 1.25, "banco_total_max": 1.20, "banco_mes_max": 1.40},
+    "T2":  {"min": 0.85, "max": 1.15},
+    "T3":  {"max": 0.10},
+    "T4":  {"trimestre_sobre_promedio_min": 0.70, "tendencia_min": -0.20},
+    "T5":  {"meses_sin_ventas_min": 2, "mad_k": 3, "mad_escala": 1.4826, "_mad_escala": "1,4826 lleva el MAD a la escala de una desviación estándar con datos normales (Huber y Ronchetti 2009; filtro de Hampel): el umbral es ~3 desviaciones. Con 1 (MAD crudo, hasta 0.3.0) eran ~2. investigacion/distribuciones-estocasticas.md §2.1"},
+    "T6":  {"deuda_max": 0},
+    "T7":  {"pct_atraso_max": 0.20},
+    "T8":  {"cedidas_max": 0.30},
+    "T9":  {"top1_max": 0.40},
+    "T10": {"cobertura_min": 1.25, "fuente": "SBA SOP 50 10; EBA/GL/2020/06 (DSCR mínimo más común)"},
+    "T12": {"fuentes_esperadas": ["ERP", "FA", "CR"], "grupos_esperados": {"cobros": ["PK", "BA"]},
+            "_grupos": "0.5.0: Payku o el banco (Fintoc); con uno basta",
+            "area_por_fuente": {"ERP": "gestion_y_vision", "PK": "flujo_de_caja", "BA": "flujo_de_caja", "cobros": "flujo_de_caja", "FA": "varias", "CR": "identidad_y_socios"}}
+  },
+  "castigos": {"_nota": "Puntos que resta al área (0-100) cada duda o confirmación activa, por severidad. Los dato_faltante no castigan: ya bajan la confianza.",
+               "alta": 20, "media": 6.4, "baja": 2},
+  "calificacion": {"_calibracion": "0.5.1 (Danilo, 06-12, pruebas/riesgo/calibrar.py): pesos, castigos, piso y PD ajustados con 93 mil pymes sintéticas; tramos donde la PD cruza 4,91 % (al día) y 22,93 % (mora 1-29) de la CMF B-1, genéricas sin garantía. Antes: tramos 75/50, pendiente 0,08, ancla 4,91 %, piso 40, castigos 10/5/2. La PD queda ajustada a la verdad sintética: recalibrarla con datos reales", "tramos": {"bajo": 88.1, "medio": 72.8},
+                   "faltas": {"piso": 60, "_nota": "0.5.0 (Danilo, 06-12): lo que falta porque la pyme no conectó o no declaró acerca el global a este piso, en proporción al peso que falta. Por calibrar"}, "pendiente": 0.114, "pd_ancla": 0.1104,
+                   "lgd_referencia": 0.45,
+                   "lgd_fuente": "Basilea F-IRB, deuda senior sin garantía; PDI de genéricas de la CMF por verificar (hoja 14 del cap. B-1)"},
+  "estres": {"_nota": "Escenario estresado de la EBA (análisis de sensibilidad): ventas −20 % (se pierde ese tramo del margen bruto, los costos fijos quedan) y tasa +2 pp anuales en la cuota nueva. pasa = DSCR estresado >= dscr_minimo.",
+             "caida_ventas": 0.20, "alza_tasa_anual": 0.02, "dscr_minimo": 1.2, "fuente": "EBA/GL/2020/06"},
+  "estocastico": {
+    "_nota": "Variables como distribución (investigacion/distribuciones-estocasticas.md §3.3). Semilla y tamaños fijos: misma entrada, misma salida. Monte Carlo por bloques circulares del flujo mensual del ERP (versión A). No cambian el valor puntual, los tramos ni cuándo se activan los disparadores.",
+    "semilla": 20261206,
+    "n_sim": 10000,
+    "n_boot": 2000,
+    "bloque_meses": 3,
+    "horizonte_meses": 12,
+    "nivel_ic": 0.90,
+    "mad_escala": 1.4826,
+    "umbrales_dscr": [1.0, 1.25],
+    "min_obs": {"montecarlo": 12, "mediana_mad": 6, "dias_payku_mes": 5}
+  },
+  "cmf_b1": {
+    "_fuente": "CMF, Compendio de Normas Contables para Bancos, cap. B-1 (PDF vigente, extraído el 06-12-2026). Copiado literal de investigacion/variables-analista.md §3.2.",
+    "genericas": {
+      "_fuente": "Método estándar, cartera comercial grupal, literal c) colocaciones comerciales genéricas y factoraje (§3.1.2, hoja 14; Circular N° 2.281 del 01-12-2020). PI por días de mora al cierre del mes y PTVG.",
+      "pi": [
+        {"mora": "0",               "ptvg_hasta_100": 0.0186, "ptvg_sobre_100": 0.0268, "sin_garantia": 0.0491},
+        {"mora": "1-29",            "ptvg_hasta_100": 0.1160, "ptvg_sobre_100": 0.1345, "sin_garantia": 0.2293},
+        {"mora": "30-59",           "ptvg_hasta_100": 0.2533, "ptvg_sobre_100": 0.2692, "sin_garantia": 0.4530},
+        {"mora": "60-89",           "ptvg_hasta_100": 0.4131, "ptvg_sobre_100": 0.4131, "sin_garantia": 0.6163},
+        {"mora": "incumplimiento",  "ptvg_hasta_100": 1.0,    "ptvg_sobre_100": 1.0,    "sin_garantia": 1.0}
+      ]
+    },
+    "individual": {
+      "_fuente": "Cartera individual, cartera normal y subestándar (§2.1; Circular N° 2.243 del 20-12-2019).",
+      "categorias": [
+        {"categoria": "A1", "pi": 0.0004, "pdi": 0.900, "pe": 0.00036},
+        {"categoria": "A2", "pi": 0.0010, "pdi": 0.825, "pe": 0.000825},
+        {"categoria": "A3", "pi": 0.0025, "pdi": 0.875, "pe": 0.00219},
+        {"categoria": "A4", "pi": 0.0200, "pdi": 0.875, "pe": 0.0175},
+        {"categoria": "A5", "pi": 0.0475, "pdi": 0.900, "pe": 0.04275},
+        {"categoria": "A6", "pi": 0.1000, "pdi": 0.900, "pe": 0.0900},
+        {"categoria": "B1", "pi": 0.1500, "pdi": 0.925, "pe": 0.13875},
+        {"categoria": "B2", "pi": 0.2200, "pdi": 0.925, "pe": 0.2035},
+        {"categoria": "B3", "pi": 0.3300, "pdi": 0.975, "pe": 0.32175},
+        {"categoria": "B4", "pi": 0.4500, "pdi": 0.975, "pe": 0.43875}
+      ]
+    }
+  },
+  "entrevista": {"_nota": "§8b: explicada recupera una fracción del castigo, contradicha lo sube. Los disparadores en no_cambian son verificados por terceros.",
+                 "explicada_recupera": 0.5, "contradicha_sube": 0.5, "no_cambian": ["T6"]},
+  "filtro": {"fuentes_requeridas": ["FA", "CR"], "al_menos_una_de": [["PK", "BA"]],
+             "_nota": "0.5.0 (Danilo, 06-12): antes pedía ERP, PK, FA y CR. Ahora el SII y Croma, y una fuente de cobros reales (Payku o el banco). Sin ERP no se excluye: baja el global"},
+  "coherencia_con_sii": {"banco_min": 0.70,
+                         "_nota": "0.5.0: entradas del banco / 1,19 contra lo declarado, sin traspasos propios ni préstamos. El tope es T1.banco_total_max (calzar y no levantar la duda es lo mismo); el piso es ancho porque el efectivo no depositado no aparece. Por calibrar con datos reales. Payku, ERP y compras usan los umbrales de T1, T2 y T3"},
+  "no_accionables": ["antiguedad_meses", "tramo_ventas_sii", "sanciones_socios", "sanciones_posibles",
+                     "sentencias_en_contra", "cobranza_laboral", "observaciones_sii"],
+  "estandar": {
+    "_nota": "Indicadores estándar de un analista (investigacion/variables-analista.md §2 y §6.2) para el informe y la ficha del banco. No suman al puntaje. sentido: mayor (más es mejor) o menor. Lectura: sano si cumple 'sano'; alerta si cruza 'alerta'; medio entre ambos; sin_dato si no hay valor. Una 5 C toma la peor lectura de sus indicadores con dato.",
+    "indicadores": [
+      {"codigo": "cobertura_cuota", "nombre": "DSCR (cobertura de la cuota)", "cinco_c": "capacidad", "unidad": "veces", "sentido": "mayor", "sano": 1.25, "alerta": 1.0, "umbral": ">= 1,25 sano; < 1,0 alerta", "fuente": "SBA SOP 50 10; EBA/GL/2020/06"},
+      {"codigo": "cobertura_cuota_estresada", "nombre": "DSCR estresado (ventas −20 %, tasa +2 pp)", "cinco_c": "capacidad", "unidad": "veces", "sentido": "mayor", "sano": 1.2, "alerta": 1.0, "umbral": ">= 1,2 sano; < 1,0 alerta", "fuente": "EBA/GL/2020/06"},
+      {"codigo": "deuda_financiera_ebitda", "nombre": "Deuda financiera / EBITDA", "cinco_c": "capacidad", "unidad": "veces", "sentido": "menor", "sano": 3, "alerta": 4, "umbral": "< 3x sano; > 4x alerta; EBITDA <= 0 con deuda es alerta", "fuente": "Interagency Guidance on Leveraged Lending (2013); CFI"},
+      {"codigo": "margen_bruto", "nombre": "Margen bruto", "cinco_c": "capacidad", "unidad": "fraccion", "sentido": "mayor", "sano": 0.30, "alerta": 0.15, "umbral": ">= 30 % sano; < 15 % alerta (genérico; depende del rubro)", "fuente": "Damodaran (márgenes por industria)"},
+      {"codigo": "margen_ebitda", "nombre": "Margen EBITDA (proxy)", "cinco_c": "capacidad", "unidad": "fraccion", "sentido": "mayor", "sano": 0.10, "alerta": 0.05, "umbral": ">= 10 % sano; < 5 % alerta", "fuente": "CFI; Damodaran"},
+      {"codigo": "dso", "nombre": "DSO (días de cobro)", "cinco_c": "capacidad", "unidad": "dias", "sentido": "menor", "sano": 30, "alerta": 60, "umbral": "<= 30 días sano; > 60 alerta", "fuente": "Ley 21.131"},
+      {"codigo": "dpo", "nombre": "DPO (días de pago)", "cinco_c": "capacidad", "unidad": "dias", "sentido": "menor", "sano": 30, "alerta": 60, "umbral": "<= 30 días sano; > 60 alerta", "fuente": "Ley 21.131"},
+      {"codigo": "ciclo_caja", "nombre": "Ciclo de caja (DSO − DPO, sin DIO)", "cinco_c": "capacidad", "unidad": "dias", "sentido": "menor", "sano": 30, "alerta": 60, "umbral": "<= 30 días sano; > 60 alerta (umbral propio, por calibrar)", "fuente": "CFI (sin umbral publicado)"},
+      {"codigo": "dias_de_caja", "desde": "meses_de_caja", "factor": 30.4167, "nombre": "Días de caja", "cinco_c": "capacidad", "unidad": "dias", "sentido": "mayor", "sano": 30, "alerta": 15, "umbral": ">= 30 días sano; < 15 alerta", "fuente": "EBA/GL/2020/06"},
+      {"codigo": "ventas_volatilidad", "nombre": "Volatilidad de ventas (CV)", "cinco_c": "capacidad", "unidad": "coef_variacion", "sentido": "menor", "sano": 0.20, "alerta": 0.40, "umbral": "< 20 % estable; > 40 % volátil", "fuente": "RiskCalc y S&P (umbral por verificar)"},
+      {"codigo": "crecimiento_anual", "nombre": "Crecimiento anual de ventas", "cinco_c": "capacidad", "unidad": "fraccion", "sentido": "mayor", "sano": 0.0, "alerta": -0.15, "umbral": ">= 0 sano; caída > 15 % alerta", "fuente": "EBA/GL/2020/06 (alertas tempranas)"},
+      {"codigo": "carga_cuota_ventas", "nombre": "Cuotas / ventas mensuales", "cinco_c": "capacidad", "unidad": "fraccion", "sentido": "menor", "sano": 0.10, "alerta": 0.15, "umbral": "<= 10 % sano; > 15 % alerta", "fuente": "práctica de banca pyme (por verificar)"},
+      {"codigo": "antiguedad_meses", "nombre": "Antigüedad del negocio", "cinco_c": "caracter", "unidad": "meses", "sentido": "mayor", "sano": 60, "alerta": 24, "umbral": ">= 60 meses sano; < 24 alerta", "fuente": "EBA/GL/2020/06; práctica bancaria"},
+      {"codigo": "deuda_patrimonio", "nombre": "Deuda / patrimonio", "cinco_c": "capital", "unidad": "veces", "sentido": "menor", "sano": 2, "alerta": 3, "umbral": "< 2x sano; > 3x alerta", "fuente": "CFI", "sin_fuente": "balance_f22_por_mapear"},
+      {"codigo": "ptvg", "nombre": "PTVG (monto / garantía real)", "cinco_c": "colateral", "unidad": "fraccion", "sentido": "menor", "sano": 1.0, "alerta": null, "umbral": "<= 100 % sano (columna con garantía de la CMF); > 100 % medio", "fuente": "CMF cap. B-1 §3.1.2"},
+      {"codigo": "monto_sobre_ventas", "nombre": "Monto pedido / ventas de 12 meses", "cinco_c": "condiciones", "unidad": "fraccion", "sentido": "menor", "sano": 0.30, "alerta": 0.50, "umbral": "<= 30 % sano; > 50 % alerta", "fuente": "práctica bancaria (por verificar)"},
+      {"codigo": "destino_fondos", "nombre": "Destino de los fondos", "cinco_c": "condiciones", "unidad": "categoria", "categorias": {"sano": ["inversion", "capital_de_trabajo"], "alerta": ["refinanciar", "refinanciamiento", "pagar_deuda", "pagar_otra_deuda"]}, "umbral": "refinanciar o pagar otra deuda es alerta; inversión o capital de trabajo, sano", "fuente": "EBA/GL/2020/06 (propósito del crédito)"},
+      {"codigo": "concentracion_cliente_top1", "nombre": "Cliente principal (ventas con factura)", "cinco_c": "condiciones", "unidad": "fraccion", "sentido": "menor", "sano": 0.25, "alerta": 0.40, "umbral": "<= 25 % sano; > 40 % alerta", "fuente": "práctica de factoring y deuda privada (por verificar)"},
+      {"codigo": "top5_clientes", "nombre": "Top 5 clientes (ventas con factura)", "cinco_c": "condiciones", "unidad": "fraccion", "sentido": "menor", "sano": 0.60, "alerta": 0.60, "umbral": "> 60 % concentrado", "fuente": "práctica de factoring y deuda privada (por verificar)"},
+      {"codigo": "hhi_clientes", "nombre": "HHI de clientes", "cinco_c": "condiciones", "unidad": "indice", "sentido": "menor", "sano": 0.15, "alerta": 0.25, "umbral": "< 0,15 diversificado; > 0,25 concentrado", "fuente": "HHI EE. UU. (1.500 y 2.500 puntos)"}
+    ],
+    "cinco_c": {
+      "orden": ["capacidad", "caracter", "capital", "colateral", "condiciones"],
+      "cobertura": {"alta": 0.67, "media": 0.34},
+      "falta": {
+        "capacidad": "deuda financiera verificada (informe de deuda de la CMF) y flujo proyectado del proyecto",
+        "caracter": "historial de mora en el sistema (informe de deuda de la CMF) y protestos (Boletín Comercial)",
+        "capital": "balance F22 (por mapear)",
+        "colateral": "tasación de la garantía real; sin garantía la CMF usa la columna sin garantía",
+        "condiciones": "referencia de mora por rubro (CMF o Banco Central)"
+      }
+    }
+  },
+  "areas": {
+    "flujo_de_caja": {
+      "peso_global": 30,
+      "variables": {
+        "ventas_tendencia":   {"peso": 1.8, "tramos": [{"hasta": -0.20, "puntos": 0}, {"hasta": 0.0, "puntos": 4}, {"hasta": 0.10, "puntos": 7}, {"puntos": 10}]},
+        "ventas_volatilidad": {"peso": 2, "fuente": "RiskCalc y S&P (umbral por verificar); cortes 0,20 y 0,40 × 0,6 por la calibración 0.5.1", "tramos": [{"hasta": 0.12, "puntos": 10}, {"hasta": 0.24, "puntos": 5}, {"puntos": 0}]},
+        "meses_sin_ventas":   {"peso": 1.2, "tramos": [{"hasta": 0, "puntos": 10}, {"hasta": 1, "puntos": 5}, {"puntos": 0}]},
+        "tasa_anulacion":     {"peso": 1, "tramos": [{"hasta": 0.03, "puntos": 10}, {"hasta": 0.08, "puntos": 6}, {"hasta": 0.15, "puntos": 2}, {"puntos": 0}]},
+        "margen_bruto":       {"peso": 2, "tramos": [{"hasta": 0.0, "puntos": 0}, {"hasta": 0.15, "puntos": 4}, {"hasta": 0.30, "puntos": 7}, {"puntos": 10}]},
+        "margen_ebitda":      {"peso": 2, "fuente": "CFI; Damodaran (pyme: < 5 % frágil, > 10 % razonable)", "tramos": [{"hasta": 0.0, "puntos": 0}, {"hasta": 0.05, "puntos": 3}, {"hasta": 0.10, "puntos": 7}, {"puntos": 10}]},
+        "flujo_neto_mes":     {"peso": 2, "tramos": [{"hasta": -1, "puntos": 0}, {"hasta": 0, "puntos": 4}, {"puntos": 10}]},
+        "meses_de_caja":      {"peso": 2, "tramos": [{"hasta": 0.5, "puntos": 0}, {"hasta": 1, "puntos": 4}, {"hasta": 3, "puntos": 7}, {"puntos": 10}]},
+        "dso":                {"peso": 0.6, "tramos": [{"hasta": 30, "puntos": 10}, {"hasta": 60, "puntos": 6}, {"hasta": 90, "puntos": 3}, {"puntos": 0}]},
+        "cxc_vencidas":       {"peso": 0.6, "tramos": [{"hasta": 0.25, "puntos": 10}, {"hasta": 0.5, "puntos": 6}, {"hasta": 1, "puntos": 3}, {"puntos": 0}]},
+        "coherencia_con_sii": {"peso": 6, "fuente": "0.5.0 (Danilo, 06-12): fracción de los cruces con el SII que calzan (Payku, ERP, compras, banco). Por calibrar", "tramos": [{"hasta": 0.49, "puntos": 0}, {"hasta": 0.99, "puntos": 5}, {"puntos": 10}]}
+      }
+    },
+    "uso_de_fondos_y_capacidad_de_pago": {
+      "peso_global": 28.125,
+      "variables": {
+        "cobertura_cuota":          {"peso": 4, "fuente": "SBA SOP 50 10; EBA/GL/2020/06 (DSCR >= 1,25)", "tramos": [{"hasta": 1.0, "puntos": 0}, {"hasta": 1.25, "puntos": 4}, {"hasta": 1.5, "puntos": 7}, {"hasta": 2.0, "puntos": 9}, {"puntos": 10}]},
+        "cobertura_cuota_estresada": {"peso": 1.2, "fuente": "EBA/GL/2020/06 (ventas −20 %, tasa +2 pp)", "tramos": [{"hasta": 1.0, "puntos": 0}, {"hasta": 1.2, "puntos": 5}, {"puntos": 10}]},
+        "deuda_financiera_ebitda":  {"peso": 1.2, "fuente": "Interagency Guidance on Leveraged Lending (2013); CFI", "tramos": [{"hasta": 3, "puntos": 10}, {"hasta": 4, "puntos": 6}, {"hasta": 5, "puntos": 3}, {"puntos": 0}]},
+        "carga_cuota_ventas":       {"peso": 1, "fuente": "práctica de banca pyme y microcrédito (por verificar)", "tramos": [{"hasta": 0.10, "puntos": 10}, {"hasta": 0.15, "puntos": 5}, {"puntos": 0}]},
+        "monto_sobre_ventas":       {"peso": 1, "fuente": "práctica bancaria (por verificar)", "tramos": [{"hasta": 0.30, "puntos": 10}, {"hasta": 0.50, "puntos": 5}, {"puntos": 0}]},
+        "dpo":                      {"peso": 1, "fuente": "Ley 21.131 (pago a 30 días)", "tramos": [{"hasta": 30, "puntos": 10}, {"hasta": 60, "puntos": 5}, {"puntos": 0}]},
+        "cxp_facturada_30d":        {"peso": 1, "tramos": [{"hasta": 0.5, "puntos": 10}, {"hasta": 1.0, "puntos": 6}, {"hasta": 2.0, "puntos": 3}, {"puntos": 0}]},
+        "pct_atraso_30d":           {"peso": 3.2, "tramos": [{"hasta": 0.05, "puntos": 10}, {"hasta": 0.20, "puntos": 6}, {"hasta": 0.40, "puntos": 2}, {"puntos": 0}]},
+        "dias_atraso_prov":         {"peso": 0.6, "tramos": [{"hasta": 5, "puntos": 10}, {"hasta": 15, "puntos": 7}, {"hasta": 30, "puntos": 4}, {"puntos": 0}]},
+        "facturas_propias_cedidas": {"peso": 1.6, "tramos": [{"hasta": 0.10, "puntos": 10}, {"hasta": 0.30, "puntos": 6}, {"hasta": 0.60, "puntos": 2}, {"puntos": 0}]},
+        "deuda_tgr":                {"peso": 3.2, "tramos": [{"hasta": 0, "puntos": 10}, {"hasta": 1000000, "puntos": 4}, {"puntos": 0}]},
+        "convenio_tgr_atrasado":    {"peso": 3.2, "tramos": [{"hasta": 0, "puntos": 10}, {"puntos": 0}]},
+        "f29_al_dia":               {"peso": 1, "tramos": [{"hasta": 0, "puntos": 0}, {"puntos": 10}]}
+      }
+    },
+    "industria_y_negocio": {
+      "peso_global": 18.75,
+      "variables": {
+        "antiguedad_meses":           {"peso": 3, "fuente": "EBA/GL/2020/06; práctica bancaria (< 24 meses riesgo alto)", "tramos": [{"hasta": 11, "puntos": 0}, {"hasta": 23, "puntos": 3}, {"hasta": 59, "puntos": 7}, {"puntos": 10}]},
+        "tramo_ventas_sii":           {"peso": 1, "tramos": [{"hasta": 3, "puntos": 3}, {"hasta": 6, "puntos": 6}, {"puntos": 10}]},
+        "concentracion_cliente_top1": {"peso": 3.2, "fuente": "práctica de factoring y deuda privada (por verificar)", "tramos": [{"hasta": 0.25, "puntos": 10}, {"hasta": 0.40, "puntos": 6}, {"hasta": 0.60, "puntos": 2}, {"puntos": 0}]},
+        "top5_clientes":              {"peso": 1, "fuente": "práctica de factoring y deuda privada (por verificar)", "tramos": [{"hasta": 0.60, "puntos": 10}, {"puntos": 3}]},
+        "hhi_clientes":               {"peso": 1, "fuente": "HHI EE. UU. (1.500 y 2.500 puntos)", "tramos": [{"hasta": 0.15, "puntos": 10}, {"hasta": 0.25, "puntos": 6}, {"puntos": 2}]},
+        "concentracion_prov_top1":    {"peso": 1, "tramos": [{"hasta": 0.30, "puntos": 10}, {"hasta": 0.50, "puntos": 6}, {"puntos": 2}]}
+      }
+    },
+    "gestion_y_vision": {
+      "peso_global": 6,
+      "variables": {
+        "uso_erp":                 {"peso": 1.2, "tramos": [{"hasta": 0.25, "puntos": 0}, {"hasta": 0.75, "puntos": 5}, {"puntos": 10}]},
+        "orden_contable":          {"peso": 1.8, "tramos": [{"hasta": 0.5, "puntos": 0}, {"hasta": 0.75, "puntos": 5}, {"hasta": 0.9, "puntos": 8}, {"puntos": 10}]},
+        "pct_nc_sobre_ventas":     {"peso": 1, "tramos": [{"hasta": 0.03, "puntos": 10}, {"hasta": 0.08, "puntos": 6}, {"puntos": 2}]},
+        "pct_facturas_reclamadas": {"peso": 1, "tramos": [{"hasta": 0.02, "puntos": 10}, {"hasta": 0.05, "puntos": 6}, {"puntos": 2}]}
+      }
+    },
+    "identidad_y_socios": {
+      "peso_global": 32,
+      "variables": {
+        "pct_capital_validado": {"peso": 3, "tramos": [{"hasta": 0.5, "puntos": 0}, {"hasta": 0.9, "puntos": 5}, {"hasta": 0.999, "puntos": 8}, {"puntos": 10}]},
+        "sanciones_socios":     {"peso": 3, "tramos": [{"hasta": 0, "puntos": 10}, {"puntos": 0}]},
+        "sanciones_posibles":   {"peso": 1, "tramos": [{"hasta": 0, "puntos": 10}, {"puntos": 5}]},
+        "sentencias_en_contra": {"peso": 2, "tramos": [{"hasta": 0, "puntos": 10}, {"hasta": 2, "puntos": 5}, {"puntos": 0}]},
+        "cobranza_laboral":     {"peso": 2, "tramos": [{"hasta": 0, "puntos": 10}, {"puntos": 0}]},
+        "estatutos_vigentes":   {"peso": 2, "tramos": [{"hasta": 0, "puntos": 0}, {"puntos": 10}]},
+        "observaciones_sii":    {"peso": 1, "tramos": [{"hasta": 0, "puntos": 10}, {"puntos": 0}]}
+      }
+    }
+  }
+}
