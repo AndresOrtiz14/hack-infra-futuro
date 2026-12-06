@@ -20,7 +20,7 @@ Además:
 
 - Al final, el agente dice con qué banco o financista tiene más chance. Para eso usa los 24 financistas de `datos/financistas.json`, con sus requisitos públicos, y avisa que es una guía.
 - Con todo eso se arma el **informe financiero**: las dos calificaciones, las ventas por fuente, las dudas, los documentos leídos, lo que falta y los financistas, cada cifra con su fuente.
-- Hablar con el agente es pagado: el servidor crea un cobro en Payku (sandbox) y solo entrega el token de voz si está pagado.
+- Hablar con el agente es pagado: el servidor crea un cobro en Payku y solo entrega el token de voz si está pagado. En la demo y en la prueba privada el cobro es simulado.
 
 El agente nunca promete un crédito: la decisión de prestar la toma siempre una persona. Cada cifra que dice sale de una herramienta, y el estado de cada duda lo decide el código, no el modelo.
 
@@ -76,7 +76,7 @@ npm run privado
 Abre las sesiones con la empresa de prueba real de Fapro y HiGestio, en vez de la panadería. Lee Fapro y la API de HiGestio en modo real y solo lectura, con `FAPRO_RUT_PRUEBA` y `HIGESTIO_SUBDOMINIO_PRUEBA` de `../senales/.env`. Desde el 06-12 (usar todas las APIs que andan) usa también:
 
 - **Croma** en real: busca sanciones de la CMF con el nombre de la empresa en el SII.
-- **Payku** en su sandbox: "Pagar y hablar" crea un cobro de prueba de verdad, y el token de voz sale solo cuando se paga en la página de Payku (con datos de prueba). El cobro lleva un asunto genérico y un correo inventado.
+- **Payku** simulado, como en la demo (`MODO_PAYKU=grabado` en el script, pedido de Danilo del 06-12): "Pagar y hablar" no crea un cobro en Payku. El trace muestra `payku_crear_cobro` con `simulado: true` y ninguna dirección de des.payku.cl.
 - **Fintoc** en modo de prueba, pero sin conectar el banco: sus movimientos de prueba son ficticios y se cruzarían con ventas reales.
 - **El analista**, como la panadería. Claude va en `grabado` (`MODO_CLAUDE=grabado` en el script): nada de la empresa real va a Anthropic, el guion sale de la plantilla y los documentos subidos los revisa una persona.
 
