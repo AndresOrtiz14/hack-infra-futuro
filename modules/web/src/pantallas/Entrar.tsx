@@ -8,6 +8,7 @@ import { Link, Navigate, useNavigate } from 'react-router-dom'
 import { Cargando, Logo } from '../componentes/piezas'
 import { Resguardo } from '../componentes/Resguardo'
 import { config } from '../config'
+import { entrarBanco } from '../banco'
 import { useDemo } from '../estado'
 
 const espera = (ms: number) => new Promise((ok) => setTimeout(ok, ms))
@@ -101,7 +102,7 @@ export function PymeEntrar() {
 export function BancoEntrar() {
   const { estado, cambiar } = useDemo()
   const navegar = useNavigate()
-  const [correo, setCorreo] = useState('paula.reyes@bancocordillera.test')
+  const [correo, setCorreo] = useState('')
   const [codigo, setCodigo] = useState('')
   const [entrando, setEntrando] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -117,16 +118,21 @@ export function BancoEntrar() {
     }
     setError(null)
     setEntrando(true)
-    await espera(700)
-    cambiar({ bancoEntro: true })
-    navegar('/banco')
+    try {
+      await entrarBanco(correo.trim(), codigo)
+      cambiar({ bancoEntro: true })
+      navegar('/banco')
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'No pudimos entrar. Intenta de nuevo.')
+      setEntrando(false)
+    }
   }
 
   return (
     <Entrada
       etiqueta="Bancos"
       titulo="Pymes que buscan crédito hoy, ya analizadas."
-      puntos={['Flujo de caja revisado con sus cobros, su banco y el SII.', 'Puntaje por áreas y cuánto pide cada una.', 'Sigues cada semana a las que te interesan.']}
+      puntos={['Flujo de caja revisado con sus cobros, su banco y el SII.', 'Puntaje por áreas y cuánto pide cada una.', 'Pides avanzar y la pyme decide si te da su nombre.']}
       extra={<p className="entrar-extra">Solo ves lo que cada pyme decidió compartir. No vendemos datos.</p>}
       otroLado={{ a: '/pyme/entrar', texto: '¿Eres una pyme? Entra aquí' }}
     >
@@ -140,14 +146,13 @@ export function BancoEntrar() {
           <input className="campo" type="email" required value={correo} onChange={(e) => setCorreo(e.target.value)} autoComplete="off" spellCheck={false} />
         </label>
         <label>
-          <span className="etiqueta">Código de 6 dígitos de tu app de seguridad</span>
+          <span className="etiqueta">Código de acceso</span>
           <input
             className="campo num entrar-codigo"
-            inputMode="numeric"
             autoComplete="one-time-code"
             value={codigo}
-            onChange={(e) => setCodigo(e.target.value.replace(/\D/g, '').slice(0, 6))}
-            placeholder="000000"
+            onChange={(e) => setCodigo(e.target.value.trim())}
+            placeholder="Código"
           />
         </label>
         {error && (
@@ -155,11 +160,11 @@ export function BancoEntrar() {
             {error}
           </div>
         )}
-        <button className="btn btn-primario" type="submit" disabled={entrando || codigo.length !== 6 || !correo.includes('@')}>
+        <button className="btn btn-primario" type="submit" disabled={entrando || codigo.length < 4 || !correo.includes('@')}>
           {entrando ? <Cargando texto="Entrando" heredar /> : 'Entrar'}
         </button>
         <p className="nota">
-          <span className="marca-simulado">Simulado en la demo</span> Sirve cualquier código de 6 dígitos.
+          <span className="marca-simulado">Demostración</span> Acceso de demostración: el código lo entrega el equipo de Apta.
         </p>
       </form>
     </Entrada>

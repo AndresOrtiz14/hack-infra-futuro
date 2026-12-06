@@ -1,47 +1,81 @@
-// PLANTILLA: pendiente de validación de Danilo.
-// Banco: ficha de una pyme que aceptó compartir. Cada dato con su fuente y el estado de cada
-// duda. Sin nombre ni RUT hasta que la pyme acepta (config.fichaAnonimaHastaAceptar, pregunta 3).
-// Botón primario: "Pedir avanzar". Secundario: "Seguir cada semana".
-import { Link, useParams } from 'react-router-dom'
-import { Cargando, Chip, Contador, Fuente, Tarjeta } from '../componentes/piezas'
-import { config, type CodigoFuente } from '../config'
-import { leerFicha, NOMBRE_FUENTE } from '../datos'
+// Banco: ficha de una pyme que aceptó compartir (contrato del lado del banco, 06-12). Cada serie de ventas
+// con su fuente; sin nombre ni RUT hasta que la pyme acepta. "Pedir avanzar" se refresca cada 3 s mientras espera.
+import { useCallback, useEffect, useState } from 'react'
+import { Link, useNavigate, useParams } from 'react-router-dom'
+import { Cargando, Chip, Tarjeta } from '../componentes/piezas'
+import { ErrorBanco, leerFicha, NoEncontrado, pedirAvanzar, SesionBancoVencida, type FichaBanco } from '../banco'
 import { useDemo } from '../estado'
-import { pct, veces } from '../formato'
-import { useCargar } from '../hooks'
-import { ValorDato } from './PymePerfil'
+import { millones } from '../formato'
+import { InsigniaSolicitud } from './BancoBuscar'
 
-const SIEMPRE_VISIBLES = ['DEC', 'KYC', 'CALC']
+const NOMBRE_FUENTE: Record<string, string> = { FA: 'SII (Fapro)', VENTAS: 'Sistema de ventas (HiGestio)', CR: 'Croma' }
+const nombreFuente = (c: string) => NOMBRE_FUENTE[c] ?? c
 
 export function BancoFicha() {
   const { id = '' } = useParams()
-  const { estado, cambiar } = useDemo()
-  const carga = useCargar(async () => ({ ficha: await leerFicha(id, { monto: estado.monto, plazoMeses: estado.plazoMeses }) }), [id, estado.monto, estado.plazoMeses])
+  const { cambiar } = useDemo()
+  const navegar = useNavigate()
+  const [ficha, setFicha] = useState<FichaBanco | null>(null)
+  const [noExiste, setNoExiste] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+  const [pidiendo, setPidiendo] = useState(false)
 
-  if (!carga) return <Cargando texto="Abriendo la ficha" />
-  const { ficha } = carga
+  const cargar = useCallback(async () => {
+    try {
+      setFicha(await leerFicha(id))
+      setNoExiste(false)
+      setError(null)
+    } catch (e) {
+      if (e instanceof SesionBancoVencida) {
+        cambiar({ bancoEntro: false })
+        navegar('/banco/entrar', { replace: true })
+      } else if (e instanceof NoEncontrado) setNoExiste(true)
+      else setError(e instanceof ErrorBanco ? e.message : 'No pudimos abrir la ficha.')
+    }
+  }, [id, cambiar, navegar])
+
+  const solicitud = ficha?.solicitud ?? null
+  useEffect(() => {
+    void cargar()
+  }, [cargar])
+  useEffect(() => {
+    if (solicitud !== 'pedido' && !noExiste) return
+    const t = setInterval(() => void cargar(), 3000)
+    return () => clearInterval(t)
+  }, [solicitud, noExiste, cargar])
+
+  const avanzar = async () => {
+    setPidiendo(true)
+    try {
+      await pedirAvanzar(id)
+      await cargar()
+    } catch (e) {
+      if (e instanceof SesionBancoVencida) {
+        cambiar({ bancoEntro: false })
+        navegar('/banco/entrar', { replace: true })
+      } else setError(e instanceof ErrorBanco ? e.message : 'No pudimos mandar el pedido.')
+    }
+    setPidiendo(false)
+  }
+
+  if (noExiste) {
+    return (
+      <div className="tarjeta aparecer">
+        <h1 style={{ fontSize: 'var(--text-xl)' }}>Esta pyme ya no comparte su perfil.</h1>
+        <Link className="btn btn-secundario" to="/banco" style={{ marginTop: 12 }}>Volver a buscar</Link>
+      </div>
+    )
+  }
   if (!ficha) {
-    return (
-      <div className="tarjeta aparecer">
-        <h1 style={{ fontSize: 'var(--text-xl)' }}>No encontramos esa pyme</h1>
-        <Link className="btn btn-secundario" to="/banco" style={{ marginTop: 12 }}>Volver a buscar</Link>
-      </div>
-    )
-  }
-  if (!estado.compartido) {
-    return (
-      <div className="tarjeta aparecer">
-        <h1 style={{ fontSize: 'var(--text-xl)' }}>Esta pyme todavía no comparte su perfil</h1>
-        <p className="nota">Cuando la pyme lo comparta, su ficha aparece en la búsqueda.</p>
-        <Link className="btn btn-secundario" to="/banco" style={{ marginTop: 12 }}>Volver a buscar</Link>
-      </div>
+    return error ? (
+      <div className="diferencia" role="alert">{error}</div>
+    ) : (
+      <Cargando texto="Abriendo la ficha" />
     )
   }
 
-  const compartida = (codigo: string) => String(codigo).split('+').some((c) => SIEMPRE_VISIBLES.includes(c) || estado.compartirFuentes.includes(c as CodigoFuente))
-  const revelado = estado.pymeAcepto || !config.fichaAnonimaHastaAceptar
-  const esperando = estado.bancoPidio && !estado.pymeAcepto && !estado.pymeRechazo
-  const noCompartidas = ([...config.fuentesDelGuion, 'CR'] as CodigoFuente[]).filter((f) => !estado.compartirFuentes.includes(f))
+  const idt = ficha.identidad
+  const esperando = ficha.solicitud === 'pedido'
 
   return (
     <div style={{ display: 'grid', gap: 24 }}>
@@ -51,36 +85,23 @@ export function BancoFicha() {
 
       <div className="aparecer" style={{ display: 'flex', justifyContent: 'space-between', gap: 16, flexWrap: 'wrap', alignItems: 'flex-start' }}>
         <div>
-          {revelado ? (
-            <div key="revelado" className="pop">
-              <h1 style={{ fontSize: 'var(--text-3xl)' }}>{ficha.revelado.razonSocial}</h1>
-              <p className="nota">
-                RUT {ficha.revelado.rut} · representante {ficha.revelado.representante}
-              </p>
-              <p className="nota">
-                {ficha.revelado.correo} · {ficha.revelado.telefono}
-              </p>
-            </div>
-          ) : (
-            <div key="anonimo">
-              <h1 className="anon" style={{ fontSize: 'var(--text-3xl)', color: 'var(--color-tinta)' }}>{ficha.id}</h1>
-              <p className="nota">
-                {ficha.rubro} · {ficha.region} · sin nombre ni RUT hasta que la pyme acepte
-              </p>
-            </div>
-          )}
+          <h1 className="anon" style={{ fontSize: 'var(--text-3xl)', color: 'var(--color-tinta)' }}>{ficha.id}</h1>
+          <p className="nota">
+            {ficha.rubro} · {ficha.region}
+            {!idt && ' · sin nombre ni RUT hasta que la pyme acepte'}
+          </p>
         </div>
-        <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-          <button className="btn btn-secundario" aria-pressed={estado.siguiendo} onClick={() => cambiar({ siguiendo: !estado.siguiendo })}>
-            {estado.siguiendo ? '✓ La sigues cada semana' : 'Seguir cada semana'}
-          </button>
-          {!estado.pymeAcepto && (
-            <button className="btn btn-primario" disabled={esperando || estado.pymeRechazo} onClick={() => cambiar({ bancoPidio: true })}>
+        <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center' }}>
+          <InsigniaSolicitud s={ficha.solicitud} />
+          {(ficha.solicitud === null || ficha.solicitud === 'pedido') && (
+            <button className="btn btn-primario" disabled={esperando || pidiendo} onClick={avanzar}>
               {esperando ? 'Esperando a la pyme…' : 'Pedir avanzar'}
             </button>
           )}
         </div>
       </div>
+
+      {error && <div className="diferencia" role="alert">{error}</div>}
 
       {esperando && (
         <div className="aviso aparecer">
@@ -89,52 +110,62 @@ export function BancoFicha() {
           </span>
         </div>
       )}
-      {estado.pymeAcepto && (
+      {ficha.solicitud === 'aceptado' && (
         <div className="aviso aviso-validado aparecer">
           <span>
-            <b>La pyme aceptó avanzar contigo.</b> Prestar o no es decisión de tu equipo.
+            <b>La pyme aceptó: {idt?.razonSocial ?? 'ya puedes contactarla'}.</b> Prestar o no es decisión de tu equipo.
           </span>
         </div>
       )}
-      {estado.pymeRechazo && (
+      {idt && (
+        <Tarjeta i={0}>
+          <div className="etiqueta">Datos de contacto</div>
+          <h2 style={{ fontSize: 'var(--text-xl)' }}>{idt.razonSocial ?? 'Sin razón social'}</h2>
+          <p className="nota">RUT {idt.rut ?? 'sin dato'}</p>
+          <p className="nota">
+            Contacto: {idt.contacto ?? 'sin dato'} · {idt.correo ?? 'sin correo'}
+          </p>
+        </Tarjeta>
+      )}
+      {ficha.solicitud === 'rechazado' && (
         <div className="aviso aparecer">
-          <span>La pyme prefirió seguir sin nombre por ahora. La puedes seguir cada semana.</span>
+          <span>La pyme prefirió seguir sin dar su nombre por ahora. Puedes volver a mirar su ficha más adelante.</span>
         </div>
       )}
 
-      <div style={{ display: 'grid', gap: 16, gridTemplateColumns: 'repeat(auto-fit, minmax(min(200px, 100%), 1fr))' }}>
-        {ficha.datos.map((d, i) => (
-          <Tarjeta key={d.etiqueta} i={i}>
-            <div className="etiqueta">{d.etiqueta}</div>
-            {compartida(String(d.fuente.codigo)) ? (
-              <>
-                <div className="dato-valor">
-                  <ValorDato d={d} />
-                </div>
-                <Fuente fuente={d.fuente} />
-              </>
-            ) : (
-              <p className="nota" style={{ marginTop: 8 }}>La pyme no compartió esta fuente.</p>
-            )}
-          </Tarjeta>
-        ))}
+      <div style={{ display: 'grid', gap: 16, gridTemplateColumns: 'repeat(auto-fit, minmax(min(240px, 100%), 1fr))' }}>
+        <Tarjeta i={1}>
+          <div className="etiqueta">Lo que pide</div>
+          {ficha.pide ? (
+            <>
+              <div className="dato-valor">{millones(ficha.pide.monto, 0)} · {ficha.pide.plazoMeses} meses</div>
+              {ficha.pide.paraQue && <p className="nota">Para: {ficha.pide.paraQue}</p>}
+            </>
+          ) : (
+            <p className="nota" style={{ marginTop: 8 }}>La pyme todavía no dijo cuánto pide.</p>
+          )}
+        </Tarjeta>
+        <Tarjeta i={2}>
+          <div className="etiqueta">Calificación</div>
+          {ficha.calificacion ? (
+            <>
+              <div className="dato-valor">{Math.round(ficha.calificacion.global)} / 100</div>
+              <p className="nota">Tramo {ficha.calificacion.tramo} · semáforo {ficha.calificacion.semaforo}</p>
+            </>
+          ) : (
+            <p className="nota" style={{ marginTop: 8 }}>Todavía sin calificación.</p>
+          )}
+        </Tarjeta>
       </div>
 
       <div style={{ display: 'grid', gap: 16, gridTemplateColumns: 'repeat(auto-fit, minmax(min(360px, 100%), 1fr))' }}>
-        <Tarjeta i={5}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 12 }}>
-            <div className="etiqueta">Puntaje por área</div>
-            {ficha.global != null && (
-              <span className="area-pts">
-                <Contador valor={ficha.global} formato={(n) => `${Math.round(n)} / 100`} />
-                {ficha.tramo && <span className="etiqueta"> · riesgo {ficha.tramo}</span>}
-              </span>
-            )}
-          </div>
+        <Tarjeta i={3}>
+          <div className="etiqueta">Puntaje por área</div>
+          {ficha.areas.length === 0 && <p className="nota" style={{ marginTop: 8 }}>Sin áreas calificadas todavía.</p>}
           {ficha.areas.map((a, i) => (
-            <div key={a.id} className="area">
+            <div key={a.area} className="area">
               <div className="area-top">
-                <span className="area-nombre">{a.nombre}</span>
+                <span className="area-nombre">{a.area}</span>
                 <span className="area-pts">{a.puntaje}</span>
               </div>
               <div className="area-barra">
@@ -142,65 +173,53 @@ export function BancoFicha() {
               </div>
             </div>
           ))}
-          {ficha.capacidad && (
-            <div className="duda" style={{ marginTop: 8 }}>
-              <div>
-                <b>Capacidad de pago</b>
-                <p>
-                  Cubre <span className="num">{veces(ficha.capacidad.dscr)}</span> la cuota (entre {veces(ficha.capacidad.p10)} y {veces(ficha.capacidad.p90)}). No la cubre en el{' '}
-                  <span className="num">{pct(ficha.capacidad.probNoCubre)}</span> de los escenarios simulados.
-                </p>
-                <Fuente fuente={{ codigo: 'ERP+DEC', detalle: '12 meses · 10.000 escenarios' }} />
-              </div>
-            </div>
-          )}
-          <span className="fuente-tinta">Modelo de riesgo v{ficha.version} · corte {ficha.corte.split('-').reverse().join('-')}</span>
         </Tarjeta>
 
-        <Tarjeta i={6}>
-          <div className="etiqueta">Dudas y cómo quedaron</div>
-          {ficha.dudas.map((d) => (
-            <div key={d.id} className="duda">
-              <div>
-                <b>{d.titulo}</b>
-                <p>{d.evidenciaTecnica}</p>
-                <Fuente fuente={d.fuente} />
-                {d.respuesta && (
-                  <p style={{ marginTop: 6 }}>
-                    <b>La pyme:</b> {d.respuesta}
-                  </p>
-                )}
+        <Tarjeta i={4}>
+          <div className="etiqueta">Ventas por mes</div>
+          {ficha.ventas.length === 0 && <p className="nota" style={{ marginTop: 8 }}>La pyme no compartió sus ventas.</p>}
+          {ficha.ventas.map((v) => (
+            <div key={v.fuente} style={{ marginTop: 12 }}>
+              <b>{v.nombre || nombreFuente(v.fuente)}</b>
+              <p className="nota">Promedio {millones(v.promedioMes)} al mes</p>
+              <div style={{ overflowX: 'auto' }}>
+                <table className="tabla">
+                  <tbody>
+                    <tr>
+                      {v.meses.map((m) => (
+                        <th key={m}>{m}</th>
+                      ))}
+                    </tr>
+                    <tr>
+                      {v.valores.map((x, i) => (
+                        <td key={v.meses[i]} className="num">{millones(x)}</td>
+                      ))}
+                    </tr>
+                  </tbody>
+                </table>
               </div>
-              <Chip estado={d.estado} />
             </div>
           ))}
-          <div className="etiqueta" style={{ marginTop: 16 }}>Socios de más de 10%</div>
-          {ficha.socios.map((s, i) => (
-            <div key={i} className="duda">
-              <div>
-                <b>
-                  {s.tipo} · <span className="num">{s.porcentaje}%</span>
-                </b>
-                <Fuente fuente={{ codigo: 'FA', detalle: 'socios vigentes' }} />
-              </div>
-              {!compartida('CR') ? (
-                <span className="etiqueta">Alertas no compartidas</span>
-              ) : s.alerta ? (
-                <Chip estado="abierta" texto={s.alerta} />
-              ) : (
-                <Chip estado="validada" texto="Sin alertas" />
-              )}
-            </div>
-          ))}
-          {noCompartidas.length > 0 && (
-            <p className="nota" style={{ marginTop: 12 }}>
-              No compartió: {noCompartidas.map((f) => NOMBRE_FUENTE[f]).join(', ')}.
-            </p>
-          )}
         </Tarjeta>
       </div>
 
-      <p className="nota">{ficha.nota.charAt(0).toUpperCase() + ficha.nota.slice(1)}.</p>
+      <Tarjeta i={5}>
+        <div className="etiqueta">Dudas y cómo quedaron</div>
+        {ficha.dudas.length === 0 && <p className="nota" style={{ marginTop: 8 }}>Sin dudas.</p>}
+        {ficha.dudas.map((d) => (
+          <div key={d.id} className="duda">
+            <div>
+              <b>{d.titulo}</b>
+              <p>{d.resumen}</p>
+            </div>
+            <Chip estado={d.estado === 'abierta' ? 'abierta' : d.estado === 'aclarada' ? 'explicada' : 'validada'} texto={d.estado[0].toUpperCase() + d.estado.slice(1)} />
+          </div>
+        ))}
+        <p className="nota" style={{ marginTop: 12 }}>
+          Compartió: {ficha.fuentesCompartidas.length ? ficha.fuentesCompartidas.map(nombreFuente).join(', ') : 'nada'}.
+          {ficha.fuentesNoCompartidas.length > 0 && <> No compartió: {ficha.fuentesNoCompartidas.map(nombreFuente).join(', ')}.</>}
+        </p>
+      </Tarjeta>
     </div>
   )
 }
