@@ -1,5 +1,5 @@
 // PLANTILLA: pendiente de validación de Danilo.
-// Mapa: / → /pyme/entrar → /pyme/datos → /pyme → /pyme/revision → /pyme/perfil → /pyme/orientacion
+// Mapa: / (landing) → /pyme/entrar → /pyme/datos → /pyme → /pyme/revision → /pyme/perfil → /pyme/orientacion
 // El banco (/banco/entrar → /banco → /banco/:id) está en pausa: solo existe con config.ladoBanco.
 // Entrar y el onboarding van fuera del Marco (sin barra). El Marco manda ahí a quien no entró o no contó sus datos.
 import { Navigate, Route, Routes } from 'react-router-dom'
@@ -34,11 +34,12 @@ export function App() {
     <Routes>
       <Route path="pyme/entrar" element={<PymeEntrar />} />
       <Route path="pyme/datos" element={<PymeDatos />} />
-      {/* Landing nueva, fuera del Marco. No reemplaza la portada (/): Danilo decide después. */}
-      <Route path="landing" element={<Landing />} />
+      {/* La landing es la portada desde el 06-12 (Danilo: "dale aplícalo"), fuera del Marco. La portada anterior queda en /portada-anterior. */}
+      <Route index element={<Landing />} />
+      <Route path="landing" element={<Navigate to="/" replace />} />
       {config.ladoBanco && <Route path="banco/entrar" element={<BancoEntrar />} />}
       <Route element={<Marco />}>
-        <Route index element={<Portada />} />
+        <Route path="portada-anterior" element={<Portada />} />
         <Route path="pyme" element={<PymeConectar />} />
         <Route path="pyme/revision" element={<PymeRevision />} />
         <Route path="pyme/perfil" element={<PymePerfil />} />
