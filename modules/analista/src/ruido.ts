@@ -68,6 +68,9 @@ export function detectarRuido(e: EvaluacionRiesgo, x: ExpedienteRiesgo, declarad
   for (const f of e.faltantes) {
     if ((f.estado ?? 'abierta') !== 'abierta' || f.accionable === false) continue;
     if (entraElMismo && String(f.disparador ?? f.id.split('-')[0]) === 'G1') continue;
+    // Un área sin datos suficientes para puntuarla (disparador "cobertura", desde el modelo 0.5.1) no es algo
+    // que la pyme aclare conversando: por ejemplo, una panadería que vende solo con boleta no tiene clientes con factura.
+    if (String(f.disparador ?? '') === 'cobertura') continue;
     const disparador = String(f.disparador ?? f.id.split('-')[0]);
     const d = e.disparadores.find((x) => x.id === disparador);
     const ev = (f.evidencia ?? {}) as { fuente?: string; valor?: string; referencia?: string };
