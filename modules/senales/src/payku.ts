@@ -3,7 +3,7 @@
 // sale siempre de grabados/ (`historialCobros`). `listarCobros` lee la cuenta sandbox de verdad.
 // Muchos errores vienen con HTTP 200 y `status: "failed"`.
 import { createHmac } from 'node:crypto';
-import { faltan, leerGrabado, llamar, mesDe, normalizarRut, ultimosMeses } from './base.ts';
+import { faltan, leerGrabado, llamar, mesDe, modo, normalizarRut, ultimosMeses } from './base.ts';
 import type { Resultado } from './base.ts';
 import { pedirJson } from './http.ts';
 
@@ -44,6 +44,8 @@ function revisar(json: any, que: string): any {
 
 /** La historia de cobros de la demo (12 meses). Siempre grabada: es ficticia por regla de Payku. */
 export async function historialCobros(rut: string): Promise<Resultado<CobroPayku[]>> {
+  // Una empresa real sin Payku conectado (modos de sesión): nada, ni lo grabado.
+  if (modo('payku') === 'apagado') return { ok: false, error: 'no está conectada', source: 'payku', ms: 0 };
   const t0 = performance.now();
   const ruta = `payku/${normalizarRut(rut)}/cobros`;
   const data = leerGrabado<CobroPayku[]>(ruta);

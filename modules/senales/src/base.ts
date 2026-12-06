@@ -1,5 +1,6 @@
 // Lo común a todos los adaptadores: el resultado y el trace de shared/CONTRATOS.md,
 // el modo (grabado o real) y la llamada con respaldo grabado (D-004).
+import { AsyncLocalStorage } from 'node:async_hooks';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -24,8 +25,35 @@ export interface EventoTraza {
   detail: unknown;
 }
 
-/** `grabado`: todo sale de los archivos. `real`: intenta la API y, si falla, usa lo grabado. */
-export function modo(fuente: Fuente): 'grabado' | 'real' {
+/** `apagado`: la fuente no se llama ni se usa lo grabado (una empresa real que no la conectó). */
+export type ModoFuente = 'grabado' | 'real' | 'apagado';
+
+/**
+ * Modos de una sesión: pisan a MODO_<FUENTE> y USE_MOCKS mientras dura `conModos`. Sirven para una empresa real
+ * (apta.higestio.com): solo lo que conectó, en real, sin mezclar con datos de ejemplo. `claude` lo leen el analista
+ * y la lectura de documentos.
+ */
+export interface ModosDeSesion {
+  modos: Partial<Record<Fuente | 'claude', ModoFuente>>;
+  /** Si la API real falla o faltan claves, no se usa lo grabado: queda como error. */
+  sinRespaldo?: boolean;
+}
+
+const modosDeSesion = new AsyncLocalStorage<ModosDeSesion>();
+
+/** Corre `hacer` (y todo lo que parta desde ahí, aunque sea async) con los modos de la sesión. */
+export function conModos<T>(m: ModosDeSesion, hacer: () => T): T {
+  return modosDeSesion.run(m, hacer);
+}
+
+export function modosActuales(): ModosDeSesion | undefined {
+  return modosDeSesion.getStore();
+}
+
+/** `grabado`: todo sale de los archivos. `real`: intenta la API y, si falla, usa lo grabado (salvo `sinRespaldo`). */
+export function modo(fuente: Fuente): ModoFuente {
+  const deSesion = modosDeSesion.getStore()?.modos[fuente];
+  if (deSesion) return deSesion;
   const propio = process.env[`MODO_${fuente.toUpperCase()}`];
   if (propio === 'grabado' || propio === 'real') return propio;
   return process.env.USE_MOCKS === '1' ? 'grabado' : 'real';
@@ -73,18 +101,22 @@ export async function llamar<T>(l: Llamada<T>): Promise<Resultado<T>> {
     return { ok: false, error: motivo ?? sinArchivo, source: motivo ? l.fuente : 'mock', ms: ms() };
   };
 
-  if (modo(l.fuente) === 'grabado') return desdeGrabado();
+  const m = modo(l.fuente);
+  if (m === 'apagado') return { ok: false, error: 'no está conectada', source: l.fuente, ms: ms() };
+  if (m === 'grabado') return desdeGrabado();
+  const sinRespaldo = l.respaldoPermitido === false || modosDeSesion.getStore()?.sinRespaldo === true;
   if (l.faltan?.length) {
     const motivo = `faltan ${l.faltan.join(', ')}`;
-    return l.respaldoPermitido === false ? { ok: false, error: motivo, source: l.fuente, ms: ms() } : desdeGrabado(motivo);
+    return sinRespaldo ? { ok: false, error: motivo, source: l.fuente, ms: ms() } : desdeGrabado(motivo);
   }
   try {
     const data = await l.real();
-    if (process.env.GRABAR === '1' && typeof l.grabado === 'string') guardarGrabado(l.grabado, data);
+    // Lo de una sesión con modos propios (una empresa real) nunca se graba.
+    if (process.env.GRABAR === '1' && typeof l.grabado === 'string' && !modosDeSesion.getStore()) guardarGrabado(l.grabado, data);
     return { ok: true, data, source: l.fuente, ms: ms() };
   } catch (e) {
     const motivo = e instanceof Error ? e.message : String(e);
-    return l.respaldoPermitido === false ? { ok: false, error: motivo, source: l.fuente, ms: ms() } : desdeGrabado(motivo);
+    return sinRespaldo ? { ok: false, error: motivo, source: l.fuente, ms: ms() } : desdeGrabado(motivo);
   }
 }
 
