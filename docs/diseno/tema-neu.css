@@ -1,0 +1,147 @@
+/* Copia de modules/web/src/tema-neu.css (06-12): el estilo actual del front. Si cambia allá, se copia aquí. */
+/*
+ * PLANTILLA: pendiente de validación de Danilo.
+ * Tema elegido por Andrés en /estilos: B · Neumorphism con los botones de A · Glassmorphism.
+ * Es una capa encima de apta.css y piezas.css: solo actúa con <html data-tema="neu">, que pone
+ * src/main.tsx según config.tema. Para volver al estilo original: config.tema = 'apta'.
+ * Suma un gris de fondo, sombras en relieve y transparencias que docs/diseno hoy no tiene.
+ * Va sin @layer a propósito, para ganarle a las capas de apta.css y piezas.css.
+ */
+:root[data-tema="neu"] {
+  --neu-fondo: #e6eaf0;
+  --neu-luz: #ffffff;
+  --neu-sombra: #c3c8d0;
+  --neu-tinta: #2a2f3a;
+  --neu-tinta-fuerte: #1d2230;
+  --neu-tinta-suave: #5b6270;
+  --neu-alto: 8px 8px 18px var(--neu-sombra), -8px -8px 18px var(--neu-luz);
+  --neu-alto-mas: 12px 12px 24px var(--neu-sombra), -12px -12px 24px var(--neu-luz);
+  --neu-bajo: 6px 6px 12px var(--neu-sombra), -6px -6px 12px var(--neu-luz);
+  --neu-hundido: inset 4px 4px 8px var(--neu-sombra), inset -4px -4px 8px var(--neu-luz);
+  --neu-hundido-leve: inset 3px 3px 6px var(--neu-sombra), inset -3px -3px 6px var(--neu-luz);
+  --color-tinta-suave: var(--neu-tinta-suave);
+  --color-linea: #d3d8e0;
+  background: var(--neu-fondo);
+  color: var(--neu-tinta);
+}
+
+/* ---------- Superficies en relieve ---------- */
+[data-tema="neu"] .tarjeta {
+  background: var(--neu-fondo); border: 0; border-radius: 22px; box-shadow: var(--neu-alto);
+  transition: box-shadow .25s ease, transform .25s ease;
+}
+[data-tema="neu"] .tarjeta:hover { box-shadow: var(--neu-alto-mas); }
+[data-tema="neu"] h1, [data-tema="neu"] h2, [data-tema="neu"] h3, [data-tema="neu"] .dato-valor { color: var(--neu-tinta-fuerte); }
+[data-tema="neu"] .nota, [data-tema="neu"] .etiqueta { color: var(--neu-tinta-suave); }
+
+[data-tema="neu"] .logo-marca { background: var(--neu-fondo); box-shadow: 4px 4px 8px var(--neu-sombra), -4px -4px 8px var(--neu-luz); }
+[data-tema="neu"] .logo-marca svg { stroke: var(--color-azul); }
+
+/* Barra de arriba */
+[data-tema="neu"] .barra { background: var(--neu-fondo); border-bottom: 0; box-shadow: 0 6px 14px rgba(195, 200, 208, .45); }
+[data-tema="neu"] .lado { border: 0; border-radius: 14px; padding: 4px; gap: 4px; box-shadow: var(--neu-hundido); }
+[data-tema="neu"] .lado a { border-radius: 10px; color: var(--neu-tinta-suave); }
+[data-tema="neu"] .lado a.activo { background: var(--neu-fondo); color: var(--color-azul); box-shadow: 4px 4px 8px var(--neu-sombra), -4px -4px 8px var(--neu-luz); }
+
+/* Portada: panel en relieve en vez del bloque negro */
+[data-tema="neu"] .portada { background: var(--neu-fondo); color: var(--neu-tinta); border-radius: 28px; box-shadow: var(--neu-alto); }
+[data-tema="neu"] .portada h1 { color: var(--neu-tinta-fuerte); }
+[data-tema="neu"] .portada .bajada, [data-tema="neu"] .cifra-txt { color: var(--neu-tinta-suave); }
+[data-tema="neu"] .portada .logo { color: var(--neu-tinta-fuerte); }
+[data-tema="neu"] .portada .logo-marca { background: var(--neu-fondo); }
+[data-tema="neu"] .portada .logo-marca svg { stroke: var(--color-azul); }
+[data-tema="neu"] .cifras { border-top: 0; }
+[data-tema="neu"] .cifra { color: var(--neu-tinta-fuerte); }
+[data-tema="neu"] .cifra-fuente { color: var(--color-rosa); }
+
+/* ---------- Hundidos: pistas, chips, campos, burbujas ---------- */
+[data-tema="neu"] .area-barra, [data-tema="neu"] .cruce-barra, [data-tema="neu"] .mk-segmentos span {
+  background: var(--neu-fondo); box-shadow: var(--neu-hundido-leve); border: 0;
+}
+[data-tema="neu"] .area-barra span, [data-tema="neu"] .cruce-barra span { box-shadow: 0 0 10px rgba(43, 80, 240, .3); }
+[data-tema="neu"] .area-barra span { background: var(--color-azul); }
+[data-tema="neu"] .mk-segmentos i { background: var(--color-azul); }
+
+[data-tema="neu"] .chip { background: var(--neu-fondo); border: 0; box-shadow: var(--neu-hundido-leve); }
+[data-tema="neu"] .chip-abierta { outline: 1px dashed var(--neu-tinta-fuerte); outline-offset: -3px; }
+
+[data-tema="neu"] .campo { background: var(--neu-fondo); border: 0; border-radius: 14px; box-shadow: var(--neu-hundido); color: var(--neu-tinta-fuerte); }
+[data-tema="neu"] .casilla { accent-color: var(--color-azul); }
+
+[data-tema="neu"] .burbuja { border: 0; }
+[data-tema="neu"] .b-agente { background: var(--neu-fondo); box-shadow: var(--neu-hundido); }
+[data-tema="neu"] .b-pyme { background: var(--neu-fondo); box-shadow: var(--neu-bajo); }
+[data-tema="neu"] .audio { border: 0; border-radius: 18px; box-shadow: var(--neu-hundido); background: var(--neu-fondo); }
+[data-tema="neu"] .onda span { background: #cdd2da; }
+[data-tema="neu"] .onda span.sonado { background: var(--color-azul); }
+
+[data-tema="neu"] .diferencia { border: 0; border-radius: 16px; background: var(--neu-fondo); box-shadow: var(--neu-hundido-leve); border-left: 3px solid var(--color-rosa); }
+[data-tema="neu"] .aviso { border: 0; border-radius: 20px; background: var(--neu-fondo); box-shadow: var(--neu-alto); }
+[data-tema="neu"] .aviso-validado { box-shadow: var(--neu-alto), inset 3px 0 0 var(--color-azul); }
+
+/* Íconos de las fuentes */
+[data-tema="neu"] .icono-fuente { background: var(--neu-fondo); border: 0; border-radius: 14px; box-shadow: 4px 4px 8px var(--neu-sombra), -4px -4px 8px var(--neu-luz); color: var(--neu-tinta-suave); }
+[data-tema="neu"] .icono-negro { box-shadow: var(--neu-hundido-leve); color: var(--color-azul); }
+[data-tema="neu"] .mk-pulso::after { border-radius: 14px; }
+
+/* Pasos */
+[data-tema="neu"] .paso { background: var(--neu-fondo); border: 0; box-shadow: 4px 4px 8px var(--neu-sombra), -4px -4px 8px var(--neu-luz); color: var(--neu-tinta-suave); }
+[data-tema="neu"] .paso b { background: var(--neu-fondo); box-shadow: var(--neu-hundido-leve); color: var(--neu-tinta-suave); }
+[data-tema="neu"] .paso.hecho, [data-tema="neu"] .paso.hecho b { color: var(--color-azul); }
+[data-tema="neu"] .paso.actual { background: var(--neu-fondo); color: var(--color-azul); box-shadow: var(--neu-hundido); }
+[data-tema="neu"] .paso.actual b { background: var(--color-azul); color: #fff; box-shadow: none; }
+[data-tema="neu"] a.paso:hover { box-shadow: 6px 6px 12px var(--neu-sombra), -6px -6px 12px var(--neu-luz); }
+
+/* Opciones de monto y plazo: en relieve; la elegida, hundida y azul */
+[data-tema="neu"] .opcion { background: var(--neu-fondo); border: 0; border-radius: 14px; box-shadow: 4px 4px 8px var(--neu-sombra), -4px -4px 8px var(--neu-luz); color: var(--neu-tinta-suave); transition: box-shadow .15s ease, color .15s ease; }
+[data-tema="neu"] .opcion[aria-pressed="true"] { background: var(--neu-fondo); color: var(--color-azul); font-weight: 700; box-shadow: var(--neu-hundido); }
+
+/* Tabla del banco */
+[data-tema="neu"] .tabla td { border-bottom-color: #d3d8e0; }
+[data-tema="neu"] .tabla tr.sel td { background: rgba(255, 255, 255, .45); }
+[data-tema="neu"] .conexion, [data-tema="neu"] .fuente-conectar, [data-tema="neu"] .duda { border-top-color: #d3d8e0; }
+
+/* ---------- Botones: los de A · Glassmorphism ---------- */
+[data-tema="neu"] .btn { border-radius: 999px; transition: transform .15s ease, box-shadow .2s ease, background .2s ease; }
+[data-tema="neu"] .btn:active:not([disabled]) { transform: scale(.97); }
+[data-tema="neu"] .btn-primario, [data-tema="neu"] .btn-claro {
+  background: rgba(10, 10, 10, .85); color: #fff; border: 1px solid rgba(255, 255, 255, .15);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 8px 24px rgba(10, 10, 10, .2);
+}
+[data-tema="neu"] .btn-primario:hover:not([disabled]), [data-tema="neu"] .btn-claro:hover:not([disabled]) {
+  background: rgba(10, 10, 10, .9); transform: translateY(-2px); box-shadow: 0 12px 30px rgba(43, 80, 240, .35);
+}
+[data-tema="neu"] .btn-secundario, [data-tema="neu"] .btn-oscuro {
+  background: rgba(255, 255, 255, .5); color: var(--neu-tinta-fuerte); border: 1px solid rgba(255, 255, 255, .85);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 4px 14px rgba(10, 10, 10, .06);
+}
+[data-tema="neu"] .btn-secundario:hover:not([disabled]), [data-tema="neu"] .btn-oscuro:hover:not([disabled]) { background: rgba(255, 255, 255, .78); border-color: #fff; }
+[data-tema="neu"] .btn-fantasma { color: var(--neu-tinta-suave); }
+[data-tema="neu"] .btn-fantasma:hover { color: var(--neu-tinta-fuerte); }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-tema="neu"] .btn, [data-tema="neu"] .tarjeta, [data-tema="neu"] .opcion { transition: none; }
+  [data-tema="neu"] .btn:active, [data-tema="neu"] .btn:hover { transform: none !important; }
+}
+
+/* ---------- Fondo con destellos de color (el de A · Glassmorphism), pedido por Danilo ----------
+ * Se prende con config.fondoDestellos (<html data-destellos>). Es una capa fija detrás de todo:
+ * las tarjetas siguen opacas, así el relieve no cambia y los destellos se ven entre ellas. */
+:root[data-destellos] body::before {
+  content: ""; position: fixed; inset: -10%; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(38% 42% at 12% 8%, rgba(43, 80, 240, .5), transparent 70%),
+    radial-gradient(34% 40% at 92% 45%, rgba(255, 79, 163, .42), transparent 70%),
+    radial-gradient(40% 38% at 35% 98%, rgba(201, 211, 255, .8), transparent 70%);
+  filter: blur(30px);
+  animation: destellos 22s ease-in-out infinite alternate;
+}
+@keyframes destellos {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(3%, 2%) scale(1.08); }
+}
+/* La barra de arriba deja pasar los destellos como vidrio. */
+:root[data-destellos] .barra { background: rgba(230, 234, 240, .65); backdrop-filter: blur(16px) saturate(150%); -webkit-backdrop-filter: blur(16px) saturate(150%); }
+@media (prefers-reduced-motion: reduce) {
+  :root[data-destellos] body::before { animation: none; }
+}

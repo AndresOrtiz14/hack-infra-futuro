@@ -101,20 +101,20 @@
     "fuente_dato": ["duena", "informe_cmf"],
     "mensaje_si_falla": "Tienes una deuda con garantía del Estado impaga o ejecutada. Eso te deja fuera de FOGAPE o FOGAIN por un tiempo.",
     "verificado": true,
-    "fuentes": ["https://www.bci.cl/pyme/financiamiento-fogape", "https://www.corfo.gob.cl/sites/cpp/wp-content/uploads/2025/04/fogainpreguntasfrecuentes.pdf"]
+    "fuentes": ["https://www.bci.cl/pyme/financiamiento-fogape", "https://www.corfo.gob.cl/sites/cpp/wp-content/uploads/2025/04/fogainpreguntasfrecuentes.pdf", "https://banco.santander.cl/empresas/fogape"]
   },
   {
     "id": "rndpa",
     "orden": 9,
     "tipo": "puntaje",
     "item": "Registro Nacional de Deudores de Pensiones de Alimentos",
-    "regla": "Si el solicitante (o socio/aval persona natural) figura inscrito, en todo crédito ≥ UF 50 el banco retiene hasta 50% para pagar la deuda (Ley 21.389). No es requisito específico de FOGAPE (el informe lo trató como K; corregido).",
+    "regla": "Si el solicitante (o socio/aval persona natural) figura inscrito, en todo crédito ≥ UF 50 el banco retiene hasta 50% para pagar la deuda (Ley 21.389). No es requisito específico de FOGAPE (el informe lo trató como K; corregido). CONFLICTO (6-dic-2026): Santander pone 'no tener deuda vigente en el RNDPA' como requisito de su crédito FOGAPE, y la FAQ de fogape.cl lo pone como exclusión de FOGAPE Chile Apoya. Para FOGAPE podría ser eliminatorio; decidir con Marco.",
     "regla_maquina": {"campo": "inscrito_rndpa", "op": "==", "valor": false},
     "area": "comportamiento_pago",
     "fuente_dato": ["duena"],
     "mensaje_si_falla": "Figuras en el registro de deudores de pensión de alimentos: el banco retendrá hasta la mitad del crédito para pagarla.",
     "verificado": true,
-    "fuentes": ["https://www.bci.cl/personas/ley-de-pensiones-de-alimentos", "https://www.bcn.cl/leychile/navegar?idNorma=1168463"]
+    "fuentes": ["https://www.bci.cl/personas/ley-de-pensiones-de-alimentos", "https://www.bcn.cl/leychile/navegar?idNorma=1168463", "https://banco.santander.cl/empresas/fogape", "https://www.fogape.cl/2020/05/18/preguntas-frecuentes/"]
   },
   {
     "id": "deuda_sistema",

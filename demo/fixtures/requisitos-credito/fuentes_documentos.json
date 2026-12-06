@@ -60,14 +60,14 @@
     "id": "informe_deudas_cmf_persona",
     "documento": "Informe de Deudas CMF (persona natural: dueña, socios, aval)",
     "quien_lo_emite": "CMF",
-    "como_obtenerlo": "Con ClaveÚnica en la CMF o ChileAtiende (ficha 2614, no leída: 403)",
-    "costo": "Gratis",
-    "vigencia": null,
-    "contenido": ["Deuda personal en el sistema financiero"],
-    "puede_pedirlo_un_tercero": null,
-    "verificado": false,
+    "como_obtenerlo": "El titular lo descarga en ChileAtiende (trámite 2614) con ClaveÚnica y un segundo factor; también presencial en la CMF (Av. Libertador Bernardo O'Higgins 1449) o en sucursales ChileAtiende con cédula",
+    "costo": "Gratis (dato anterior; la ficha leída no menciona costo)",
+    "vigencia": "Se actualiza semanalmente, con desfase de 10 a 20 días",
+    "contenido": ["Deudas de la persona con entidades supervisadas por la CMF"],
+    "puede_pedirlo_un_tercero": "Sí, con poder o mandato notarial de menos de 1 año que lo faculte expresamente, por el sitio de la CMF",
+    "verificado": true,
     "fuentes": [
-      {"url": "https://www.chileatiende.gob.cl/fichas/2614-informe-de-deudas", "tipo": "oficial_snippet", "fecha": null}
+      {"url": "https://www.chileatiende.gob.cl/fichas/2614-informe-de-deudas", "tipo": "oficial", "fecha": "2026-12-06", "nota": "Ficha actualizada el 26-08-2026"}
     ]
   },
   {
@@ -121,27 +121,60 @@
     "como_obtenerlo": "Compra en línea o en sucursales Chilexpress",
     "costo": "~$17.990 IVA incluido (otras fuentes $16.900; $15.900 en 2022); no verificado en equifax.cl",
     "vigencia": null,
-    "contenido": ["Protestos", "Morosidades", "Score 1 a 999"],
+    "contenido": ["Score 1 a 999 e indicador de riesgo", "Morosidades y protestos con detalle por acreedor", "Bienes raíces y vehículos", "Quién consultó el RUT en los últimos meses"],
     "puede_pedirlo_un_tercero": "Uso solo para evaluar riesgo comercial/crediticio y con registro de cada consulta (Ley 20.575); a dic-2026 rige Ley 19.628 art. 17 (Ley 21.719 postergada al 15-10-2027 por Ley 21.855). APIs de empresa no investigadas",
     "verificado": false,
     "fuentes": [
+      {"url": "https://soluciones.equifax.cl/personas/productos/informe-dicom-platinum/", "tipo": "oficial", "fecha": "2026-12-06", "nota": "Contenido oficial; el precio no aparece en esta página"},
       {"url": "https://www.redimin.cl/informe-de-dicom-que-incluye-el-reporte-y-que-alternativa-gratis-existe-en-chile/amp/", "tipo": "blog", "fecha": null},
       {"url": "https://amchamchile.cl/noticia/equifax-firma-alianza-con-chilexpress", "tipo": "prensa", "fecha": null},
       {"url": "https://www.diarioconstitucional.cl/legislativo/publican-ley-que-posterga-la-entrada-en-vigor-de-la-normativa-sobre-proteccion-de-datos-personales", "tipo": "prensa", "fecha": "2026-11-23"}
     ]
   },
   {
-    "id": "boletin_comercial_ccs",
-    "documento": "Boletín Comercial (Cámara de Comercio de Santiago)",
-    "quien_lo_emite": "CCS",
-    "como_obtenerlo": null,
-    "costo": null,
+    "id": "informe_empresarial_equifax",
+    "documento": "Informe Empresarial (Equifax / DICOM)",
+    "quien_lo_emite": "Equifax",
+    "como_obtenerlo": "Compra en línea en sec.equifax.cl, acceso inmediato; hay packs para varios RUT",
+    "costo": "$27.990 por informe, IVA incluido",
     "vigencia": null,
-    "contenido": ["Protestos y morosidades"],
-    "puede_pedirlo_un_tercero": null,
-    "notas": ["Proceso y costo no encontrados en la investigación"],
-    "verificado": false,
-    "fuentes": []
+    "contenido": [
+      "Indicador de riesgo empresarial y su evolución",
+      "Protestos y morosidades impagas",
+      "Multas e infracciones del Boletín Laboral",
+      "Boletín Concursal",
+      "Socios, sociedades relacionadas y ejecutivos",
+      "Propiedades y vehículos con avalúo",
+      "Cuentas corrientes y bancos",
+      "Consultas al RUT"
+    ],
+    "puede_pedirlo_un_tercero": "Se vende por RUT de empresa sin pedir autorización de la empresa; uso para evaluar riesgo comercial",
+    "notas": ["Equifax afirma que 6 de cada 10 empresas morosas solo están publicadas en DICOM (dato comercial de Equifax)"],
+    "verificado": true,
+    "fuentes": [
+      {"url": "https://sec.equifax.cl/compraonline/ficha-producto/2/informe-empresarial", "tipo": "oficial", "fecha": "2026-12-06"}
+    ]
+  },
+  {
+    "id": "boletin_comercial_ccs",
+    "documento": "Certificado de Antecedentes Comerciales (Boletín Comercial, CCS)",
+    "quien_lo_emite": "CCS",
+    "como_obtenerlo": "Compra en la Sucursal Virtual de boletincomercial.cl o en sucursales del Boletín Comercial. Para RUT de persona se valida identidad con cédula y cuestionario.",
+    "costo": "Empresa (IVA incluido): N°1 $13.840 (incluye Boletín Laboral: deudas previsionales del empleador), N°2 $8.920, N°3 $8.160. Persona: CT1 $10.440, CT2 $8.920, CT3 $8.160",
+    "vigencia": "Muestra lo vigente a la fecha de emisión",
+    "contenido": [
+      "Protestos (cheques, letras, pagarés) y cuotas morosas publicadas en el Boletín Comercial",
+      "Morosidades en la base INFOCOM (sistema financiero y comercial)",
+      "Documentos por publicar en la próxima edición",
+      "Boletín Laboral (solo N°1/CT1): infracciones laborales y previsionales de la Dirección del Trabajo"
+    ],
+    "puede_pedirlo_un_tercero": "RUT de persona jurídica: sí, la venta no está sujeta a la Ley 20.575. RUT de persona: solo el titular o el comercio establecido para riesgo comercial y crédito",
+    "notas": ["El N°1 de empresa sirve además para mostrar que no hay deudas previsionales publicadas (complementa Previred)"],
+    "verificado": true,
+    "fuentes": [
+      {"url": "https://www.boletincomercial.cl/portalempresasbic/servicios-certificados", "tipo": "oficial", "fecha": "2026-12-06"},
+      {"url": "https://www.boletincomercial.cl/boletincomercial/como-obtener", "tipo": "oficial", "fecha": "2026-12-06"}
+    ]
   },
   {
     "id": "escritura_vigencia_poderes",

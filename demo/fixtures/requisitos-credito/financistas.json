@@ -156,24 +156,25 @@
         "Destino capital de trabajo o inversión",
         "Sujeto a normativa FOGAPE y política crediticia",
         "Plazo hasta 10 años (efectivos) y 4 años (contingentes); tasa fija en pesos, dólares o euros",
-        "CONFLICTO: la ficha BancoEstado dice cobertura hasta 85% y tope UF 25.000; fuentes secundarias y otros bancos dicen 80%/50% y UF 15.000. Fecha de la ficha desconocida",
+        "Cobertura según el Reglamento CMF del FOGAPE (v. 24-02-2022, art. 16): hasta 80% en financiamientos de hasta UF 5.000 a empresas con ventas ≤ UF 25.000, y hasta 50% en financiamientos de hasta UF 15.000 a empresas con ventas > UF 25.000; tope UF 15.000 por deudor. El 85% y UF 25.000 de la ficha BancoEstado no calzan con FOGAPE tradicional (probablemente son de un programa especial como Reactiva o Chile Apoya; no verificado)",
         "Si declara IVA, BancoEstado pide acceso a la carpeta tributaria (secundaria)"
       ]
     },
     "documentos": null,
-    "monto_uf_max": 25000,
+    "monto_uf_max": 15000,
     "plazo_meses_max": 120,
-    "garantias": ["FOGAPE: cobertura hasta 85% según ficha BancoEstado (en conflicto con 80%/50% de otras fuentes)"],
+    "garantias": ["FOGAPE: 80% (ventas ≤ UF 25.000, crédito ≤ UF 5.000) o 50% (ventas > UF 25.000, crédito ≤ UF 15.000) según el reglamento"],
     "canal": "ejecutivo",
     "tiempo_aprobacion": null,
     "cuando_recomendar": "Pyme formal con ventas ≤ UF 100.000 a la que le faltan garantías propias.",
     "fuentes": [
+      {"url": "https://www.fogape.cl/wp-content/uploads/2023/05/REGLAMENTO_CMF_FOGAPE_v24022022.pdf", "tipo": "oficial", "fecha": "2026-12-06", "nota": "Reglamento CMF del FOGAPE, art. 2 y 16; BancoEstado es el administrador del fondo"},
       {"url": null, "tipo": "oficial", "fecha": null, "nota": "Ficha PDF FOGAPE de BancoEstado descargada por el usuario; sin URL ni fecha"},
       {"url": "https://lawup.org/educacion-financiera/empresas-credito-fogape-comparativa-bancos-2026/", "tipo": "blog", "fecha": "2026-12-02"},
       {"url": "https://finclaro.cl/guias/credito-fogape-que-es-como-postular", "tipo": "blog", "fecha": "2026-08"}
     ],
     "verificado": true,
-    "campos_no_verificados": ["monto_uf_max", "garantias", "canal"]
+    "campos_no_verificados": ["canal"]
   },
   {
     "id": "santander-fogape",
@@ -197,10 +198,13 @@
         "100% online con abono inmediato para ofertas preaprobadas",
         "Monto según ventas; pesos; cuotas iguales; hasta 3 meses de gracia solo con oferta preaprobada",
         "Pago automático en cuenta (PAC); no exige seguros",
-        "Cuenta Plan Empresas pide 12 meses desde inicio de actividades (blog); Cuenta Life se abre online sin renta ni antigüedad (snippet)"
+        "Cuenta Plan Empresas pide 12 meses desde inicio de actividades (blog); Cuenta Life se abre online sin renta ni antigüedad (snippet)",
+        "Pequeña (ventas ≤ UF 25.000) o mediana (UF 25.001–100.000), sujeta a elegibilidad FOGAPE",
+        "No tener deuda vigente en el Registro Nacional de Deudores de Pensiones de Alimentos (Ley 21.389)",
+        "Si se cobra la garantía ante el administrador, queda impedido de nuevos créditos FOGAPE"
       ]
     },
-    "documentos": null,
+    "documentos": ["Carpeta Tributaria Electrónica por mandato a Banco Santander (autorización por 90, 180 o 365 días)"],
     "monto_uf_max": 15000,
     "plazo_meses_max": null,
     "garantias": ["FOGAPE"],
@@ -209,6 +213,7 @@
     "cuando_recomendar": "Cliente Santander con oferta preaprobada que necesita capital de trabajo rápido y no tiene garantías.",
     "fuentes": [
       {"url": "https://banco.santander.cl/empresas/fogape", "tipo": "oficial_navegador", "fecha": "2026-12-06"},
+      {"url": "https://banco.santander.cl/empresas/fogape", "tipo": "oficial", "fecha": "2026-12-06", "nota": "Releída con Firecrawl: requisitos y pasos de la carpeta por mandato"},
       {"url": "https://www.biobiochile.cl/noticias/servicios/beneficios/2026/04/14/santander-anuncia-fogape-impulsa-nuevo-credito-con-condiciones-preferenciales-para-apoyar-a-pymes.shtml", "tipo": "prensa", "fecha": "2026-04-14", "nota": "Contenido publicitario"},
       {"url": "https://www.apexpymes.cl/blog/cuenta-bancaria-empresarial-chile", "tipo": "blog", "fecha": "2026-10-08"}
     ],
@@ -474,7 +479,9 @@
         "Oferta aprobada según evaluación de riesgo; abono inmediato en pesos o UF",
         "Cobertura FOGAPE 80% con ventas ≤ UF 25.000 y 50% con ventas UF 25.000–100.000",
         "Fogape Reactiva: persona jurídica o natural con giro, cobertura 60–85%, tasa máxima TPM + 0,6% mensual",
-        "Paso previo: cuenta ScotiaZero Empresas, online con cédula y carpeta tributaria descargada el mismo día"
+        "Paso previo: cuenta ScotiaZero Empresas, online con cédula y carpeta tributaria descargada el mismo día",
+        "Créditos comerciales de corto plazo hasta 2 años; también de largo plazo para inversión o reestructurar pasivos",
+        "FOGAIN: garantía hasta 80% del financiamiento; PROINVERSIÓN: hasta 80% con tope UF 100.000"
       ]
     },
     "documentos": ["Carpeta tributaria del día (para abrir ScotiaZero)", "Cédula vigente"],
@@ -485,6 +492,7 @@
     "tiempo_aprobacion": "Abono inmediato con oferta aprobada",
     "cuando_recomendar": "Pyme ≤ UF 25.000 que puede abrir cuenta Scotia online y busca la cobertura FOGAPE más alta.",
     "fuentes": [
+      {"url": "https://www.scotiabankchile.cl/Pymes/Financiamiento", "tipo": "oficial", "fecha": "2026-12-06", "nota": "Catálogo pyme; las condiciones FOGAPE específicas siguen solo en snippet"},
       {"url": "https://www.scotiabankchile.cl/Pymes/creditos-comerciales-fogape-en-linea", "tipo": "oficial_snippet", "fecha": null},
       {"url": "https://www.scotiabankchile.cl/Pymes/Financiamiento/programas-estatales/fogape", "tipo": "oficial_snippet", "fecha": null},
       {"url": "https://www.scotiabankchile.cl/Pymes/credito-fogape-reactiva", "tipo": "oficial_snippet", "fecha": null},
@@ -768,35 +776,39 @@
     "nombre": "Cumplo",
     "tipo": "crowdlending",
     "producto": "Crédito de capital de trabajo y crédito con respaldo de facturas",
-    "segmento": ["pequena", "mediana"],
+    "segmento": ["micro", "pequena", "mediana"],
     "requisitos": {
       "inicio_actividades": true,
       "antiguedad_meses_min": 12,
       "antiguedad_rubro_meses_min": null,
       "ventas_uf_min": null,
       "ventas_uf_max": null,
-      "ventas_clp_mes_min": 5000000,
+      "ventas_clp_mes_min": 1500000,
       "ser_cliente": null,
-      "sin_morosidad": "Sin DICOM ni antecedentes negativos de la empresa, socios ni representante legal (crédito con facturas)",
+      "sin_morosidad": "Sin DICOM ni antecedentes negativos de la empresa, socios ni representante legal (solo snippet antiguo)",
       "edad_min_socios": null,
       "otros": [
-        "Facturación de al menos $5 millones al mes ($60 millones al año)",
-        "Monto mínimo del crédito $5.000.000",
-        "Crédito con facturas: al menos 1 año de relación con el deudor de la factura"
+        "Persona jurídica con giro comercial que facture al menos $1.500.000 al mes (página oficial, 6-dic-2026)",
+        "Anticipo Factura: una o más facturas a plazo pendientes de pago y movimientos comerciales desde hace al menos 1 año",
+        "Capital de Trabajo: préstamo de corto plazo respaldado con un pagaré y un cheque",
+        "Anticipo Pronto Pago: sin firma de documentos si factura a empresas del convenio",
+        "CAMBIO: la investigación anterior (snippet de secure.cumplo.cl) decía $5 millones al mes y monto mínimo $5.000.000; la página oficial vigente dice $1.500.000",
+        "Exige persona jurídica: la persona natural con giro no aparece como elegible"
       ]
     },
-    "documentos": null,
+    "documentos": ["Pagaré y cheque (Capital de Trabajo)", "Facturas por cobrar (Anticipo Factura)"],
     "monto_uf_max": null,
     "plazo_meses_max": null,
     "garantias": null,
     "canal": "online",
     "tiempo_aprobacion": null,
-    "cuando_recomendar": "Pyme con ventas ≥ $5 MM al mes, 1 año de operación y sin DICOM, rechazada o lenta en el banco.",
+    "cuando_recomendar": "Persona jurídica que factura ≥ $1,5 MM al mes, con 1 año de movimientos, que necesita capital de trabajo rápido fuera del banco.",
     "fuentes": [
+      {"url": "https://cumplo.com/empresas", "tipo": "oficial", "fecha": "2026-12-06"},
       {"url": "https://secure.cumplo.cl/publica-tu-credito/empresas", "tipo": "oficial_snippet", "fecha": null}
     ],
-    "verificado": false,
-    "campos_no_verificados": []
+    "verificado": true,
+    "campos_no_verificados": ["requisitos.sin_morosidad"]
   },
   {
     "id": "mercadopago-credito-negocio",
@@ -921,7 +933,88 @@
     "nombre": "Sercotec",
     "tipo": "subsidio",
     "producto": "Crece (subsidio, no crédito)",
-    "segmento": ["micro", "pequena"],
+    "segmento": ["micro", "pequena", "persona_natural_con_giro"],
+    "requisitos": {
+      "inicio_actividades": true,
+      "antiguedad_meses_min": null,
+      "antiguedad_rubro_meses_min": null,
+      "ventas_uf_min": 200,
+      "ventas_uf_max": 25000,
+      "ventas_clp_mes_min": null,
+      "ser_cliente": null,
+      "sin_morosidad": null,
+      "edad_min_socios": null,
+      "otros": [
+        "Persona natural o jurídica (o cooperativa) con inicio de actividades vigente en primera categoría",
+        "Ventas netas demostrables anuales ≥ UF 200 y ≤ UF 25.000 (resuelve el conflicto anterior)",
+        "Actividad económica coherente con la focalización de cada convocatoria regional",
+        "Subsidio no reembolsable de $5.000.000 netos; hasta $1.000.000 en gestión empresarial; resto en activos, infraestructura y capital de trabajo",
+        "Aporte empresarial obligatorio (porcentaje según bases); IVA e impuestos a cargo de la empresa",
+        "Postulación: test de preselección, CANVAS, estructura de costos y video pitch de máximo 90 segundos del titular",
+        "Para formalizar: aprobar 3 de 6 cursos virtuales gratuitos de Sercotec"
+      ]
+    },
+    "documentos": [
+      "Carpeta Tributaria para Solicitar Créditos del SII, en el PDF original, con todos los F29 exigidos (si falta un mes se sube aparte)"
+    ],
+    "monto_uf_max": null,
+    "plazo_meses_max": null,
+    "garantias": null,
+    "canal": null,
+    "tiempo_aprobacion": null,
+    "cuando_recomendar": "Micro o pequeña formal con ventas de UF 200 a 25.000 que todavía no califica a crédito: el subsidio de $5 MM la prepara para pedirlo.",
+    "fuentes": [
+      {"url": "https://www.sercotec.cl/programas/crece/", "tipo": "oficial", "fecha": "2026-12-06"},
+      {"url": "https://www.sercotec.cl/wp-content/uploads/2026/05/CRECE-Recomendaciones-para-la-postulacion-2026.pdf", "tipo": "oficial", "fecha": "2026-12-06", "nota": "Recomendaciones Convocatoria Nacional 2026"},
+      {"url": "https://atencionchilena.cl/programas-ayuda-empleo/capital-semilla-sercotec/", "tipo": "blog", "fecha": null},
+      {"url": "https://www.lofwork.cl/fondos-concursables-sercotec-2026/", "tipo": "blog", "fecha": "2026-02"}
+    ],
+    "verificado": true,
+    "campos_no_verificados": []
+  },
+  {
+    "id": "security-garantias-corfo",
+    "nombre": "Banco Security",
+    "tipo": "banco",
+    "producto": "Créditos con garantía CORFO (FOGAIN, COBEX, PRO INVERSIÓN)",
+    "segmento": ["micro", "pequena", "mediana"],
+    "requisitos": {
+      "inicio_actividades": null,
+      "antiguedad_meses_min": null,
+      "antiguedad_rubro_meses_min": null,
+      "ventas_uf_min": null,
+      "ventas_uf_max": 100000,
+      "ventas_clp_mes_min": null,
+      "ser_cliente": null,
+      "sin_morosidad": null,
+      "edad_min_socios": null,
+      "otros": [
+        "FOGAIN: mipymes con ventas hasta UF 100.000 anuales sin IVA; crédito, leasing, leaseback, boletas de garantía y sobregiro",
+        "COBEX: exportadores con ventas hasta UF 600.000; PRO INVERSIÓN: ventas hasta UF 600.000",
+        "Comisión a pagar a CORFO; aprobación según política de riesgos del banco y normativa CORFO",
+        "Figura como institución de FOGAPE Chile Apoya (no de FOGAPE tradicional) en fogape.cl"
+      ]
+    },
+    "documentos": null,
+    "monto_uf_max": null,
+    "plazo_meses_max": null,
+    "garantias": ["CORFO FOGAIN", "CORFO COBEX", "CORFO PRO INVERSIÓN"],
+    "canal": "ejecutivo",
+    "tiempo_aprobacion": null,
+    "cuando_recomendar": "Pyme mediana sin garantías propias que busca plazo largo para inversión con garantía CORFO.",
+    "fuentes": [
+      {"url": "https://empresas.bancosecurity.cl/financiamiento/garantias-estatales", "tipo": "oficial", "fecha": "2026-12-06"},
+      {"url": "https://www.fogape.cl/instituciones/", "tipo": "oficial", "fecha": "2026-12-06"}
+    ],
+    "verificado": true,
+    "campos_no_verificados": []
+  },
+  {
+    "id": "internacional-garantias-estatales",
+    "nombre": "Banco Internacional",
+    "tipo": "banco_fogape",
+    "producto": "Créditos comerciales con garantía estatal (FOGAPE, CORFO FOGAIN/COBEX/PROINVERSIÓN, FOGAES)",
+    "segmento": ["micro", "pequena", "mediana", "persona_natural_con_giro"],
     "requisitos": {
       "inicio_actividades": true,
       "antiguedad_meses_min": null,
@@ -930,23 +1023,61 @@
       "ventas_uf_max": null,
       "ventas_clp_mes_min": null,
       "ser_cliente": null,
-      "sin_morosidad": null,
+      "sin_morosidad": "Estar al día en sus créditos en el sistema financiero",
       "edad_min_socios": null,
       "otros": [
-        "Dueño o representante legal de micro o pequeña con inicio de actividades en primera categoría",
-        "CONFLICTO ventas: UF 200–25.000 netas al año (una fuente) vs mínimo $8,1 MM (otra, feb-2026); revisar bases regionales"
+        "Persona jurídica o natural con giro que desarrolle actividades productivas",
+        "Cumplir los niveles de ventas de cada garantía (no publica cifras propias)",
+        "El financiamiento debe estar orientado al giro del negocio",
+        "Afecto a comisión CORFO o FOGAPE; aprobación sujeta a políticas internas"
       ]
     },
     "documentos": null,
     "monto_uf_max": null,
     "plazo_meses_max": null,
-    "garantias": null,
-    "canal": null,
+    "garantias": ["FOGAPE", "CORFO FOGAIN", "CORFO COBEX", "CORFO PROINVERSIÓN", "FOGAES"],
+    "canal": "ejecutivo",
     "tiempo_aprobacion": null,
-    "cuando_recomendar": "Micro o pequeña recién formalizada que todavía no califica a crédito.",
+    "cuando_recomendar": "Pyme al día en el sistema que quiere comparar la oferta FOGAPE o CORFO de un banco mediano con ejecutivo.",
     "fuentes": [
-      {"url": "https://atencionchilena.cl/programas-ayuda-empleo/capital-semilla-sercotec/", "tipo": "blog", "fecha": null},
-      {"url": "https://www.lofwork.cl/fondos-concursables-sercotec-2026/", "tipo": "blog", "fecha": "2026-02"}
+      {"url": "https://www.internacional.cl/productos/garantias-estatales", "tipo": "oficial", "fecha": "2026-12-06"},
+      {"url": "https://www.fogape.cl/instituciones/", "tipo": "oficial", "fecha": "2026-12-06"}
+    ],
+    "verificado": true,
+    "campos_no_verificados": []
+  },
+  {
+    "id": "bice-pyme",
+    "nombre": "Banco BICE",
+    "tipo": "banco_fogape",
+    "producto": "Créditos especiales a medida, factoring, leasing y FOGAPE",
+    "segmento": ["pequena", "mediana"],
+    "requisitos": {
+      "inicio_actividades": null,
+      "antiguedad_meses_min": null,
+      "antiguedad_rubro_meses_min": null,
+      "ventas_uf_min": null,
+      "ventas_uf_max": null,
+      "ventas_clp_mes_min": null,
+      "ser_cliente": true,
+      "sin_morosidad": null,
+      "edad_min_socios": null,
+      "otros": [
+        "Ofrece 'hazte cliente' pyme en línea (onboarding de factoring)",
+        "Institución de FOGAPE tradicional y Chile Apoya según fogape.cl",
+        "La página FOGAPE de BICE pide verificación anti-bot: requisitos no leídos"
+      ]
+    },
+    "documentos": null,
+    "monto_uf_max": null,
+    "plazo_meses_max": null,
+    "garantias": ["FOGAPE"],
+    "canal": "mixto",
+    "tiempo_aprobacion": null,
+    "cuando_recomendar": "Pyme que ya opera con BICE o busca asesoría personalizada; requisitos por confirmar con ejecutivo.",
+    "fuentes": [
+      {"url": "https://banco.bice.cl/empresas/pymes", "tipo": "oficial", "fecha": "2026-12-06"},
+      {"url": "https://www.fogape.cl/instituciones/", "tipo": "oficial", "fecha": "2026-12-06"}
     ],
     "verificado": false,
     "campos_no_verificados": []
