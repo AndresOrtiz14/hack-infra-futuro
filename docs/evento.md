@@ -30,8 +30,19 @@ Cada track tiene 34 cupos por orden de llegada; a las 17:15 Fintech tenía 10 eq
 - **Velum Labs** (organizador): da tokens ilimitados durante la hackatón. Su producto es un gateway (RouteKit/FusionKit) que habla el formato de Claude y el de OpenAI. Al 5-dic 19:00 no se sabe la URL, la key ni la lista de modelos: preguntarlos y anotarlos aquí. Con eso basta cambiar `ANTHROPIC_BASE_URL` y `MODELO` en el agente, sin tocar código. Riesgo: el gateway podría rechazar `output_config.effort`.
 
 ## Criterios de evaluación
-Sin publicar. Preguntar en la apertura y anotar aquí:
-- Criterios y pesos: …
+Rúbrica oficial (5-dic):
+| Peso | Criterio | Pregunta del jurado |
+|---|---|---|
+| **35%** | Impacto | ¿Cuánto mejoraría la vida de las personas si este proyecto prospera? |
+| **25%** | Creatividad | ¿Es novedosa, significativamente mejor, o una copia de herramientas que ya existen? |
+| **25%** | Funcionalidad | ¿El flujo principal funciona de principio a fin, o se queda en promesas? |
+| **15%** | Complejidad técnica | ¿Capa superficial sobre algo existente o implementación de un sistema real? |
+
+Dicho en la presentación del track: **Creatividad vale 0 si se copia alguno de los ejemplos de la lámina del track** (pagos entre personas; pymes: cobranza, facturas, ventas por chat y fiado; agentes que pagan o cobran; fraude y estafas; entender tu plata; infraestructura financiera: conciliación, finanzas abiertas, APIs de cobro y pago).
+
+Track elegido: **Fintech y Dinero**.
+
+Pendiente de preguntar:
 - Tiempo del jurado por mesa: …
 - Duración del pitch final y cantidad de finalistas: …
 - Qué se entrega (repo, video, enlace): …
