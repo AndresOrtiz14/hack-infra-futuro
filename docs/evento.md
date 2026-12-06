@@ -43,11 +43,37 @@ Dicho en la presentación del track: **Creatividad vale 0 si se copia alguno de 
 Track elegido: **Fintech y Dinero**.
 
 Pendiente de preguntar:
-- Tiempo del jurado por mesa: …
-- Duración del pitch final y cantidad de finalistas: …
-- Qué se entrega (repo, video, enlace): …
 - ¿Se permite traer plantilla?: … (decide si `kit/` puede entrar a la app)
 - ¿Flyra tiene track o premio?: … (no figura en este programa; lo listaba el repo de otro participante)
+- Cuántos finalistas pasan al escenario en total: 3 por track (confirmar si hay otra ronda)
+
+## Fase 1: el jurado en la mesa (publicado por la organización, 6-dic)
+Un juez pasa por la mesa. **3 minutos en total** para mostrar tres cosas:
+1. **Un pitch con presentación de apoyo.** Cualquier formato con **link público**: Google Slides, una página web, etc.
+2. **El flujo principal funcionando de principio a fin.** Si el flujo real tarda más de 1 minuto, se muestra **un caso real donde ya funcionó** (grabado). Si entra en menos de 1 minuto, se corre en vivo.
+3. **Por qué es técnicamente complejo y no trivial.** Sin mostrar código: justificarlo rápido.
+
+Los **3 mejores de cada track** presentan exactamente lo mismo en el escenario, frente a todos los jueces.
+
+Reparto sugerido de los 3 minutos (la rúbrica manda: Impacto + Creatividad se ganan en el pitch; Funcionalidad y Complejidad en el flujo y la parte 3):
+| Parte | Tiempo | Qué |
+|---|---|---|
+| Pitch | ~60 s | Problema con cifras, testimonio del gerente de riesgo, solución, por qué es nuevo, modelo de negocio en una línea |
+| Flujo | ~90 s | Conectar Payku → entrevista de voz con la repregunta → informe por áreas → el banco la encuentra. La entrevista dura más de 1 min: llevar **grabada una corrida real completa** y en vivo solo un tramo corto |
+| Complejidad | ~30 s | Por qué no es trivial (ver `docs/demo-guion.md`) |
+
+## Entrega (formulario de la plataforma, hasta las 13:00 del domingo 6)
+**Regla: "Escríbelo tú". La organización pasa las respuestas por Pangram para detectar texto generado con IA.** Claude Code: no redactes las respuestas del formulario; puedes revisar que sean correctas y que cumplan los límites, pero el texto lo escribe una persona del equipo.
+
+Cualquier integrante puede guardar o editar la entrega hasta las 13:00. Campos:
+| Campo | Qué pide | Estado |
+|---|---|---|
+| Nombre del proyecto | Nombre corto para el jurado | **Falta decidirlo** (el README dice "<Nombre del proyecto>") |
+| Descripción corta | **Máximo 12 palabras**: qué hace y para quién | Falta |
+| Link de la presentación | Google Slides, Figma, Canva, PDF o web, **con acceso público** | Falta |
+| Desafío técnico | En pocas palabras, qué parte fue difícil de construir o hacer funcionar | Falta |
+| Link de la publicación en redes | Post público (LinkedIn con foto, TikTok o demo en Instagram). **Obligatorio** | Falta (Andrés) |
+| Herramientas de sponsors | Sí o no para Mistral AI, ElevenLabs, Firecrawl y Croma | Marcar **solo lo que de verdad se usó** en el proyecto |
 
 ## Programa
 | Hora | Sábado 5 |

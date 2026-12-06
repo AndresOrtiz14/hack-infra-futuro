@@ -16,6 +16,8 @@ Roles (detalle en `CLAUDE.md`): **Martín** comercial y pitch · **Andrés** apo
 
 ## En curso
 - [ ] [Marco · riesgo] puntaje por área con lo que falta: pasos 1 a 9 en código con mocks (obtención, compuertas, variables, scorecards, T1–T13, primera calificación, base de faltantes ordenada, `aplicar_respuestas` con rechazo justificado, segunda calificación y filtro); v0.3.0 suma variables de analista (EBITDA, DPO, DSCR con cuotas vigentes y estresado, deuda/EBITDA, PTVG), referencias CMF B-1, pérdida esperada y 5 C; v0.4.0 suma variables como distribución (P(DSCR < 1) por Monte Carlo por bloques, estrés con probabilidad, punto de equilibrio en ventas, CV robusto, T5 con 1,4826·MAD, T1 con probabilidad); falta acordar el contrato con Danilo, calibrar umbrales y probar los clientes reales
+- [ ] [Danilo] **NUEVO (dom 02:10, de Andrés): base de datos de requisitos de crédito pyme en `demo/fixtures/requisitos-credito/`** (24 financistas, checklist "¿estoy lista?" con reglas, 15 preguntas para la entrevista de voz, cómo conseguir cada documento; `seed.sql` para el Postgres 5434 y `tipos.ts`). Leer el `README.md` de la carpeta; investigación en `docs/financiamiento/requisitos-credito-pyme.md`
+- [ ] [Marco] **NUEVO: áreas del puntaje alineadas a la CMF (B-1) con pesos sugeridos en `demo/fixtures/requisitos-credito/areas.json`**; suma "comportamiento de pago" como área de más peso
 - [ ] [Danilo · gestion, fidelizacion] subir los dos módulos reciclados al proyecto `hackaton` de Dokploy
 
 ## Pendiente
@@ -40,6 +42,7 @@ Idea nueva (D-011). Lo del fiado (`plata`, cobranza, sobres) queda sin efecto.
 
 ## Hecho
 - [x] [Andrés · negocio] modelo de negocio en `docs/negocio/modelo.md` y D-014 (deja sin efecto D-012)
+- [x] [Martín · pitch] análisis de competencia en `docs/pitch/competencia.md`
 - [x] [Martín · docs] roles y dueños por carpeta en `CLAUDE.md`; borrador del contrato de `riesgo` en `shared/CONTRATOS.md`
 - [x] [Kuro · docs] guion y casos ajustados a carteras anónimas para el financista (D-012)
 - [x] [Kuro · docs] idea, guion y casos rehechos para KYC/KYB y puntaje (D-011 aceptada)

@@ -1,0 +1,954 @@
+[
+  {
+    "id": "bancoestado-pequeno-empresario",
+    "nombre": "BancoEstado",
+    "tipo": "banco",
+    "producto": "Financiamiento Pequeño Empresario (capital de trabajo)",
+    "segmento": ["pequena", "mediana", "persona_natural_con_giro"],
+    "requisitos": {
+      "inicio_actividades": true,
+      "antiguedad_meses_min": 24,
+      "antiguedad_rubro_meses_min": 24,
+      "ventas_uf_min": 5000,
+      "ventas_uf_max": 100000,
+      "ventas_clp_mes_min": null,
+      "ser_cliente": null,
+      "sin_morosidad": "Sin protestos ni morosidades vigentes",
+      "edad_min_socios": null,
+      "otros": [
+        "Más de 2 años de funcionamiento en su rubro",
+        "Declaración de impuestos al día",
+        "Presentar un Estado de Situación",
+        "Patente municipal",
+        "Persona natural con giro comercial o persona jurídica",
+        "Tasa fija; 6 meses de gracia (solo intereses)",
+        "Monto según capacidad de pago"
+      ]
+    },
+    "documentos": [
+      "RUT de la empresa",
+      "Cédula de socios y representantes (persona natural con giro: su cédula)",
+      "Últimas 2 declaraciones de Renta (F22)",
+      "Últimos 24 comprobantes de pago de IVA (F29)",
+      "Últimos 2 balances tributarios",
+      "Estado de Situación",
+      "Iniciación de actividades",
+      "Patente municipal",
+      "Última declaración de Renta de los socios",
+      "Escritura de constitución (original o copia legalizada) y publicación del extracto en el Diario Oficial",
+      "Inscripción del extracto en el Registro de Comercio con anotaciones marginales",
+      "Certificado de vigencia del CBR"
+    ],
+    "monto_uf_max": 5000,
+    "plazo_meses_max": 120,
+    "garantias": null,
+    "canal": null,
+    "tiempo_aprobacion": null,
+    "cuando_recomendar": "Pequeña o mediana formal, más de 2 años en el rubro, ventas UF 5.000–100.000 y papeles tributarios completos; capital de trabajo a plazo largo.",
+    "fuentes": [
+      {"url": "https://www.bancoestado.cl/content/bancoestado-public/cl/es/home/inicio---bancoestado-pequena-empresa/productos/financiamiento---bancoestado-pequena-empresa/financiamiento-pequeno-empresario---bancoestado-pequenas-empresa.html", "tipo": "oficial_navegador", "fecha": "2026-12-06"}
+    ],
+    "verificado": true,
+    "campos_no_verificados": []
+  },
+  {
+    "id": "bancoestado-credito-comercio-micro",
+    "nombre": "BancoEstado Microempresas",
+    "tipo": "banco",
+    "producto": "Crédito Comercio (almaceneros, feriantes, comerciantes)",
+    "segmento": ["micro", "persona_natural_con_giro"],
+    "requisitos": {
+      "inicio_actividades": true,
+      "antiguedad_meses_min": 12,
+      "antiguedad_rubro_meses_min": 12,
+      "ventas_uf_min": null,
+      "ventas_uf_max": 5000,
+      "ventas_clp_mes_min": null,
+      "ser_cliente": null,
+      "sin_morosidad": null,
+      "edad_min_socios": 18,
+      "otros": [
+        "Persona natural: 1 año de permanencia y antigüedad en el rubro",
+        "Persona jurídica: 1 año de permanencia del negocio y 2 años de antigüedad en el rubro",
+        "Nacionalidad chilena o extranjero con residencia definitiva",
+        "Sujeto a política crediticia",
+        "Cuota mensual, bimestral, semestral o anual",
+        "Variantes por rubro: Transporte; Oficios/Manufactura/Servicios/Artesanos; Agrícola; Turismo; Pescadores artesanales",
+        "Plazo 72 meses y acceso a garantías CORFO/FOGAPE: solo snippet de la misma página, no leído en navegador",
+        "Aprobación 2 a 4 semanas: comparador tasas.cl, no verificado"
+      ]
+    },
+    "documentos": [
+      "Cédula de identidad vigente",
+      "Comprobante de domicilio (boletas de servicios)",
+      "Otros según rubro, actividad y nivel de formalidad"
+    ],
+    "monto_uf_max": null,
+    "plazo_meses_max": 72,
+    "garantias": ["Garantías estatales CORFO y FOGAPE (snippet)"],
+    "canal": "ejecutivo",
+    "tiempo_aprobacion": null,
+    "cuando_recomendar": "Micro con inicio de actividades, 1 año o más en el rubro y ventas hasta UF 5.000; la vía con menos barreras en banca.",
+    "fuentes": [
+      {"url": "https://www.bancoestado.cl/content/bancoestado-public/cl/es/home/home-microempresa/productos/creditos/creditos-para-tu-negocio/credito-comercio---bancoestado-microempresas.html", "tipo": "oficial_navegador", "fecha": "2026-12-06"},
+      {"url": "https://tasas.cl/banco-estado-microempresas", "tipo": "comparador", "fecha": "2026-07"}
+    ],
+    "verificado": true,
+    "campos_no_verificados": ["plazo_meses_max", "garantias"]
+  },
+  {
+    "id": "bancoestado-credito-familia",
+    "nombre": "BancoEstado Microempresas",
+    "tipo": "banco",
+    "producto": "Crédito Familia para Microempresas (libre disponibilidad)",
+    "segmento": ["micro"],
+    "requisitos": {
+      "inicio_actividades": false,
+      "antiguedad_meses_min": null,
+      "antiguedad_rubro_meses_min": 12,
+      "ventas_uf_min": null,
+      "ventas_uf_max": 2400,
+      "ventas_clp_mes_min": null,
+      "ser_cliente": null,
+      "sin_morosidad": null,
+      "edad_min_socios": null,
+      "otros": [
+        "Microempresarios o trabajadores independientes con funcionamiento mínimo de 1 año en el rubro",
+        "Funcionamiento formal (inicio de actividades) o informal (boletas de compra o cuadernos de registro)",
+        "Sujeto de evaluación según política crediticia",
+        "Tasa fija y cuota fija en pesos; primera cuota hasta 3 meses después; hasta 3 meses al año sin pago",
+        "Abono en cuenta corriente o chequera electrónica con pago automático",
+        "Monto ~$30 millones, plazo 60 meses y facturación hasta UF 2.400: comparador, no está en la fuente oficial"
+      ]
+    },
+    "documentos": ["Cédula de identidad vigente"],
+    "monto_uf_max": null,
+    "plazo_meses_max": 60,
+    "garantias": null,
+    "canal": "ejecutivo",
+    "tiempo_aprobacion": null,
+    "cuando_recomendar": "Micro con 1 año en el rubro, incluso informal; único producto con fuente oficial que acepta respaldo informal. No es crédito comercial.",
+    "fuentes": [
+      {"url": "https://www.chileatiende.gob.cl/fichas/274-credito-familia-para-microempresas", "tipo": "oficial", "fecha": "2026-12-06"},
+      {"url": "https://tasas.cl/banco-estado-microempresas", "tipo": "comparador", "fecha": "2026-07"}
+    ],
+    "verificado": true,
+    "campos_no_verificados": ["ventas_uf_max", "plazo_meses_max"]
+  },
+  {
+    "id": "bancoestado-fogape",
+    "nombre": "BancoEstado",
+    "tipo": "banco_fogape",
+    "producto": "Crédito con garantía FOGAPE",
+    "segmento": ["micro", "pequena", "mediana", "persona_natural_con_giro"],
+    "requisitos": {
+      "inicio_actividades": true,
+      "antiguedad_meses_min": null,
+      "antiguedad_rubro_meses_min": null,
+      "ventas_uf_min": null,
+      "ventas_uf_max": 100000,
+      "ventas_clp_mes_min": null,
+      "ser_cliente": null,
+      "sin_morosidad": null,
+      "edad_min_socios": null,
+      "otros": [
+        "Ventas hasta UF 100.000 anuales en los últimos 2 años calendario (o exportadores con ventas FOB hasta USD 16,7 millones)",
+        "Destino capital de trabajo o inversión",
+        "Sujeto a normativa FOGAPE y política crediticia",
+        "Plazo hasta 10 años (efectivos) y 4 años (contingentes); tasa fija en pesos, dólares o euros",
+        "CONFLICTO: la ficha BancoEstado dice cobertura hasta 85% y tope UF 25.000; fuentes secundarias y otros bancos dicen 80%/50% y UF 15.000. Fecha de la ficha desconocida",
+        "Si declara IVA, BancoEstado pide acceso a la carpeta tributaria (secundaria)"
+      ]
+    },
+    "documentos": null,
+    "monto_uf_max": 25000,
+    "plazo_meses_max": 120,
+    "garantias": ["FOGAPE: cobertura hasta 85% según ficha BancoEstado (en conflicto con 80%/50% de otras fuentes)"],
+    "canal": "ejecutivo",
+    "tiempo_aprobacion": null,
+    "cuando_recomendar": "Pyme formal con ventas ≤ UF 100.000 a la que le faltan garantías propias.",
+    "fuentes": [
+      {"url": null, "tipo": "oficial", "fecha": null, "nota": "Ficha PDF FOGAPE de BancoEstado descargada por el usuario; sin URL ni fecha"},
+      {"url": "https://lawup.org/educacion-financiera/empresas-credito-fogape-comparativa-bancos-2026/", "tipo": "blog", "fecha": "2026-12-02"},
+      {"url": "https://finclaro.cl/guias/credito-fogape-que-es-como-postular", "tipo": "blog", "fecha": "2026-08"}
+    ],
+    "verificado": true,
+    "campos_no_verificados": ["monto_uf_max", "garantias", "canal"]
+  },
+  {
+    "id": "santander-fogape",
+    "nombre": "Santander",
+    "tipo": "banco_fogape",
+    "producto": "Crédito FOGAPE / Fogape Impulsa (capital de trabajo)",
+    "segmento": ["micro", "pequena", "mediana"],
+    "requisitos": {
+      "inicio_actividades": null,
+      "antiguedad_meses_min": null,
+      "antiguedad_rubro_meses_min": null,
+      "ventas_uf_min": null,
+      "ventas_uf_max": 100000,
+      "ventas_clp_mes_min": null,
+      "ser_cliente": true,
+      "sin_morosidad": null,
+      "edad_min_socios": null,
+      "otros": [
+        "Ser cliente pyme Santander (si no, 'hazte cliente')",
+        "Sujeto a evaluación comercial y de riesgo",
+        "100% online con abono inmediato para ofertas preaprobadas",
+        "Monto según ventas; pesos; cuotas iguales; hasta 3 meses de gracia solo con oferta preaprobada",
+        "Pago automático en cuenta (PAC); no exige seguros",
+        "Cuenta Plan Empresas pide 12 meses desde inicio de actividades (blog); Cuenta Life se abre online sin renta ni antigüedad (snippet)"
+      ]
+    },
+    "documentos": null,
+    "monto_uf_max": 15000,
+    "plazo_meses_max": null,
+    "garantias": ["FOGAPE"],
+    "canal": "online",
+    "tiempo_aprobacion": "Abono inmediato con oferta preaprobada",
+    "cuando_recomendar": "Cliente Santander con oferta preaprobada que necesita capital de trabajo rápido y no tiene garantías.",
+    "fuentes": [
+      {"url": "https://banco.santander.cl/empresas/fogape", "tipo": "oficial_navegador", "fecha": "2026-12-06"},
+      {"url": "https://www.biobiochile.cl/noticias/servicios/beneficios/2026/04/14/santander-anuncia-fogape-impulsa-nuevo-credito-con-condiciones-preferenciales-para-apoyar-a-pymes.shtml", "tipo": "prensa", "fecha": "2026-04-14", "nota": "Contenido publicitario"},
+      {"url": "https://www.apexpymes.cl/blog/cuenta-bancaria-empresarial-chile", "tipo": "blog", "fecha": "2026-10-08"}
+    ],
+    "verificado": true,
+    "campos_no_verificados": []
+  },
+  {
+    "id": "bancochile-credito-comercial",
+    "nombre": "Banco de Chile / Edwards",
+    "tipo": "banco",
+    "producto": "Crédito comercial en cuotas",
+    "segmento": ["micro", "pequena", "mediana", "persona_natural_con_giro"],
+    "requisitos": {
+      "inicio_actividades": true,
+      "antiguedad_meses_min": null,
+      "antiguedad_rubro_meses_min": null,
+      "ventas_uf_min": null,
+      "ventas_uf_max": null,
+      "ventas_clp_mes_min": null,
+      "ser_cliente": null,
+      "sin_morosidad": null,
+      "edad_min_socios": null,
+      "otros": [
+        "Empresas y personas naturales con giro comercial",
+        "Pesos o UF, tasa fija; abono y cargo en cuenta corriente (en la práctica exige ser cliente: inferencia)",
+        "CONFLICTO gracia: hasta 6 meses (página empresas, navegador) vs hasta 3 meses (ficha personas/solvencia)",
+        "Usos: capital de trabajo, inversión, compra de bienes, refinanciamiento",
+        "Proceso: ejecutivo comercial revisa antecedentes → aprobación comercial y de riesgo → firma",
+        "Prepago con aviso de 5 días hábiles y comisión de 1 mes de intereses (1,5 si es reajustable)",
+        "Plan Emprendedor: tarjeta y línea exigen ventas > UF 2.400 (blog/comparador, no verificado)",
+        "Antigüedad 1 año con inicio de actividades: blog, no verificado"
+      ]
+    },
+    "documentos": null,
+    "monto_uf_max": null,
+    "plazo_meses_max": 60,
+    "garantias": ["Específicas (hipoteca/prenda) o general"],
+    "canal": "ejecutivo",
+    "tiempo_aprobacion": null,
+    "cuando_recomendar": "Pyme cliente de Banco de Chile/Edwards, sobre ~UF 2.400 de ventas, que busca crédito a plazo medio con ejecutivo.",
+    "fuentes": [
+      {"url": "https://sitiospublicos.bancochile.cl/empresas/financiamiento/creditos-comerciales", "tipo": "oficial_navegador", "fecha": "2026-12-06"},
+      {"url": "https://sitiospublicos.bancochile.cl/personas/solvencia/detalle/credito-comercial", "tipo": "oficial", "fecha": null},
+      {"url": "https://www.apexpymes.cl/blog/cuenta-bancaria-empresarial-chile", "tipo": "blog", "fecha": "2026-10-08"}
+    ],
+    "verificado": true,
+    "campos_no_verificados": []
+  },
+  {
+    "id": "bancochile-fogape",
+    "nombre": "Banco de Chile / Edwards",
+    "tipo": "banco_fogape",
+    "producto": "Financiamiento con garantía FOGAPE",
+    "segmento": ["micro", "pequena", "mediana", "persona_natural_con_giro"],
+    "requisitos": {
+      "inicio_actividades": true,
+      "antiguedad_meses_min": null,
+      "antiguedad_rubro_meses_min": null,
+      "ventas_uf_min": null,
+      "ventas_uf_max": 100000,
+      "ventas_clp_mes_min": null,
+      "ser_cliente": null,
+      "sin_morosidad": null,
+      "edad_min_socios": null,
+      "otros": [
+        "Monto según nivel de ventas; cobertura 50% a 80% según nivel de ventas",
+        "Techo de ventas UF 100.000 es regla general FOGAPE (Diario Oficial 2024), no leído en la página del banco",
+        "Chile Apoya solo para créditos otorgados hasta 30-12-2024 (snippet)"
+      ]
+    },
+    "documentos": null,
+    "monto_uf_max": 15000,
+    "plazo_meses_max": null,
+    "garantias": ["FOGAPE 50%–80%"],
+    "canal": "ejecutivo",
+    "tiempo_aprobacion": null,
+    "cuando_recomendar": "Cliente Banco de Chile sin garantías propias y ventas ≤ UF 100.000.",
+    "fuentes": [
+      {"url": "https://sitiospublicos.bancochile.cl/empresas/financiamiento/financiamiento-con-garantias-estatales", "tipo": "oficial_navegador", "fecha": "2026-12-06"},
+      {"url": "https://www.diariooficial.interior.gob.cl/publicaciones/2024/10/09/43969/01/2553289.pdf", "tipo": "oficial_snippet", "fecha": "2024-10-09"}
+    ],
+    "verificado": true,
+    "campos_no_verificados": ["ventas_uf_max"]
+  },
+  {
+    "id": "bancochile-fogain-transporte",
+    "nombre": "Banco de Chile / Edwards",
+    "tipo": "banco_fogape",
+    "producto": "FOGAIN Transporte (garantía CORFO, transporte de carga por carretera)",
+    "segmento": ["micro", "pequena", "mediana"],
+    "requisitos": {
+      "inicio_actividades": true,
+      "antiguedad_meses_min": null,
+      "antiguedad_rubro_meses_min": null,
+      "ventas_uf_min": null,
+      "ventas_uf_max": 100000,
+      "ventas_clp_mes_min": null,
+      "ser_cliente": null,
+      "sin_morosidad": "Mora no superior a 90 días con el intermediario; no estar en procedimiento concursal (Ley 20.720)",
+      "edad_min_socios": null,
+      "otros": [
+        "Solo giro SII 492300 (transporte de carga por carretera)",
+        "Garantía 90% o 95%; topes DO: micro 95% y UF 2.000, pequeña 90% y UF 5.000, mediana 90% y UF 12.000",
+        "Comisión CORFO 0,4% anual; 6 meses de gracia; plazo mínimo 37 meses",
+        "Operaciones cursadas hasta 31-12-2027; cupo total UF 4.600.000 (Res. CORFO N° 100 de 2026)"
+      ]
+    },
+    "documentos": null,
+    "monto_uf_max": 12000,
+    "plazo_meses_max": null,
+    "garantias": ["FOGAIN Transporte 90%–95%"],
+    "canal": "ejecutivo",
+    "tiempo_aprobacion": null,
+    "cuando_recomendar": "Solo pymes de transporte de carga (giro 492300) que necesitan garantía alta.",
+    "fuentes": [
+      {"url": "https://sitiospublicos.bancochile.cl/empresas/financiamiento/financiamiento-con-garantias-estatales", "tipo": "oficial_navegador", "fecha": "2026-12-06"},
+      {"url": "https://www.diariooficial.interior.gob.cl/publicaciones/2026/11/30/44612/01/2906957.pdf", "tipo": "oficial", "fecha": "2026-11-30"}
+    ],
+    "verificado": true,
+    "campos_no_verificados": []
+  },
+  {
+    "id": "itau-pyme",
+    "nombre": "Itaú",
+    "tipo": "banco",
+    "producto": "Crédito pyme (corto y largo plazo) con Plan Pyme",
+    "segmento": ["pequena", "mediana"],
+    "requisitos": {
+      "inicio_actividades": true,
+      "antiguedad_meses_min": 24,
+      "antiguedad_rubro_meses_min": 24,
+      "ventas_uf_min": 2400,
+      "ventas_uf_max": null,
+      "ventas_clp_mes_min": null,
+      "ser_cliente": true,
+      "sin_morosidad": null,
+      "edad_min_socios": 25,
+      "otros": [
+        "Plan Pyme: mínimo 24 meses desde inicio de actividades, mínimo UF 2.400 de facturación anual, socios mayores de 25 años (navegador)",
+        "Condiciones objetivas: ventas netas de IVA $50 MM–$1.000 MM, 2 años en el giro, cuenta corriente vigente en el sistema financiero, verificación de domicilio, acreditación legal (snippet)",
+        "Plan Pyme UF 2.400–35.000; Plan Empresas UF 35.000–200.000 (snippet)",
+        "Factoring y confirming: 2 años de giro + cliente Itaú + línea aprobada (comparador)",
+        "Garantías estatales: FOGAPE 50–80%, FOGAIN 40–80%, Pro-Inversión 60–80%, COBEX 40–80% (comparador)",
+        "Itaú no ofrece una lista única de documentos (comparador)"
+      ]
+    },
+    "documentos": [
+      "RUT, escritura de constitución, vigencia, poderes y representantes",
+      "Carpeta tributaria SII, F29 recientes y F22",
+      "Balance y estado de resultados firmados",
+      "Detalle de deuda vigente y flujo de caja proyectado",
+      "Destino: órdenes de compra, contratos, facturas o presupuesto del activo",
+      "Garantías: activos, avales o programa estatal"
+    ],
+    "monto_uf_max": null,
+    "plazo_meses_max": null,
+    "garantias": ["FOGAPE", "FOGAIN", "Pro-Inversión", "COBEX", "Activos o avales"],
+    "canal": null,
+    "tiempo_aprobacion": null,
+    "cuando_recomendar": "Pyme con 2 años o más, ventas ≥ UF 2.400, socios mayores de 25 y cuenta corriente; no es opción para micro.",
+    "fuentes": [
+      {"url": "https://www.itau.cl/empresas/hazte-cliente", "tipo": "oficial_navegador", "fecha": "2026-12-06"},
+      {"url": "https://banco.itau.cl/wps/wcm/connect/es_ContentsBIC/BIC_Public/Home/institucional/Condiciones+Objetivas+de+Acceso+al+Credito/", "tipo": "oficial_snippet", "fecha": null},
+      {"url": "https://tasas.cl/itau-empresas", "tipo": "comparador", "fecha": "2026-08-06"}
+    ],
+    "verificado": true,
+    "campos_no_verificados": ["documentos", "garantias", "antiguedad_rubro_meses_min"]
+  },
+  {
+    "id": "bci-credito-flexible",
+    "nombre": "BCI",
+    "tipo": "banco_fogape",
+    "producto": "Crédito Flexible Bci (cuotas semanales, garantía FOGAPE)",
+    "segmento": ["micro", "pequena", "mediana"],
+    "requisitos": {
+      "inicio_actividades": null,
+      "antiguedad_meses_min": null,
+      "antiguedad_rubro_meses_min": null,
+      "ventas_uf_min": null,
+      "ventas_uf_max": 100000,
+      "ventas_clp_mes_min": null,
+      "ser_cliente": true,
+      "sin_morosidad": null,
+      "edad_min_socios": null,
+      "otros": [
+        "Ventas menores a UF 100.000, capacidad de pago, viabilidad del negocio y políticas de riesgo",
+        "Cuotas semanales ajustadas a los ingresos; prepagar reduce el interés",
+        "Se simula y pide en Banco en Línea Bci Pyme (apunta a clientes)",
+        "Texto 'Sin requisitos de ventas ni antigüedad' en el canal online (snippet; producto no identificado)"
+      ]
+    },
+    "documentos": null,
+    "monto_uf_max": null,
+    "plazo_meses_max": null,
+    "garantias": ["FOGAPE"],
+    "canal": "online",
+    "tiempo_aprobacion": null,
+    "cuando_recomendar": "Cliente Bci Pyme con ingresos frecuentes (comercio diario) que prefiere cuotas semanales.",
+    "fuentes": [
+      {"url": "https://www.bci.cl/pyme/credito-flexible-bci", "tipo": "oficial", "fecha": "2026-12-06"},
+      {"url": "https://www.bci.cl/pyme/canales-de-atencion/banco-en-linea", "tipo": "oficial_snippet", "fecha": null}
+    ],
+    "verificado": true,
+    "campos_no_verificados": []
+  },
+  {
+    "id": "bci-fogape",
+    "nombre": "BCI",
+    "tipo": "banco_fogape",
+    "producto": "Crédito Fogape Pyme",
+    "segmento": ["micro", "pequena", "mediana"],
+    "requisitos": {
+      "inicio_actividades": true,
+      "antiguedad_meses_min": null,
+      "antiguedad_rubro_meses_min": null,
+      "ventas_uf_min": null,
+      "ventas_uf_max": 100000,
+      "ventas_clp_mes_min": null,
+      "ser_cliente": true,
+      "sin_morosidad": "Sin deuda impaga con garantía FOGAPE",
+      "edad_min_socios": null,
+      "otros": [
+        "Empresa formal ante el SII",
+        "Aprobación de financiamiento en Bci",
+        "Ventas anuales no superiores a UF 100.000 en 12 meses",
+        "Comisión FOGAPE 1% anual sobre el monto garantizado, pagada con cada cuota",
+        "Destino capital de trabajo o inversión",
+        "Plazo hasta 36 meses y postulación 100% digital: resumen de la app Bci Pyme, no verificado"
+      ]
+    },
+    "documentos": ["Consultar con ejecutivo (no publicados)"],
+    "monto_uf_max": 15000,
+    "plazo_meses_max": null,
+    "garantias": ["FOGAPE"],
+    "canal": "mixto",
+    "tiempo_aprobacion": null,
+    "cuando_recomendar": "Cliente Bci sin garantías propias; online si tiene oferta preaprobada, si no con ejecutivo.",
+    "fuentes": [
+      {"url": "https://www.bci.cl/pyme/financiamiento-fogape", "tipo": "oficial", "fecha": "2026-12-06"}
+    ],
+    "verificado": true,
+    "campos_no_verificados": []
+  },
+  {
+    "id": "scotiabank-fogape",
+    "nombre": "Scotiabank",
+    "tipo": "banco_fogape",
+    "producto": "Créditos comerciales y FOGAPE en línea",
+    "segmento": ["micro", "pequena", "mediana", "persona_natural_con_giro"],
+    "requisitos": {
+      "inicio_actividades": true,
+      "antiguedad_meses_min": null,
+      "antiguedad_rubro_meses_min": null,
+      "ventas_uf_min": null,
+      "ventas_uf_max": 100000,
+      "ventas_clp_mes_min": null,
+      "ser_cliente": true,
+      "sin_morosidad": null,
+      "edad_min_socios": null,
+      "otros": [
+        "Cliente Scotia Empresas con cuenta corriente y Scotiaweb Empresas activas",
+        "Mandato de contratación remota firmado una vez en sucursal",
+        "Oferta aprobada según evaluación de riesgo; abono inmediato en pesos o UF",
+        "Cobertura FOGAPE 80% con ventas ≤ UF 25.000 y 50% con ventas UF 25.000–100.000",
+        "Fogape Reactiva: persona jurídica o natural con giro, cobertura 60–85%, tasa máxima TPM + 0,6% mensual",
+        "Paso previo: cuenta ScotiaZero Empresas, online con cédula y carpeta tributaria descargada el mismo día"
+      ]
+    },
+    "documentos": ["Carpeta tributaria del día (para abrir ScotiaZero)", "Cédula vigente"],
+    "monto_uf_max": null,
+    "plazo_meses_max": null,
+    "garantias": ["FOGAPE 80%/50% según ventas"],
+    "canal": "mixto",
+    "tiempo_aprobacion": "Abono inmediato con oferta aprobada",
+    "cuando_recomendar": "Pyme ≤ UF 25.000 que puede abrir cuenta Scotia online y busca la cobertura FOGAPE más alta.",
+    "fuentes": [
+      {"url": "https://www.scotiabankchile.cl/Pymes/creditos-comerciales-fogape-en-linea", "tipo": "oficial_snippet", "fecha": null},
+      {"url": "https://www.scotiabankchile.cl/Pymes/Financiamiento/programas-estatales/fogape", "tipo": "oficial_snippet", "fecha": null},
+      {"url": "https://www.scotiabankchile.cl/Pymes/credito-fogape-reactiva", "tipo": "oficial_snippet", "fecha": null},
+      {"url": "https://www.scotiabankchile.cl/zero-empresas", "tipo": "oficial_snippet", "fecha": null}
+    ],
+    "verificado": false,
+    "campos_no_verificados": []
+  },
+  {
+    "id": "coopeuch-mype",
+    "nombre": "Coopeuch",
+    "tipo": "cooperativa",
+    "producto": "Crédito MYPE (con garantía CORFO o FOGAPE)",
+    "segmento": ["micro", "pequena"],
+    "requisitos": {
+      "inicio_actividades": true,
+      "antiguedad_meses_min": 12,
+      "antiguedad_rubro_meses_min": null,
+      "ventas_uf_min": null,
+      "ventas_uf_max": null,
+      "ventas_clp_mes_min": null,
+      "ser_cliente": true,
+      "sin_morosidad": null,
+      "edad_min_socios": 21,
+      "otros": [
+        "Ser socio con al menos 1 cuota de participación pagada",
+        "12 meses de operación para micro, 24 para pequeña",
+        "Más de 12 meses de historial bancario (giro bancarizado)",
+        "Edad 21 a 74 años (blog 2023)",
+        "Cumplir requisitos del garantizador (CORFO o FOGAPE) y política de crédito",
+        "Fogape Reactiva Coopeuch: garantía hasta 90%, plazo hasta 84 meses, ventas ≤ UF 10.000; no acepta mora > 29 días en el sistema ni > 60 días en Coopeuch (snippet de entorno dev)"
+      ]
+    },
+    "documentos": ["Cédula", "Iniciación de actividades", "Declaración anual de Renta", "Pagos de IVA (F29)"],
+    "monto_uf_max": null,
+    "plazo_meses_max": 60,
+    "garantias": ["CORFO", "FOGAPE"],
+    "canal": null,
+    "tiempo_aprobacion": null,
+    "cuando_recomendar": "Micro o pequeña sin vínculo con la banca grande, con 12–24 meses de operación y dispuesta a hacerse socia.",
+    "fuentes": [
+      {"url": "https://www.coopeuch.cl/personas/credito-mype.html", "tipo": "oficial_snippet", "fecha": null},
+      {"url": "https://coopeuch.cl/p-fogape.html", "tipo": "oficial_snippet", "fecha": null},
+      {"url": "https://dev.coopeuch.cl/personas/fogape-reactiva", "tipo": "oficial_snippet", "fecha": null},
+      {"url": "https://www.rankia.cl/blog/mejores-creditos-becas-prestamos/5112967-que-necesito-para-pedir-prestamo-coopeuch", "tipo": "blog", "fecha": "2023-09-29"}
+    ],
+    "verificado": false,
+    "campos_no_verificados": ["edad_min_socios", "documentos"]
+  },
+  {
+    "id": "oriencoop-pyme",
+    "nombre": "Oriencoop",
+    "tipo": "cooperativa",
+    "producto": "Crédito Pyme (capital de trabajo o activo fijo)",
+    "segmento": ["micro", "pequena"],
+    "requisitos": {
+      "inicio_actividades": null,
+      "antiguedad_meses_min": null,
+      "antiguedad_rubro_meses_min": null,
+      "ventas_uf_min": null,
+      "ventas_uf_max": null,
+      "ventas_clp_mes_min": null,
+      "ser_cliente": true,
+      "sin_morosidad": null,
+      "edad_min_socios": 18,
+      "otros": [
+        "Ser socio: solicitud de ingreso, cuota de incorporación y al menos 1 cuota de participación",
+        "Ingreso web $7.000, solo personas naturales chilenas mayores de 18",
+        "Hasta 60 cuotas mensuales iguales; primera cuota hasta 90 días; sin impuesto de timbres",
+        "La página muestra logo FOGAPE; no publica montos, tasas ni elegibilidad",
+        "Base en Talca/Maule; presencia en Concepción no verificada"
+      ]
+    },
+    "documentos": ["Historial crediticio", "Flujos", "Estados contables y tributarios", "Proyecto y proyecciones"],
+    "monto_uf_max": null,
+    "plazo_meses_max": 60,
+    "garantias": ["FOGAPE (logo en la página)"],
+    "canal": null,
+    "tiempo_aprobacion": null,
+    "cuando_recomendar": "Micro o pequeña en zona con sucursal Oriencoop que quiere 90 días antes de la primera cuota.",
+    "fuentes": [
+      {"url": "https://www.oriencoop.cl/productos/9", "tipo": "oficial", "fecha": "2026-12-06"},
+      {"url": "https://www.oriencoop.cl/preguntas-frecuentes/15", "tipo": "oficial", "fecha": "2026-12-06"},
+      {"url": "https://www.oriencoop.cl/blog-articulo/Te-decimos-todo-lo-que-necesitas-para-poder-tramitar-un-cr%C3%A9dito-de-microempresa/144", "tipo": "oficial", "fecha": null}
+    ],
+    "verificado": true,
+    "campos_no_verificados": []
+  },
+  {
+    "id": "corfo-credito-mipyme",
+    "nombre": "Intermediarios no bancarios (IFNB) con fondos CORFO",
+    "tipo": "ifnb_corfo",
+    "producto": "Crédito CORFO Mipyme (crédito, leasing o factoring vía IFNB)",
+    "segmento": ["micro", "pequena", "mediana", "persona_natural_con_giro"],
+    "requisitos": {
+      "inicio_actividades": true,
+      "antiguedad_meses_min": 12,
+      "antiguedad_rubro_meses_min": null,
+      "ventas_uf_min": null,
+      "ventas_uf_max": 100000,
+      "ventas_clp_mes_min": null,
+      "ser_cliente": null,
+      "sin_morosidad": "Buen comportamiento de pago (secundaria)",
+      "edad_min_socios": null,
+      "otros": [
+        "Personas naturales o jurídicas con ventas ≤ UF 100.000 sin IVA",
+        "Hasta UF 10.000 por RUT (modalidad general y especial); UF 300 para negocios en etapa temprana",
+        "El IFNB evalúa; CORFO refinancia al IFNB (factoring, leasing, cooperativas)",
+        "Secundaria: giro vigente, carpeta tributaria al día, 12 meses de facturación, F29 de 6–12 meses"
+      ]
+    },
+    "documentos": ["Carpeta tributaria al día (secundaria)", "F29 de 6–12 meses (secundaria)"],
+    "monto_uf_max": 10000,
+    "plazo_meses_max": 120,
+    "garantias": null,
+    "canal": null,
+    "tiempo_aprobacion": null,
+    "cuando_recomendar": "Inversión a plazo largo fuera de la banca, para pyme formal con 12 meses de facturación.",
+    "fuentes": [
+      {"url": "https://www.chileatiende.gob.cl/fichas/868-credito-corfo-mipyme", "tipo": "oficial_snippet", "fecha": null},
+      {"url": "https://www.corfo.cl/sites/cpp/convocatorias/movil/credito_corfo_mipyme", "tipo": "oficial_snippet", "fecha": null},
+      {"url": "https://creditoschile.com/postular-credito-corfo-mipyme/", "tipo": "blog", "fecha": null},
+      {"url": "https://aprende.gomaxxa.com/blog-maxxa-2026/fondos-corfo-pymes", "tipo": "blog", "fecha": "2026"}
+    ],
+    "verificado": false,
+    "campos_no_verificados": ["antiguedad_meses_min", "sin_morosidad", "documentos"]
+  },
+  {
+    "id": "corfo-fogain",
+    "nombre": "CORFO vía bancos e intermediarios",
+    "tipo": "banco_fogape",
+    "producto": "Garantía FOGAIN (CORFO)",
+    "segmento": ["micro", "pequena", "mediana"],
+    "requisitos": {
+      "inicio_actividades": true,
+      "antiguedad_meses_min": null,
+      "antiguedad_rubro_meses_min": null,
+      "ventas_uf_min": null,
+      "ventas_uf_max": 100000,
+      "ventas_clp_mes_min": null,
+      "ser_cliente": null,
+      "sin_morosidad": "Sin mora > 60 días con el mismo intermediario; excluida al menos 3 años si alguna vez se pagó una garantía por su deuda",
+      "edad_min_socios": null,
+      "otros": [
+        "La garantía se otorga al intermediario, no es un aval; el intermediario evalúa y pide documentos según su política",
+        "Comisión CORFO al intermediario al inicio, 'normalmente se traspasa' a la empresa; Banco de Chile cita 1,9% anual (snippet)",
+        "Cobertura según Banco de Chile: 60–80% micro y pequeña, 40–80% mediana (snippet); Itaú 40–80% (comparador)",
+        "Topes por empresa tabla CORFO ~UF 5.000 micro, 12.000 pequeña, 18.000 mediana (PDF ilegible, verificar)",
+        "Reglamento vigente: Res. afecta N° 33 de 2024 de CORFO",
+        "FOGAIN Mujeres hasta 90%: solo sitio no oficial, no verificado"
+      ]
+    },
+    "documentos": null,
+    "monto_uf_max": null,
+    "plazo_meses_max": null,
+    "garantias": ["FOGAIN"],
+    "canal": "ejecutivo",
+    "tiempo_aprobacion": "Depende del intermediario",
+    "cuando_recomendar": "Pyme sin garantías para inversión o capital de trabajo cuando FOGAPE no aplica; nunca si tuvo una garantía CORFO pagada en los últimos 3 años.",
+    "fuentes": [
+      {"url": "https://www.corfo.gob.cl/sites/cpp/wp-content/uploads/2025/04/fogainpreguntasfrecuentes.pdf", "tipo": "oficial", "fecha": "2025-04"},
+      {"url": "https://www.corfo.gob.cl/sites/cpp/wp-content/uploads/2025/04/fogaintablacobertura.pdf", "tipo": "oficial", "fecha": "2025-04"},
+      {"url": "https://ww3.bancochile.cl/wps/wcm/connect/pyme/portal/financiamiento/financiamiento-con-garantias-estatales", "tipo": "oficial_snippet", "fecha": null},
+      {"url": "https://www.diariooficial.interior.gob.cl/publicaciones/2026/11/30/44612/01/2906957.pdf", "tipo": "oficial", "fecha": "2026-11-30"}
+    ],
+    "verificado": true,
+    "campos_no_verificados": []
+  },
+  {
+    "id": "xepelin-factoring",
+    "nombre": "Xepelin",
+    "tipo": "factoring",
+    "producto": "Factoring de facturas electrónicas",
+    "segmento": ["micro", "pequena", "mediana"],
+    "requisitos": {
+      "inicio_actividades": true,
+      "antiguedad_meses_min": null,
+      "antiguedad_rubro_meses_min": null,
+      "ventas_uf_min": null,
+      "ventas_uf_max": null,
+      "ventas_clp_mes_min": null,
+      "ser_cliente": null,
+      "sin_morosidad": null,
+      "edad_min_socios": null,
+      "otros": [
+        "Empresa activa que emite facturas electrónicas a crédito a otras empresas",
+        "Mínimo $250.000 por factura, vencimiento 15 a 120 días",
+        "Conexión con el SII (las facturas se cargan solas); firma digital del contrato",
+        "No publica ventas mínimas; evalúa sobre todo al deudor de la factura",
+        "No sirve a quien vende con boletas a personas",
+        "Tasa ilustrativa del simulador: 1,1% mensual"
+      ]
+    },
+    "documentos": ["Escritura de constitución", "Certificado de vigencia de poderes"],
+    "monto_uf_max": null,
+    "plazo_meses_max": null,
+    "garantias": ["Las propias facturas"],
+    "canal": "online",
+    "tiempo_aprobacion": "Cotización en minutos; fondos en menos de 24 h tras la aprobación",
+    "cuando_recomendar": "Vende B2B con facturas a crédito y necesita capital de trabajo rápido.",
+    "fuentes": [
+      {"url": "https://xepelin.cl/factoring", "tipo": "oficial", "fecha": "2026-12-06"},
+      {"url": "https://xepelin.cl/simulador", "tipo": "oficial", "fecha": "2026-12-06"}
+    ],
+    "verificado": true,
+    "campos_no_verificados": []
+  },
+  {
+    "id": "factotal-factoring",
+    "nombre": "Factotal",
+    "tipo": "factoring",
+    "producto": "Factoring (facturas, letras, cheques)",
+    "segmento": ["micro", "pequena", "mediana", "persona_natural_con_giro"],
+    "requisitos": {
+      "inicio_actividades": true,
+      "antiguedad_meses_min": null,
+      "antiguedad_rubro_meses_min": null,
+      "ventas_uf_min": null,
+      "ventas_uf_max": null,
+      "ventas_clp_mes_min": null,
+      "ser_cliente": null,
+      "sin_morosidad": null,
+      "edad_min_socios": null,
+      "otros": [
+        "Personas naturales o jurídicas con documentos pagaderos a plazo de transacciones reales con respaldo",
+        "Facturas libres de gravámenes y disputas",
+        "No exige monto mínimo de facturación anual"
+      ]
+    },
+    "documentos": ["12 F29 del ejercicio anterior más los del ejercicio en curso", "Última declaración de Renta (F22)"],
+    "monto_uf_max": null,
+    "plazo_meses_max": null,
+    "garantias": ["Los propios documentos por cobrar"],
+    "canal": null,
+    "tiempo_aprobacion": null,
+    "cuando_recomendar": "Vende a plazo a clientes solventes, incluso con facturación baja.",
+    "fuentes": [
+      {"url": "https://m.factotal.cl/factoring", "tipo": "oficial_snippet", "fecha": null},
+      {"url": "https://factotal.com/cl/blog/factoring-para-pymes-como-obtener-liquidez-sin-depender-del-banco/171", "tipo": "oficial_snippet", "fecha": null}
+    ],
+    "verificado": false,
+    "campos_no_verificados": []
+  },
+  {
+    "id": "tanner-factoring",
+    "nombre": "Tanner",
+    "tipo": "factoring",
+    "producto": "Factoring online (alianza con Defontana)",
+    "segmento": ["micro", "pequena", "mediana"],
+    "requisitos": {
+      "inicio_actividades": true,
+      "antiguedad_meses_min": 12,
+      "antiguedad_rubro_meses_min": null,
+      "ventas_uf_min": null,
+      "ventas_uf_max": null,
+      "ventas_clp_mes_min": null,
+      "ser_cliente": null,
+      "sin_morosidad": null,
+      "edad_min_socios": null,
+      "otros": [
+        "1 año operando, corroborado con facturación pagada y aceptada por el SII (prensa ~2018, posiblemente desactualizado)",
+        "Factoring y créditos dentro de la plataforma Defontana (sin condiciones publicadas)"
+      ]
+    },
+    "documentos": null,
+    "monto_uf_max": null,
+    "plazo_meses_max": null,
+    "garantias": null,
+    "canal": "online",
+    "tiempo_aprobacion": null,
+    "cuando_recomendar": "Pyme que factura a empresas y usa Defontana como ERP.",
+    "fuentes": [
+      {"url": "https://pyme.emol.com/11465/dr-pyme-cuales-son-los-requisitos-que-debe-cumplir-mi-empresa-para-optar-al-financiamiento-via-factoring/", "tipo": "prensa", "fecha": "2018"},
+      {"url": "https://www.df.cl/defontana-y-tanner-aspiran-a-colocar-30-mil-millones-en-factoring-en", "tipo": "prensa", "fecha": null}
+    ],
+    "verificado": false,
+    "campos_no_verificados": ["antiguedad_meses_min"]
+  },
+  {
+    "id": "cumplo-capital-trabajo",
+    "nombre": "Cumplo",
+    "tipo": "crowdlending",
+    "producto": "Crédito de capital de trabajo y crédito con respaldo de facturas",
+    "segmento": ["pequena", "mediana"],
+    "requisitos": {
+      "inicio_actividades": true,
+      "antiguedad_meses_min": 12,
+      "antiguedad_rubro_meses_min": null,
+      "ventas_uf_min": null,
+      "ventas_uf_max": null,
+      "ventas_clp_mes_min": 5000000,
+      "ser_cliente": null,
+      "sin_morosidad": "Sin DICOM ni antecedentes negativos de la empresa, socios ni representante legal (crédito con facturas)",
+      "edad_min_socios": null,
+      "otros": [
+        "Facturación de al menos $5 millones al mes ($60 millones al año)",
+        "Monto mínimo del crédito $5.000.000",
+        "Crédito con facturas: al menos 1 año de relación con el deudor de la factura"
+      ]
+    },
+    "documentos": null,
+    "monto_uf_max": null,
+    "plazo_meses_max": null,
+    "garantias": null,
+    "canal": "online",
+    "tiempo_aprobacion": null,
+    "cuando_recomendar": "Pyme con ventas ≥ $5 MM al mes, 1 año de operación y sin DICOM, rechazada o lenta en el banco.",
+    "fuentes": [
+      {"url": "https://secure.cumplo.cl/publica-tu-credito/empresas", "tipo": "oficial_snippet", "fecha": null}
+    ],
+    "verificado": false,
+    "campos_no_verificados": []
+  },
+  {
+    "id": "mercadopago-credito-negocio",
+    "nombre": "Mercado Pago",
+    "tipo": "fintech",
+    "producto": "Créditos para tu negocio",
+    "segmento": ["micro", "persona_natural_con_giro"],
+    "requisitos": {
+      "inicio_actividades": false,
+      "antiguedad_meses_min": 3,
+      "antiguedad_rubro_meses_min": null,
+      "ventas_uf_min": null,
+      "ventas_uf_max": null,
+      "ventas_clp_mes_min": 15000,
+      "ser_cliente": true,
+      "sin_morosidad": null,
+      "edad_min_socios": null,
+      "otros": [
+        "Ventas regulares de al menos $15.000 al mes durante 3 meses consecutivos en Mercado Pago",
+        "Buen perfil crediticio en Mercado Pago; reputación verde si vende en Mercado Libre",
+        "Validación de identidad y aceptación de términos",
+        "Inicio de actividades no aparece entre los requisitos publicados",
+        "No publica tasa para Chile; las noticias de 'tasa 0%' son de Argentina"
+      ]
+    },
+    "documentos": null,
+    "monto_uf_max": null,
+    "plazo_meses_max": null,
+    "garantias": null,
+    "canal": "online",
+    "tiempo_aprobacion": "Abono instantáneo en la cuenta Mercado Pago",
+    "cuando_recomendar": "Micro informal o B2C que ya cobra con Mercado Pago.",
+    "fuentes": [
+      {"url": "https://www.mercadopago.cl/mercado-credito/creditos-negocio-online", "tipo": "oficial", "fecha": "2026-12-06"}
+    ],
+    "verificado": true,
+    "campos_no_verificados": []
+  },
+  {
+    "id": "sgr-certificado-fianza",
+    "nombre": "Sociedades de Garantía Recíproca (SGR/IGR)",
+    "tipo": "sgr",
+    "producto": "Certificado de fianza (boletas de garantía, Mercado Público)",
+    "segmento": ["micro", "pequena", "mediana", "persona_natural_con_giro"],
+    "requisitos": {
+      "inicio_actividades": true,
+      "antiguedad_meses_min": null,
+      "antiguedad_rubro_meses_min": null,
+      "ventas_uf_min": null,
+      "ventas_uf_max": 150000,
+      "ventas_clp_mes_min": null,
+      "ser_cliente": null,
+      "sin_morosidad": null,
+      "edad_min_socios": null,
+      "otros": [
+        "Persona natural con giro o persona jurídica",
+        "Ley 20.179; deben estar en el Registro de Instituciones de Garantía Recíproca de la CMF (en sep-2026 la CMF denunció dos entidades falsas, secundaria)",
+        "Comisión 4–6% por adelantado (un proveedor); ~UF 1,8 por garantía de seriedad de oferta (otra plataforma)",
+        "Ventas ≤ UF 150.000: una sola fuente secundaria"
+      ]
+    },
+    "documentos": [
+      "Escritura, poderes, publicación e inscripción de la sociedad",
+      "Declaraciones de IVA (F29)",
+      "Balances",
+      "RUT de la empresa y de los socios"
+    ],
+    "monto_uf_max": null,
+    "plazo_meses_max": null,
+    "garantias": ["Certificado de fianza (la SGR es el garante)"],
+    "canal": null,
+    "tiempo_aprobacion": null,
+    "cuando_recomendar": "Vende al Estado y necesita boletas de garantía para licitaciones o Compra Ágil.",
+    "fuentes": [
+      {"url": "https://aprende.gomaxxa.com/certificados-fianza", "tipo": "blog", "fecha": null},
+      {"url": "https://www.garantiamercadopublico.cl/recursos/como-obtener-un-certificado-de-fianza", "tipo": "blog", "fecha": null},
+      {"url": "https://garantiamercadopublico.cl/recursos/que-es-el-certificado-de-fianza", "tipo": "blog", "fecha": null},
+      {"url": "http://www.sice.oas.org/SME_CH/CHL/Ley_20179_s.pdf", "tipo": "oficial", "fecha": "2007"}
+    ],
+    "verificado": false,
+    "campos_no_verificados": ["ventas_uf_max", "documentos"]
+  },
+  {
+    "id": "sercotec-semilla-emprende",
+    "nombre": "Sercotec",
+    "tipo": "subsidio",
+    "producto": "Capital Semilla Emprende 2026 (subsidio, no crédito)",
+    "segmento": ["micro"],
+    "requisitos": {
+      "inicio_actividades": false,
+      "antiguedad_meses_min": null,
+      "antiguedad_rubro_meses_min": null,
+      "ventas_uf_min": null,
+      "ventas_uf_max": null,
+      "ventas_clp_mes_min": null,
+      "ser_cliente": null,
+      "sin_morosidad": null,
+      "edad_min_socios": 18,
+      "otros": [
+        "Requisito: NO tener inicio de actividades en primera categoría (persona natural)",
+        "Subsidio ~$3,5 MM (≈$200–500 mil capacitación + ≈$3–3,3 MM activos, infraestructura y capital de trabajo), secundaria",
+        "Cada región fija su foco en las bases"
+      ]
+    },
+    "documentos": null,
+    "monto_uf_max": null,
+    "plazo_meses_max": null,
+    "garantias": null,
+    "canal": null,
+    "tiempo_aprobacion": null,
+    "cuando_recomendar": "Persona sin inicio de actividades: primer peldaño antes de formalizarse y pedir crédito.",
+    "fuentes": [
+      {"url": "https://miportalemprendimiento.gob.cl/programas/capital-semilla-emprende", "tipo": "oficial", "fecha": null},
+      {"url": "https://www.sercotec.cl/wp-content/uploads/2026/04/Bases-Semilla-EMPRENDE-2026-Biobio-Prov.Concepcion-VB%C2%B0.pdf", "tipo": "oficial", "fecha": "2026-04"},
+      {"url": "https://www.sercotec.cl/wp-content/uploads/2026/04/Bases-Semilla-EMPRENDE-2026-Metropolitana-VB%C2%B0.pdf", "tipo": "oficial", "fecha": "2026-04"}
+    ],
+    "verificado": true,
+    "campos_no_verificados": []
+  },
+  {
+    "id": "sercotec-crece",
+    "nombre": "Sercotec",
+    "tipo": "subsidio",
+    "producto": "Crece (subsidio, no crédito)",
+    "segmento": ["micro", "pequena"],
+    "requisitos": {
+      "inicio_actividades": true,
+      "antiguedad_meses_min": null,
+      "antiguedad_rubro_meses_min": null,
+      "ventas_uf_min": null,
+      "ventas_uf_max": null,
+      "ventas_clp_mes_min": null,
+      "ser_cliente": null,
+      "sin_morosidad": null,
+      "edad_min_socios": null,
+      "otros": [
+        "Dueño o representante legal de micro o pequeña con inicio de actividades en primera categoría",
+        "CONFLICTO ventas: UF 200–25.000 netas al año (una fuente) vs mínimo $8,1 MM (otra, feb-2026); revisar bases regionales"
+      ]
+    },
+    "documentos": null,
+    "monto_uf_max": null,
+    "plazo_meses_max": null,
+    "garantias": null,
+    "canal": null,
+    "tiempo_aprobacion": null,
+    "cuando_recomendar": "Micro o pequeña recién formalizada que todavía no califica a crédito.",
+    "fuentes": [
+      {"url": "https://atencionchilena.cl/programas-ayuda-empleo/capital-semilla-sercotec/", "tipo": "blog", "fecha": null},
+      {"url": "https://www.lofwork.cl/fondos-concursables-sercotec-2026/", "tipo": "blog", "fecha": "2026-02"}
+    ],
+    "verificado": false,
+    "campos_no_verificados": []
+  }
+]
