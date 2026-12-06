@@ -496,6 +496,12 @@ export interface GuiaDocumento {
   como_obtenerlo: string | null
   costo: string | null
   vigencia: string | null
+  /** Cuánto tarda en llegar ("Se genera en línea en el momento"). */
+  plazo_entrega?: string | null
+  /** Qué es, en una frase simple. */
+  en_simple?: string | null
+  /** Cómo sacarlo, paso a paso. Vacía si no se pudo armar. */
+  pasos?: string[]
 }
 
 /** La ficha de un financista tal como está en financistas.json. Los campos que no se encontraron vienen null. */
@@ -524,6 +530,12 @@ export interface FichaFinancista {
   verificado?: boolean
   /** Campos que salieron de una fuente secundaria: en pantalla van "por confirmar". */
   campos_no_verificados?: string[]
+  /** Qué es, en una o dos frases simples. */
+  en_simple?: string | null
+  /** Lo que publica sobre el costo (casi nunca la tasa). null = no publica nada. */
+  costo?: string | null
+  /** Lo que no se pudo confirmar o conviene preguntar. Trae notas de la investigación: se filtran en pantalla. */
+  notas?: string[]
 }
 
 export interface Orientacion {
