@@ -1,11 +1,13 @@
-// Una sesión = una pyme aclarando sus dudas: el cobro de Payku, los datos juntados, las dudas y el trace.
+// Una sesión = una pyme aclarando sus dudas: los datos juntados, las dudas, el trace y, si la pide, el cobro
+// de Payku de la orientación sobre su documentación (la entrevista es gratis).
 // En memoria para la hackatón (un solo proceso). En producción: una tabla.
 import { randomUUID } from 'node:crypto';
-import { juntarDatos } from '../../senales/src/index.ts';
+import { conModos, juntarDatos } from '../../senales/src/index.ts';
 import type { DatosJuntados, EventoTraza } from '../../senales/src/index.ts';
 import { analizar, cerrarEntrevista } from '../../analista/src/index.ts';
 import type { CierreEntrevista, ResultadoAnalisis, ResultadoDuda } from '../../analista/src/index.ts';
 import { casoActivo } from './caso-privado.ts';
+import { demoActiva, modosReales } from './caso-real.ts';
 import type { CasoPyme } from './caso-demo.ts';
 import { dudasDelGuion, dudasIniciales } from './dudas.ts';
 import type { Duda } from './dudas.ts';
@@ -23,6 +25,7 @@ export interface Sesion {
   id: string;
   creada: string;
   caso: CasoPyme;
+  /** El cobro de la orientación pagada (POST /api/sesion/:id/orientacion). La entrevista no se cobra. */
   cobro: Cobro | null;
   pagado: boolean;
   dudas: Duda[];
@@ -58,22 +61,45 @@ export function crearSesion(caso: CasoPyme = casoActivo(), id = `s_${randomUUID(
   return s;
 }
 
-/** Busca la sesión. La sesión `demo` (la que usa el botón "Test AI agent" del dashboard) se crea sola. */
+/**
+ * Busca la sesión. La sesión `demo` (la que usa el botón "Test AI agent" del dashboard) se crea sola, con la
+ * panadería: si la demo está apagada (DEMO_PANADERIA=0), no existe.
+ */
 export function buscarSesion(id: string | undefined | null): Sesion | null {
   const clave = id && ID_VALIDO.test(id) ? id : 'demo';
-  return sesiones.get(clave) ?? (clave === 'demo' ? crearSesion(casoActivo(), 'demo') : null);
+  return sesiones.get(clave) ?? (clave === 'demo' && demoActiva() ? crearSesion(casoActivo(), 'demo') : null);
+}
+
+/**
+ * Corre `hacer` con los modos de la sesión. Una empresa real usa solo lo que conectó (Fapro, HiGestio), en real,
+ * sin respaldo grabado y sin Claude; la demo y la prueba privada siguen con los modos del entorno.
+ */
+export function enSesion<T>(s: Sesion, hacer: () => T): T {
+  return s.caso.real ? conModos(modosReales(s.caso), hacer) : hacer();
+}
+
+/** Después de conectar una fuente: los datos, el análisis y las dudas se vuelven a armar con lo nuevo. */
+export function reiniciar(s: Sesion): void {
+  s.datos = null;
+  s.analisis = null;
+  s.analizando = null;
+  s.cierre = null;
+  s.firmaCierre = null;
+  s.dudas = [];
+  s.pendientes = [];
 }
 
 /** Junta las fuentes una sola vez por sesión (Fapro real tarda ~20 s: se parte al crear la sesión). */
 export function datosDe(s: Sesion): Promise<DatosJuntados> {
   if (!s.datos) {
-    s.datos = juntarDatos(s.caso.rut, {
+    const datos = enSesion(s, () => juntarDatos(s.caso.rut, {
       hoy: s.caso.hoy,
       quienEntra: s.caso.quienEntra,
       declaradoMes: s.caso.declaradoMes,
       valorUf: s.caso.valorUf,
       ...(s.caso.subdominioHigestio ? { subdominioHigestio: s.caso.subdominioHigestio } : {}),
-    }).then(async (d) => {
+    }));
+    s.datos = datos.then(async (d) => {
       s.trazaFuentes = d.traza;
       // Con el analista, las dudas son lo que hace ruido en esta pyme (puede no haber ninguna). Si el analista
       // falla, la entrevista sigue con las dudas del cruce.
@@ -96,23 +122,24 @@ export function anotar(s: Sesion, e: Omit<EventoTraza, 't'>): void {
 /** Corre el analista una sola vez por sesión. Nunca lanza: si falla, queda en el trace y devuelve null. */
 export function analisisDe(s: Sesion): Promise<ResultadoAnalisis | null> {
   const c = s.caso;
-  if (!c.analista) return Promise.resolve(null);
+  const an = c.analista;
+  if (!an) return Promise.resolve(null);
   if (!s.analizando) {
-    s.analizando = analizar(c.rut, {
+    s.analizando = enSesion(s, () => analizar(c.rut, {
       hoy: c.hoy,
       razonSocial: c.empresa,
-      slug: c.analista.slug,
+      slug: an.slug,
       contacto: c.nombre,
       ...(c.subdominioHigestio ? { subdominioHigestio: c.subdominioHigestio } : {}),
       declarado: {
         montoSolicitado: c.pedido.monto,
         plazoMeses: c.pedido.plazoMeses,
         destinoFondos: c.pedido.destino,
-        rubro: c.analista.rubro,
+        rubro: an.rubro,
         ventasMes: c.declaradoMes,
         cotizacion: c.pedido.cotizacion,
       },
-    }).then(
+    })).then(
       (r) => {
         s.analisis = r;
         const a = r.analisis;
@@ -149,7 +176,7 @@ export function recalcular(s: Sesion): Promise<CierreEntrevista | null> {
     const firma = JSON.stringify(resultados.map((x) => [x.id, x.estado]));
     if (firma === s.firmaCierre && s.cierre) return s.cierre;
     try {
-      s.cierre = await cerrarEntrevista(r, resultados);
+      s.cierre = await enSesion(s, () => cerrarEntrevista(r, resultados));
       s.firmaCierre = firma;
       anotar(s, { kind: 'tool_result', name: 'segunda_calificacion', detail: { calificacion: s.cierre.calificacion.global, semaforo: s.cierre.calificacion.semaforo, faltaSubir: s.cierre.pendientes.map((p) => p.id) } });
     } catch (e) {
@@ -177,6 +204,8 @@ export function vistaSesion(s: Sesion) {
     empresa: s.caso.empresa,
     nombre: s.caso.nombre,
     pedido: s.caso.pedido,
+    // Una empresa real: qué conectó (sin RUT ni datos). null en la demo y en la prueba privada.
+    conexiones: s.caso.real ? { fapro: s.caso.real.fapro, faproSincronizando: s.caso.real.faproVinculando !== null, higestio: s.caso.real.higestio ? { subdominio: s.caso.real.higestio.subdominio, negocio: s.caso.real.higestio.negocio } : null } : null,
     pagado: s.pagado,
     cobro: s.cobro ? { id: s.cobro.id, url: s.cobro.url, monto: s.cobro.monto, simulado: s.cobro.simulado, estado: s.cobro.estado } : null,
     dudas: s.dudas,

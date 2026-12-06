@@ -7,9 +7,35 @@ import { createContext, useCallback, useContext, useEffect, useState, type React
 import type { CodigoFuente } from './config'
 import { olvidarSesion } from './datos'
 
+/** Lo que la pyme cuenta de sí misma en el onboarding (/pyme/datos). Es lo "declarado": se cruza con las fuentes. */
+export interface DatosPyme {
+  nombre: string
+  rut: string
+  cargo: 'representante' | 'socio' | 'trabajo'
+  empresaRut: string
+  empresaNombre: string
+  rubro: string
+  region: string
+  desde: number
+  ventasMes: number
+  medios: string[]
+  registro: string
+  paraQue: string
+}
+
 export interface EstadoDemo {
+  /** La pyme entró con su correo (/pyme/entrar). Sin ClaveÚnica: no se puede pedir por ley (Danilo, 06-12). */
   entro: boolean
+  correo: string | null
+  /** El onboarding terminado. null = la pyme todavía no cuenta quién es (el Marco la manda a /pyme/datos). */
+  datos: DatosPyme | null
+  /** El banco entró (correo de trabajo + código simulado, /banco/entrar). */
+  bancoEntro: boolean
   conectadas: CodigoFuente[]
+  /** Lo que trajo cada fuente al conectarla, en una línea. */
+  conexiones: Partial<Record<CodigoFuente, string>>
+  /** El subdominio de HiGestio que escribió la pyme (el código no se guarda). */
+  subdominio: string
   revisado: boolean
   entrevistaVista: boolean
   compartido: boolean
@@ -24,7 +50,12 @@ export interface EstadoDemo {
 
 const INICIAL: EstadoDemo = {
   entro: false,
+  correo: null,
+  datos: null,
+  bancoEntro: false,
   conectadas: [],
+  conexiones: {},
+  subdominio: '',
   revisado: false,
   entrevistaVista: false,
   compartido: false,
@@ -70,8 +101,15 @@ export function ProveedorEstado({ children }: { children: ReactNode }) {
   const cambiar = useCallback((parcial: Partial<EstadoDemo> | ((prev: EstadoDemo) => Partial<EstadoDemo>)) => {
     setEstado((prev) => {
       const nuevo = { ...prev, ...(typeof parcial === 'function' ? parcial(prev) : parcial) }
-      // Otro monto o plazo es otra sesión en el servidor: sus dudas parten abiertas y la entrevista, de cero.
-      if (nuevo.monto !== prev.monto || nuevo.plazoMeses !== prev.plazoMeses) nuevo.entrevistaVista = false
+      // Otro monto o plazo es otra sesión en el servidor: sus dudas parten abiertas, la entrevista de cero y
+      // las fuentes hay que conectarlas de nuevo (cada sesión tiene las suyas).
+      if (nuevo.monto !== prev.monto || nuevo.plazoMeses !== prev.plazoMeses) {
+        nuevo.entrevistaVista = false
+        if (prev.conectadas.length) {
+          nuevo.conectadas = []
+          nuevo.conexiones = {}
+        }
+      }
       localStorage.setItem(CLAVE, JSON.stringify(nuevo))
       return nuevo
     })

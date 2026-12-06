@@ -17,7 +17,7 @@ import { dudasDelGuion, dudasIniciales, revisarSocio, revisarTesoreria, revisarV
 import { casoActivo } from '../src/caso-privado.ts';
 import { correrGuion } from '../src/guion.ts';
 import { aperturaGenerica, configAgente, configHerramientas, configTests, leerPrompt } from '../src/config-elevenlabs.ts';
-import { cargarFinancistas, ordenarFinancistas, segmentoDe } from '../src/financistas.ts';
+import { cargarFinancistas, cargarGuiaDocumentos, guiaDe, ordenarFinancistas, segmentoDe } from '../src/financistas.ts';
 import { juntarDatos } from '../../senales/src/index.ts';
 import { revisarDocumento, aNombreDeLaEmpresa } from '../src/documentos.ts';
 import { analizarDocumento } from '../src/analisis.ts';
@@ -27,7 +27,7 @@ import type { Pendiente, TipoDocumento } from '../src/pendientes.ts';
 
 const VARIABLES = ['USE_MOCKS', 'MODO_FAPRO', 'MODO_PAYKU', 'MODO_FINTOC', 'MODO_CROMA', 'MODO_ELEVENLABS', 'MODO_HIGESTIO', 'FAPRO_EMAIL', 'FAPRO_PASSWORD',
   'PAYKU_TOKEN_PUBLICO', 'FINTOC_SECRET_KEY', 'FINTOC_PUBLIC_KEY', 'CROMA_API_KEY', 'ELEVENLABS_API_KEY', 'ELEVENLABS_AGENT_ID', 'GRABAR', 'TOOL_SECRET',
-  'HIGESTIO_API_URL', 'HIGESTIO_FINANCIAMIENTO_LLAVE', 'PRECIO_DUDAS_CLP', 'CASO', 'MODO_CLAUDE', 'ANTHROPIC_API_KEY', 'ANTHROPIC_AUTH_TOKEN', 'ANALISIS_MODELO'];
+  'HIGESTIO_API_URL', 'HIGESTIO_FINANCIAMIENTO_LLAVE', 'PRECIO_DUDAS_CLP', 'PRECIO_ORIENTACION_CLP', 'FINANCISTAS_JSON', 'FUENTES_DOCUMENTOS_JSON', 'CASO', 'MODO_CLAUDE', 'ANTHROPIC_API_KEY', 'ANTHROPIC_AUTH_TOKEN', 'ANALISIS_MODELO'];
 const aqui = (r: string) => fileURLToPath(new URL(r, import.meta.url));
 
 function entorno(vars: Record<string, string> = {}) {
@@ -196,14 +196,10 @@ describe('herramientas en modo grabado', () => {
     assert.match(r3.texto, /No existe la herramienta/);
   });
 
-  test('ver_financistas: microempresa, los tres que más calzan y nunca una promesa', async () => {
+  test('la entrevista no ofrece financistas: eso va en la orientación pagada (Danilo, 06-12)', async () => {
     const r = await tool('ver_financistas', { sesion_id: 'demo' });
-    assert.equal(r.ok, true);
-    assert.deepEqual((r.data as any).opciones.map((o: any) => o.id), ['bancoestado-credito-comercio-micro', 'bancoestado-fogape', 'corfo-credito-mipyme']);
-    assert.match(r.texto, /Por tamaño eres microempresa/);
-    assert.match(r.texto, /nadie puede asegurar el crédito/);
-    assert.match(r.texto, /no depende de quién le paga a Antesala/);
-    assert.ok(!/aprobad|te lo dan|te van a dar/i.test(r.texto));
+    assert.equal(r.ok, false);
+    assert.match(r.texto, /No existe la herramienta/);
   });
 });
 
@@ -247,24 +243,46 @@ describe('pyme sin Payku (la prueba privada), con cifras inventadas', () => {
 });
 
 describe('financistas', () => {
-  test('filtra por los requisitos públicos: fuera los que no son para micro, los subsidios y los que piden más plazo o monto', () => {
+  test('filtra por los requisitos públicos: fuera los que no son para micro, los subsidios, los que no financian el negocio y los que piden más plazo o monto', () => {
     const lista = cargarFinancistas();
-    assert.equal(lista.length, 24);
+    assert.equal(lista.length, 29);
     const base = { ventasUfAnual: 2_015, ventasMesClp: 7_900_000, antiguedadMeses: 81, inicioActividades: true, tieneBienRaiz: false, valorUf: 39_500 };
     const r = ordenarFinancistas(lista, { ...base, pedido: { monto: 15_000_000, plazoMeses: 24, para: 'horno', destino: 'inversion', cotizacion: false } });
     const ids = r.opciones.map((o) => o.id);
-    for (const fuera of ['itau-pyme', 'cumplo-capital-trabajo', 'bancoestado-pequeno-empresario', 'sercotec-semilla-emprende', 'sercotec-crece', 'bancochile-fogain-transporte']) {
+    for (const fuera of ['itau-pyme', 'bancoestado-pequeno-empresario', 'bancoestado-credito-familia', 'sercotec-semilla-emprende', 'sercotec-crece', 'bancochile-fogain-transporte', 'falabella-credito-fogape']) {
       assert.ok(!ids.includes(fuera), `${fuera} no debería calzar`);
     }
-    assert.equal(r.opciones.length + r.descartados, 24);
+    assert.equal(r.opciones.length + r.descartados, 29);
+    // Sin propiedad y para un horno: primero los que traen garantía del Estado y la vía con menos papeles.
+    assert.deepEqual(ids.slice(0, 3), ['bancochile-fogape', 'bancoestado-credito-comercio-micro', 'bancoestado-fogape']);
+    const be = r.opciones.find((o) => o.id === 'bancoestado-fogape')!;
+    assert.ok(be.ojo.includes('pide tener o abrir una cuenta en BancoEstado'), 'abrir una cuenta pesa menos que ser cliente antiguo');
     const largo = ordenarFinancistas(lista, { ...base, pedido: { monto: 15_000_000, plazoMeses: 100, para: 'horno', destino: 'inversion', cotizacion: false } });
     assert.ok(!largo.opciones.some((o) => o.id === 'bancoestado-credito-comercio-micro'), 'Crédito Comercio llega a 72 meses');
     assert.equal(segmentoDe(2_400), 'micro');
     assert.equal(segmentoDe(2_401), 'pequena');
   });
+
+  test('cada documento que pide un financista dice cómo conseguirlo si la guía lo tiene; si no, null', () => {
+    const guia = cargarGuiaDocumentos();
+    assert.equal(guia.length, 30);
+    for (const d of guia) assert.ok(d.en_simple && d.pasos && d.pasos.length > 0, `${d.id} dice en simple cómo conseguirlo`);
+    const id = (n: string) => guiaDe(n, guia)?.id ?? null;
+    assert.equal(id('Carpeta tributaria al día (secundaria)'), 'carpeta_tributaria_creditos');
+    assert.equal(id('Últimas 2 declaraciones de Renta (F22)'), 'f22');
+    assert.equal(id('Declaraciones de IVA (F29)'), 'f29');
+    assert.equal(id('Certificado de vigencia de poderes'), 'certificado_vigencia_poderes');
+    assert.equal(id('Historial crediticio'), 'informe_deudas_cmf_empresa');
+    assert.equal(id('Patente municipal'), 'patente_municipal');
+    assert.equal(id('Cédula de identidad vigente'), 'cedula_identidad');
+    assert.equal(id('Últimos 2 balances tributarios'), 'balance_estado_resultados');
+    assert.equal(id('Certificado de matrimonio'), null, 'si la guía no lo tiene, null: no se inventa');
+    const c = guiaDe('Patente municipal', guia);
+    assert.deepEqual(Object.keys(c ?? {}).sort(), ['como_obtenerlo', 'costo', 'documento', 'en_simple', 'id', 'pasos', 'plazo_entrega', 'quien_lo_emite', 'vigencia']);
+  });
 });
 
-describe('servidor: seguridad, pago y token', () => {
+describe('servidor: seguridad, entrevista gratis, orientación pagada y token', () => {
   test('con TOOL_SECRET, /tools pide el header secreto', async () => {
     entorno({ TOOL_SECRET: 'secreto-de-prueba-largo' });
     assert.equal((await tool('cruzar_fuentes', { sesion_id: 'demo' })).status, 401);
@@ -275,11 +293,11 @@ describe('servidor: seguridad, pago y token', () => {
     assert.equal((await getJson('/tools', { headers: { authorization: 'Bearer secreto-de-prueba-largo' } })).status, 200);
   });
 
-  test('aclarar dudas es pagado: crea el cobro en Payku y, en modo grabado, la pantalla pasa la entrevista grabada', async () => {
+  test('la entrevista es gratis: la sesión no crea cobro y el token sale sin pagar; en modo grabado, la pantalla pasa la grabada', async () => {
     const s = await getJson('/api/sesion', { method: 'POST' });
     assert.equal(s.status, 201);
-    assert.equal(s.body.cobro.monto, 50_000);
-    assert.equal(s.body.cobro.simulado, true);
+    assert.equal(s.body.cobro, null);
+    assert.equal(s.body.pagado, false);
     const t = await getJson(`/api/token?sesion=${s.body.id}`);
     assert.equal(t.status, 200);
     assert.deepEqual({ token: t.body.token, usarGrabacion: t.body.usarGrabacion }, { token: null, usarGrabacion: true });
@@ -287,21 +305,60 @@ describe('servidor: seguridad, pago y token', () => {
     assert.equal(g.status, 200);
     assert.ok(g.body.pasos.length > 10);
     const v = await getJson(`/api/sesion/${s.body.id}`);
-    assert.equal(v.body.pagado, true);
     assert.ok(v.body.dudas.length >= 2);
     assert.equal(typeof v.body.calificacion.inicial.global, 'number');
     assert.equal(v.body.requiereEntrevista, true);
-    assert.ok(v.body.traza.some((e: any) => e.name === 'payku_crear_cobro'));
+    assert.ok(!v.body.traza.some((e: any) => e.name === 'payku_crear_cobro'), 'conversar no crea ningún cobro');
     assert.equal(llamadasAfuera.length, 0);
+    assert.equal((await getJson('/api/token?sesion=demo')).status, 400);
   });
 
-  test('sin pago no hay token: si Payku no confirma, responde 402', async () => {
+  test('la orientación es pagada: un solo cobro por sesión y el contenido sale solo cuando está pagado', async () => {
     const s = await getJson('/api/sesion', { method: 'POST' });
-    entorno({ MODO_PAYKU: 'real' }); // Payku real sin token: no se puede confirmar el pago, y con plata no hay respaldo.
-    const t = await getJson(`/api/token?sesion=${s.body.id}`);
-    assert.equal(t.status, 402);
-    assert.match(t.body.error, /falta pagar/);
-    assert.equal((await getJson('/api/token?sesion=demo')).status, 400);
+    const antes = await getJson(`/api/sesion/${s.body.id}/orientacion`);
+    assert.equal(antes.status, 200);
+    assert.deepEqual(antes.body, { pagado: false, precio: 35_990, cobro: null, contenido: null });
+    const c = await getJson(`/api/sesion/${s.body.id}/orientacion`, { method: 'POST' });
+    assert.equal(c.status, 201);
+    assert.equal(c.body.cobro.monto, 35_990);
+    assert.equal(c.body.cobro.simulado, true);
+    assert.equal(c.body.pagado, true, 'Payku grabado: el pago de prueba se aprueba solo');
+    const otra = await getJson(`/api/sesion/${s.body.id}/orientacion`, { method: 'POST' });
+    assert.equal(otra.status, 200);
+    assert.equal(otra.body.cobro.id, c.body.cobro.id, 'apretar dos veces no crea otro cobro');
+    const o = await getJson(`/api/sesion/${s.body.id}/orientacion`);
+    assert.equal(o.body.pagado, true);
+    assert.equal(o.body.contenido.segmento, 'microempresa');
+    assert.match(o.body.contenido.aviso, /cada institución decide/);
+    assert.deepEqual(o.body.contenido.financistas.map((f: any) => f.id), ['bancochile-fogape', 'bancoestado-credito-comercio-micro', 'bancoestado-fogape']);
+    for (const f of o.body.contenido.financistas) for (const k of ['corto', 'tipo', 'porQue', 'ojo', 'documentos', 'canal']) assert.ok(k in f, k);
+    // Cada uno con su ficha completa: el banco y todos los requisitos que pide (Danilo, 06-12).
+    for (const f of o.body.contenido.financistas) {
+      assert.deepEqual(Object.keys(f.ficha).sort(), ['campos_no_verificados', 'canal', 'costo', 'documentos', 'en_simple', 'fuentes', 'garantias', 'monto_uf_max', 'notas', 'plazo_meses_max', 'requisitos', 'tiempo_aprobacion', 'verificado']);
+      assert.ok(f.ficha.en_simple, `${f.id} se explica en simple`);
+      assert.ok(Array.isArray(f.ficha.notas));
+      for (const k of ['otros', 'sin_morosidad', 'antiguedad_meses_min', 'ventas_uf_max', 'inicio_actividades']) assert.ok(k in f.ficha.requisitos, k);
+      for (const fu of f.ficha.fuentes) assert.deepEqual(Object.keys(fu).sort(), ['tipo', 'url']);
+    }
+    const porId = Object.fromEntries(o.body.contenido.financistas.map((f: any) => [f.id, f]));
+    const comercio = porId['bancoestado-credito-comercio-micro'];
+    assert.equal(comercio.ficha.documentos[0].nombre, 'Cédula de identidad vigente');
+    assert.equal(comercio.ficha.documentos[0].como.id, 'cedula_identidad');
+    assert.match(comercio.ficha.documentos[0].como.quien_lo_emite, /Registro Civil/);
+    assert.ok(comercio.ficha.documentos[0].como.pasos.length > 0);
+    const v = await getJson(`/api/sesion/${s.body.id}`);
+    assert.equal(v.body.traza.filter((e: any) => e.name === 'payku_crear_cobro').length, 1);
+    assert.equal((await getJson('/api/sesion/s_noexiste/orientacion')).status, 404);
+  });
+
+  test('sin pago no hay orientación: si Payku no crea el cobro, 502 y el contenido sigue en null', async () => {
+    const s = await getJson('/api/sesion', { method: 'POST' });
+    entorno({ MODO_PAYKU: 'real' }); // Payku real sin token: con plata no hay respaldo grabado.
+    const c = await getJson(`/api/sesion/${s.body.id}/orientacion`, { method: 'POST' });
+    assert.equal(c.status, 502);
+    assert.match(c.body.error, /cobro en Payku/);
+    const o = await getJson(`/api/sesion/${s.body.id}/orientacion`);
+    assert.deepEqual({ pagado: o.body.pagado, contenido: o.body.contenido }, { pagado: false, contenido: null });
   });
 
   test('con la key de ElevenLabs entrega el token y las variables de la sesión; la key no sale', async () => {
@@ -338,7 +395,7 @@ describe('servidor: seguridad, pago y token', () => {
     }
     const html = await fetch(`${base}/prueba`);
     assert.equal(html.status, 200);
-    assert.match(await html.text(), /antesala/i);
+    assert.match(await html.text(), /Apta/);
     const salud = await getJson('/salud');
     assert.equal(salud.body.mock, true);
     assert.deepEqual(salud.body.herramientas, HERRAMIENTAS.map((h) => h.nombre));
@@ -360,7 +417,7 @@ describe('simulación de la entrevista contra el servidor', () => {
     const v = await getJson(`/api/sesion/${sesion}`);
     const usadas = pasos.filter((p) => p.tipo === 'herramienta').map((p) => (p.tipo === 'herramienta' ? p.nombre : ''));
     assert.equal(usadas[0], 'cruzar_fuentes');
-    assert.equal(usadas.at(-1), 'ver_financistas');
+    assert.ok(!usadas.includes('ver_financistas'), 'la entrevista solo aclara las dudas; los financistas van en la orientación');
     assert.equal(usadas.filter((n) => n === 'validar_dato' || n === 'marcar_duda').length, v.body.dudas.length, 'una herramienta por duda');
     for (const d of v.body.dudas) assert.equal(d.estado, ESPERADO[d.tema], `${d.id} (${d.tema})`);
     assert.deepEqual(v.body.conversaciones, ['conv_sim']);
@@ -600,7 +657,7 @@ describe('documentos: lo que falta subir, leerlo y el informe', () => {
     assert.deepEqual(inf.body.documentos.map((d: any) => [d.tipo, d.estado, d.leidoCon, d.datos.total_clp]), [['cotizacion', 'revisado', 'grabado', 14_875_000]]);
     assert.deepEqual(inf.body.dudas.find((d: any) => d.id === 'R-COTIZACION').documentos, [pid]);
     assert.ok(inf.body.ventas.series.length >= 3);
-    assert.ok(inf.body.financistas.length > 0 && inf.body.financistas.length <= 3);
+    assert.ok(!('financistas' in inf.body), 'los financistas van solo en la orientación pagada (Danilo, 06-12)');
     assert.ok(inf.body.avisos.some((a: string) => /la toma siempre una persona/.test(a)));
     assert.ok(!/11\.?111\.?111|22\.?222\.?222|77\.?777\.?777/.test(JSON.stringify(inf.body)), 'sin RUT de personas');
     const html = await fetch(`${base}/informe?sesion=${sesion}`);

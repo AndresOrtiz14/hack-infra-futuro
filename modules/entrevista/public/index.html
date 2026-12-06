@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Antesala · aclara tus dudas</title>
+<title>Apta · aclara tus dudas</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -89,7 +89,7 @@
 </head>
 <body>
 <header>
-  <div class="marca">Ante<span>sala</span></div>
+  <div class="marca">Apt<span>a</span></div>
   <div class="aviso" id="aviso">Demo · todos los datos son ficticios · Payku en modo de prueba</div>
 </header>
 <main>
@@ -107,7 +107,7 @@
       </div>
       <p class="sub" id="resumen" hidden></p>
       <div class="acciones">
-        <button class="principal" id="hablar">Pagar y hablar</button>
+        <button class="principal" id="hablar">Hablar con el agente</button>
         <button id="colgar" hidden>Terminar</button>
         <span class="estado" id="estado" data-modo=""><span class="punto"></span><span id="estadoTexto">Listo para empezar</span></span>
       </div>
@@ -314,21 +314,17 @@ function vigilar(on) {
   sondeo = on ? setInterval(leerSesion, 1500) : null;
 }
 
+// La entrevista es gratis: el token sale sin pagar. Lo pagado es la orientación (POST /api/sesion/:id/orientacion).
 async function pedirToken() {
-  for (let i = 0; i < 100; i++) {
-    const r = await fetch(`/api/token?sesion=${encodeURIComponent(sesionId)}`);
-    if (r.status !== 402) return r.json();
-    estado('Esperando el pago…');
-    await new Promise((ok) => setTimeout(ok, 3000));
-  }
-  throw new Error('El pago no se confirmó.');
+  const r = await fetch(`/api/token?sesion=${encodeURIComponent(sesionId)}`);
+  return r.json();
 }
 
 async function hablar() {
   $('hablar').disabled = true;
   $('verGrabada').disabled = true;
   try {
-    estado('Creando el cobro…');
+    estado('Revisando tus datos…');
     const r = await fetch('/api/sesion', { method: 'POST' });
     const s = await r.json();
     if (!r.ok) throw new Error(s.error ?? 'No se pudo crear la sesión.');
@@ -336,18 +332,12 @@ async function hablar() {
     history.replaceState(null, '', `?sesion=${encodeURIComponent(sesionId)}`);
     pintarSesion(s);
     if (s.sinEntrevista) {
-      // Todo calza: no se cobra, no se conversa y no se pide nada.
+      // Todo calza: no se conversa y no se pide nada.
       estado('Todo calza: no hace falta conversar');
       $('pago').textContent = s.resumen ?? '';
       $('verInforme').hidden = false;
       $('listo').hidden = !s.informe;
       return;
-    }
-    if (s.cobro?.simulado) {
-      $('pago').textContent = `Pago de prueba por ${clp(s.cobro.monto)} aprobado (Payku, simulado).`;
-    } else if (s.cobro?.url) {
-      $('pago').textContent = `Paga ${clp(s.cobro.monto)} en Payku (sandbox) en la pestaña que se abrió.`;
-      window.open(s.cobro.url, '_blank', 'noopener');
     }
     vigilar(true);
     const t = await pedirToken();
@@ -437,7 +427,6 @@ $('verGrabada').addEventListener('click', grabacion);
 
 // ?sesion=demo muestra en vivo las dudas y el trace de la sesión que usa el botón "Test AI agent" del dashboard.
 fetch('/salud').then((r) => r.json()).then((s) => {
-  if (s.precio) $('hablar').textContent = `Pagar ${clp(s.precio)} y hablar`;
   if (s.caso && !sesionId) pintarSesion({ ...s.caso, dudas: [], traza: [] });
   if (s.privado) {
     privado = true;
@@ -445,7 +434,7 @@ fetch('/salud').then((r) => r.json()).then((s) => {
     $('aviso').textContent = 'Prueba privada · datos reales de un cliente · no mostrar ni grabar';
     $('aviso').classList.add('privado');
     $('pieGrabada').hidden = true;
-    document.title = 'Antesala · prueba privada';
+    document.title = 'Apta · prueba privada';
   }
 }).catch(() => {});
 if (sesionId) { leerSesion(); vigilar(true); }

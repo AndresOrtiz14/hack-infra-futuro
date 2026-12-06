@@ -122,6 +122,22 @@ async function get(ruta: string, timeoutMs = 20_000): Promise<any> {
   }
 }
 
+async function post(ruta: string, cuerpo: unknown, timeoutMs = 20_000): Promise<any> {
+  for (let intento = 0; ; intento++) {
+    const t = await token();
+    try {
+      const { json } = await pedirJson(`${base()}${ruta}`, { method: 'POST', body: cuerpo, headers: { Authorization: `Bearer ${t}` }, timeoutMs, quien: 'Fapro' });
+      return revisar(json, ruta);
+    } catch (e) {
+      if (e instanceof ErrorHttp && e.status === 401 && intento === 0) {
+        sesion = null;
+        continue;
+      }
+      throw e;
+    }
+  }
+}
+
 const credenciales = () => faltan('FAPRO_EMAIL', 'FAPRO_PASSWORD');
 const q = (rut: string) => encodeURIComponent(normalizarRut(rut));
 
@@ -158,6 +174,23 @@ export function listarEmpresas(soloConectadas = true): Promise<Resultado<Empresa
       }
       return todas;
     },
+  });
+}
+
+/**
+ * Vincula una empresa a la cartera con su Clave SII ("Vincular con Clave SII", docs.fapro.app). Fapro la valida
+ * contra el SII en el momento: si no es correcta responde 400. Si la empresa ya estaba en la cartera, no es error:
+ * actualiza la clave. La vinculación no es instantánea: la primera descarga del SII viene después (ver `estado`).
+ * La clave viaja solo en el cuerpo, por HTTPS y desde el servidor; nunca se graba ni va en los errores.
+ */
+export function vincularConClave(rut: string, clave: string, razonSocial?: string): Promise<Resultado<{ id: number; business_name: string; rut: string }>> {
+  const r = normalizarRut(rut);
+  const rz = razonSocial && razonSocial.trim().length >= 3 ? razonSocial.trim().slice(0, 160) : undefined;
+  return llamar({
+    fuente: 'fapro', faltan: credenciales(),
+    // Sin respuesta grabada y sin respaldo: con la clave de una empresa nunca se finge que se vinculó.
+    respaldoPermitido: false,
+    real: () => post('/api/v1.0/company/create_from_password', { rut: r, password: clave, ...(rz ? { rz } : {}) }, 60_000),
   });
 }
 

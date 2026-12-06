@@ -48,7 +48,7 @@ Cada función devuelve el formato de `shared/CONTRATOS.md`: `{ ok, data, error, 
 |---|---|
 | `src/base.ts` | El resultado y el trace del contrato, los modos, la llamada con respaldo, RUT y meses |
 | `src/http.ts` | fetch con tiempo máximo y un reintento si la API pide esperar (429). Los errores no muestran la query ni los headers |
-| `src/fapro.ts` | `probarCuenta`, `estado`, `socios`, `representantes`, `carpetaTributaria` (unos 20 s), `ventasPorMes`, `boletasMes`, `deudaTgr`, `categoria`. Convierte a `accionistas`, ventas del SII y el resumen de la carpeta |
+| `src/fapro.ts` | `probarCuenta`, `vincularConClave` (enrola una empresa con su Clave SII; sin grabado ni respaldo), `estado`, `socios`, `representantes`, `carpetaTributaria` (unos 20 s), `ventasPorMes`, `boletasMes`, `deudaTgr`, `categoria`. Convierte a `accionistas`, ventas del SII y el resumen de la carpeta |
 | `src/payku.ts` | `historialCobros` (siempre grabado), `listarCobros` (sandbox real), `crearCobro`, `estadoCobro` y `senalesDeCobros` (el `cobros` del contrato) |
 | `src/fintoc.ts` | `crearIntentoDeConexion`, `canjearToken` y `movimientos`. `resumenBanco` calcula entradas, salidas, efectivo y abonos de Payku por mes |
 | `src/croma.ts` | `buscarSanciones` y `sancionesDe` (solo cuenta la que nombra exactamente a la persona o empresa) |
@@ -98,6 +98,23 @@ Panadería Los Aromos SpA, RUT 76.543.210-K, desde el 2 de marzo de 2020 (81 mes
 | Tamaño | Microempresa, tramo 4 (unas 2.000 UF al año). Con $7,9 M al mes no alcanza a pequeña empresa | Fapro |
 
 La duda 01 de la pantalla sale tal cual de `d.cruce.promedio`: declaró $8 M, el SII dice $7,9 M, Payku $5,5 M y los $2,4 M que faltan aparecen como depósitos en efectivo en el banco. Con `subdominioHigestio`, el sistema de ventas lo confirma desde el mostrador: `d.cruce.erp` y `d.cruce.efectivoErp`.
+
+## Negocios de prueba y Fapro simulado (todo ficticio)
+
+Para probar el flujo de una empresa real sin datos reales. `src/negocios-de-prueba.ts` arma tres negocios con 24 meses de SII y entre 12 y 16 meses en HiGestio. Los dos lados salen de ahí y cuadran al peso:
+
+| Subdominio en HiGestio | Empresa (RUT ficticio) | Representante | Qué tiene |
+|---|---|---|---|
+| `almacenlastresmarias` | Comercial Las Tres Marias SpA (77.910.234-3) | 15.432.871-8 | Todo cuadra. Boletas, efectivo y débito. |
+| `distribuidoraelperno` | Distribuidora El Perno SpA (77.920.345-K) | 13.877.612-3 | Más de la mitad en facturas. Un cliente se lleva el 23 % y casi un tercio de las facturas es a crédito. |
+| `panaderiaelmolino` | Panadería y Cafetería El Molino SpA (77.930.456-6) | 17.605.942-7 | En agosto y septiembre de 2026 declaró al SII más de lo que registró. La auditoría lo marca como "no cuadra". |
+
+- **HiGestio:** las ventas las carga `scripts/semillar-negocios-de-prueba.js` de higestio-backend, con el JSON de `npm run negocios-de-prueba -- <archivo>`.
+- **Fapro simulado:** `src/fapro-simulado.ts`. El servidor de `modules/entrevista` lo atiende en `/fapro-simulado` cuando `FAPRO_SIMULADO=1`. Con `FAPRO_BASE_URL=<servidor>/fapro-simulado`, `fapro.ts` lo consulta sin cambios. Mientras está así, Fapro de verdad no se usa.
+  - El login acepta cualquier correo y clave.
+  - La Clave SII es `FAPRO_SIMULADO_CLAVE_SII`. Si no está puesta, sirve cualquiera de 4 caracteres o más.
+  - Después de vincular, queda "sincronizando" `FAPRO_SIMULADO_DEMORA_MS` (por defecto, 5 s).
+- Las pruebas están en `pruebas/fapro-simulado.prueba.ts`, dentro de `npm run probar`.
 
 ## El modelo de riesgo de Marco
 

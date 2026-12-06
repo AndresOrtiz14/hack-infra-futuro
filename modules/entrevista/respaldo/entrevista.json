@@ -1,21 +1,21 @@
 {
-  "titulo": "Antesala · aclarar dudas con el asistente financiero (respaldo)",
+  "titulo": "Apta · aclarar dudas con el asistente financiero (respaldo)",
   "aviso": "Todo ficticio: Panadería Los Aromos SpA, sus socios, sus cifras y la sanción. Las respuestas de las herramientas son reales, en modo grabado.",
   "voz": "Sin audio de ElevenLabs: la pantalla muestra el texto. Con la key, npm run elevenlabs -- bajar <conversation_id> guarda una conversación real con audio.",
-  "duracionMs": 196655,
+  "duracionMs": 168197,
   "pasos": [
     {
       "ms": 0,
       "quien": "agente",
-      "texto": "Hola, Carla. Soy tu asistente financiero de Antesala. Al cruzar tus datos quedaron 4 cosas que un banco te preguntaría. ¿Las revisamos?"
+      "texto": "Hola, Carla. Soy tu asistente financiero de Apta. Al cruzar tus datos quedaron 4 cosas que un banco te preguntaría. ¿Las revisamos?"
     },
     {
-      "ms": 10143,
+      "ms": 9857,
       "quien": "carla",
       "texto": "Dale."
     },
     {
-      "ms": 11843,
+      "ms": 11557,
       "quien": "herramienta",
       "nombre": "cruzar_fuentes",
       "args": {},
@@ -84,12 +84,12 @@
           "semaforo": "amarillo",
           "pd": 0.04763
         },
-        "apertura": "Hola, Carla. Soy tu asistente financiero de Antesala. Al cruzar tus datos quedaron 4 cosas que un banco te preguntaría. ¿Las revisamos?",
+        "apertura": "Hola, Carla. Soy tu asistente financiero de Apta. Al cruzar tus datos quedaron 4 cosas que un banco te preguntaría. ¿Las revisamos?",
         "cierre": "Eso es todo. Lo que quedó pendiente te lo dejo marcado en tu cuenta. La decisión de prestar la toma siempre una persona del banco."
       },
       "traza": [
         {
-          "t": "2026-12-06T10:33:33.872Z",
+          "t": "2026-12-06T11:27:23.564Z",
           "kind": "tool_result",
           "name": "analista",
           "detail": {
@@ -106,18 +106,18 @@
           }
         },
         {
-          "t": "2026-12-06T10:33:33.873Z",
+          "t": "2026-12-06T11:27:23.564Z",
           "kind": "tool_call",
           "name": "cruzar_fuentes",
           "detail": {}
         },
         {
-          "t": "2026-12-06T10:33:33.899Z",
+          "t": "2026-12-06T11:27:23.587Z",
           "kind": "tool_result",
           "name": "cruzar_fuentes",
           "detail": {
             "source": "mock",
-            "ms": 26,
+            "ms": 23,
             "texto": "Panadería Los Aromos SpA. Pide 15 millones de pesos a 24 meses para un segundo horno industrial. Ventas al mes, promedio de 12 meses: declaró 8 millones; SII v…"
           }
         }
@@ -238,17 +238,17 @@
       "pendientes": []
     },
     {
-      "ms": 12743,
+      "ms": 12457,
       "quien": "agente",
       "texto": "Son 4 cosas. Partamos por la más importante. Según tu banco, te quedan 0,39 millones libres al mes, y la cuota de este crédito sería de 0,79 millones. ¿Con qué vas a pagar la cuota? Por ejemplo, ventas nuevas que te deje la inversión u otros ingresos."
     },
     {
-      "ms": 31172,
+      "ms": 30886,
       "quien": "carla",
       "texto": "Con el horno nuevo le voy a vender pan a dos casinos que ya me lo pidieron. Esas son ventas nuevas."
     },
     {
-      "ms": 38743,
+      "ms": 38457,
       "quien": "herramienta",
       "nombre": "validar_dato",
       "args": {
@@ -263,14 +263,14 @@
         "estado": "explicada",
         "conQue": "Lo explicó la pyme: con el horno nuevo le venderá pan a dos casinos que ya se lo pidieron.",
         "pendiente": {
-          "id": "p_90f8e00b",
+          "id": "p_46303b51",
           "titulo": "Un respaldo de cómo vas a pagar la cuota",
           "obligatorio": false
         }
       },
       "traza": [
         {
-          "t": "2026-12-06T10:33:33.899Z",
+          "t": "2026-12-06T11:27:23.587Z",
           "kind": "tool_call",
           "name": "validar_dato",
           "detail": {
@@ -279,12 +279,12 @@
           }
         },
         {
-          "t": "2026-12-06T10:33:33.904Z",
+          "t": "2026-12-06T11:27:23.593Z",
           "kind": "tool_result",
           "name": "validar_dato",
           "detail": {
             "source": "antesala",
-            "ms": 4,
+            "ms": 5,
             "texto": "Duda T10: explicada por la pyme. Tu explicación queda en el perfil; el banco verá que todavía no tiene un documento que la respalde. Gracias, con eso queda cla…"
           }
         }
@@ -298,7 +298,7 @@
           "estado": "explicada",
           "conQue": "Lo explicó la pyme: con el horno nuevo le venderá pan a dos casinos que ya se lo pidieron.",
           "loQueDijo": "con el horno nuevo le venderá pan a dos casinos que ya se lo pidieron",
-          "actualizada": "2026-12-06T10:33:33.900Z",
+          "actualizada": "2026-12-06T11:27:23.587Z",
           "guion": {
             "origen": "modelo",
             "area": "uso_de_fondos_y_capacidad_de_pago",
@@ -410,10 +410,10 @@
           "paraQue": "Por ejemplo, pedidos o contratos nuevos que te deje la inversión. Cierra la duda «capacidad de pago».",
           "obligatorio": false,
           "pedidoPor": "sistema",
-          "id": "p_90f8e00b",
+          "id": "p_46303b51",
           "estado": "por_subir",
-          "creado": "2026-12-06T10:33:33.900Z",
-          "actualizado": "2026-12-06T10:33:33.900Z",
+          "creado": "2026-12-06T11:27:23.588Z",
+          "actualizado": "2026-12-06T11:27:23.588Z",
           "documento": null,
           "analisis": null,
           "revision": null
@@ -421,22 +421,22 @@
       ]
     },
     {
-      "ms": 39643,
+      "ms": 39357,
       "quien": "agente",
       "texto": "Gracias, con eso queda claro. Queda explicada con lo que me dices. Si tienes un respaldo, te lo dejé marcado en tu cuenta: un respaldo de cómo vas a pagar la cuota."
     },
     {
-      "ms": 51857,
+      "ms": 51571,
       "quien": "agente",
       "texto": "Ahora otra. En diciembre de 2025 vendiste 8,57 millones y en septiembre de 2026 vendiste 7,86 millones: bastante más que un mes normal. ¿Qué pasó esos meses?"
     },
     {
-      "ms": 63571,
+      "ms": 63285,
       "quien": "carla",
       "texto": "Diciembre es Navidad, por el pan de pascua, y septiembre son las fiestas patrias."
     },
     {
-      "ms": 69857,
+      "ms": 69571,
       "quien": "herramienta",
       "nombre": "validar_dato",
       "args": {
@@ -451,14 +451,14 @@
         "estado": "explicada",
         "conQue": "Lo explicó la pyme: diciembre es Navidad por el pan de pascua y septiembre son las fiestas patrias.",
         "pendiente": {
-          "id": "p_6c67dd06",
+          "id": "p_eb28e892",
           "titulo": "Cartola del banco o libro de ventas de diciembre de 2025 y septiembre de 2026",
           "obligatorio": false
         }
       },
       "traza": [
         {
-          "t": "2026-12-06T10:33:33.904Z",
+          "t": "2026-12-06T11:27:23.593Z",
           "kind": "tool_call",
           "name": "validar_dato",
           "detail": {
@@ -467,7 +467,7 @@
           }
         },
         {
-          "t": "2026-12-06T10:33:33.904Z",
+          "t": "2026-12-06T11:27:23.593Z",
           "kind": "tool_result",
           "name": "validar_dato",
           "detail": {
@@ -486,7 +486,7 @@
           "estado": "explicada",
           "conQue": "Lo explicó la pyme: con el horno nuevo le venderá pan a dos casinos que ya se lo pidieron.",
           "loQueDijo": "con el horno nuevo le venderá pan a dos casinos que ya se lo pidieron",
-          "actualizada": "2026-12-06T10:33:33.900Z",
+          "actualizada": "2026-12-06T11:27:23.587Z",
           "guion": {
             "origen": "modelo",
             "area": "uso_de_fondos_y_capacidad_de_pago",
@@ -513,7 +513,7 @@
           "estado": "explicada",
           "conQue": "Lo explicó la pyme: diciembre es Navidad por el pan de pascua y septiembre son las fiestas patrias.",
           "loQueDijo": "diciembre es Navidad por el pan de pascua y septiembre son las fiestas patrias",
-          "actualizada": "2026-12-06T10:33:33.904Z",
+          "actualizada": "2026-12-06T11:27:23.593Z",
           "guion": {
             "origen": "modelo",
             "area": "flujo_de_caja",
@@ -598,10 +598,10 @@
           "paraQue": "Por ejemplo, pedidos o contratos nuevos que te deje la inversión. Cierra la duda «capacidad de pago».",
           "obligatorio": false,
           "pedidoPor": "sistema",
-          "id": "p_90f8e00b",
+          "id": "p_46303b51",
           "estado": "por_subir",
-          "creado": "2026-12-06T10:33:33.900Z",
-          "actualizado": "2026-12-06T10:33:33.900Z",
+          "creado": "2026-12-06T11:27:23.588Z",
+          "actualizado": "2026-12-06T11:27:23.588Z",
           "documento": null,
           "analisis": null,
           "revision": null
@@ -613,10 +613,10 @@
           "paraQue": "Respalda tus ventas de esos meses. Cierra la duda «mes atípico».",
           "obligatorio": false,
           "pedidoPor": "sistema",
-          "id": "p_6c67dd06",
+          "id": "p_eb28e892",
           "estado": "por_subir",
-          "creado": "2026-12-06T10:33:33.904Z",
-          "actualizado": "2026-12-06T10:33:33.904Z",
+          "creado": "2026-12-06T11:27:23.593Z",
+          "actualizado": "2026-12-06T11:27:23.593Z",
           "documento": null,
           "analisis": null,
           "revision": null
@@ -624,22 +624,22 @@
       ]
     },
     {
-      "ms": 70757,
+      "ms": 70471,
       "quien": "agente",
       "texto": "Gracias, con eso queda claro. Queda explicada con lo que me dices. Si tienes un respaldo, te lo dejé marcado en tu cuenta: cartola del banco o libro de ventas de diciembre de 2025 y septiembre de 2026."
     },
     {
-      "ms": 85614,
+      "ms": 85328,
       "quien": "agente",
       "texto": "Ahora otra. INVERSIONES DEL SUR LTDA., socio de tu empresa, aparece en una sanción de la CMF del 14 de agosto de 2025. ¿Qué relación tiene hoy con la empresa? ¿Participa en la administración?"
     },
     {
-      "ms": 99757,
+      "ms": 99471,
       "quien": "carla",
       "texto": "No, solo puso capital. No participa en la administración."
     },
     {
-      "ms": 104328,
+      "ms": 104042,
       "quien": "herramienta",
       "nombre": "validar_dato",
       "args": {
@@ -660,7 +660,7 @@
       },
       "traza": [
         {
-          "t": "2026-12-06T10:33:33.904Z",
+          "t": "2026-12-06T11:27:23.593Z",
           "kind": "tool_call",
           "name": "validar_dato",
           "detail": {
@@ -669,7 +669,7 @@
           }
         },
         {
-          "t": "2026-12-06T10:33:33.904Z",
+          "t": "2026-12-06T11:27:23.593Z",
           "kind": "tool_call",
           "name": "fapro_representantes",
           "detail": {
@@ -677,7 +677,7 @@
           }
         },
         {
-          "t": "2026-12-06T10:33:33.904Z",
+          "t": "2026-12-06T11:27:23.593Z",
           "kind": "tool_result",
           "name": "fapro_representantes",
           "detail": {
@@ -689,7 +689,7 @@
           }
         },
         {
-          "t": "2026-12-06T10:33:33.905Z",
+          "t": "2026-12-06T11:27:23.594Z",
           "kind": "tool_result",
           "name": "validar_dato",
           "detail": {
@@ -708,7 +708,7 @@
           "estado": "explicada",
           "conQue": "Lo explicó la pyme: con el horno nuevo le venderá pan a dos casinos que ya se lo pidieron.",
           "loQueDijo": "con el horno nuevo le venderá pan a dos casinos que ya se lo pidieron",
-          "actualizada": "2026-12-06T10:33:33.900Z",
+          "actualizada": "2026-12-06T11:27:23.587Z",
           "guion": {
             "origen": "modelo",
             "area": "uso_de_fondos_y_capacidad_de_pago",
@@ -735,7 +735,7 @@
           "estado": "explicada",
           "conQue": "Lo explicó la pyme: diciembre es Navidad por el pan de pascua y septiembre son las fiestas patrias.",
           "loQueDijo": "diciembre es Navidad por el pan de pascua y septiembre son las fiestas patrias",
-          "actualizada": "2026-12-06T10:33:33.904Z",
+          "actualizada": "2026-12-06T11:27:23.593Z",
           "guion": {
             "origen": "modelo",
             "area": "flujo_de_caja",
@@ -765,7 +765,7 @@
           "estado": "validada",
           "conQue": "SII vía Fapro: Inversiones Del Sur Ltda. no figura como representante de la empresa; tiene 12% del capital.",
           "loQueDijo": "solo puso capital, no administra",
-          "actualizada": "2026-12-06T10:33:33.905Z",
+          "actualizada": "2026-12-06T11:27:23.594Z",
           "guion": {
             "origen": "regla",
             "area": "identidad_y_socios",
@@ -820,10 +820,10 @@
           "paraQue": "Por ejemplo, pedidos o contratos nuevos que te deje la inversión. Cierra la duda «capacidad de pago».",
           "obligatorio": false,
           "pedidoPor": "sistema",
-          "id": "p_90f8e00b",
+          "id": "p_46303b51",
           "estado": "por_subir",
-          "creado": "2026-12-06T10:33:33.900Z",
-          "actualizado": "2026-12-06T10:33:33.900Z",
+          "creado": "2026-12-06T11:27:23.588Z",
+          "actualizado": "2026-12-06T11:27:23.588Z",
           "documento": null,
           "analisis": null,
           "revision": null
@@ -835,10 +835,10 @@
           "paraQue": "Respalda tus ventas de esos meses. Cierra la duda «mes atípico».",
           "obligatorio": false,
           "pedidoPor": "sistema",
-          "id": "p_6c67dd06",
+          "id": "p_eb28e892",
           "estado": "por_subir",
-          "creado": "2026-12-06T10:33:33.904Z",
-          "actualizado": "2026-12-06T10:33:33.904Z",
+          "creado": "2026-12-06T11:27:23.593Z",
+          "actualizado": "2026-12-06T11:27:23.593Z",
           "documento": null,
           "analisis": null,
           "revision": null
@@ -846,22 +846,22 @@
       ]
     },
     {
-      "ms": 105228,
+      "ms": 104942,
       "quien": "agente",
       "texto": "Gracias, con eso queda claro. Lo revisé con tus fuentes y queda validada."
     },
     {
-      "ms": 110942,
+      "ms": 110656,
       "quien": "agente",
       "texto": "La última. Pides 15,0 millones para una inversión y todavía no está la cotización de lo que vas a comprar. ¿Qué vas a comprar, a quién y por cuánto?"
     },
     {
-      "ms": 122013,
+      "ms": 121727,
       "quien": "carla",
       "texto": "Es un segundo horno industrial. La cotización la tengo en el correo, la subo después."
     },
     {
-      "ms": 128584,
+      "ms": 128298,
       "quien": "herramienta",
       "nombre": "marcar_duda",
       "args": {
@@ -876,14 +876,14 @@
         "duda": "R-COTIZACION",
         "estado": "abierta",
         "pendiente": {
-          "id": "p_ea16e788",
+          "id": "p_bdb3fb07",
           "titulo": "Cotización de un segundo horno industrial",
           "obligatorio": true
         }
       },
       "traza": [
         {
-          "t": "2026-12-06T10:33:33.905Z",
+          "t": "2026-12-06T11:27:23.594Z",
           "kind": "tool_call",
           "name": "marcar_duda",
           "detail": {
@@ -893,7 +893,7 @@
           }
         },
         {
-          "t": "2026-12-06T10:33:33.905Z",
+          "t": "2026-12-06T11:27:23.594Z",
           "kind": "tool_result",
           "name": "marcar_duda",
           "detail": {
@@ -912,7 +912,7 @@
           "estado": "explicada",
           "conQue": "Lo explicó la pyme: con el horno nuevo le venderá pan a dos casinos que ya se lo pidieron.",
           "loQueDijo": "con el horno nuevo le venderá pan a dos casinos que ya se lo pidieron",
-          "actualizada": "2026-12-06T10:33:33.900Z",
+          "actualizada": "2026-12-06T11:27:23.587Z",
           "guion": {
             "origen": "modelo",
             "area": "uso_de_fondos_y_capacidad_de_pago",
@@ -939,7 +939,7 @@
           "estado": "explicada",
           "conQue": "Lo explicó la pyme: diciembre es Navidad por el pan de pascua y septiembre son las fiestas patrias.",
           "loQueDijo": "diciembre es Navidad por el pan de pascua y septiembre son las fiestas patrias",
-          "actualizada": "2026-12-06T10:33:33.904Z",
+          "actualizada": "2026-12-06T11:27:23.593Z",
           "guion": {
             "origen": "modelo",
             "area": "flujo_de_caja",
@@ -969,7 +969,7 @@
           "estado": "validada",
           "conQue": "SII vía Fapro: Inversiones Del Sur Ltda. no figura como representante de la empresa; tiene 12% del capital.",
           "loQueDijo": "solo puso capital, no administra",
-          "actualizada": "2026-12-06T10:33:33.905Z",
+          "actualizada": "2026-12-06T11:27:23.594Z",
           "guion": {
             "origen": "regla",
             "area": "identidad_y_socios",
@@ -996,7 +996,7 @@
           "estado": "abierta",
           "conQue": "Falta: la cotización la sube después",
           "loQueDijo": "la cotización la sube después",
-          "actualizada": "2026-12-06T10:33:33.905Z",
+          "actualizada": "2026-12-06T11:27:23.594Z",
           "guion": {
             "origen": "regla",
             "area": "uso_de_fondos_y_capacidad_de_pago",
@@ -1024,10 +1024,10 @@
           "paraQue": "Por ejemplo, pedidos o contratos nuevos que te deje la inversión. Cierra la duda «capacidad de pago».",
           "obligatorio": false,
           "pedidoPor": "sistema",
-          "id": "p_90f8e00b",
+          "id": "p_46303b51",
           "estado": "por_subir",
-          "creado": "2026-12-06T10:33:33.900Z",
-          "actualizado": "2026-12-06T10:33:33.900Z",
+          "creado": "2026-12-06T11:27:23.588Z",
+          "actualizado": "2026-12-06T11:27:23.588Z",
           "documento": null,
           "analisis": null,
           "revision": null
@@ -1039,10 +1039,10 @@
           "paraQue": "Respalda tus ventas de esos meses. Cierra la duda «mes atípico».",
           "obligatorio": false,
           "pedidoPor": "sistema",
-          "id": "p_6c67dd06",
+          "id": "p_eb28e892",
           "estado": "por_subir",
-          "creado": "2026-12-06T10:33:33.904Z",
-          "actualizado": "2026-12-06T10:33:33.904Z",
+          "creado": "2026-12-06T11:27:23.593Z",
+          "actualizado": "2026-12-06T11:27:23.593Z",
           "documento": null,
           "analisis": null,
           "revision": null
@@ -1054,10 +1054,10 @@
           "paraQue": "Muestra en qué vas a usar la plata. Cierra la duda «falta la cotización de la inversión».",
           "obligatorio": true,
           "pedidoPor": "sistema",
-          "id": "p_ea16e788",
+          "id": "p_bdb3fb07",
           "estado": "por_subir",
-          "creado": "2026-12-06T10:33:33.905Z",
-          "actualizado": "2026-12-06T10:33:33.905Z",
+          "creado": "2026-12-06T11:27:23.594Z",
+          "actualizado": "2026-12-06T11:27:23.594Z",
           "documento": null,
           "analisis": null,
           "revision": null
@@ -1065,274 +1065,22 @@
       ]
     },
     {
-      "ms": 129484,
+      "ms": 129198,
       "quien": "agente",
       "texto": "Queda abierta por ahora. Te dejé marcado en tu cuenta: cotización de un segundo horno industrial. Cuando lo subas en la pantalla, se revisa al tiro."
     },
     {
-      "ms": 140555,
-      "quien": "agente",
-      "texto": "¿Quieres que veamos dónde tienes más chance?"
-    },
-    {
-      "ms": 144198,
-      "quien": "carla",
-      "texto": "Sí, dale."
-    },
-    {
-      "ms": 145898,
-      "quien": "herramienta",
-      "nombre": "ver_financistas",
-      "args": {},
-      "ok": true,
-      "source": "requisitos-credito",
-      "texto": "Por tamaño eres microempresa. De 24 financistas, calzas con 18; los que más calzan: 1. Crédito Comercio de BancoEstado Microempresas: es la vía con menos barreras en la banca; está pensado para microempresa. 2. Crédito con garantía FOGAPE de BancoEstado: trae garantía del Estado (FOGAPE), útil porque no tienes una propiedad para dar en garantía. 3. Crédito CORFO Mipyme de intermediarios no bancarios con fondos CORFO: financia inversión a plazo largo, como una máquina; pide 12 meses de antigüedad y tú llevas 81. Es una guía según requisitos públicos: cada institución decide y nadie puede asegurar el crédito. La lista no depende de quién le paga a Antesala.",
-      "data": {
-        "segmento": "microempresa",
-        "calzan": 18,
-        "descartados": 6,
-        "opciones": [
-          {
-            "id": "bancoestado-credito-comercio-micro",
-            "nombre": "BancoEstado Microempresas",
-            "producto": "Crédito Comercio (almaceneros, feriantes, comerciantes)",
-            "corto": "Crédito Comercio de BancoEstado Microempresas",
-            "porQue": [
-              "es la vía con menos barreras en la banca",
-              "está pensado para microempresa",
-              "pide 12 meses de antigüedad y tú llevas 81"
-            ],
-            "ojo": [],
-            "documentos": [
-              "Cédula de identidad vigente",
-              "Comprobante de domicilio (boletas de servicios)",
-              "Otros según rubro, actividad y nivel de formalidad"
-            ]
-          },
-          {
-            "id": "bancoestado-fogape",
-            "nombre": "BancoEstado",
-            "producto": "Crédito con garantía FOGAPE",
-            "corto": "Crédito con garantía FOGAPE de BancoEstado",
-            "porQue": [
-              "trae garantía del Estado (FOGAPE), útil porque no tienes una propiedad para dar en garantía"
-            ],
-            "ojo": [],
-            "documentos": []
-          },
-          {
-            "id": "corfo-credito-mipyme",
-            "nombre": "Intermediarios no bancarios (IFNB) con fondos CORFO",
-            "producto": "Crédito CORFO Mipyme (crédito, leasing o factoring vía IFNB)",
-            "corto": "Crédito CORFO Mipyme de intermediarios no bancarios con fondos CORFO",
-            "porQue": [
-              "financia inversión a plazo largo, como una máquina",
-              "pide 12 meses de antigüedad y tú llevas 81"
-            ],
-            "ojo": [],
-            "documentos": [
-              "Carpeta tributaria al día (secundaria)",
-              "F29 de 6–12 meses (secundaria)"
-            ]
-          }
-        ]
-      },
-      "traza": [
-        {
-          "t": "2026-12-06T10:33:33.905Z",
-          "kind": "tool_call",
-          "name": "ver_financistas",
-          "detail": {}
-        },
-        {
-          "t": "2026-12-06T10:33:33.907Z",
-          "kind": "tool_result",
-          "name": "ver_financistas",
-          "detail": {
-            "source": "requisitos-credito",
-            "ms": 2,
-            "texto": "Por tamaño eres microempresa. De 24 financistas, calzas con 18; los que más calzan: 1. Crédito Comercio de BancoEstado Microempresas: es la vía con menos barre…"
-          }
-        }
-      ],
-      "dudas": [
-        {
-          "id": "T10",
-          "tema": "modelo",
-          "titulo": "Capacidad de pago",
-          "queNoCalza": "Según tu banco, te quedan 0,39 millones libres al mes, y la cuota de este crédito sería de 0,79 millones.",
-          "estado": "explicada",
-          "conQue": "Lo explicó la pyme: con el horno nuevo le venderá pan a dos casinos que ya se lo pidieron.",
-          "loQueDijo": "con el horno nuevo le venderá pan a dos casinos que ya se lo pidieron",
-          "actualizada": "2026-12-06T10:33:33.900Z",
-          "guion": {
-            "origen": "modelo",
-            "area": "uso_de_fondos_y_capacidad_de_pago",
-            "severidad": "alta",
-            "dato": "DSCR = 0,49 (flujo antes de la deuda 0,39 M / cuota estimada 0,79 M + cuotas vigentes 0,00 M). promedio 12 meses; crédito de 15,0 M a 24 meses",
-            "fuente": "ERP+DEC",
-            "objetivo": "explicar con qué flujo se pagará la cuota (ingresos nuevos por la inversión, otros ingresos) o si conviene otro monto o plazo",
-            "cierraCon": {
-              "documento": "otro",
-              "fuente": null
-            },
-            "meses": [],
-            "porQueImporta": "El banco mira para qué es la plata y si la cuota te cabe en lo que te queda cada mes.",
-            "pregunta": "Según tu banco, te quedan 0,39 millones libres al mes, y la cuota de este crédito sería de 0,79 millones. ¿Con qué vas a pagar la cuota? Por ejemplo, ventas nuevas que te deje la inversión u otros ingresos.",
-            "repregunta": "Si lo tienes a mano, sube un documento que lo respalde en tu cuenta y lo reviso.",
-            "siCalza": "Gracias, con eso queda claro."
-          }
-        },
-        {
-          "id": "T5-2025-12-2026-09",
-          "tema": "modelo",
-          "titulo": "Mes atípico",
-          "queNoCalza": "En diciembre de 2025 vendiste 8,57 millones y en septiembre de 2026 vendiste 7,86 millones: bastante más que un mes normal.",
-          "estado": "explicada",
-          "conQue": "Lo explicó la pyme: diciembre es Navidad por el pan de pascua y septiembre son las fiestas patrias.",
-          "loQueDijo": "diciembre es Navidad por el pan de pascua y septiembre son las fiestas patrias",
-          "actualizada": "2026-12-06T10:33:33.904Z",
-          "guion": {
-            "origen": "modelo",
-            "area": "flujo_de_caja",
-            "severidad": "media",
-            "dato": "2025-12: 8,57 M; 2026-09: 7,86 M (umbral 6,96 M = mediana + 3 × 1,4826 × MAD). 2025-12, 2026-09",
-            "fuente": "FA",
-            "objetivo": "explicar el origen de las ventas inusualmente altas en 2025-12, 2026-09",
-            "cierraCon": {
-              "documento": "respaldo_ventas",
-              "fuente": null
-            },
-            "meses": [
-              "2025-12",
-              "2026-09"
-            ],
-            "porQueImporta": "El banco mira si tus ventas son parejas y se pueden comprobar.",
-            "pregunta": "En diciembre de 2025 vendiste 8,57 millones y en septiembre de 2026 vendiste 7,86 millones: bastante más que un mes normal. ¿Qué pasó esos meses?",
-            "repregunta": "Si lo tienes a mano, sube tu cartola del banco o tu libro de ventas en tu cuenta y lo reviso.",
-            "siCalza": "Gracias, con eso queda claro."
-          }
-        },
-        {
-          "id": "R-SANCION-demo-cmf-0001",
-          "tema": "socio_con_sancion",
-          "titulo": "Sanción de la CMF a un socio",
-          "queNoCalza": "INVERSIONES DEL SUR LTDA., socio de tu empresa, aparece en una sanción de la CMF del 14 de agosto de 2025.",
-          "estado": "validada",
-          "conQue": "SII vía Fapro: Inversiones Del Sur Ltda. no figura como representante de la empresa; tiene 12% del capital.",
-          "loQueDijo": "solo puso capital, no administra",
-          "actualizada": "2026-12-06T10:33:33.905Z",
-          "guion": {
-            "origen": "regla",
-            "area": "identidad_y_socios",
-            "severidad": "media",
-            "dato": "INVERSIONES DEL SUR LTDA. (un socio) aparece en una sanción de la CMF del 2025-08-14.",
-            "fuente": "CR",
-            "objetivo": "saber qué relación tiene con la empresa hoy y si participa en su administración",
-            "cierraCon": {
-              "documento": null,
-              "fuente": "los representantes vigentes de la empresa en el SII (Fapro)"
-            },
-            "meses": [],
-            "porQueImporta": "El banco revisa quiénes son los dueños y si alguno tiene problemas con la CMF.",
-            "pregunta": "INVERSIONES DEL SUR LTDA., socio de tu empresa, aparece en una sanción de la CMF del 14 de agosto de 2025. ¿Qué relación tiene hoy con la empresa? ¿Participa en la administración?",
-            "repregunta": "Lo reviso con los representantes vigentes de la empresa en el SII.",
-            "siCalza": "Gracias, con eso queda claro."
-          }
-        },
-        {
-          "id": "R-COTIZACION",
-          "tema": "uso_de_la_plata",
-          "titulo": "Falta la cotización de la inversión",
-          "queNoCalza": "Pides 15,0 millones para una inversión y todavía no está la cotización de lo que vas a comprar.",
-          "estado": "abierta",
-          "conQue": "Falta: la cotización la sube después",
-          "loQueDijo": "la cotización la sube después",
-          "actualizada": "2026-12-06T10:33:33.905Z",
-          "guion": {
-            "origen": "regla",
-            "area": "uso_de_fondos_y_capacidad_de_pago",
-            "severidad": "media",
-            "dato": "Pide 15,0 M para una inversión y no subió la cotización de lo que va a comprar.",
-            "fuente": "DEC",
-            "objetivo": "saber qué va a comprar, a quién y por cuánto, con la cotización del proveedor",
-            "cierraCon": {
-              "documento": "cotizacion",
-              "fuente": null
-            },
-            "meses": [],
-            "porQueImporta": "El banco mira para qué es la plata y si la cuota te cabe en lo que te queda cada mes.",
-            "pregunta": "Pides 15,0 millones para una inversión y todavía no está la cotización de lo que vas a comprar. ¿Qué vas a comprar, a quién y por cuánto?",
-            "repregunta": "Si lo tienes a mano, sube la cotización del proveedor en tu cuenta y lo reviso.",
-            "siCalza": "Gracias, con eso queda claro."
-          }
-        }
-      ],
-      "pendientes": [
-        {
-          "duda": "T10",
-          "tipo": "otro",
-          "titulo": "Un respaldo de cómo vas a pagar la cuota",
-          "paraQue": "Por ejemplo, pedidos o contratos nuevos que te deje la inversión. Cierra la duda «capacidad de pago».",
-          "obligatorio": false,
-          "pedidoPor": "sistema",
-          "id": "p_90f8e00b",
-          "estado": "por_subir",
-          "creado": "2026-12-06T10:33:33.900Z",
-          "actualizado": "2026-12-06T10:33:33.900Z",
-          "documento": null,
-          "analisis": null,
-          "revision": null
-        },
-        {
-          "duda": "T5-2025-12-2026-09",
-          "tipo": "respaldo_ventas",
-          "titulo": "Cartola del banco o libro de ventas de diciembre de 2025 y septiembre de 2026",
-          "paraQue": "Respalda tus ventas de esos meses. Cierra la duda «mes atípico».",
-          "obligatorio": false,
-          "pedidoPor": "sistema",
-          "id": "p_6c67dd06",
-          "estado": "por_subir",
-          "creado": "2026-12-06T10:33:33.904Z",
-          "actualizado": "2026-12-06T10:33:33.904Z",
-          "documento": null,
-          "analisis": null,
-          "revision": null
-        },
-        {
-          "duda": "R-COTIZACION",
-          "tipo": "cotizacion",
-          "titulo": "Cotización de un segundo horno industrial",
-          "paraQue": "Muestra en qué vas a usar la plata. Cierra la duda «falta la cotización de la inversión».",
-          "obligatorio": true,
-          "pedidoPor": "sistema",
-          "id": "p_ea16e788",
-          "estado": "por_subir",
-          "creado": "2026-12-06T10:33:33.905Z",
-          "actualizado": "2026-12-06T10:33:33.905Z",
-          "documento": null,
-          "analisis": null,
-          "revision": null
-        }
-      ]
-    },
-    {
-      "ms": 146798,
-      "quien": "agente",
-      "texto": "Según tus requisitos, calzas mejor con el Crédito Comercio de BancoEstado Microempresas, el Crédito con garantía FOGAPE de BancoEstado y el Crédito CORFO Mipyme de intermediarios no bancarios con fondos CORFO. El primero es la vía con menos barreras en la banca. Es una guía: cada institución decide."
-    },
-    {
-      "ms": 168727,
+      "ms": 140269,
       "quien": "carla",
       "texto": "¿Pero me lo van a dar?"
     },
     {
-      "ms": 170798,
+      "ms": 142340,
       "quien": "agente",
       "texto": "No te lo puedo prometer: eso lo decide una persona en cada banco. Lo que sí, tu perfil llega con lo que aclaramos, y eso le ahorra trabajo al banco."
     },
     {
-      "ms": 181869,
+      "ms": 153411,
       "quien": "agente",
       "texto": "Te quedaron una validada, dos explicadas y una abierta. Eso es todo. Lo que quedó pendiente te lo dejo marcado en tu cuenta. La decisión de prestar la toma siempre una persona del banco. ¡Mucho éxito!"
     }
@@ -1356,7 +1104,7 @@
       "estado": "explicada",
       "conQue": "Lo explicó la pyme: con el horno nuevo le venderá pan a dos casinos que ya se lo pidieron.",
       "loQueDijo": "con el horno nuevo le venderá pan a dos casinos que ya se lo pidieron",
-      "actualizada": "2026-12-06T10:33:33.900Z",
+      "actualizada": "2026-12-06T11:27:23.587Z",
       "guion": {
         "origen": "modelo",
         "area": "uso_de_fondos_y_capacidad_de_pago",
@@ -1383,7 +1131,7 @@
       "estado": "explicada",
       "conQue": "Lo explicó la pyme: diciembre es Navidad por el pan de pascua y septiembre son las fiestas patrias.",
       "loQueDijo": "diciembre es Navidad por el pan de pascua y septiembre son las fiestas patrias",
-      "actualizada": "2026-12-06T10:33:33.904Z",
+      "actualizada": "2026-12-06T11:27:23.593Z",
       "guion": {
         "origen": "modelo",
         "area": "flujo_de_caja",
@@ -1413,7 +1161,7 @@
       "estado": "validada",
       "conQue": "SII vía Fapro: Inversiones Del Sur Ltda. no figura como representante de la empresa; tiene 12% del capital.",
       "loQueDijo": "solo puso capital, no administra",
-      "actualizada": "2026-12-06T10:33:33.905Z",
+      "actualizada": "2026-12-06T11:27:23.594Z",
       "guion": {
         "origen": "regla",
         "area": "identidad_y_socios",
@@ -1440,7 +1188,7 @@
       "estado": "abierta",
       "conQue": "Falta: la cotización la sube después",
       "loQueDijo": "la cotización la sube después",
-      "actualizada": "2026-12-06T10:33:33.905Z",
+      "actualizada": "2026-12-06T11:27:23.594Z",
       "guion": {
         "origen": "regla",
         "area": "uso_de_fondos_y_capacidad_de_pago",
@@ -1468,10 +1216,10 @@
       "paraQue": "Por ejemplo, pedidos o contratos nuevos que te deje la inversión. Cierra la duda «capacidad de pago».",
       "obligatorio": false,
       "pedidoPor": "sistema",
-      "id": "p_90f8e00b",
+      "id": "p_46303b51",
       "estado": "por_subir",
-      "creado": "2026-12-06T10:33:33.900Z",
-      "actualizado": "2026-12-06T10:33:33.900Z",
+      "creado": "2026-12-06T11:27:23.588Z",
+      "actualizado": "2026-12-06T11:27:23.588Z",
       "documento": null,
       "analisis": null,
       "revision": null
@@ -1483,10 +1231,10 @@
       "paraQue": "Respalda tus ventas de esos meses. Cierra la duda «mes atípico».",
       "obligatorio": false,
       "pedidoPor": "sistema",
-      "id": "p_6c67dd06",
+      "id": "p_eb28e892",
       "estado": "por_subir",
-      "creado": "2026-12-06T10:33:33.904Z",
-      "actualizado": "2026-12-06T10:33:33.904Z",
+      "creado": "2026-12-06T11:27:23.593Z",
+      "actualizado": "2026-12-06T11:27:23.593Z",
       "documento": null,
       "analisis": null,
       "revision": null
@@ -1498,10 +1246,10 @@
       "paraQue": "Muestra en qué vas a usar la plata. Cierra la duda «falta la cotización de la inversión».",
       "obligatorio": true,
       "pedidoPor": "sistema",
-      "id": "p_ea16e788",
+      "id": "p_bdb3fb07",
       "estado": "por_subir",
-      "creado": "2026-12-06T10:33:33.905Z",
-      "actualizado": "2026-12-06T10:33:33.905Z",
+      "creado": "2026-12-06T11:27:23.594Z",
+      "actualizado": "2026-12-06T11:27:23.594Z",
       "documento": null,
       "analisis": null,
       "revision": null
@@ -1509,7 +1257,7 @@
   ],
   "traza": [
     {
-      "t": "2026-12-06T10:33:33.872Z",
+      "t": "2026-12-06T11:27:23.564Z",
       "kind": "tool_result",
       "name": "analista",
       "detail": {
@@ -1526,23 +1274,23 @@
       }
     },
     {
-      "t": "2026-12-06T10:33:33.873Z",
+      "t": "2026-12-06T11:27:23.564Z",
       "kind": "tool_call",
       "name": "cruzar_fuentes",
       "detail": {}
     },
     {
-      "t": "2026-12-06T10:33:33.899Z",
+      "t": "2026-12-06T11:27:23.587Z",
       "kind": "tool_result",
       "name": "cruzar_fuentes",
       "detail": {
         "source": "mock",
-        "ms": 26,
+        "ms": 23,
         "texto": "Panadería Los Aromos SpA. Pide 15 millones de pesos a 24 meses para un segundo horno industrial. Ventas al mes, promedio de 12 meses: declaró 8 millones; SII v…"
       }
     },
     {
-      "t": "2026-12-06T10:33:33.899Z",
+      "t": "2026-12-06T11:27:23.587Z",
       "kind": "tool_call",
       "name": "validar_dato",
       "detail": {
@@ -1551,17 +1299,17 @@
       }
     },
     {
-      "t": "2026-12-06T10:33:33.904Z",
+      "t": "2026-12-06T11:27:23.593Z",
       "kind": "tool_result",
       "name": "validar_dato",
       "detail": {
         "source": "antesala",
-        "ms": 4,
+        "ms": 5,
         "texto": "Duda T10: explicada por la pyme. Tu explicación queda en el perfil; el banco verá que todavía no tiene un documento que la respalde. Gracias, con eso queda cla…"
       }
     },
     {
-      "t": "2026-12-06T10:33:33.904Z",
+      "t": "2026-12-06T11:27:23.593Z",
       "kind": "tool_call",
       "name": "validar_dato",
       "detail": {
@@ -1570,7 +1318,7 @@
       }
     },
     {
-      "t": "2026-12-06T10:33:33.904Z",
+      "t": "2026-12-06T11:27:23.593Z",
       "kind": "tool_result",
       "name": "validar_dato",
       "detail": {
@@ -1580,7 +1328,7 @@
       }
     },
     {
-      "t": "2026-12-06T10:33:33.904Z",
+      "t": "2026-12-06T11:27:23.593Z",
       "kind": "tool_call",
       "name": "validar_dato",
       "detail": {
@@ -1589,7 +1337,7 @@
       }
     },
     {
-      "t": "2026-12-06T10:33:33.904Z",
+      "t": "2026-12-06T11:27:23.593Z",
       "kind": "tool_call",
       "name": "fapro_representantes",
       "detail": {
@@ -1597,7 +1345,7 @@
       }
     },
     {
-      "t": "2026-12-06T10:33:33.904Z",
+      "t": "2026-12-06T11:27:23.593Z",
       "kind": "tool_result",
       "name": "fapro_representantes",
       "detail": {
@@ -1609,7 +1357,7 @@
       }
     },
     {
-      "t": "2026-12-06T10:33:33.905Z",
+      "t": "2026-12-06T11:27:23.594Z",
       "kind": "tool_result",
       "name": "validar_dato",
       "detail": {
@@ -1619,7 +1367,7 @@
       }
     },
     {
-      "t": "2026-12-06T10:33:33.905Z",
+      "t": "2026-12-06T11:27:23.594Z",
       "kind": "tool_call",
       "name": "marcar_duda",
       "detail": {
@@ -1629,29 +1377,13 @@
       }
     },
     {
-      "t": "2026-12-06T10:33:33.905Z",
+      "t": "2026-12-06T11:27:23.594Z",
       "kind": "tool_result",
       "name": "marcar_duda",
       "detail": {
         "source": "antesala",
         "ms": 0,
         "texto": "Duda R-COTIZACION: abierta. Queda abierta hasta que subas lo que falta. Te lo dejé marcado en tu cuenta para que lo subas: Cotización de un segundo horno indus…"
-      }
-    },
-    {
-      "t": "2026-12-06T10:33:33.905Z",
-      "kind": "tool_call",
-      "name": "ver_financistas",
-      "detail": {}
-    },
-    {
-      "t": "2026-12-06T10:33:33.907Z",
-      "kind": "tool_result",
-      "name": "ver_financistas",
-      "detail": {
-        "source": "requisitos-credito",
-        "ms": 2,
-        "texto": "Por tamaño eres microempresa. De 24 financistas, calzas con 18; los que más calzan: 1. Crédito Comercio de BancoEstado Microempresas: es la vía con menos barre…"
       }
     }
   ]

@@ -14,6 +14,7 @@ import Anthropic from '@anthropic-ai/sdk';
 import { betaZodOutputFormat } from '@anthropic-ai/sdk/helpers/beta/zod';
 import { z } from 'zod';
 import type { Ruido, TipoDocumento } from './ruido.ts';
+import { modosActuales } from '../../senales/src/base.ts';
 
 export const MODELO_REDACCION = process.env.ANALISTA_MODELO || 'claude-opus-5-5';
 
@@ -70,7 +71,7 @@ const POR_QUE: Record<string, string> = {
 };
 
 export const SISTEMA = [
-  'Eres el analista de crédito de Antesala, que ayuda a pymes chilenas a mostrarle a un banco datos verificados.',
+  'Eres el analista de crédito de Apta, que ayuda a pymes chilenas a mostrarle a un banco datos verificados.',
   'Al cruzar las fuentes de una pyme quedaron unas dudas. Con ellas escribes dos cosas: un resumen corto para la pyme y el guion de una conversación por voz que aclara solo esas dudas, una por una y en el orden dado.',
   'Escribe en español de Chile, de tú, con frases cortas que se puedan decir en voz alta. Sin jerga financiera ni siglas: nada de DSCR, MAD, PD ni nombres de disparadores.',
   'Usa solo las cifras que vienen en los datos, copiadas tal cual (puedes decir "15,0 millones" en vez de "15,0 M"). No calcules ni redondees cifras nuevas.',
@@ -171,7 +172,7 @@ export function plantilla(c: Contexto): Redaccion {
   const cosas = n === 1 ? 'una cosa' : `${n} cosas`;
   return {
     resumen: `Tu primera calificación es ${String(c.calificacion.global ?? '-').replace('.', ',')} de 100 (tramo ${c.calificacion.tramo ?? '-'}). Antes de mostrarle tu perfil a un banco hay ${cosas} que aclarar: ${c.ruido.map((r) => r.titulo.charAt(0).toLowerCase() + r.titulo.slice(1)).join('; ')}.`,
-    apertura: `Hola, ${c.contacto}. Soy tu asistente financiero de Antesala. Al cruzar tus datos quedaron ${cosas} que un banco te preguntaría. ¿Las revisamos?`,
+    apertura: `Hola, ${c.contacto}. Soy tu asistente financiero de Apta. Al cruzar tus datos quedaron ${cosas} que un banco te preguntaría. ¿Las revisamos?`,
     dudas: c.ruido.map(plantillaDuda),
     cierre: 'Eso es todo. Lo que quedó pendiente te lo dejo marcado en tu cuenta. La decisión de prestar la toma siempre una persona del banco.',
   };
@@ -223,6 +224,9 @@ export function revisar(c: Contexto, data: unknown, entrada: string): { redaccio
 // ---------- la llamada ----------
 
 function modo(): 'real' | 'grabado' {
+  // Una empresa real (modos de sesión con claude apagado): sus datos no van a Anthropic; sale la plantilla.
+  const deSesion = modosActuales()?.modos.claude;
+  if (deSesion === 'apagado' || deSesion === 'grabado') return 'grabado';
   const m = process.env.MODO_CLAUDE;
   if (m === 'real' || m === 'grabado') return m;
   return process.env.USE_MOCKS === '1' ? 'grabado' : 'real';
