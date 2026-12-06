@@ -40,6 +40,22 @@ Diagrama general en imagen: [`diagramas/modelo-general.png`](diagramas/modelo-ge
 >
 > **También abierto:** la cobertura de un área depende de los pesos. Con `concentracion_cliente_top1` en 3,2, una pyme que vende solo con boleta (sin concentración de clientes, que no existe) baja en industria de 44 % a 39 % de cobertura. Queda bajo el mínimo de 40 % y sale la fila `area-industria_y_negocio`, una pregunta que la pyme no puede contestar. Le pasa a la panadería que arma el analista con los adaptadores (63,8 → 62,9), no a la de `demo/fixtures`. La población sintética no trae pymes que vendan solo con boleta, así que la calibración no lo vio. En las 150 pymes, 0.5.1 no agrega ninguna fila `area-` y saca 24 de gestión. Arreglado el 06-12 en `evaluar.py`: si todo lo que le falta al área no existe para el negocio (`castiga` falso), no se abre la fila; el área sigue sin dato y fuera del global. Con eso la panadería del analista vuelve a cerrar la entrevista en verde (65,6). Queda por decidir si lo que no existe debería contar para la cobertura.
 
+> **0.5.3 (D-020, Marco, dom 06-12): correcciones del estrés de V6 con 500 datasets** (`modules/riesgo/estres/`; los sets están en `resultados/estres/datos/`). Contra la verdad estructural (caja a 12 meses), en los 250 sets completos: **AUC 0,75 → 0,86**, Spearman 0,49 → 0,64, verdes falsos 3 → 0, gemelos bien ordenados 33 → 40 de 77; excepciones sin control con datos corruptos 14 → 5 (las 5 que quedan son el `ValueError` documentado de un estado inválido en la entrevista). Los 145 tests anteriores y las 31 revisiones de la panadería siguen en verde; `tests/test_053.py` suma 15.
+> 1. **Capacidad de pago simétrica** (`variables.py`): el servicio de la deuda vigente es el mayor entre lo declarado, los pagos financieros del ERP y los del banco (glosas de cuota, leasing, interés). Antes el numerador sumaba de vuelta los financieros del ERP y el denominador usaba lo declarado: declarar menos subía el DSCR, y la deuda que solo pagaba el banco no se veía. "Compra a crédito" es compra, no pago financiero (inflaba el DSCR de 1,03 a 4,88).
+> 2. **Tope `no_cubre_cuota` proporcional y con caja** (`calificacion.topes`): el máximo es 49,9 × DSCR (piso 0,4 → 20), así que bajo el tope se conserva el orden por capacidad de pago (antes todo empataba en 49,9); y no se aplica si la caja, sin los préstamos de los últimos 3 meses, paga el déficit de todo el plazo y aún deja 3 meses de egresos. Sin flujo verificable (`capacidad_sin_verificar`) el máximo baja a 20: esconder el ERP y el banco no puede quedar mejor que mostrar un flujo corto. **La panadería del demo sigue roja** (global 40,1 en vez de 49,9; DSCR 0,80 y su caja no alcanza con holgura).
+> 3. **Datos malos que botaban o distorsionaban** (`normalizar.py`, `scorecard.py`, `obtencion`): "inf" y NaN no son montos; el plazo acepta "24 meses" y descarta lo que no está entre 1 y 360; `nullify`, `overdue_count`, `tipo` "Venta" y `tramo` como texto ya no botan; `has_tgr_agreement` "false" ya no borra la deuda TGR; `kyc_ok` "true" cuenta como sí; Fapro con `partes: {}` deduce las partes del crudo; un fixture con JSON roto deja la fuente `fallida` (`fixture_invalido`).
+> 4. **Entrevista** (`entrevista.py`, `scorecards.json` → `entrevista.limites_datos`): con un id repetido vale la primera respuesta; un id que no es fila de la base no aporta datos; los datos se validan (plazo hasta 120 meses, monto desde 500 mil, montos no negativos) y los inválidos se ignoran con aviso, así un plazo de 600 meses ya no levanta el tope; `dato_aportado` sin datos válidos cuenta como `explicada`.
+>
+> **Abierto (0.5.3):** (a) con la deuda leída del banco aparece un incentivo nuevo: esconder el banco sube la nota en los sets con deuda que solo está ahí (de ~30 a ~85); en V6 esos sets ya quedaban así mostrándolo. Arreglarlo pide el informe de deudas de la CMF o exigir el banco cuando hay deuda declarada. (b) T1 salta sin subdeclaración en servicios y construcción (desfase de cobro) y T4 con estacionalidad. (c) Los eventos únicos todavía mueven el flujo promedio (P03, AUC 0,63). (d) G1 no compara el RUT entre fuentes.
+
+> **0.5.2 (D-019, Marco, dom 06-12): reglas de analista sobre la calibración de 0.5.1.** Responde al "abierto para Marco" sin tocar tramos ni PD: el promedio compensatorio dejaba en tramo bajo a pymes cuyo flujo no cubre la cuota, y eso un analista no lo firma. Cuatro cambios, todos en `scorecards.json`:
+> 1. **Topes** (`calificacion.topes`, §1.6): no cubrir la cuota (P(DSCR < 1) > 50 %) o no poder verificarlo (sin ERP ni banco) deja el global en 49,9 como máximo; ventas en caída (T4), en 74,9. Van después del piso y miran datos, no dudas: la entrevista no los quita.
+> 2. **Esconder una fuente no conviene**: una fuente esperada sin conectar (T12) resta `castigos.fuente_faltante` a su área, además de bajar la confianza.
+> 3. **Historia corta sin ceros**: las series parten en el primer mes con datos (`normalizar.recortar_historia`, incluye el banco) y la confianza de flujo y capacidad de pago se multiplica por meses / 12 (`historia`).
+> 4. La calificación trae `global_sin_tope` y `topes`, para explicarle a la pyme qué la frena.
+>
+> Se descartó imputar un puntaje a las áreas sin dato (era de la rama de Marco): el piso de 0.5.0 ya cobra lo que falta por la pyme. Pruebas: `tests/test_consistencia.py` (invariancia, monotonía, degradación e historia).
+
 ## Diagrama general
 
 ```mermaid
@@ -57,13 +73,14 @@ flowchart TD
     PK["Payku<br/>cobros y conciliación"]:::ext
     FA["Fapro<br/>SII: ventas, compras, F29, socios,<br/>representantes, TGR, cesiones"]:::ext
     CR["Croma<br/>sanciones CMF y sentencias"]:::ext
+    BA["Banco por Fintoc (opcional)<br/>entradas, salidas, abonos de Payku,<br/>sin traspasos propios ni préstamos"]:::ext
     KYC["KYC<br/>representante"]:::ext
   end
 
   CONS{"Consentimiento<br/>de la pyme"}:::guard
 
   subgraph S1["1 · Normalización"]
-    NORM["montos y % de texto a números · series de 12 meses<br/>casillas del F29 a conceptos · terceros solo agregados"]:::marco
+    NORM["montos y % de texto a números · series de 12 meses<br/>desde el primer mes con datos (sin ceros antes)<br/>casillas del F29 a conceptos · terceros solo agregados"]:::marco
   end
 
   subgraph S2["2 · Compuertas duras"]
@@ -74,26 +91,27 @@ flowchart TD
   SINCAL["Sin calificación<br/>con lo que falta"]:::persona
 
   subgraph S3["3 · Variables (VARIABLES.md)"]
-    VAR["por área + cruces + calidad del dato"]:::marco
+    VAR["por área + cruces + calidad del dato<br/>coherencia con el SII: Payku, ERP, compras y banco<br/>falta_castiga: lo que no conectó o no declaró la pyme"]:::marco
     IND["Indicadores estándar y 5 C<br/>DSCR, deuda/EBITDA, márgenes,<br/>DSO, DPO, concentración"]:::marco
   end
 
-  subgraph S4["4 · Puntaje por área, 0 a 100, con su confianza"]
-    A1["Flujo de caja<br/>peso 30"]:::marco
-    A2["Uso de fondos y<br/>capacidad de pago · peso 25"]:::marco
-    A3["Industria y negocio<br/>peso 15"]:::marco
-    A4["Gestión y visión<br/>peso 10"]:::marco
-    A5["Identidad y socios<br/>peso 20"]:::marco
+  subgraph S4["4 · Puntaje por área, 0 a 100, con su confianza (pesos calibrados 0.5.1)"]
+    A1["Flujo de caja<br/>peso 26,12 · confianza × meses / 12"]:::marco
+    A2["Uso de fondos y<br/>capacidad de pago · peso 24,48<br/>confianza × meses / 12"]:::marco
+    A3["Industria y negocio<br/>peso 16,32"]:::marco
+    A4["Gestión y visión<br/>peso 5,22"]:::marco
+    A5["Identidad y socios<br/>peso 27,86"]:::marco
   end
 
   subgraph S5["5 · Cruces y umbrales"]
-    DUD["Dudas<br/>tipo, severidad, fuente"]:::marco
+    DUD["Dudas<br/>castigo alta 20 · media 6,4 · baja 2<br/>fuente sin conectar (T12) −15 a su área"]:::marco
     EST["Estrés EBA<br/>ventas −20 % · tasa +2 pp<br/>DSCR estresado"]:::marco
-    TRIG["Disparadores T1 a T13<br/>T1 Payku sobre SII · T2 ERP frente a SII<br/>T3 deuda oculta · T4 caída de ventas · T5 mes atípico<br/>T6 deuda TGR · T7 atraso a proveedores · T8 factoring<br/>T9 concentración · T10 cobertura de cuota<br/>T11 monto, plazo o destino sin declarar<br/>T12 fuente sin conectar · T13 contradicción interna"]:::guard
+    TRIG["Disparadores T1 a T13<br/>T1 Payku o banco sobre SII · T2 ERP frente a SII<br/>T3 deuda oculta · T4 caída de ventas · T5 mes atípico<br/>T6 deuda TGR · T7 atraso a proveedores · T8 factoring<br/>T9 concentración · T10 cobertura de cuota<br/>T11 monto, plazo o destino sin declarar<br/>T12 fuente sin conectar (Payku y banco como grupo) · T13 contradicción interna"]:::guard
   end
 
   subgraph S6["6 · Primera calificación"]
-    GLOB["Global = Σ peso × puntaje<br/>ajustado por confianza"]:::marco
+    GLOB["Global = Σ peso × puntaje<br/>ajustado por confianza<br/>lo que falta por la pyme lo acerca al piso 60"]:::marco
+    TOPE{"Topes de analista<br/>P(DSCR < 1) > 50 % o sin flujo verificable: ≤ 49,9<br/>ventas en caída (T4): ≤ 74,9"}:::guard
     PD["PD logística<br/>tramo medio anclado a 4,91 % (CMF)"]:::marco
     SEM["Tramo y semáforo<br/>¿lista para pedir crédito?"]:::marco
     CMF["Referencia CMF B-1<br/>PI estándar, categoría A1–B4<br/>EL = PD × LGD × EAD"]:::marco
@@ -115,11 +133,11 @@ flowchart TD
     REC["Recalcular<br/>explicada: recupera hasta 50 % del castigo<br/>contradicha: el castigo sube<br/>sanciones y sentencias no cambian"]:::marco
   end
 
-  FIL{"9 · Filtro de calidad<br/>verificada y completa"}:::guard
+  FIL{"9 · Filtro de calidad<br/>verificada y completa:<br/>SII, Croma y Payku o banco"}:::guard
   OUTP["Pyme<br/>informe por áreas, qué pulir,<br/>sensibilidad CMF, bancos"]:::persona
   OUTB["Banco<br/>ficha: 5 C, indicadores,<br/>PD, categoría y EL"]:::persona
 
-  ERP & PK & FA & CR & KYC --> CONS --> NORM --> G1
+  ERP & PK & FA & CR & KYC & BA --> CONS --> NORM --> G1
   G1 -- sí --> G2
   G2 -- sí --> G3
   G1 -- no --> SINCAL
@@ -131,7 +149,7 @@ flowchart TD
   VAR --> TRIG --> DUD
   VAR --> EST --> TRIG
   VAR --- IND
-  A1 & A2 & A3 & A4 & A5 --> GLOB --> PD --> SEM
+  A1 & A2 & A3 & A4 & A5 --> GLOB --> TOPE --> PD --> SEM
   PD --> CMF
   DUD --> ACT
   SEM --> ACT
@@ -157,7 +175,7 @@ Un **expediente** por pyme con una sección por fuente: ERP (conector genérico)
 
 - Montos de texto (Fapro, SUCY) a enteros en CLP.
 - Porcentajes de texto (`"12.000"`) a fracciones (0,12).
-- Todas las series mensuales a los mismos 12 meses cerrados.
+- Todas las series mensuales a los mismos 12 meses cerrados, **desde el primer mes con datos** en alguna fuente (0.5.2): los meses antes de que la pyme tenga historia no son ventas en 0.
 - Casillas del F29 (`REGISTRO`) a conceptos: débito, crédito, PPM y total a pagar. **El mapeo está por verificar contra el formulario del SII.**
 - Datos de terceros (clientes y proveedores de la pyme): solo agregados (participación, cantidad, recurrencia). Ningún RUT ni correo de un tercero pasa al modelo.
 
@@ -183,6 +201,7 @@ Las de [`VARIABLES.md`](VARIABLES.md) §3 (por área), §4 (cruces) y §5 (calid
 - **Cinco scorecards aditivos**, uno por área. Cada variable se corta en tramos y cada tramo da puntos. Los puntos los fijamos con criterio experto, porque no hay historia de incumplimientos.
 - Cada área va de 0 a 100 y lleva su **confianza** de 0 a 1. La confianza baja cuando faltan fuentes o el dato es dudoso: saldos manuales, documentos sin costo o pocos meses.
 - Un área sin ningún dato queda **"sin dato"**: no cuenta como 0, y se anota en la base de faltantes.
+- Con menos de 12 meses de historia, la confianza de flujo de caja y de capacidad de pago se multiplica por meses / 12 (`scorecards.json` → `historia`, 0.5.2).
 
 | Área | Peso inicial (0.5.1 calibrado, de 100) | Variables principales |
 |---|---|---|
@@ -204,6 +223,11 @@ Los disparadores T1 a T13 (§3 de este documento) revisan las variables y los cr
 
 - **Global** = Σ (peso × puntaje del área × confianza) / Σ (peso × confianza), solo sobre las áreas con dato.
 - **Desde 0.5.0, lo que falta por la pyme baja el global**: con c = Σ (peso del área × `cobertura_castiga`) / Σ peso, sobre todas las áreas, global = mín(global con datos, c × global con datos + (1 − c) × piso), piso = 60 (`calificacion.faltas.piso`; 40 en 0.5.0). `cobertura_castiga` es la fracción del peso de las variables del área que no faltan por la pyme (`falta_castiga`). Sin faltas, c = 1 y no cambia. La salida trae `global_con_datos` y `cobertura_datos`.
+- **Topes** (`calificacion.topes`, 0.5.2): reglas de analista que el promedio no puede compensar; se aplican después del piso. Miran datos, no dudas: explicar en la entrevista no los quita (explica, no borra).
+  - `no_cubre_cuota`: si P(DSCR < 1) > 50 % (o DSCR puntual < 1 sin distribución), el global queda en 49,9 como máximo: tramo alto y semáforo rojo.
+  - `capacidad_sin_verificar`: sin flujo de caja (ni ERP ni banco), igual que si no cubriera.
+  - `ventas_en_caida`: con T4 activo, no llega al tramo bajo (74,9 como máximo).
+  - La calificación trae `global_sin_tope` y la lista de `topes` activos, para explicar a la pyme qué la frena (por ejemplo, pedir menos monto o a más plazo).
 - **PD**: logística sobre el global. El centro del tramo medio queda anclado en **4,91 %**, la PD estándar de la CMF para cartera comercial grupal al día y sin garantía (Compendio de Normas Contables, cap. B-1). Los otros tramos quedan por debajo y por encima, respetando el orden.
 - **Tramo**: bajo, medio o alto.
 - **Referencias de la CMF** (`calificacion.cmf`, no cambian la PD): la PI estándar de genéricas según la columna (sin garantía, PTVG ≤ 100 % o > 100 %), la sensibilidad a la mora (1–29, 30–59 y 60–89 días) y a una garantía real, y la **categoría equivalente** de la cartera individual (A1…B4, la de menor PI que cubre la PD). Tablas literales en `scorecards.json` → `cmf_b1`.
@@ -211,7 +235,7 @@ Los disparadores T1 a T13 (§3 de este documento) revisan las variables y los cr
 - **Semáforo "¿lista para pedir crédito?"**:
   - verde: tramo bajo o medio y ninguna duda de severidad alta;
   - amarillo: tiene dudas o faltantes que se pueden resolver;
-  - rojo: falla una compuerta o es tramo alto.
+  - rojo: falla una compuerta o es tramo alto (incluye los topes de capacidad de pago).
 
 ### 7. Base de faltantes y entrevista
 > En código: `faltantes.py` (`prioridad`, `ordenar`); `evaluar_pyme` devuelve la base ordenada y `requiere_entrevista`.
@@ -304,7 +328,7 @@ Cada disparador que se activa crea una fila en la base de faltantes. **Si la bas
 | T9 | Concentración | el cliente principal > 40 % de las ventas | `concentracion_cliente_top1` | Industria | media | duda |
 | T10 | Capacidad de pago | DSCR (flujo antes de la deuda / cuota nueva + cuotas vigentes) < 1,25 (puntual; la probabilidad del Monte Carlo es informativa) | `cobertura_cuota` | Capacidad de pago | alta | duda |
 | T11 | Dato clave faltante | monto solicitado, plazo o destino de los fondos sin declarar | `monto_solicitado`, `destino_fondos` | Uso de fondos | **siempre** | dato_faltante |
-| T12 | Fuente no conectada | una fuente esperada vacía o fallida (por ejemplo, Fapro sin Clave SII). Desde 0.5.0 se esperan ERP, SII y Croma una a una, y Payku y el banco como grupo: la fila `T12-cobros` sale solo si no está ninguno de los dos | `fuentes_conectadas` | la de la fuente | media | dato_faltante |
+| T12 | Fuente no conectada | una fuente esperada vacía o fallida (por ejemplo, Fapro sin Clave SII). Desde 0.5.0 se esperan ERP, SII y Croma una a una, y Payku y el banco como grupo: la fila `T12-cobros` sale solo si no está ninguno de los dos | `fuentes_conectadas` | la de la fuente | media | dato_faltante (desde 0.5.2 resta `castigos.fuente_faltante` a su área) |
 | T13 | Contradicción interna | margen negativo con flujo neto positivo, o caja negativa | `margen_bruto`, `flujo_neto_mes`, `caja_hoy` | Flujo de caja | baja | confirmacion |
 
 Notas:

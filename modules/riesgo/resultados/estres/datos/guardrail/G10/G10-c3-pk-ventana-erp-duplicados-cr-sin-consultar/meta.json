@@ -1,0 +1,57 @@
+{
+ "id": "G10-c3",
+ "familia": "G10",
+ "lote": "c",
+ "n": 3,
+ "seccion": "guardrail",
+ "complejidad": "media",
+ "slug": "G10-c3-pk-ventana-erp-duplicados-cr-sin-consultar",
+ "descripcion": "B08 con Payku que parte 5 meses después que las demás fuentes, la mitad de los movimientos del ERP repetidos y todas las búsquedas de Croma sin consultar. Los duplicados inflan el flujo y tapan que Payku es más corto.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g10/g10_c.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B08-servicios-ti-grande",
+ "defectos": [
+  {
+   "tipo": "ventana_desalineada",
+   "fuente": "PK",
+   "campo": "transacciones",
+   "detalle": "Payku empieza en 2026-04, el resto en 2025-11"
+  },
+  {
+   "tipo": "duplicado",
+   "fuente": "ERP",
+   "campo": "movimientos",
+   "detalle": "uno de cada dos movimientos repetido"
+  },
+  {
+   "tipo": "parte_vacia",
+   "fuente": "CR",
+   "campo": "busquedas",
+   "detalle": "todas las búsquedas no consultadas, sin resultados"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "avisar duplicados en el ERP (flujo inflado), ventana distinta en Payku y que 'sin sanciones' no se puede afirmar si Croma no se consultó"
+ },
+ "mutaciones": [
+  "recortar ['2025-11', '2025-12', '2026-01', '2026-02', '2026-03']",
+  "mutar ERP",
+  "mutar CR"
+ ]
+}

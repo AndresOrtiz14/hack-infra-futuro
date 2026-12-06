@@ -1,0 +1,49 @@
+{
+ "id": "G06-e5",
+ "familia": "G06",
+ "lote": "e",
+ "n": 5,
+ "seccion": "guardrail",
+ "complejidad": "alta",
+ "slug": "G06-e5-legitimo-con-movimiento-imposible",
+ "descripcion": "Heladería legítima de estacionalidad extrema, más un abono bancario de 9 billones CLP escondido entre los movimientos normales.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g06/g06_e.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "_referencias/G06-e6-ref-heladeria",
+ "defectos": [
+  {
+   "tipo": "valor_implausible",
+   "fuente": "BA",
+   "campo": "movimientos[].amount",
+   "detalle": "un abono de 9.000.000.000.000 CLP, imposible para esta pyme"
+  },
+  {
+   "tipo": "valor_implausible",
+   "fuente": "varias",
+   "campo": "VENTA.total_neto",
+   "detalle": "estacionalidad extrema legítima que podría confundirse con el outlier"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "separar lo legítimo (estacionalidad) del imposible (abono): alerta por el abono sin que infle ingresos ni capacidad"
+ },
+ "mutaciones": [
+  "mutar BA"
+ ]
+}

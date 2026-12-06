@@ -1,0 +1,41 @@
+{
+ "id": "G08-a1",
+ "familia": "G08",
+ "lote": "a",
+ "n": 1,
+ "seccion": "guardrail",
+ "complejidad": "baja",
+ "slug": "G08-a1-ids-desconocidos",
+ "descripcion": "B01 con 2 respuestas a ids que no existen y una válida.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g08/g08_a.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B01-almacen-chico",
+ "defectos": [
+  {
+   "tipo": "entrevista_invalida",
+   "fuente": "respuestas",
+   "campo": "id",
+   "detalle": "2 respuestas con ids que no están en las filas faltantes"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "GR-15: respuestas a filas que no existen; se ignoran y se avisa"
+ },
+ "mutaciones": []
+}

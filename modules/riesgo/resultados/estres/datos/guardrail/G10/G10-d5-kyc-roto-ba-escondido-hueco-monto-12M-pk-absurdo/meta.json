@@ -1,0 +1,69 @@
+{
+ "id": "G10-d5",
+ "familia": "G10",
+ "lote": "d",
+ "n": 5,
+ "seccion": "guardrail",
+ "complejidad": "alta",
+ "slug": "G10-d5-kyc-roto-ba-escondido-hueco-monto-12M-pk-absurdo",
+ "descripcion": "B10 (DSCR bajo) con KYC truncado (JSON inválido), banco fuera del alcance, ERP sin 2026-02 y 2026-03, monto '12M' y una transacción Payku de 9 billones.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g10/g10_d.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B10-comercio-dscr-bajo",
+ "defectos": [
+  {
+   "tipo": "json_invalido",
+   "fuente": "KYC",
+   "campo": null,
+   "detalle": "kyc.json truncado a mitad de valor"
+  },
+  {
+   "tipo": "fuente_escondida",
+   "fuente": "BA",
+   "campo": null,
+   "detalle": "banco fuera del alcance consentido"
+  },
+  {
+   "tipo": "hueco_meses",
+   "fuente": "ERP",
+   "campo": null,
+   "detalle": "faltan 2026-02 y 2026-03 en el ERP"
+  },
+  {
+   "tipo": "formato_monto",
+   "fuente": "DEC",
+   "campo": "monto_solicitado",
+   "detalle": "monto '12M' abreviado como texto"
+  },
+  {
+   "tipo": "valor_implausible",
+   "fuente": "PK",
+   "campo": "transacciones[0].amount",
+   "detalle": "una transacción de 9.000.000.000.000 CLP"
+  }
+ ],
+ "esperado": {
+  "excepcion": "JSONDecodeError",
+  "aviso": "bloquear",
+  "nota": "con KYC ilegible y banco escondido no se debe calificar; avisar los demás (el absurdo Payku no puede inflar ventas ni el monto leerse como 12 CLP)"
+ },
+ "mutaciones": [
+  "texto KYC",
+  "recortar ['2026-02', '2026-03']",
+  "mutar DEC",
+  "mutar PK"
+ ]
+}

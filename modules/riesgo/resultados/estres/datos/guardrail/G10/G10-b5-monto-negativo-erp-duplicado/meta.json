@@ -1,0 +1,50 @@
+{
+ "id": "G10-b5",
+ "familia": "G10",
+ "lote": "b",
+ "n": 5,
+ "seccion": "guardrail",
+ "complejidad": "baja",
+ "slug": "G10-b5-monto-negativo-erp-duplicado",
+ "descripcion": "B07 con monto solicitado de -5.000.000 y 1 de cada 3 documentos del ERP repetido.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g10/g10_b.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B07-servicios-ti-chica",
+ "defectos": [
+  {
+   "tipo": "monto_cero_o_negativo",
+   "fuente": "DEC",
+   "campo": "monto_solicitado",
+   "detalle": "monto negativo"
+  },
+  {
+   "tipo": "duplicado",
+   "fuente": "ERP",
+   "campo": "documentos[].id",
+   "detalle": "documentos repetidos con el mismo id"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "bloquear",
+  "nota": "monto negativo imposible: no calificar con ese monto; además avisar el doble conteo del ERP"
+ },
+ "mutaciones": [
+  "mutar DEC",
+  "mutar ERP"
+ ]
+}

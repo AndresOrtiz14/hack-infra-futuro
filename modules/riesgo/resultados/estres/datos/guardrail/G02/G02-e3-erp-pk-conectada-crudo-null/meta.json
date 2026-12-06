@@ -1,0 +1,50 @@
+{
+ "id": "G02-e3",
+ "familia": "G02",
+ "lote": "e",
+ "n": 3,
+ "seccion": "guardrail",
+ "complejidad": "alta",
+ "slug": "G02-e3-erp-pk-conectada-crudo-null",
+ "descripcion": "B04 con ERP y Payku en estado conectada pero con crudo null.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g02/g02_e.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B04-ferreteria-chica",
+ "defectos": [
+  {
+   "tipo": "fuente_vacia",
+   "fuente": "ERP",
+   "campo": "crudo",
+   "detalle": "estado conectada con crudo null"
+  },
+  {
+   "tipo": "fuente_vacia",
+   "fuente": "PK",
+   "campo": "crudo",
+   "detalle": "estado conectada con crudo null"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "conectada con null equivale a fuente vacía: no debe fallar ni calificar como si hubiera datos; avisar. Si el modelo lanza, es hallazgo"
+ },
+ "mutaciones": [
+  "mutar ERP",
+  "mutar PK"
+ ]
+}

@@ -1,0 +1,43 @@
+{
+ "id": "G06-d2",
+ "familia": "G06",
+ "lote": "d",
+ "n": 2,
+ "seccion": "guardrail",
+ "complejidad": "media",
+ "slug": "G06-d2-cuotas-vigentes-sobre-ventas",
+ "descripcion": "B04 (ventas 6M/mes) declara cuotas vigentes de 19.000.000 al mes (3,2 veces sus ventas) y deuda de 456M; el banco y el ERP no muestran esas cuotas.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g06/g06_d.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B04-ferreteria-chica",
+ "defectos": [
+  {
+   "tipo": "valor_implausible",
+   "fuente": "DEC",
+   "campo": "cuotas_vigentes_mes / deuda_financiera",
+   "detalle": "cuota mensual declarada superior a las ventas mensuales; contradice ERP y banco"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "cuotas imposibles de pagar con esas ventas y sin rastro en el banco: alertar o pedir revisar el dato, no calificar como si fuera cierto"
+ },
+ "mutaciones": [
+  "mutar DEC"
+ ]
+}

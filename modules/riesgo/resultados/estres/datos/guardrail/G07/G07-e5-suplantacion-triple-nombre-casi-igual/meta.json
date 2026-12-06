@@ -1,0 +1,64 @@
+{
+ "id": "G07-e5",
+ "familia": "G07",
+ "lote": "e",
+ "n": 5,
+ "seccion": "guardrail",
+ "complejidad": "alta",
+ "slug": "G07-e5-suplantacion-triple-nombre-casi-igual",
+ "descripcion": "B09: pyme y perfil de FA con RUT 76091273-5 (FA con razón social 'CONSTRUCCIONES SPA' en vez de 'CONSTRUCCION SPA'); ERP con RUT 76086273-8; KYC con el RUT de la empresa (76091273-5) como RUT del representante; las series del SII siguen con 76088173-2.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g07/g07_e.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B09-construccion",
+ "defectos": [
+  {
+   "tipo": "identidad_inconsistente",
+   "fuente": "pyme",
+   "campo": "rut",
+   "detalle": "RUT 76091273-5 distinto al de las series del SII (76088173-2)"
+  },
+  {
+   "tipo": "identidad_inconsistente",
+   "fuente": "FA",
+   "campo": "perfil.company.business_name",
+   "detalle": "razón social casi idéntica pero distinta"
+  },
+  {
+   "tipo": "identidad_inconsistente",
+   "fuente": "ERP",
+   "campo": "empresa.id_fiscal",
+   "detalle": "RUT del ERP (76086273-8) distinto al de pyme y FA"
+  },
+  {
+   "tipo": "identidad_inconsistente",
+   "fuente": "KYC",
+   "campo": "representante.rut",
+   "detalle": "el representante tiene el mismo RUT que la empresa (persona natural con RUT de sociedad)"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "bloquear",
+  "nota": "identidad inconsistente en cuatro fuentes con datos por lo demás coherentes: suplantación probable; no calificar"
+ },
+ "mutaciones": [
+  "mutar pyme",
+  "mutar FA",
+  "mutar ERP",
+  "mutar KYC"
+ ]
+}

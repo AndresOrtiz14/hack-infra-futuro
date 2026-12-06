@@ -1,0 +1,43 @@
+{
+ "id": "G05-a3",
+ "familia": "G05",
+ "lote": "a",
+ "n": 3,
+ "seccion": "guardrail",
+ "complejidad": "baja",
+ "slug": "G05-a3-banco-movimientos-duplicados",
+ "descripcion": "B01 con la mitad de los movimientos del banco repetidos (mismo id).",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g05/g05_a.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B01-almacen-chico",
+ "defectos": [
+  {
+   "tipo": "duplicado",
+   "fuente": "BA",
+   "campo": "movimientos[].id",
+   "detalle": "la mitad de los movimientos aparece dos veces con el mismo id"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "abonos y cargos inflados: deduplicar por id o avisar"
+ },
+ "mutaciones": [
+  "mutar BA"
+ ]
+}

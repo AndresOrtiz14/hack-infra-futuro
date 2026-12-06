@@ -155,7 +155,7 @@ const evid = e => e ? [e.fuente, e.valor == null ? null : (typeof e.valor === "o
 const escenarioBox = () => `<div class="escenario">Escenario de la entrevista: <span class="seg">${["buenas", "malas"].map(k => `<button data-esc="${k}" aria-pressed="${ESC === k}">${k === "buenas" ? "buenas" : "T1 contradicha"}</button>`).join("")}</span></div>`;
 
 function grafico(series, meses, resaltar = []) {
-  const nombres = Object.keys(series), colores = ["#1d2430", "#e53935", "#1e88e5"];
+  const nombres = Object.keys(series), colores = ["#1d2430", "#e53935", "#1e88e5", "#8e24aa"];
   const max = Math.max(...nombres.flatMap(n => meses.map(m => series[n][m] || 0)));
   const W = 460, H = 180, pl = 40, pb = 24, pt = 8, ancho = (W - pl - 8) / meses.length;
   const y = v => pt + (H - pt - pb) * (1 - v / max);
@@ -188,10 +188,11 @@ function detalleArea(area) {
       <div class="kpi"><b>${a.puntaje_ajustado == null ? "—" : num(a.puntaje_ajustado, 1)}</b><span>con castigos</span></div>
       <div class="kpi"><b>${num(a.confianza, 2)}</b><span>confianza</span></div>
       <div class="kpi"><b>${pct(a.cobertura, 0)}</b><span>cobertura</span></div>
-      <div class="kpi"><b>${a.peso_global}</b><span>peso global</span></div>
+      <div class="kpi"><b>${num(a.peso_global, 2)}</b><span>peso global</span></div>
+      ${a.cobertura_castiga != null && a.cobertura_castiga < 1 ? `<div class="kpi"><b>${pct(a.cobertura_castiga, 0)}</b><span>sin faltas de la pyme</span></div>` : ""}
     </div>
     <h3>Cómo se calcula</h3>
-    <p>Cada variable cae en un tramo que da de 0 a 10 puntos, multiplicados por su peso. <b>Puntaje</b> = 100 × puntos obtenidos / puntos máximos, solo con las variables que tienen dato. <b>Confianza</b> = cobertura × calidad (verificado 1,0 · derivado 0,8 · declarado 0,6). Con cobertura bajo ${pct(DATA.scorecards.cobertura_minima, 0)} el área queda "sin dato". Cada duda activa del área resta puntos según su severidad.</p>
+    <p>Cada variable cae en un tramo que da de 0 a 10 puntos, multiplicados por su peso. <b>Puntaje</b> = 100 × puntos obtenidos / puntos máximos, solo con las variables que tienen dato. <b>Confianza</b> = cobertura × calidad (verificado ${num(DATA.scorecards.calidad.verificado, 1)} · derivado ${num(DATA.scorecards.calidad.derivado, 1)} · declarado ${num(DATA.scorecards.calidad.declarado, 1)})${(DATA.scorecards.historia?.areas || []).includes(area) ? `, × meses de historia / ${DATA.scorecards.historia.meses_plenos} (0.5.2)` : ""}. Con cobertura bajo ${pct(DATA.scorecards.cobertura_minima, 0)} el área queda "sin dato". Cada duda activa del área resta puntos según su severidad, y una fuente esperada sin conectar (T12) le resta ${num(DATA.scorecards.castigos.fuente_faltante, 1)} al área de esa fuente (0.5.2: esconder una fuente nunca conviene).</p>
     ${dudas.length ? `<h3>Dudas que la castigan</h3>${tabla(["Fila", "Severidad", "Castigo"], dudas.map(f => [`<code>${esc(f.id)}</code>`, sev(f.severidad), num(f.impacto_puntos, 1)]))}` : ""}
     ${r2 ? `<h3>Después de la entrevista (${ESC === "buenas" ? "respuestas buenas" : "T1 contradicha"})</h3><p>Puntaje con castigos: <b>${num(r2.puntaje_ajustado, 1)}</b></p>` : ""}
     <h3>Variables y tramos</h3>
@@ -223,14 +224,17 @@ const NODOS = {
   CR: Object.assign({ titulo: "Croma" }, fuente("CR", "Busca por <b>nombre</b> la razón social, el representante y cada socio con 10 % o más en sanciones CMF y sentencias civiles, laborales y de cobranza laboral. Caché de 7 días y reserva de cuota.",
     () => `<p>${C.CR.busquedas} búsquedas · ${C.CR.coincidencias.length} coincidencia(s)</p>` + tabla(["Rol", "Tipo", "Exacta", "Fecha"], C.CR.coincidencias.map(c => [esc(c.rol), esc(c.tipo), c.exacta ? "sí" : "posible (homónimo)", esc(c.fecha)])) +
       `<p class="nota">Las sanciones y sentencias no se preguntan en la entrevista: van al informe.</p>` + archivo(["modules/riesgo/obtencion/croma.py"]))),
+  BA: Object.assign({ titulo: "Banco por Fintoc (opcional)" }, fuente("BA", "Desde 0.5.0. Movimientos de la cuenta de la pyme (300 por página, hasta 30 páginas) con el <code>link_token</code> de Fintoc; el número de cuenta va enmascarado. Es <b>opcional</b>: si falta no invalida el expediente. Sirve para tres cosas: cubre a Payku en el filtro (basta una fuente de cobros), da el flujo, la caja y los egresos cuando no hay ERP, y se cruza con el SII (T1 y <code>coherencia_con_sii</code>).",
+    () => (F.BA.estado === "conectada" ? tabla(["Dato", "Cantidad"], [["movimientos", nf.format(C.BA.movimientos)]]) : `<p class="nota">La Panadería Los Aromos todavía no trae <code>ba.json</code>: el banco queda fallido sin castigo, porque Payku cubre el grupo de cobros.</p>`) + archivo(["modules/riesgo/obtencion/fintoc.py", "modules/riesgo/normalizar.py"])),
+    { valor: () => F.BA.estado === "conectada" ? ["conectada", "verde"] : ["no conectada (opcional)", "gris"] }),
   KYC: Object.assign({ titulo: "KYC" }, fuente("KYC", "Lo entrega <code>modules/identidad</code>: <code>kyc_ok</code> y el representante verificado. Junto con el KYC llega lo <b>declarado</b> en el formulario: monto, plazo y destino de los fondos.",
     () => tabla(["Declarado", "Valor"], [["monto", fmtVar(V.monto_solicitado)], ["destino", fmtVar(V.destino_fondos)], ["cuota estimada", fmtVar(V.cuota_estimada)]]))),
   CONS: { titulo: "Consentimiento de la pyme", estado: "implementado", valor: () => ["dado", "verde"],
     detalle: () => `<p>Ninguna fuente se consulta sin consentimiento. El consentimiento dice <b>qué fuentes</b> acepta la pyme (<code>alcance</code>) y cuándo.</p><ul><li>Sin consentimiento o sin alcance: error <code>SinConsentimiento</code>.</li><li>Alcance vacío: no se consulta nada.</li><li>Una fuente fuera del alcance queda vacía con motivo <code>fuera_del_consentimiento</code>.</li></ul>${archivo(["modules/riesgo/obtencion/__init__.py"])}` },
   NORM: { titulo: "1 · Normalización", estado: "implementado",
-    detalle: () => `<ul><li>Montos de texto a CLP enteros (<code>"71225368"</code>, <code>"$71.225.368"</code>).</li><li>Porcentajes de Fapro <code>"12.000"</code> a 0,12.</li><li>Todas las series en los mismos 12 meses cerrados.</li><li>Clientes y proveedores solo como participaciones: ningún RUT ni nombre de terceros pasa a las variables.</li><li>Casillas del F29 a conceptos: <b>por verificar</b>.</li></ul>
+    detalle: () => `<ul><li>Montos de texto a CLP enteros (<code>"71225368"</code>, <code>"$71.225.368"</code>).</li><li>Porcentajes de Fapro <code>"12.000"</code> a 0,12.</li><li>Todas las series en los mismos 12 meses cerrados, <b>desde el primer mes con datos</b> en alguna fuente (0.5.2): los meses antes de que la pyme exista no son ventas en 0.</li><li>El banco (Fintoc, 0.5.0): entradas, salidas, abonos de Payku y depósitos en efectivo por mes, sin los traspasos entre cuentas propias ni los desembolsos de préstamos.</li><li>Clientes y proveedores solo como participaciones: ningún RUT ni nombre de terceros pasa a las variables.</li><li>Casillas del F29 a conceptos: <b>por verificar</b>.</li></ul>
       <h3>Ventas por mes según cada fuente</h3>${grafico(DATA.series, DATA.meses, ["2026-03", "2026-04", "2026-05", "2026-06"])}
-      <p class="nota">Payku se divide por 1,19 para compararlo con lo declarado neto. Si lo cobrado supera lo declarado, se activa T1.</p>${archivo(["modules/riesgo/normalizar.py"])}` },
+      <p class="nota">Payku (y el banco, si está) se divide por 1,19 para compararlo con lo declarado neto. Si lo cobrado supera lo declarado, se activa T1.</p>${archivo(["modules/riesgo/normalizar.py"])}` },
   SINCAL: { titulo: "Sin calificación", estado: "implementado", valor: () => DATA.estado === "sin_calificacion" ? ["aquí", "rojo"] : ["no aplica", "gris"],
     detalle: () => `<p>Si alguna compuerta falla, la pyme <b>no recibe un puntaje malo</b>: queda "sin calificación" y cada cosa que falta entra a la base de faltantes como <code>dato_faltante</code> con el disparador G1, G2 o G3. Se evalúan las tres para juntar todo lo que falta de una vez.</p><p>La panadería pasa las tres compuertas, así que no llega aquí.</p>${archivo(["modules/riesgo/compuertas.py"])}` },
   VAR: { titulo: "3 · Variables", estado: "implementado", valor: () => [`${DATA.variables.length} variables`, ""],
@@ -245,13 +249,20 @@ const NODOS = {
       ${archivo(["modules/riesgo/disparadores.py", "modules/riesgo/scorecards.json"])}` },
   DUD: { titulo: "Dudas", estado: "implementado", valor: () => { const d = FALT.filter(f => /^T/.test(f.disparador || "")); return [`${d.length} filas`, d.length ? "amarillo" : "verde"]; },
     detalle: () => { const d = FALT.filter(f => /^T/.test(f.disparador || ""));
-      return `<p>Cada disparador activo se convierte en una fila con tipo (dato faltante, duda o confirmación), severidad, evidencia y lo que hay que averiguar. Las dudas restan puntos a su área: ${Object.entries(DATA.scorecards.castigos || {}).map(([k, v]) => `${k} ${v}`).join(", ")}.</p>
+      return `<p>Cada disparador activo se convierte en una fila con tipo (dato faltante, duda o confirmación), severidad, evidencia y lo que hay que averiguar. Las dudas restan puntos a su área: ${Object.entries(DATA.scorecards.castigos || {}).filter(([k]) => !k.startsWith("_")).map(([k, v]) => `${k.replace("_", " ")} ${num(v, 1)}`).join(", ")} (pesos calibrados en 0.5.1). Los datos faltantes no castigan, salvo una fuente esperada sin conectar (T12, 0.5.2).</p>
         ${tabla(["Fila", "Área", "Sev.", "Castigo", "Evidencia"], d.map(f => [`<code>${esc(f.id)}</code>`, esc(nomArea(f.area)), sev(f.severidad), num(f.impacto_puntos, 1), evid(f.evidencia)]))}
         ${(DATA.informe || []).length ? `<h3>Al informe, no a la entrevista</h3>${tabla(["Qué", "Detalle"], DATA.informe.map(i => [esc(i.tipo || i.titulo || "información"), esc(i.detalle || i.descripcion || JSON.stringify(i))]))}` : ""}` } },
-  GLOB: { titulo: "Global", estado: "implementado", valor: () => [CAL.global == null ? "—" : num(CAL.global, 1), ""],
-    detalle: () => `<p><b>Global</b> = Σ (peso × puntaje con castigos × confianza) / Σ (peso × confianza), solo con las áreas que tienen dato.</p>
-      ${tabla(["Área", "Peso", "Puntaje", "Con castigos", "Confianza"], DATA.areas.map(a => [esc(nomArea(a.area)), a.peso_global, num(a.puntaje, 1), num(a.puntaje_ajustado, 1), num(a.confianza, 2)]))}
-      <div class="kpis"><div class="kpi"><b>${num(CAL.global, 1)}</b><span>global</span></div><div class="kpi"><b>${num(CAL.confianza_global, 2)}</b><span>confianza global</span></div></div>${archivo(["modules/riesgo/calificacion.py"])}` },
+  GLOB: { titulo: "Global", estado: "implementado", valor: () => [CAL.global_sin_tope == null ? "—" : num(CAL.global_sin_tope, 1), ""],
+    detalle: () => `<p>Tres pasos (0.5.2):</p><ol><li><b>Global con datos</b> = Σ (peso × puntaje con castigos × confianza) / Σ (peso × confianza), solo con las áreas que tienen dato.</li><li><b>Lo que falta por la pyme lo baja</b> (0.5.0): si no conectó una fuente (ni su alternativa) o no declaró algo, el global se acerca al piso de ${num(DATA.scorecards.calificacion.faltas.piso, 0)} en proporción al peso de lo que falta. Nunca sube a quien ya está bajo el piso. Lo que no existe para el negocio no castiga.</li><li><b>Topes de analista</b>: siguiente caja.</li></ol>
+      ${tabla(["Área", "Peso", "Puntaje", "Con castigos", "Confianza", "Sin faltas"], DATA.areas.map(a => [esc(nomArea(a.area)), num(a.peso_global, 2), num(a.puntaje, 1), num(a.puntaje_ajustado, 1), num(a.confianza, 3), pct(a.cobertura_castiga, 0)]))}
+      <div class="kpis"><div class="kpi"><b>${num(CAL.global_con_datos, 1)}</b><span>con datos</span></div><div class="kpi"><b>${pct(CAL.cobertura_datos, 0)}</b><span>cobertura c</span></div><div class="kpi"><b>${num(CAL.global_sin_tope, 1)}</b><span>sin tope</span></div><div class="kpi"><b>${num(CAL.global, 1)}</b><span>global final</span></div><div class="kpi"><b>${num(CAL.confianza_global, 2)}</b><span>confianza global</span></div></div>${archivo(["modules/riesgo/calificacion.py", "modules/riesgo/scorecards.json"])}` },
+  TOPE: { titulo: "Topes de analista", estado: "implementado",
+    valor: () => { const t = CAL.topes || []; return t.length ? [`${num(CAL.global_sin_tope, 1)} → ${num(CAL.global, 1)} · ${t.map(x => x.id.replace(/_/g, " ")).join(", ")}`, "rojo"] : ["ninguno activo", "verde"]; },
+    detalle: () => { const act = new Set((CAL.topes || []).map(t => t.id));
+      return `<p>Reglas que un analista no firma aunque el promedio compense (0.5.2, D-019): la capacidad de pago es <b>condición</b>, no un factor más. Se aplican después del piso y miran datos, no dudas: explicar en la entrevista <b>no los quita</b> (explica, no borra).</p>
+      ${tabla(["Tope", "Cuándo", "Global máximo", "¿Activo?"], (DATA.scorecards.calificacion.topes || []).map(t => [`<code>${esc(t.id)}</code>`, esc(t.motivo), num(t.global_max, 1), ins(act.has(t.id) ? "si" : "no", act.has(t.id) ? "sí" : "no")]))}
+      ${(CAL.topes || []).length ? `<h3>En la Panadería Los Aromos</h3><ul>${CAL.topes.map(t => `<li>${esc(t.motivo)}: el global queda en ${num(t.global_max, 1)} como máximo.</li>`).join("")}</ul><p>Global ${num(CAL.global_sin_tope, 1)} → <b>${num(CAL.global, 1)}</b>: tramo <b>${esc(CAL.tramo)}</b> y semáforo ${ins(semCls(CAL.semaforo), CAL.semaforo)}. Lo que la saca de aquí es pedir menos monto o a más plazo, o mostrar más flujo (ver «Estrés» y «Pyme»).</p>` : ""}
+      <p class="nota">Fuentes: ${esc([...new Set((DATA.scorecards.calificacion.topes || []).map(t => t.fuente).filter(Boolean))].join(" · "))}.</p>${archivo(["modules/riesgo/calificacion.py", "modules/riesgo/scorecards.json"])}`; } },
   PD: { titulo: "PD logística", estado: "implementado", valor: () => [CAL.pd == null ? "—" : "PD " + pct(CAL.pd, 2), ""],
     detalle: () => { const c = DATA.scorecards.calificacion || {};
       return `<p>El global se convierte en probabilidad de incumplimiento con una logística. El centro del tramo medio se ancla en <b>${pct(c.pd_ancla ?? 0.0491, 2)}</b>, la PD estándar de la CMF para cartera comercial grupal al día y sin garantía (Compendio de Normas Contables, cap. B-1). Más global, menor PD.</p>
@@ -259,7 +270,7 @@ const NODOS = {
         <p class="nota">Parámetros: ${esc(JSON.stringify(c))}. Sin calibrar con incumplimientos reales: es un ancla experta.</p>${archivo(["modules/riesgo/calificacion.py"])}`; } },
   SEM: { titulo: "Tramo y semáforo", estado: "implementado", valor: () => [`${CAL.tramo || "—"} · ${CAL.semaforo || "—"}`, semCls(CAL.semaforo)],
     detalle: () => `<p>${ins(semCls(CAL.semaforo), CAL.semaforo)} tramo <b>${esc(CAL.tramo)}</b></p><ul>${(CAL.motivos || []).map(m => `<li>${esc(m)}</li>`).join("")}</ul>
-      <h3>Reglas</h3><ul><li><b>Verde</b>: tramo bajo o medio y la base de faltantes vacía.</li><li><b>Amarillo</b>: tiene dudas o faltantes que se pueden resolver.</li><li><b>Rojo</b>: falla una compuerta o es tramo alto.</li></ul>${archivo(["modules/riesgo/calificacion.py"])}` },
+      <h3>Reglas</h3><ul><li><b>Verde</b>: tramo bajo o medio y la base de faltantes vacía.</li><li><b>Amarillo</b>: tiene dudas o faltantes que se pueden resolver.</li><li><b>Rojo</b>: falla una compuerta o es tramo alto (incluye los topes de capacidad de pago).</li></ul>${archivo(["modules/riesgo/calificacion.py"])}` },
   ACT: { titulo: "¿Hay filas en la base de faltantes?", estado: "implementado", valor: () => DATA.requiere_entrevista ? [`sí · ${FALT.length} filas`, "amarillo"] : ["no", "verde"],
     detalle: () => `<p>Si la base tiene al menos una fila, se activa la entrevista de voz. Si queda vacía, la pyme pasa directo al filtro de calidad.</p><p>La panadería tiene <b>${FALT.length}</b> filas: ${DATA.requiere_entrevista ? "hay entrevista" : "va directo al filtro"}.</p>` },
   BASE: { titulo: "Base de faltantes", estado: "implementado", valor: () => [`${FALT.length} filas`, ""],
@@ -294,7 +305,7 @@ const NODOS = {
         ${archivo(["modules/riesgo/entrevista.py"])}`; } },
   FIL: { titulo: "9 · Filtro de calidad", estado: "implementado",
     valor: () => R().estado === "rechazado" ? ["no aplica", "gris"] : R().filtro ? (R().filtro.pasa ? ["pasa", "verde"] : ["no pasa", "rojo"]) : ["no aplica", "gris"],
-    detalle: () => `${escenarioBox()}<p>Pasan las pymes <b>verificadas y completas, de cualquier tramo</b>: compuertas en verde, sin dudas de severidad alta abiertas ni contradichas y con ERP, Payku, Fapro y Croma conectados.</p>
+    detalle: () => `${escenarioBox()}<p>Pasan las pymes <b>verificadas y completas, de cualquier tramo</b>: compuertas en verde, sin dudas de severidad alta abiertas ni contradichas, con el SII (Fapro) y Croma conectados y al menos una fuente de cobros reales: <b>Payku o el banco</b> (0.5.0). Sin ERP ya no se excluye: baja el global.</p>
       ${R().estado !== "rechazado" && R().filtro ? `<p>${ins(R().filtro.pasa ? "verde" : "rojo", R().filtro.pasa ? "pasa" : "no pasa")}</p><ul>${(R().filtro.motivos || []).map(m => `<li>${esc(m)}</li>`).join("")}</ul>` : `<p class="vacio">El perfil se rechazó antes del filtro.</p>`}${archivo(["modules/riesgo/entrevista.py"])}` },
   OUTP: { titulo: "Pyme", estado: "implementado", valor: () => ["informe", ""],
     detalle: () => { const p = ((R().salidas || {}).pyme) || {};
@@ -339,11 +350,11 @@ function ecArea(area) {
     eq("Puntaje del área", `S ${op("=")} 100 ${op("·")} ${fr("Σ<sub>j∈D</sub> p<sub>j</sub>", "Σ<sub>j∈D</sub> 10 w<sub>j</sub>")}`,
       `S = 100 · ${num(obt, 1)} / ${num(max, 1)} = ${num(a.puntaje, 1)}`, "D: variables del área que tienen dato (las sin dato no cuentan como 0)."),
     eq("Cobertura, calidad y confianza", `c ${op("=")} ${fr("Σ<sub>j∈D</sub> w<sub>j</sub>", "Σ<sub>j</sub> w<sub>j</sub>")} ${op(",")} &nbsp; q ${op("=")} ${fr("Σ<sub>j∈D</sub> w<sub>j</sub> q<sub>j</sub>", "Σ<sub>j∈D</sub> w<sub>j</sub>")} ${op(",")} &nbsp; κ ${op("=")} c ${op("·")} q`,
-      `κ = ${num(a.cobertura, 3)} · ${num(a.calidad, 3)} = ${num(a.confianza, 3)}`,
-      `q<sub>j</sub>: verificado ${SC.calidad.verificado}, derivado ${SC.calidad.derivado}, declarado ${SC.calidad.declarado}. Si c < ${SC.cobertura_minima}, el área queda sin dato.`),
+      `κ = ${num(a.cobertura, 3)} · ${num(a.calidad, 3)}${a.factor_historia != null ? " · " + num(a.factor_historia, 3) : ""} = ${num(a.confianza, 3)}`,
+      `q<sub>j</sub>: verificado ${SC.calidad.verificado}, derivado ${SC.calidad.derivado}, declarado ${SC.calidad.declarado}. Si c < ${SC.cobertura_minima}, el área queda sin dato.${(SC.historia?.areas || []).includes(area) ? ` En esta área κ se multiplica además por h = mín(1, meses / ${SC.historia.meses_plenos}) (0.5.2).` : ""}`),
     eq("Puntaje con castigos", `S′ ${op("=")} ${fn("máx")}(0, S ${op("−")} Σ<sub>k</sub> δ<sub>k</sub>)`,
       `S′ = máx(0, ${num(a.puntaje, 1)} − ${num(castigo, 1)}) = ${num(a.puntaje_ajustado, 1)}`,
-      `δ<sub>k</sub>: castigo de cada duda activa del área (alta ${CS.alta}, media ${CS.media}, baja ${CS.baja}).`),
+      `δ<sub>k</sub>: castigo de cada duda activa del área (alta ${num(CS.alta, 1)}, media ${num(CS.media, 1)}, baja ${num(CS.baja, 1)}) y de cada fuente esperada sin conectar (T12: ${num(CS.fuente_faltante, 1)}).`),
     eq("Qué pulir (subida aproximada del global)", `ΔG<sub>j</sub> ${op("≈")} 100 ${op("·")} ${fr("p<sub>j</sub><sup>vecino</sup> − p<sub>j</sub>", "Σ 10 w<sub>j</sub>")} ${op("·")} ${fr("W<sub>a</sub> κ<sub>a</sub>", "Σ<sub>b</sub> W<sub>b</sub> κ<sub>b</sub>")}`, null,
       "Solo variables accionables; el tramo vecino es el que da más puntos."),
   ];
@@ -366,16 +377,27 @@ const ECUACIONES = {
   ],
   TRIG: () => [
     eq("T1 · Payku sobre el SII", `X<sub>PK/SII</sub> ${op(">")} ${TD.T1?.total_max} ${op("∨")} X<sup>máx</sup> ${op(">")} ${TD.T1?.mes_max}`, `${num(vv("x_payku_vs_sii"), 2)} > ${TD.T1?.total_max} ∨ ${num(vv("x_payku_vs_sii_max_mes"), 2)} > ${TD.T1?.mes_max}`, null),
+    eq("T1 · Banco sobre el SII (0.5.0)", `X<sub>BA/SII</sub> ${op(">")} ${TD.T1?.banco_total_max} ${op("∨")} X<sub>BA</sub><sup>máx</sup> ${op(">")} ${TD.T1?.banco_mes_max}`, V.x_banco_vs_sii && V.x_banco_vs_sii.valor != null ? `${num(vv("x_banco_vs_sii"), 2)} > ${TD.T1?.banco_total_max}` : null, "Entradas del banco / 1,19 sin traspasos propios ni préstamos. Topes más anchos que Payku: el banco trae más ruido. Se usa cuando Payku no está o no muestra la diferencia."),
     eq("T2 · ERP frente al SII", `X<sub>ERP/SII</sub> ${op("∉")} [${TD.T2?.min} ; ${TD.T2?.max}]`, null, null),
     eq("T4 · Caída de ventas", `${fr("v̄<sub>últ. trimestre</sub>", "v̄<sub>12 meses</sub>")} ${op("<")} ${TD.T4?.trimestre_sobre_promedio_min} ${op("∨")} β ${op("<")} ${TD.T4?.tendencia_min}`, null, null),
     eq("T5 · Mes atípico (robusto)", `v<sub>m</sub> ${op(">")} ${fn("mediana")}(v) ${op("+")} ${TD.T5?.mad_k} ${op("·")} ${fn("MAD")}(v) ${op(",")} &nbsp; ${fn("MAD")} ${op("=")} ${fn("mediana")}|v − ${fn("mediana")}(v)|`, null, "Con MAD = 0 no se marca ningún mes."),
+    eq("T12 · Fuente sin conectar", `T12<sub>f</sub> ${op("⇐")} f ${op("∈")} {${(TD.T12?.fuentes_esperadas || []).join(", ")}} vacía o fallida ${op("∨")} ${fn("ninguna")}(${((TD.T12?.grupos_esperados || {}).cobros || []).join(", ")})`, null, `Payku y el banco cuentan como grupo: con uno basta. Desde 0.5.2 resta ${num(CS.fuente_faltante, 1)} al área de la fuente.`),
     eq("T10 · Capacidad de pago", `DSCR ${op("<")} ${TD.T10?.min ?? TD.T10?.cobertura_min ?? 1.2}`, `${num(vv("cobertura_cuota"), 3)} < ${TD.T10?.min ?? TD.T10?.cobertura_min ?? 1.2}`, null),
   ],
   DUD: () => [eq("Castigo de una duda", `δ<sub>k</sub> ${op("=")} castigo(severidad<sub>k</sub>) ${op(",")} &nbsp; impacto<sub>k</sub> ${op("=")} −δ<sub>k</sub>`, `alta ${CS.alta} · media ${CS.media} · baja ${CS.baja}`, "Los datos faltantes no castigan: ya bajan la confianza del área.")],
   GLOB: () => { const con = DATA.areas.filter(a => a.puntaje_ajustado != null && a.confianza > 0);
     const n = con.map(a => `${a.peso_global}·${num(a.puntaje_ajustado, 1)}·${num(a.confianza, 2)}`).join(" + "), d = con.map(a => `${a.peso_global}·${num(a.confianza, 2)}`).join(" + ");
-    return [eq("Global", `G ${op("=")} ${fr("Σ<sub>a</sub> W<sub>a</sub> S′<sub>a</sub> κ<sub>a</sub>", "Σ<sub>a</sub> W<sub>a</sub> κ<sub>a</sub>")}`, `G = (${n}) / (${d}) = ${num(CAL.global, 1)}`, "W<sub>a</sub>: peso del área; solo áreas con dato."),
+    const piso = (CC.faltas || {}).piso;
+    return [eq("Global con datos", `G<sub>d</sub> ${op("=")} ${fr("Σ<sub>a</sub> W<sub>a</sub> S′<sub>a</sub> κ<sub>a</sub>", "Σ<sub>a</sub> W<sub>a</sub> κ<sub>a</sub>")}`, `G<sub>d</sub> = (${n}) / (${d}) = ${num(CAL.global_con_datos, 1)}`, "W<sub>a</sub>: peso del área (calibrado en 0.5.1); solo áreas con dato."),
+      eq("Lo que falta por la pyme (0.5.0)", `c ${op("=")} ${fr("Σ<sub>a</sub> W<sub>a</sub> c<sub>a</sub><sup>falta</sup>", "Σ<sub>a</sub> W<sub>a</sub>")} ${op(",")} &nbsp; G<sub>s</sub> ${op("=")} ${fn("mín")}(G<sub>d</sub> ${op(",")} c G<sub>d</sub> ${op("+")} (1 ${op("−")} c) ${op("·")} ${piso})`,
+        `c = ${num(CAL.cobertura_datos, 3)} → G<sub>s</sub> = mín(${num(CAL.global_con_datos, 1)}, ${num(CAL.cobertura_datos, 3)} · ${num(CAL.global_con_datos, 1)} + ${num(1 - CAL.cobertura_datos, 3)} · ${piso}) = ${num(CAL.global_sin_tope, 1)}`,
+        "c<sub>a</sub><sup>falta</sup>: fracción del peso del área que no falta por la pyme (no conectó o no declaró). Con c = 1 no cambia; nunca sube a quien está bajo el piso."),
       eq("Confianza global", `κ<sub>G</sub> ${op("=")} ${fr("Σ<sub>a</sub> W<sub>a</sub> κ<sub>a</sub>", "Σ<sub>a</sub> W<sub>a</sub>")}`, `κ<sub>G</sub> = ${num(CAL.confianza_global, 3)}`, null)]; },
+  TOPE: () => [eq("Global final", `G ${op("=")} ${fn("mín")}(G<sub>s</sub> ${op(",")} ${fn("mín")}<sub>t activo</sub> G<sub>t</sub><sup>máx</sup>)`,
+      `G = mín(${num(CAL.global_sin_tope, 1)}${(CAL.topes || []).map(t => ", " + num(t.global_max, 1)).join("")}) = ${num(CAL.global, 1)}`,
+      (CC.topes || []).map(t => `<code>${esc(t.id)}</code> ≤ ${num(t.global_max, 1)}`).join(" · ")),
+    eq("No cubre la cuota", `P(DSCR ${op("<")} 1) ${op(">")} ${num(((CC.topes || []).find(t => t.id === "no_cubre_cuota") || {}).prob_max, 2)} ${op("∨")} (sin distribución ${op("∧")} DSCR ${op("<")} 1)`,
+      V.cobertura_cuota && V.cobertura_cuota.distribucion ? `P(DSCR < 1) = ${pct(V.cobertura_cuota.distribucion.prob.bajo_1, 1)}` : null, "La probabilidad sale del Monte Carlo por bloques (caja «Estrés»).")],
   PD: () => [
     eq("PD logística anclada", `PD(G) ${op("=")} ${fr("1", `1 + ${fn("exp")}[ ${fn("ln")}(1/π<sub>0</sub> − 1) + b (G − G<sub>0</sub>) ]`)}`,
       `PD(${num(CAL.global, 1)}) = 1 / (1 + exp[ln(1/${CC.pd_ancla} − 1) + ${CC.pendiente}·(${num(CAL.global, 1)} − ${centroMedio})]) = ${pct(CAL.pd, 2)}`,
@@ -392,7 +414,7 @@ const ECUACIONES = {
       `Excepciones (verificado por terceros, no cambia): ${(CE.no_cambian || []).join(", ")}.`),
     eq("Segunda calificación", `S″<sub>a</sub> ${op("=")} ${fn("máx")}(0, S<sub>a</sub> ${op("−")} Σ<sub>k</sub> δ′<sub>k</sub>) ${op("→")} G″, PD(G″)`,
       R().calificacion && R().estado === "segunda_calificacion" ? `G″ = ${num(R().calificacion.global, 1)} · PD = ${pct(R().calificacion.pd, 2)}` : null, "Mismas fórmulas del global y la PD de la primera calificación.")],
-  FIL: () => [eq("Filtro de calidad", `pasa ${op("=")} G1 ${op("∧")} G2 ${op("∧")} G3 ${op("∧")} (∄ fila alta abierta, sin respuesta o contradicha) ${op("∧")} (∀ f ∈ {${(SC.filtro?.fuentes_requeridas || []).join(", ")}}: conectada)`, null, "No depende del tramo: pasan pymes de cualquier riesgo si están verificadas y completas.")],
+  FIL: () => [eq("Filtro de calidad", `pasa ${op("=")} G1 ${op("∧")} G2 ${op("∧")} G3 ${op("∧")} (∄ fila alta abierta, sin respuesta o contradicha) ${op("∧")} (∀ f ∈ {${(SC.filtro?.fuentes_requeridas || []).join(", ")}}: conectada) ${op("∧")} ${(SC.filtro?.al_menos_una_de || []).map(g => `(${g.join(" ∨ ")})`).join(` ${op("∧")} `)}`, null, "No depende del tramo: pasan pymes de cualquier riesgo si están verificadas y completas.")],
   G3: () => [eq("Historia", `meses con datos ${op("≥")} 6 ${op("∧")} (serie PK ${op("∨")} serie SII)`, null, null)],
 };
 for (const [k, area] of Object.entries(AREA_DE)) ECUACIONES[k] = () => ecArea(area);
@@ -543,8 +565,9 @@ function inicio() {
   actual = "inicio";
   contenido.innerHTML = `<h2>Cómo leer el diagrama</h2>
     <p>El modelo prepara a una pyme para pedir crédito (D-013): junta sus datos, revisa que se puedan calificar, puntúa cinco áreas, detecta dudas y, si algo falta o no calza, arma la base de faltantes para la entrevista de voz. Después de la entrevista revisa si los datos quedaron completos y vuelve a calificar, o rechaza el perfil con su justificación.</p>
+    <h3>Qué cambió en 0.5</h3><ul><li><b>0.5.0</b>: el banco por Fintoc como fuente opcional; el filtro pide Payku <b>o</b> el banco; lo que falta por la pyme baja el global hacia un piso; calzar con el SII suma.</li><li><b>0.5.1</b>: pesos de áreas y variables, castigos y piso (${num(DATA.scorecards.calificacion.faltas.piso, 0)}) calibrados con 93 mil pymes sintéticas; tramos y PD siguen anclados en la CMF.</li><li><b>0.5.2</b>: topes de analista (no cubrir la cuota deja el global en 49,9), castigo T12 a la fuente sin conectar e historia corta sin ceros.</li></ul>
     <p><b>Haz clic en cualquier caja</b> del diagrama para ver su modelo interno con los números de la Panadería Los Aromos. Las etiquetas sobre las cajas son los resultados reales del código. Usa los botones de arriba para ver qué pasa con respuestas buenas o con T1 contradicha.</p>
-    <div class="kpis"><div class="kpi"><b>${num(CAL.global, 1)}</b><span>global</span></div><div class="kpi"><b>${pct(CAL.pd, 2)}</b><span>PD</span></div><div class="kpi"><b>${ins(semCls(CAL.semaforo), CAL.semaforo || "—")}</b><span>semáforo</span></div><div class="kpi"><b>${FALT.length}</b><span>filas de faltantes</span></div></div>
+    <div class="kpis"><div class="kpi"><b>${num(CAL.global, 1)}</b><span>global</span></div><div class="kpi"><b>${pct(CAL.pd, 2)}</b><span>PD</span></div><div class="kpi"><b>${ins(semCls(CAL.semaforo), CAL.semaforo || "—")}</b><span>semáforo</span></div><div class="kpi"><b>${FALT.length}</b><span>filas de faltantes</span></div></div>${(CAL.topes || []).length ? `<p class="nota">Sin topes el global sería ${num(CAL.global_sin_tope, 1)}; lo frena <a href="#TOPE" data-ir="TOPE">${esc(CAL.topes.map(t => t.id.replace(/_/g, " ")).join(", "))}</a>.</p>` : ""}
     <h3>Las cinco áreas</h3>
     ${tabla(["Área", "Puntaje", "Confianza"], Object.entries(AREA_DE).map(([k, area]) => [`<a href="#${k}" data-ir="${k}">${esc(nomArea(area))}</a>`, `<span class="barra"><i style="width:${A[area]?.puntaje_ajustado ?? A[area]?.puntaje ?? 0}%"></i></span>${num(A[area]?.puntaje_ajustado ?? A[area]?.puntaje, 1)}`, num(A[area]?.confianza, 2)]))}
     <p class="nota">Datos ficticios (mocks de <code>demo/fixtures/pymes/panaderia-los-aromos</code>). El agente de preguntas y la entrevista de voz son de Danilo. Esc cierra este panel.</p>`;

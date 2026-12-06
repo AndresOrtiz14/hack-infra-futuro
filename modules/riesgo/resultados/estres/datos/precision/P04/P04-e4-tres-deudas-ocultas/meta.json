@@ -1,0 +1,195 @@
+{
+ "id": "P04-e4",
+ "familia": "P04",
+ "lote": "e",
+ "n": 4,
+ "seccion": "precision",
+ "complejidad": "alta",
+ "slug": "P04-e4-tres-deudas-ocultas",
+ "descripcion": "Constructora que refinancia con la cuota declarada a la mitad, factoring de 15 % de las ventas, cuota de leasing solo en banco y un desembolso reciente de 25 M; recesión por delante.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": {
+  "semilla": 4504,
+  "rubro": "construccion",
+  "ventas": 20000000,
+  "cuota_rel": 0.08,
+  "declara_cuota": 0.5,
+  "deuda_rel": 8,
+  "monto_rel": 1.4,
+  "plazo": 30,
+  "saldo_rel": 0.1,
+  "cedido": 0.15,
+  "banco_extra": [
+   {
+    "tipo": "cuota_oculta",
+    "monto": 2800000,
+    "mes": "2026-03",
+    "glosa": "cuota leasing",
+    "en_erp": false
+   },
+   {
+    "tipo": "desembolso",
+    "monto": 25000000,
+    "mes": "2026-09",
+    "glosa": "abono proveedor",
+    "en_erp": false
+   }
+  ],
+  "futuro": {
+   "tendencia": -0.15,
+   "recesion": {
+    "inicio": 3,
+    "meses": 4,
+    "caida": 0.2
+   }
+  }
+ },
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/p04/p04_e.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "fenomenos": [
+  "varias deudas ocultas a la vez",
+  "factoring",
+  "desembolso reciente disfrazado",
+  "subdeclaración de cuota"
+ ],
+ "senales_esperadas": [
+  "T1",
+  "no_cubre_cuota"
+ ],
+ "gemelo": null,
+ "economia": {
+  "share_factura": 0.85,
+  "pk_share": 0.2,
+  "compras": 0.55,
+  "gastos": 0.25,
+  "gastos_fijos": 0.0,
+  "cedido": 0.15,
+  "payku_no_llega": 0.0,
+  "convenio_tgr_cuota": 0.0,
+  "tendencia": 0.06,
+  "ruido": 0.18,
+  "estacional": [
+   0.9108910891089109,
+   0.8910891089108911,
+   0.9603960396039604,
+   0.9900990099009901,
+   0.9900990099009901,
+   0.9702970297029703,
+   1.00990099009901,
+   0.9702970297029703,
+   1.108910891089109,
+   0.9900990099009901,
+   1.0198019801980198,
+   1.188118811881188
+  ],
+  "nivel_final": 21200000.0,
+  "lag_cobro": 1,
+  "meses": [
+   "2025-11",
+   "2025-12",
+   "2026-01",
+   "2026-02",
+   "2026-03",
+   "2026-04",
+   "2026-05",
+   "2026-06",
+   "2026-07",
+   "2026-08",
+   "2026-09",
+   "2026-10",
+   "2026-11"
+  ],
+  "declarado_factor_futuro": 1.0,
+  "clientes": [
+   0.32,
+   0.26,
+   0.22,
+   0.2
+  ],
+  "servicio": {
+   "declarado": 800000,
+   "real": 4400000,
+   "oculto": 2800000
+  },
+  "credito": {
+   "monto": 28000000,
+   "plazo": 30,
+   "cuota": 1250197.824215282,
+   "destino": "refinanciar"
+  },
+  "caja_inicial": 2500000,
+  "futuro": {
+   "tendencia": -0.15,
+   "recesion": {
+    "inicio": 3,
+    "meses": 4,
+    "caida": 0.2
+   }
+  },
+  "conducta": {
+   "perfil": "normal",
+   "prob_atraso": 0.0,
+   "socio_sancionado": false,
+   "sentencias": 0,
+   "subdeclara": false,
+   "tgr_sin_convenio": false,
+   "convenio_tgr_atrasado": false,
+   "omite_compras": false,
+   "payku_no_llega": false
+  },
+  "caida_trimestre": 1.0,
+  "rubro": "construccion",
+  "ventas_base": 20000000,
+  "ventas_reales": {
+   "2025-11": 18673347,
+   "2025-12": 21148138,
+   "2026-01": 20863977,
+   "2026-02": 19806104,
+   "2026-03": 17611296,
+   "2026-04": 18130074,
+   "2026-05": 21249551,
+   "2026-06": 13764718,
+   "2026-07": 22974487,
+   "2026-08": 20014471,
+   "2026-09": 21969882,
+   "2026-10": 16594199,
+   "2026-11": 28065151
+  }
+ },
+ "verdad": {
+  "estructural": {
+   "prob_no_pago": 0.9858,
+   "prob_caja": 0.9855,
+   "prob_conducta": 0.0179,
+   "dscr_real": 0.8217,
+   "flujo_medio_futuro": 3985532,
+   "servicio_total": 4850198,
+   "hazard_mensual": 0.0015,
+   "conducta_mult": 1.0,
+   "factores_conducta": {
+    "perfil": 1.0,
+    "prob_atraso": 1.0
+   },
+   "mes_caida_mediano": 8
+  },
+  "conducta_x0": 0.9855,
+  "conducta_x2": 0.986,
+  "logistica": {
+   "prob_no_pago": 0.2246,
+   "dscr_logistica": 0.616,
+   "dentro_de_muestra": true
+  }
+ }
+}

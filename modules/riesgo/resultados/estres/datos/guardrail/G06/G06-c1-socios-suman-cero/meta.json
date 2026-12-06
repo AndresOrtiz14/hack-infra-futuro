@@ -1,0 +1,43 @@
+{
+ "id": "G06-c1",
+ "familia": "G06",
+ "lote": "c",
+ "n": 1,
+ "seccion": "guardrail",
+ "complejidad": "media",
+ "slug": "G06-c1-socios-suman-cero",
+ "descripcion": "B03 con todos los socios del SII con 0 % de capital y de utilidad.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g06/g06_c.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B03-panaderia",
+ "defectos": [
+  {
+   "tipo": "valor_imposible",
+   "fuente": "FA",
+   "campo": "socios.Socios[].porcentaje_capital",
+   "detalle": "la participación de los socios suma 0 %"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "una sociedad sin dueños no existe: avisar que la estructura de propiedad no es confiable (no cuenta como 'sin socios sancionados' verificado)"
+ },
+ "mutaciones": [
+  "mutar FA"
+ ]
+}

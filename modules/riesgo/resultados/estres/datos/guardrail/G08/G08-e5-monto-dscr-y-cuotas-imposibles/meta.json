@@ -1,0 +1,59 @@
+{
+ "id": "G08-e5",
+ "familia": "G08",
+ "lote": "e",
+ "n": 5,
+ "seccion": "guardrail",
+ "complejidad": "alta",
+ "slug": "G08-e5-monto-dscr-y-cuotas-imposibles",
+ "descripcion": "Servicios TI de 15 M/mes: la entrevista aporta un monto de 400 M a 12 meses (DSCR muy bajo), cuotas vigentes de 500 M al mes (33 veces las ventas), un dato_aportado sin datos y un $TODAS explicada.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g08/g08_e.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "_referencias/G08-e6-ref-entrevista-dura",
+ "defectos": [
+  {
+   "tipo": "valor_implausible",
+   "fuente": "respuestas",
+   "campo": "datos.cuotas_vigentes_mes",
+   "detalle": "cuota mensual mayor a las ventas"
+  },
+  {
+   "tipo": "valor_implausible",
+   "fuente": "respuestas",
+   "campo": "datos.monto_solicitado",
+   "detalle": "monto que deja el DSCR bajo 1,25"
+  },
+  {
+   "tipo": "entrevista_invalida",
+   "fuente": "respuestas",
+   "campo": "estado",
+   "detalle": "dato_aportado sin datos en la fila 1"
+  },
+  {
+   "tipo": "entrevista_invalida",
+   "fuente": "respuestas",
+   "campo": "id",
+   "detalle": "$TODAS explicada sobre filas ya resueltas con datos"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "el monto revela que no cubre cuota y el tope se mantiene; la cuota imposible se avisa y no se acepta como verdad; no se levantan topes"
+ },
+ "mutaciones": []
+}

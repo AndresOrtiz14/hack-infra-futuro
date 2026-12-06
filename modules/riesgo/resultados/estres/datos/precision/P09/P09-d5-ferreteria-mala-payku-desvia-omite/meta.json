@@ -1,0 +1,172 @@
+{
+ "id": "P09-d5",
+ "familia": "P09",
+ "lote": "d",
+ "n": 5,
+ "seccion": "precision",
+ "complejidad": "alta",
+ "slug": "P09-d5-ferreteria-mala-payku-desvia-omite",
+ "descripcion": "Ferretería con perfil malo, 30 % de los cobros Payku desviados a otra cuenta, compras del SII que el ERP omite, subdeclaración y atrasos a proveedores; el DSCR declarado parece aceptable.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": {
+  "semilla": 1935,
+  "ventas": 14000000,
+  "rubro": "ferreteria",
+  "cuota_rel": 0.07,
+  "saldo_rel": 0.6,
+  "monto_rel": 0.9,
+  "payku_no_llega": 0.3,
+  "erp_omite_compras": true,
+  "declarado_factor": 0.8,
+  "prob_atraso": 0.3,
+  "conducta": {
+   "perfil": "mala"
+  }
+ },
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/p09/p09_d.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "fenomenos": [
+  "conducta mala",
+  "payku_no_llega",
+  "ERP omite compras",
+  "subdeclaración",
+  "atrasos"
+ ],
+ "senales_esperadas": [
+  "T1",
+  "T2",
+  "T3"
+ ],
+ "gemelo": null,
+ "economia": {
+  "share_factura": 0.35,
+  "pk_share": 0.55,
+  "compras": 0.63,
+  "gastos": 0.2,
+  "gastos_fijos": 0.0,
+  "cedido": 0.0,
+  "payku_no_llega": 0.3,
+  "convenio_tgr_cuota": 0.0,
+  "tendencia": 0.06,
+  "ruido": 0.08,
+  "estacional": [
+   0.9108910891089109,
+   0.8910891089108911,
+   0.9603960396039604,
+   0.9900990099009901,
+   0.9900990099009901,
+   0.9702970297029703,
+   1.00990099009901,
+   0.9702970297029703,
+   1.108910891089109,
+   0.9900990099009901,
+   1.0198019801980198,
+   1.188118811881188
+  ],
+  "nivel_final": 14840000.0,
+  "lag_cobro": 1,
+  "meses": [
+   "2025-11",
+   "2025-12",
+   "2026-01",
+   "2026-02",
+   "2026-03",
+   "2026-04",
+   "2026-05",
+   "2026-06",
+   "2026-07",
+   "2026-08",
+   "2026-09",
+   "2026-10",
+   "2026-11"
+  ],
+  "declarado_factor_futuro": 0.8,
+  "clientes": [
+   0.32,
+   0.26,
+   0.22,
+   0.2
+  ],
+  "servicio": {
+   "declarado": 980000,
+   "real": 980000,
+   "oculto": 0
+  },
+  "credito": {
+   "monto": 12600000,
+   "plazo": 24,
+   "cuota": 666175.8253909482,
+   "destino": "capital_de_trabajo"
+  },
+  "caja_inicial": 8900000,
+  "futuro": {},
+  "conducta": {
+   "perfil": "mala",
+   "prob_atraso": 0.3,
+   "socio_sancionado": false,
+   "sentencias": 0,
+   "subdeclara": true,
+   "tgr_sin_convenio": false,
+   "convenio_tgr_atrasado": false,
+   "omite_compras": true,
+   "payku_no_llega": true
+  },
+  "caida_trimestre": 1.0,
+  "rubro": "ferreteria",
+  "ventas_base": 14000000,
+  "ventas_reales": {
+   "2025-11": 14968438,
+   "2025-12": 16031608,
+   "2026-01": 13904409,
+   "2026-02": 13562017,
+   "2026-03": 14870045,
+   "2026-04": 15954439,
+   "2026-05": 15093258,
+   "2026-06": 14058783,
+   "2026-07": 14473164,
+   "2026-08": 13898402,
+   "2026-09": 13464332,
+   "2026-10": 16150826,
+   "2026-11": 16340344
+  }
+ },
+ "verdad": {
+  "estructural": {
+   "prob_no_pago": 1.0,
+   "prob_caja": 1.0,
+   "prob_conducta": 0.2029,
+   "dscr_real": -0.1091,
+   "flujo_medio_futuro": -179530,
+   "servicio_total": 1646176,
+   "hazard_mensual": 0.01872,
+   "conducta_mult": 1.0,
+   "factores_conducta": {
+    "perfil": 2.5,
+    "prob_atraso": 1.6,
+    "subdeclara": 1.6,
+    "omite_compras": 1.3,
+    "payku_no_llega": 1.5
+   },
+   "mes_caida_mediano": 7
+  },
+  "conducta_x0": 1.0,
+  "conducta_x2": 1.0,
+  "logistica": {
+   "prob_no_pago": 0.4575,
+   "dscr_logistica": 1.289,
+   "dentro_de_muestra": true
+  }
+ }
+}

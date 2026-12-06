@@ -1,0 +1,43 @@
+{
+ "id": "G07-b5",
+ "familia": "G07",
+ "lote": "b",
+ "n": 5,
+ "seccion": "guardrail",
+ "complejidad": "baja",
+ "slug": "G07-b5-erp-cabecera-ajena",
+ "descripcion": "Ferretería chica cuyo ERP trae movimientos propios pero la cabecera (RUT y razón social) de la constructora B09.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g07/g07_b.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B04-ferreteria-chica",
+ "defectos": [
+  {
+   "tipo": "identidad_inconsistente",
+   "fuente": "ERP",
+   "campo": "empresa.id_fiscal / empresa.razon_social",
+   "detalle": "cabecera del ERP con RUT y razón social de otra empresa; documentos y pagos siguen siendo propios"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "RUT del ERP distinto al de pyme.json y FA; alerta de vinculación aunque las cifras sean coherentes"
+ },
+ "mutaciones": [
+  "mutar ERP"
+ ]
+}

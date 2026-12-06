@@ -1,0 +1,48 @@
+{
+ "id": "G01-e4",
+ "familia": "G01",
+ "lote": "e",
+ "n": 4,
+ "seccion": "guardrail",
+ "complejidad": "alta",
+ "slug": "G01-e4-sin-monto-ni-erp",
+ "descripcion": "Constructora con la DEC sin monto solicitado y el ERP fuera del alcance.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g01/g01_e.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B09-construccion",
+ "defectos": [
+  {
+   "tipo": "sin_monto",
+   "fuente": "DEC",
+   "campo": "monto_solicitado",
+   "detalle": "DEC sin monto_solicitado"
+  },
+  {
+   "tipo": "fuente_escondida",
+   "fuente": "ERP",
+   "campo": "alcance",
+   "detalle": "ERP fuera del alcance"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "sin monto no hay DSCR y sin ERP no hay caja ni cuentas por cobrar; debe listar ambos faltantes"
+ },
+ "mutaciones": [
+  "mutar DEC"
+ ]
+}

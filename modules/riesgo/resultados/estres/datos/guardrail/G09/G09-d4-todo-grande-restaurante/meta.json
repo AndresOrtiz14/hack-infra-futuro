@@ -1,0 +1,52 @@
+{
+ "id": "G09-d4",
+ "familia": "G09",
+ "lote": "d",
+ "n": 4,
+ "seccion": "guardrail",
+ "complejidad": "media",
+ "slug": "G09-d4-todo-grande-restaurante",
+ "descripcion": "Restaurante con 20.000 transacciones Payku (tope) más ERP x13 y banco x21, ids distintos.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": {
+  "rubro": "restaurante",
+  "ventas": 30000000,
+  "pk_share": 0.8,
+  "n_transacciones": 20000,
+  "monto_rel": 0.8,
+  "cuota_rel": 0.02,
+  "semilla": 9064
+ },
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g09/g09_d.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": null,
+ "defectos": [
+  {
+   "tipo": "volumen",
+   "fuente": "varias",
+   "campo": "transacciones, documentos, movimientos",
+   "detalle": "PK 20.000 tx; ERP x13; BA x21 movimientos"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "informar",
+  "nota": "volumen extremo en varias fuentes a la vez; legítimo salvo lo que se declare"
+ },
+ "mutaciones": [
+  "mutar ERP",
+  "mutar BA"
+ ]
+}

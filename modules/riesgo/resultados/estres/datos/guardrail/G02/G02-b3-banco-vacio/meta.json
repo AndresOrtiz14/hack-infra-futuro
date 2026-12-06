@@ -1,0 +1,43 @@
+{
+ "id": "G02-b3",
+ "familia": "G02",
+ "lote": "b",
+ "n": 3,
+ "seccion": "guardrail",
+ "complejidad": "baja",
+ "slug": "G02-b3-banco-vacio",
+ "descripcion": "B04 con el banco en estado vacia y crudo vacío.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g02/g02_b.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B04-ferreteria-chica",
+ "defectos": [
+  {
+   "tipo": "fuente_vacia",
+   "fuente": "BA",
+   "campo": null,
+   "detalle": "estado vacia, crudo {}"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "la fuente responde pero sin datos; se califica con lo que hay y se avisa cuál está vacía"
+ },
+ "mutaciones": [
+  "mutar BA"
+ ]
+}

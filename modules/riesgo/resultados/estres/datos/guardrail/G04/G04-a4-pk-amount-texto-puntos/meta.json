@@ -1,0 +1,43 @@
+{
+ "id": "G04-a4",
+ "familia": "G04",
+ "lote": "a",
+ "n": 4,
+ "seccion": "guardrail",
+ "complejidad": "baja",
+ "slug": "G04-a4-pk-amount-texto-puntos",
+ "descripcion": "B06 con todos los amount de las transacciones Payku como texto con puntos ('146.836').",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g04/g04_a.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B06-restaurante",
+ "defectos": [
+  {
+   "tipo": "formato_monto",
+   "fuente": "PK",
+   "campo": "transacciones[].amount",
+   "detalle": "todos los montos como texto con puntos de miles"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "no debe sumar texto ni descartar en silencio todas las ventas Payku"
+ },
+ "mutaciones": [
+  "mutar PK"
+ ]
+}

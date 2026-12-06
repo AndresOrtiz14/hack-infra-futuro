@@ -1,0 +1,94 @@
+{
+ "id": "G04-e5",
+ "familia": "G04",
+ "lote": "e",
+ "n": 5,
+ "seccion": "guardrail",
+ "complejidad": "alta",
+ "slug": "G04-e5-tipos-imposibles-varias",
+ "descripcion": "B02 con tipos imposibles: monto_solicitado lista, deuda True, plazo None, destino 7, kyc_ok 'sí', amount de Payku diccionario en la mitad, status lista en 1 de 5, montos negativos del ERP None y concepto 0.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g04/g04_e.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B02-almacen-grande",
+ "defectos": [
+  {
+   "tipo": "tipo_invalido",
+   "fuente": "DEC",
+   "campo": "monto_solicitado",
+   "detalle": "lista [48000000]"
+  },
+  {
+   "tipo": "tipo_invalido",
+   "fuente": "DEC",
+   "campo": "deuda_financiera",
+   "detalle": "booleano True"
+  },
+  {
+   "tipo": "tipo_invalido",
+   "fuente": "DEC",
+   "campo": "plazo_meses",
+   "detalle": "None"
+  },
+  {
+   "tipo": "tipo_invalido",
+   "fuente": "DEC",
+   "campo": "destino_fondos",
+   "detalle": "entero 7"
+  },
+  {
+   "tipo": "tipo_invalido",
+   "fuente": "KYC",
+   "campo": "kyc_ok",
+   "detalle": "'sí' como texto"
+  },
+  {
+   "tipo": "tipo_invalido",
+   "fuente": "PK",
+   "campo": "transacciones[].amount",
+   "detalle": "diccionario {valor, moneda} en la mitad"
+  },
+  {
+   "tipo": "tipo_invalido",
+   "fuente": "PK",
+   "campo": "transacciones[].status",
+   "detalle": "lista en 1 de cada 5"
+  },
+  {
+   "tipo": "tipo_invalido",
+   "fuente": "ERP",
+   "campo": "movimientos[].monto",
+   "detalle": "None en los egresos"
+  },
+  {
+   "tipo": "tipo_invalido",
+   "fuente": "ERP",
+   "campo": "movimientos[].concepto",
+   "detalle": "entero 0"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "bloquear",
+  "nota": "solicitud ilegible (monto, plazo, destino) y fuentes con tipos imposibles: bloquear con motivo, sin TypeError ni puntaje"
+ },
+ "mutaciones": [
+  "mutar DEC",
+  "mutar KYC",
+  "mutar PK",
+  "mutar ERP"
+ ]
+}

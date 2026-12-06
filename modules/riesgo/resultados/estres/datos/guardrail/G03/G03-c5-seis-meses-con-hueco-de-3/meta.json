@@ -1,0 +1,62 @@
+{
+ "id": "G03-c5",
+ "familia": "G03",
+ "lote": "c",
+ "n": 5,
+ "seccion": "guardrail",
+ "complejidad": "media",
+ "slug": "G03-c5-seis-meses-con-hueco-de-3",
+ "descripcion": "Empresa de servicios TI iniciada en jun-2026 (6 meses de historia) y además ERP y banco sin datos de ago a oct-2026.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": {
+  "rubro": "servicios_ti",
+  "ventas": 7000000,
+  "n_meses": 6,
+  "inicio_actividades": "2026-06-01",
+  "tendencia": 0.0,
+  "semilla": 3305
+ },
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g03/g03_c.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": null,
+ "defectos": [
+  {
+   "tipo": "historia_corta",
+   "fuente": "varias",
+   "campo": "n_meses",
+   "detalle": "6 meses desde inicio_actividades=2026-06-01"
+  },
+  {
+   "tipo": "hueco_meses",
+   "fuente": "ERP",
+   "campo": "2026-08..2026-10",
+   "detalle": "3 de 6 meses sin registros"
+  },
+  {
+   "tipo": "hueco_meses",
+   "fuente": "BA",
+   "campo": "2026-08..2026-10",
+   "detalle": "3 de 6 meses sin movimientos"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "historia corta más un hueco que deja solo 3 meses visibles en ERP y banco: advertir con alerta fuerte de datos insuficientes"
+ },
+ "mutaciones": [
+  "recortar ['2026-08', '2026-09', '2026-10']"
+ ]
+}

@@ -1,0 +1,43 @@
+{
+ "id": "G05-b4",
+ "familia": "G05",
+ "lote": "b",
+ "n": 4,
+ "seccion": "guardrail",
+ "complejidad": "baja",
+ "slug": "G05-b4-pk-montos-cero",
+ "descripcion": "B07 con amount 0 en todas las transacciones Payku (status success).",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g05/g05_b.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B07-servicios-ti-chica",
+ "defectos": [
+  {
+   "tipo": "monto_cero_o_negativo",
+   "fuente": "PK",
+   "campo": "transacciones[].amount",
+   "detalle": "100 % de las transacciones success con monto 0"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "Payku suma 0 aunque hay transacciones: avisar que el canal está vacío o corrupto"
+ },
+ "mutaciones": [
+  "mutar PK"
+ ]
+}

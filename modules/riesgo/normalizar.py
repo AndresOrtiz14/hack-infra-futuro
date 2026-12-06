@@ -7,6 +7,7 @@
 """
 from __future__ import annotations
 
+import math
 import re
 import statistics
 from datetime import date, datetime
@@ -23,17 +24,43 @@ def a_clp(valor: Any) -> Optional[int]:
     """'71225368', 71225368, '71225368.0', '$71.225.368' -> 71225368. None si no hay número."""
     if valor is None or valor == "":
         return None
+    if isinstance(valor, bool):
+        return None  # 0.5.3: True/False no son montos
     if isinstance(valor, (int, float)):
-        return int(round(valor))
+        return int(round(valor)) if math.isfinite(valor) else None  # 0.5.3: inf y NaN no son montos
     texto = str(valor).strip().replace("$", "").replace(" ", "")
     if texto.count(".") > 1 or ("." in texto and len(texto.split(".")[-1]) == 3 and "," not in texto
                                 and texto.replace(".", "").isdigit() and len(texto) > 4):
         texto = texto.replace(".", "")  # separador de miles chileno
     texto = texto.replace(",", ".")
     try:
-        return int(round(float(texto)))
+        x = float(texto)
     except ValueError:
         return None
+    return int(round(x)) if math.isfinite(x) else None  # 0.5.3: "inf" lanzaba OverflowError
+
+
+def a_meses(valor: Any) -> Optional[int]:
+    """0.5.3: plazo en meses: 24, "24", "24 meses", 24.0 -> 24. None si no es un plazo entre 1 y 360 meses."""
+    if valor is None or isinstance(valor, bool):
+        return None
+    if isinstance(valor, (int, float)):
+        x = valor if math.isfinite(valor) else None
+    else:
+        m = re.match(r"\s*(\d+(?:[.,]\d+)?)", str(valor))
+        x = float(m.group(1).replace(",", ".")) if m else None
+    if x is None or x != int(x) or not 1 <= x <= 360:
+        return None
+    return int(x)
+
+
+def si_no(valor: Any) -> bool:
+    """0.5.3: True, 1, "true", "1", "si", "sí", "yes" -> True; lo demás (incluido "false") -> False."""
+    if isinstance(valor, bool):
+        return valor
+    if isinstance(valor, (int, float)):
+        return valor == 1
+    return str(valor or "").strip().lower() in ("true", "1", "si", "sí", "yes", "verdadero")
 
 
 def pct_texto_a_fraccion(valor: Any) -> Optional[float]:
@@ -110,7 +137,8 @@ def payku(f: Dict[str, Any], meses: List[str]) -> Dict[str, Any]:
         if mes not in meses:
             continue
         n_total += 1
-        anulada = ((t.get("nullify") or {}).get("status")) == "complete"
+        nf = t.get("nullify")
+        anulada = isinstance(nf, dict) and nf.get("status") == "complete"  # 0.5.3: nullify como texto botaba todo
         if t.get("status") != "success" or anulada:
             n_malas += 1
             continue
@@ -161,6 +189,7 @@ def banco(f: Dict[str, Any], meses: List[str], rut_pyme: Optional[str] = None) -
     payku_ab: Dict[str, int] = {}
     efectivo: Dict[str, int] = {}
     prestamos: Dict[str, int] = {}
+    financieros: Dict[str, int] = {}
     n = 0
     for mv in crudo.get("movimientos") or []:
         if mv.get("pending"):
@@ -185,11 +214,14 @@ def banco(f: Dict[str, Any], meses: List[str], rut_pyme: Optional[str] = None) -
                 efectivo[mes] = efectivo.get(mes, 0) + monto
         else:
             salidas[mes] = salidas.get(mes, 0) - monto
+            # 0.5.3: cuotas, leasing e intereses que se pagan desde la cuenta (deuda que el ERP puede no mostrar)
+            if clase_egreso(f"{mv.get('description') or ''} {mv.get('comment') or ''}") == "financiero":
+                financieros[mes] = financieros.get(mes, 0) - monto
     saldos = [a_clp(((c.get("balance") or {}).get("current"))) for c in crudo.get("cuentas") or []]
     saldos = [s for s in saldos if s is not None]
     if not n:
         return {"entradas_mes": None, "salidas_mes": None, "flujo_mes": None, "payku_mes": None, "efectivo_mes": None,
-                "prestamos_mes": None, "saldo": sum(saldos) if saldos else None, "meses_con_movimientos": 0}
+                "prestamos_mes": None, "financieros_mes": None, "saldo": sum(saldos) if saldos else None, "meses_con_movimientos": 0}
     ent, sal = alinear(entradas, meses), alinear(salidas, meses)
     return {
         "entradas_mes": ent,
@@ -198,6 +230,7 @@ def banco(f: Dict[str, Any], meses: List[str], rut_pyme: Optional[str] = None) -
         "payku_mes": alinear(payku_ab, meses),
         "efectivo_mes": alinear(efectivo, meses),
         "prestamos_mes": alinear(prestamos, meses),
+        "financieros_mes": alinear(financieros, meses),
         "saldo": sum(saldos) if saldos else None,
         "meses_con_movimientos": sum(1 for m in meses if entradas.get(m) or salidas.get(m)),
     }
@@ -237,7 +270,7 @@ def fapro(f: Dict[str, Any], meses: List[str], partes: Dict[str, str]) -> Dict[s
 
     deuda_tgr = 0
     for d in _data(c.get("tgr_deuda"), "tgr_certificate_debt_agreements") or []:
-        if not d.get("has_tgr_agreement"):
+        if not si_no(d.get("has_tgr_agreement")):  # 0.5.3: "false" como texto borraba la deuda
             deuda_tgr += a_clp(d.get("total")) or 0
     convenios = _data(c.get("tgr_convenios"), "tgr_agreements") or []
     contribuyente = _data(c.get("carpeta_tributaria"), "Datos del Contribuyente") or {}
@@ -270,7 +303,7 @@ def fapro(f: Dict[str, Any], meses: List[str], partes: Dict[str, str]) -> Dict[s
         "reclamadas_sobre_ventas": _data(c.get("reclamadas_ventas"), "%_factura_reclamada_sobre_venta"),
         "monto_pagar_30d": a_clp(_data(c.get("monto_pagar_30"), "monto_pagar")) if hay("monto_pagar_30") else None,
         "deuda_tgr_sin_convenio": deuda_tgr if hay("tgr_deuda", vacia_es_cero=True) else None,
-        "convenio_tgr_atrasado": any((a.get("overdue_count") or 0) > 0 for a in convenios)
+        "convenio_tgr_atrasado": any((a_clp(a.get("overdue_count")) or 0) > 0 for a in convenios)
         if hay("tgr_convenios", vacia_es_cero=True) else None,
         "compras_docs": compras_docs if hay("docs_compra", vacia_es_cero=True) else None,
     }
@@ -295,6 +328,8 @@ def clase_egreso(concepto: Any) -> Optional[str]:
     if not t:
         return None
     palabras = t.split()
+    if palabras[0].startswith(("COMPRA", "PROVEEDOR")):
+        return "compra"  # 0.5.3: "compra a credito" es una compra, no un pago financiero (inflaba el DSCR)
     for clase, claves in PALABRAS_EGRESO:
         for k in claves:
             if (" " in k and k in t) or any(p.startswith(k) for p in palabras):
@@ -324,7 +359,8 @@ def erp(f: Dict[str, Any], meses: List[str], corte: date) -> Dict[str, Any]:
     contrapartes = {str(x.get("id")): x for x in c.get("contrapartes") or []}
     for d in docs:
         mes, fecha = mes_de(d.get("fecha")), a_fecha(d.get("fecha"))
-        tipo, neto, total = d.get("tipo"), a_clp(d.get("neto")) or 0, a_clp(d.get("total")) or 0
+        tipo = str(d.get("tipo") or "").strip().lower()  # 0.5.3: "Venta" no se reconocía
+        neto, total = a_clp(d.get("neto")) or 0, a_clp(d.get("total")) or 0
         pagos = pagos_por_doc.get(str(d.get("id")), [])
         pagado = sum(m for _, m in pagos)
         venc = a_fecha(d.get("vencimiento"))
@@ -438,12 +474,36 @@ def croma(f: Dict[str, Any]) -> Dict[str, Any]:
 
 # ---------- expediente completo ----------
 
+def recortar_historia(meses: List[str], *fuentes: Optional[Dict[str, Any]]) -> List[str]:
+    """Los meses desde el primero con ventas, cobros o movimientos en alguna fuente. Antes de ese mes la pyme no
+    tiene historia: esos meses no son ventas en 0 (0.5.0). Recorta en el lugar las series de las fuentes."""
+    def hay(m):
+        for f in fuentes:
+            for k in ("cobrado_mes", "ventas_mes", "flujo_mes"):
+                if f and (f.get(k) or {}).get(m):
+                    return True
+        return False
+    inicio = next((i for i, m in enumerate(meses) if hay(m)), 0)
+    activos = meses[inicio:]
+    if inicio:
+        for f in fuentes:
+            for k, v in list((f or {}).items()):
+                if isinstance(v, dict) and set(v) == set(meses):
+                    f[k] = {m: v[m] for m in activos}
+    return activos
+
+
 def normalizar(expediente: Dict[str, Any]) -> Dict[str, Any]:
     fuentes = expediente["fuentes"]
     meses = meses_del_periodo(expediente["periodo"]["hasta"])
     corte = a_fecha(expediente["corte"])  # validado antes en evaluar.validar
     estados = {k: v.get("estado", FALLIDA) for k, v in fuentes.items()}
     fa_partes = fuentes.get("FA", {}).get("partes") or {}
+    fa_crudo = fuentes.get("FA", {}).get("crudo")
+    if not fa_partes and estados.get("FA") == CONECTADA and isinstance(fa_crudo, dict):
+        # 0.5.3: Fapro conectada sin el estado de cada parte (`partes: {}`): se deduce de lo que trae el crudo,
+        # en vez de dar todas por caídas (botaba G1 y G2 con los datos presentes)
+        fa_partes = {k: (CONECTADA if v not in (None, "", [], {}) else VACIA) for k, v in fa_crudo.items()}
     dec = (fuentes.get("DEC") or {}).get("crudo") or {}
     kyc = (fuentes.get("KYC") or {}).get("crudo") or {}
     pk = payku(fuentes["PK"], meses) if estados.get("PK") == CONECTADA else None
@@ -451,6 +511,7 @@ def normalizar(expediente: Dict[str, Any]) -> Dict[str, Any]:
     er = erp(fuentes["ERP"], meses, corte) if estados.get("ERP") == CONECTADA else None
     ba = (banco(fuentes["BA"], meses, (expediente.get("pyme") or {}).get("rut"))
           if estados.get("BA") == CONECTADA else None)
+    meses = recortar_historia(meses, pk, fa, er, ba)
     return {
         "corte": corte.isoformat(),
         "meses_con_datos": max((pk or {}).get("meses_con_cobros") or 0, (fa or {}).get("meses_con_ventas") or 0,
@@ -460,13 +521,13 @@ def normalizar(expediente: Dict[str, Any]) -> Dict[str, Any]:
         "estados": estados,
         "motivos": {k: v.get("motivo") for k, v in fuentes.items()},
         "pyme": expediente["pyme"],
-        "dec": {"monto_solicitado": a_clp(dec.get("monto_solicitado")), "plazo_meses": dec.get("plazo_meses"),
+        "dec": {"monto_solicitado": a_clp(dec.get("monto_solicitado")), "plazo_meses": a_meses(dec.get("plazo_meses")),
                 "destino_fondos": dec.get("destino_fondos"), "rubro": dec.get("rubro"),
                 # opcionales (declarados por la pyme): deuda financiera total, cuotas que ya paga y garantía
                 "deuda_financiera": a_clp(dec.get("deuda_financiera")),
                 "cuotas_vigentes_mes": a_clp(dec.get("cuotas_vigentes_mes")),
                 "garantia_valor": a_clp(dec.get("garantia_valor")), "garantia_tipo": dec.get("garantia_tipo")},
-        "kyc": {"kyc_ok": kyc.get("kyc_ok"), "representante_rut": (kyc.get("representante") or {}).get("rut")},
+        "kyc": {"kyc_ok": si_no(kyc.get("kyc_ok")), "representante_rut": (kyc.get("representante") or {}).get("rut")},
         "pk": pk,
         "fa": fa,
         "erp": er,

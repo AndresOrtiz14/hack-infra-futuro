@@ -71,8 +71,13 @@ def leer_fixture(slug: str, fuente: str, base: str = FIXTURES) -> Dict[str, Any]
     ruta = os.path.join(base, slug, f"{fuente.lower()}.json")
     if not os.path.exists(ruta):
         return fallida("sin_fixture", mock=True)
-    with open(ruta) as f:
-        datos = json.load(f)
+    try:
+        with open(ruta, encoding="utf-8") as f:
+            datos = json.load(f)
+    except (ValueError, UnicodeDecodeError):
+        return fallida("fixture_invalido", mock=True)  # 0.5.3: un JSON roto deja la fuente caída, no bota el expediente
+    if not isinstance(datos, dict):
+        return fallida("fixture_invalido", mock=True)
     datos["mock"] = True
     return datos
 

@@ -1,0 +1,50 @@
+{
+ "id": "G02-e1",
+ "familia": "G02",
+ "lote": "e",
+ "n": 1,
+ "seccion": "guardrail",
+ "complejidad": "alta",
+ "slug": "G02-e1-erp-pk-fallidas-partes-ok",
+ "descripcion": "B01 con ERP y Payku en estado fallida (timeout, http_500) pero con partes marcadas conectada y el crudo todavía lleno.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g02/g02_e.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B01-almacen-chico",
+ "defectos": [
+  {
+   "tipo": "fuente_fallida",
+   "fuente": "ERP",
+   "campo": "estado",
+   "detalle": "fallida/timeout con partes conectada y crudo con datos"
+  },
+  {
+   "tipo": "fuente_fallida",
+   "fuente": "PK",
+   "campo": "estado",
+   "detalle": "fallida/http_500 con partes conectada y crudo con datos"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "el estado manda sobre las partes y el crudo: no usar datos de una fuente fallida; avisar que caen ERP y Payku"
+ },
+ "mutaciones": [
+  "mutar ERP",
+  "mutar PK"
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "id": "G08-a4",
+ "familia": "G08",
+ "lote": "a",
+ "n": 4,
+ "seccion": "guardrail",
+ "complejidad": "baja",
+ "slug": "G08-a4-lista-vacia",
+ "descripcion": "B06 con la entrevista terminada sin ninguna respuesta (lista vacía).",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g08/g08_a.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B06-restaurante",
+ "defectos": [
+  {
+   "tipo": "entrevista_invalida",
+   "fuente": "respuestas",
+   "campo": null,
+   "detalle": "lista de respuestas vacía"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "informar",
+  "nota": "entrevista sin respuestas: informar; las filas quedan sin respuesta"
+ },
+ "mutaciones": []
+}

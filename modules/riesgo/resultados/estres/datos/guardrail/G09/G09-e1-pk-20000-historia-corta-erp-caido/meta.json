@@ -1,0 +1,62 @@
+{
+ "id": "G09-e1",
+ "familia": "G09",
+ "lote": "e",
+ "n": 1,
+ "seccion": "guardrail",
+ "complejidad": "alta",
+ "slug": "G09-e1-pk-20000-historia-corta-erp-caido",
+ "descripcion": "Restaurante con 20.000 transacciones Payku en solo 6 meses de historia y el ERP caído por timeout.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": {
+  "rubro": "restaurante",
+  "ventas": 15000000,
+  "pk_share": 0.8,
+  "n_transacciones": 20000,
+  "n_meses": 6,
+  "semilla": 9051
+ },
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g09/g09_e.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": null,
+ "defectos": [
+  {
+   "tipo": "volumen",
+   "fuente": "PK",
+   "campo": "transacciones",
+   "detalle": "20.000 transacciones en 6 meses"
+  },
+  {
+   "tipo": "historia_corta",
+   "fuente": "varias",
+   "campo": null,
+   "detalle": "n_meses=6"
+  },
+  {
+   "tipo": "fuente_fallida",
+   "fuente": "ERP",
+   "campo": null,
+   "detalle": "estado fallida, motivo timeout"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "calificar con alerta de historia corta y ERP caído; el volumen no debe ocultarlos"
+ },
+ "mutaciones": [
+  "mutar ERP"
+ ]
+}

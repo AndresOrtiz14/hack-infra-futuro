@@ -142,7 +142,8 @@ class TestFaltasBajanElGlobal(unittest.TestCase):
     def test_con_todo_no_cambia(self):
         cal = self.base["calificacion"]
         self.assertEqual(cal["cobertura_datos"], 1.0)
-        self.assertEqual(cal["global"], cal["global_con_datos"])
+        # 0.5.2: el piso no cambia nada; el tope de capacidad (aparte) sí puede bajar el global final
+        self.assertEqual(cal["global_sin_tope"], cal["global_con_datos"])
 
     def test_sin_erp_baja(self):
         cal = riesgo.evaluar_pyme(sin(self.exp, "ERP"))["calificacion"]
@@ -262,7 +263,7 @@ class TestDisparadores050(unittest.TestCase):
 class TestVersion(unittest.TestCase):
     def test_version(self):
         ev = riesgo.evaluar_pyme(expediente())
-        self.assertEqual(ev["version_modelo"], "0.5.0")
+        self.assertEqual(ev["version_modelo"], "0.5.3")
         self.assertIn("BA", riesgo.FUENTES)
 
 

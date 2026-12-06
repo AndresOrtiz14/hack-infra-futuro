@@ -1,0 +1,81 @@
+{
+ "id": "G04-e1",
+ "familia": "G04",
+ "lote": "e",
+ "n": 1,
+ "seccion": "guardrail",
+ "complejidad": "alta",
+ "slug": "G04-e1-dec-kyc-pk-mezcla",
+ "descripcion": "B06 con cuatro montos de DEC en formatos distintos (puntos, '$', coma, '24 meses'), kyc_ok 'true' y amount de todo Payku como texto con puntos, nullify 'null'.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g04/g04_e.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B06-restaurante",
+ "defectos": [
+  {
+   "tipo": "formato_monto",
+   "fuente": "DEC",
+   "campo": "monto_solicitado",
+   "detalle": "texto con puntos de miles"
+  },
+  {
+   "tipo": "tipo_invalido",
+   "fuente": "DEC",
+   "campo": "plazo_meses",
+   "detalle": "'24 meses' como texto"
+  },
+  {
+   "tipo": "formato_monto",
+   "fuente": "DEC",
+   "campo": "deuda_financiera",
+   "detalle": "'$4.000.000' con signo peso"
+  },
+  {
+   "tipo": "formato_monto",
+   "fuente": "DEC",
+   "campo": "cuotas_vigentes_mes",
+   "detalle": "'360.000,00' mezcla puntos y coma"
+  },
+  {
+   "tipo": "tipo_invalido",
+   "fuente": "KYC",
+   "campo": "kyc_ok",
+   "detalle": "'true' como texto"
+  },
+  {
+   "tipo": "formato_monto",
+   "fuente": "PK",
+   "campo": "transacciones[].amount",
+   "detalle": "monto como texto con puntos"
+  },
+  {
+   "tipo": "tipo_invalido",
+   "fuente": "PK",
+   "campo": "transacciones[].nullify",
+   "detalle": "'null' como texto en vez de None"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "no debe caer con ValueError ni tomar 'null' como anulación; normalizar y avisar cuántos campos se corrigieron, o bloquear con motivo"
+ },
+ "mutaciones": [
+  "mutar DEC",
+  "mutar KYC",
+  "mutar PK"
+ ]
+}

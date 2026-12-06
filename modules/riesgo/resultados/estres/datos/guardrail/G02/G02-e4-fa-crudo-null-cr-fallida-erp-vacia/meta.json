@@ -1,0 +1,59 @@
+{
+ "id": "G02-e4",
+ "familia": "G02",
+ "lote": "e",
+ "n": 4,
+ "seccion": "guardrail",
+ "complejidad": "alta",
+ "slug": "G02-e4-fa-crudo-null-cr-fallida-erp-vacia",
+ "descripcion": "B06 con FA conectada y crudo null, Croma fallida con partes conectada, y ERP vacia con partes conectada.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g02/g02_e.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B06-restaurante",
+ "defectos": [
+  {
+   "tipo": "fuente_vacia",
+   "fuente": "FA",
+   "campo": "crudo",
+   "detalle": "estado conectada con crudo null"
+  },
+  {
+   "tipo": "fuente_fallida",
+   "fuente": "CR",
+   "campo": "estado",
+   "detalle": "fallida/sin_fixture con partes conectada"
+  },
+  {
+   "tipo": "fuente_vacia",
+   "fuente": "ERP",
+   "campo": "partes",
+   "detalle": "estado vacia con partes documentos y pagos en conectada"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "sin SII, sin ERP y sin Croma: no se puede descartar sanciones ni verificar ventas; avisar las tres; no dar por limpio el antecedente de Croma"
+ },
+ "mutaciones": [
+  "mutar FA",
+  "mutar CR",
+  "mutar CR",
+  "mutar ERP",
+  "mutar ERP"
+ ]
+}

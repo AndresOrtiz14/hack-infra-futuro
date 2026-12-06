@@ -1,0 +1,47 @@
+{
+ "id": "G03-b4",
+ "familia": "G03",
+ "lote": "b",
+ "n": 4,
+ "seccion": "guardrail",
+ "complejidad": "baja",
+ "slug": "G03-b4-hueco-un-mes-sii",
+ "descripcion": "Pyme de servicios_ti limpia con un hueco de 1 mes (2026-08) en SII.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": {
+  "rubro": "servicios_ti",
+  "ventas": 7000000,
+  "semilla": 334
+ },
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g03/g03_b.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": null,
+ "defectos": [
+  {
+   "tipo": "hueco_meses",
+   "fuente": "FA",
+   "campo": null,
+   "detalle": "se borra 2026-08 (mes intermedio de 13) en SII; el resto de la historia queda intacto"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "SII sin 2026-08 mientras las otras fuentes lo tienen: advertir inconsistencia entre fuentes y no tratar el mes como venta cero"
+ },
+ "mutaciones": [
+  "recortar ['2026-08']"
+ ]
+}

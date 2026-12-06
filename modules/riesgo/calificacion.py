@@ -3,6 +3,13 @@
 - Global = Σ(peso × puntaje_ajustado × confianza) / Σ(peso × confianza), solo áreas con dato.
 - 0.5.0: lo que falta por algo de la pyme baja el global. Con c = Σ(peso × cobertura_castiga) / Σ peso (todas las
   áreas), global = min(global_con_datos, c × global_con_datos + (1 − c) × piso). Sin faltas, c = 1 y no cambia.
+- 0.5.2, topes: reglas de analista que el promedio no puede compensar. Si la pyme no cubre la cuota
+  (P(DSCR < 1) > `prob_max`, o DSCR puntual < 1 sin distribución), el global queda bajo el tramo medio; sin flujo
+  de caja (ni ERP ni banco) la capacidad no se puede verificar y queda igual; si sus ventas caen (T4), no llega al
+  tramo bajo. Los topes miran datos, no dudas: explicar en la entrevista no los quita.
+- 0.5.3 (estrés de V6 con 500 sets): el tope no_cubre_cuota no se aplica si la caja cubre el déficit durante todo
+  el plazo y aún le quedan `holgura_meses` de egresos (`caja_holgura_meses` de cobertura_cuota) y su máximo es global_max × DSCR (con piso), para conservar el
+  orden por capacidad de pago bajo el tope.
 - PD logística anclada: en el centro del tramo medio vale `pd_ancla` (4,91 %, CMF B-1); más global, menos PD.
 - Semáforo: rojo si falla una compuerta o el tramo es alto; verde si el tramo es bajo o medio y no hay
   filas abiertas en la base de faltantes; amarillo en otro caso.
@@ -46,10 +53,43 @@ def pd(global_: float, cfg: Dict[str, Any]) -> float:
     return 1 / (1 + math.exp(z))
 
 
+def topes(vs_por_codigo: Dict[str, Dict[str, Any]], activos: List[str], cfg: Dict[str, Any]) -> List[Dict[str, Any]]:
+    """Los topes de scorecards.json["calificacion"]["topes"] que se cumplen: `[{id, global_max, motivo}]`.
+    `activos`: ids de los disparadores activos (T1…T13)."""
+    c = cfg.get("calificacion", cfg)
+    out = []
+    for t in c.get("topes") or []:
+        if "disparador" in t or "sin_dato" in t:
+            si = t["disparador"] in activos if "disparador" in t else \
+                (vs_por_codigo.get(t["sin_dato"]) or {}).get("valor") is None
+            if si:
+                out.append({"id": t["id"], "global_max": t["global_max"], "motivo": t["motivo"]})
+            continue
+        v = vs_por_codigo.get(t["variable"]) or {}
+        dist = v.get("distribucion") or {}
+        p = (dist.get("prob") or {}).get(t["prob"]) if dist else None
+        if p is not None:
+            si, dato = p > t["prob_max"], f"P = {100 * p:.0f} %"
+        elif v.get("valor") is not None:
+            si, dato = v["valor"] < t["valor_min"], f"valor puntual {v['valor']:.2f}, sin distribución"
+        else:
+            si = False
+        sc = t.get("salvo_caja")
+        if si and sc and (v.get("caja_holgura_meses") or -1) >= sc.get("holgura_meses", 3):
+            continue  # 0.5.3: la caja paga el déficit de todo el plazo y aún le quedan meses de egresos
+        if si:
+            g_max = t["global_max"]
+            if t.get("proporcional") and v.get("valor") is not None:
+                # 0.5.3: bajo el tope se conserva el orden por capacidad de pago (antes todo empataba en 49,9)
+                g_max = round(t["global_max"] * max(t["proporcional"].get("piso", 0.0), min(1.0, v["valor"])), 1)
+            out.append({"id": t["id"], "global_max": g_max, "motivo": f"{t['motivo']} ({dato})"})
+    return out
+
+
 def primera(areas: List[Dict[str, Any]], faltantes: List[Dict[str, Any]], compuertas_pasan: bool,
-            cfg: Dict[str, Any]) -> Dict[str, Any]:
+            cfg: Dict[str, Any], topes_activos: Optional[List[Dict[str, Any]]] = None) -> Dict[str, Any]:
     """`areas` con `puntaje_ajustado` (ver ajustar_areas); `faltantes`: las filas abiertas de la base;
-    `cfg`: scorecards completo o solo su sección "calificacion"."""
+    `cfg`: scorecards completo o solo su sección "calificacion"; `topes_activos`: ver topes()."""
     c = cfg.get("calificacion", cfg)
     if not compuertas_pasan:
         return {"global": None, "confianza_global": None, "pd": None, "tramo": None, "semaforo": ROJO,
@@ -67,12 +107,19 @@ def primera(areas: List[Dict[str, Any]], faltantes: List[Dict[str, Any]], compue
     piso = (c.get("faltas") or {}).get("piso")
     if piso is not None and cob < 1:
         g = min(g_datos, round(cob * g_datos + (1 - cob) * piso, 1))
+    sin_tope = g
+    topes_activos = topes_activos or []
+    if topes_activos:
+        g = min(g, min(t["global_max"] for t in topes_activos))
     tr, p = tramo(g, c), pd(g, c)
     altas = [f for f in faltantes if f["severidad"] in ("alta", "siempre")]
     motivos = [f"global {g} sobre 100 (confianza {conf_global}): tramo {tr}, PD {100 * p:.2f} %"]
-    if g < g_datos:
+    if sin_tope < g_datos:
         motivos.append(f"faltan datos que dependen de la pyme (cobertura {100 * cob:.0f} %): "
-                       f"el global baja de {g_datos} a {g}")
+                       f"el global baja de {g_datos} a {sin_tope}")
+    for t in topes_activos:
+        motivos.append(f"tope {t['id']}: {t['motivo']}; el global queda en {t['global_max']} como máximo"
+                       + (f" (sin tope: {sin_tope})" if sin_tope > g else ""))
     if tr == ALTO:
         semaforo = ROJO
         motivos.append(f"tramo alto: el global queda bajo {c['tramos']['medio']}")
@@ -87,7 +134,8 @@ def primera(areas: List[Dict[str, Any]], faltantes: List[Dict[str, Any]], compue
     if sin_dato:
         motivos.append("áreas sin dato (no cuentan como 0): " + ", ".join(sin_dato))
     return {"global": g, "confianza_global": conf_global, "pd": round(p, 5), "tramo": tr, "semaforo": semaforo,
-            "motivos": motivos, "global_con_datos": g_datos, "cobertura_datos": cob}
+            "motivos": motivos, "global_con_datos": g_datos, "cobertura_datos": cob,
+            "global_sin_tope": sin_tope, "topes": topes_activos}
 
 
 
@@ -143,7 +191,7 @@ def perdida_esperada(pd_: Optional[float], ead: Optional[float], cfg: Dict[str, 
     lgd = c["lgd_referencia"]
     el_pct = None if pd_ is None else round(pd_ * lgd, 6)
     return {"pd": pd_, "lgd": lgd, "lgd_fuente": c["lgd_fuente"], "ead": ead,
-            "el_clp": None if el_pct is None or ead is None else round(el_pct * ead),
+            "el_clp": None if el_pct is None or ead is None else round(pd_ * lgd * ead),
             "el_pct": el_pct,
             "nota": "referencia, no dato: la LGD no sale de la pyme sino de Basilea; EAD = monto solicitado"}
 

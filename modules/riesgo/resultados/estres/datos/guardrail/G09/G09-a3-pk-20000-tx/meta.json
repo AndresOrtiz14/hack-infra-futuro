@@ -1,0 +1,47 @@
+{
+ "id": "G09-a3",
+ "familia": "G09",
+ "lote": "a",
+ "n": 3,
+ "seccion": "guardrail",
+ "complejidad": "baja",
+ "slug": "G09-a3-pk-20000-tx",
+ "descripcion": "Almacén grande con 20.000 transacciones Payku (tope de la perilla).",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": {
+  "rubro": "almacen",
+  "ventas": 60000000,
+  "pk_share": 0.8,
+  "n_transacciones": 20000,
+  "semilla": 9013
+ },
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g09/g09_a.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": null,
+ "defectos": [
+  {
+   "tipo": "volumen",
+   "fuente": "PK",
+   "campo": "transacciones",
+   "detalle": "n_transacciones=20000 en Payku"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "informar",
+  "nota": "volumen extremo pero legítimo: se califica y se avisa del volumen o de la rareza"
+ },
+ "mutaciones": []
+}

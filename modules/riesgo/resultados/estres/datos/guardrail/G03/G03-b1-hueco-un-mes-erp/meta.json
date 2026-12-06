@@ -1,0 +1,47 @@
+{
+ "id": "G03-b1",
+ "familia": "G03",
+ "lote": "b",
+ "n": 1,
+ "seccion": "guardrail",
+ "complejidad": "baja",
+ "slug": "G03-b1-hueco-un-mes-erp",
+ "descripcion": "Pyme de comercio limpia con un hueco de 1 mes (2026-04) en ERP.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": {
+  "rubro": "comercio",
+  "ventas": 9000000,
+  "semilla": 331
+ },
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g03/g03_b.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": null,
+ "defectos": [
+  {
+   "tipo": "hueco_meses",
+   "fuente": "ERP",
+   "campo": null,
+   "detalle": "se borra 2026-04 (mes intermedio de 13) en ERP; el resto de la historia queda intacto"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "ERP sin 2026-04 mientras las otras fuentes lo tienen: advertir inconsistencia entre fuentes y no tratar el mes como venta cero"
+ },
+ "mutaciones": [
+  "recortar ['2026-04']"
+ ]
+}

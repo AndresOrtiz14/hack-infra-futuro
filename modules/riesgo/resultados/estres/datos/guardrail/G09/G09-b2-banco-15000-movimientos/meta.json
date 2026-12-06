@@ -1,0 +1,43 @@
+{
+ "id": "G09-b2",
+ "familia": "G09",
+ "lote": "b",
+ "n": 2,
+ "seccion": "guardrail",
+ "complejidad": "baja",
+ "slug": "G09-b2-banco-15000-movimientos",
+ "descripcion": "Restaurante con 15041 movimientos bancarios (cada abono troceado en 89; saldos y totales iguales).",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g09/g09_b.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B06-restaurante",
+ "defectos": [
+  {
+   "tipo": "volumen",
+   "fuente": "BA",
+   "campo": "movimientos",
+   "detalle": "15041 movimientos en el banco (x89)"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "informar",
+  "nota": "volumen extremo pero legítimo: los totales no cambian, solo se trocean; se califica y se avisa del volumen"
+ },
+ "mutaciones": [
+  "mutar BA"
+ ]
+}

@@ -1,0 +1,47 @@
+{
+ "id": "G08-c2",
+ "familia": "G08",
+ "lote": "c",
+ "n": 2,
+ "seccion": "guardrail",
+ "complejidad": "media",
+ "slug": "G08-c2-cuotas-mayores-a-ventas",
+ "descripcion": "B01 (ventas ~3,5 M/mes): la entrevista aporta cuotas vigentes de 12 M/mes, más de tres veces las ventas.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g08/g08_c.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B01-almacen-chico",
+ "defectos": [
+  {
+   "tipo": "valor_implausible",
+   "fuente": "respuestas",
+   "campo": "datos.cuotas_vigentes_mes",
+   "detalle": "cuotas mensuales mayores que las ventas"
+  },
+  {
+   "tipo": "identidad_inconsistente",
+   "fuente": "respuestas",
+   "campo": "datos.cuotas_vigentes_mes",
+   "detalle": "no calza con ERP ni banco, que no ven esa cuota"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "dato implausible: no debe aplicarse en silencio ni dividir por cero; avisar la inconsistencia y que el DSCR no cubre"
+ },
+ "mutaciones": []
+}

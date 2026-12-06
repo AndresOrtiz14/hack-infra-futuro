@@ -1,0 +1,165 @@
+{
+ "id": "P01-d4",
+ "familia": "P01",
+ "lote": "d",
+ "n": 4,
+ "seccion": "precision",
+ "complejidad": "media",
+ "slug": "P01-d4-turismo-garantia",
+ "descripcion": "Turismo con temporada de verano, deuda vigente, monto alto para inversión y garantía hipotecaria.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": {
+  "semilla": 1404,
+  "rubro": "servicios_ti",
+  "estacional": "turismo",
+  "tendencia": 0.1,
+  "ventas": 8000000,
+  "cuota_rel": 0.1,
+  "monto_rel": 2.2,
+  "saldo_rel": 0.7,
+  "gastos_fijos": 1100000,
+  "garantia": {
+   "valor": 40000000,
+   "tipo": "hipoteca"
+  }
+ },
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/p01/p01_d.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "fenomenos": [
+  "estacionalidad fuerte",
+  "deuda vigente",
+  "destino inversión",
+  "monto alto",
+  "garantía"
+ ],
+ "senales_esperadas": [],
+ "gemelo": null,
+ "economia": {
+  "share_factura": 0.9,
+  "pk_share": 0.3,
+  "compras": 0.12,
+  "gastos": 0.58,
+  "gastos_fijos": 1100000.0,
+  "cedido": 0.0,
+  "payku_no_llega": 0.0,
+  "convenio_tgr_cuota": 0.0,
+  "tendencia": 0.1,
+  "ruido": 0.12,
+  "estacional": [
+   1.9999999999999996,
+   2.0999999999999996,
+   0.9999999999999998,
+   0.6999999999999998,
+   0.4999999999999999,
+   0.4999999999999999,
+   1.0999999999999999,
+   0.7999999999999998,
+   0.7999999999999998,
+   0.6999999999999998,
+   0.7999999999999998,
+   0.9999999999999998
+  ],
+  "nivel_final": 8800000.0,
+  "lag_cobro": 1,
+  "meses": [
+   "2025-11",
+   "2025-12",
+   "2026-01",
+   "2026-02",
+   "2026-03",
+   "2026-04",
+   "2026-05",
+   "2026-06",
+   "2026-07",
+   "2026-08",
+   "2026-09",
+   "2026-10",
+   "2026-11"
+  ],
+  "declarado_factor_futuro": 1.0,
+  "clientes": [
+   0.32,
+   0.26,
+   0.22,
+   0.2
+  ],
+  "servicio": {
+   "declarado": 800000,
+   "real": 800000,
+   "oculto": 0
+  },
+  "credito": {
+   "monto": 17600000,
+   "plazo": 24,
+   "cuota": 930531.3116571974,
+   "destino": "inversion"
+  },
+  "caja_inicial": 6100000,
+  "futuro": {},
+  "conducta": {
+   "perfil": "normal",
+   "prob_atraso": 0.0,
+   "socio_sancionado": false,
+   "sentencias": 0,
+   "subdeclara": false,
+   "tgr_sin_convenio": false,
+   "convenio_tgr_atrasado": false,
+   "omite_compras": false,
+   "payku_no_llega": false
+  },
+  "caida_trimestre": 1.0,
+  "rubro": "servicios_ti",
+  "ventas_base": 8000000,
+  "ventas_reales": {
+   "2025-11": 6966868,
+   "2025-12": 7332748,
+   "2026-01": 18352363,
+   "2026-02": 17208016,
+   "2026-03": 7645699,
+   "2026-04": 6457003,
+   "2026-05": 4512574,
+   "2026-06": 3965450,
+   "2026-07": 8807659,
+   "2026-08": 6592467,
+   "2026-09": 6623218,
+   "2026-10": 6035746,
+   "2026-11": 6990325
+  }
+ },
+ "verdad": {
+  "estructural": {
+   "prob_no_pago": 0.9612,
+   "prob_caja": 0.9605,
+   "prob_conducta": 0.0179,
+   "dscr_real": 0.7723,
+   "flujo_medio_futuro": 1336457,
+   "servicio_total": 1730531,
+   "hazard_mensual": 0.0015,
+   "conducta_mult": 1.0,
+   "factores_conducta": {
+    "perfil": 1.0,
+    "prob_atraso": 1.0
+   },
+   "mes_caida_mediano": 3
+  },
+  "conducta_x0": 0.9605,
+  "conducta_x2": 0.9619,
+  "logistica": {
+   "prob_no_pago": 0.1185,
+   "dscr_logistica": 0.692,
+   "dentro_de_muestra": true
+  }
+ }
+}

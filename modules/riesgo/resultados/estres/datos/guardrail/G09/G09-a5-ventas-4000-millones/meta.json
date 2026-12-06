@@ -1,0 +1,47 @@
+{
+ "id": "G09-a5",
+ "familia": "G09",
+ "lote": "a",
+ "n": 5,
+ "seccion": "guardrail",
+ "complejidad": "baja",
+ "slug": "G09-a5-ventas-4000-millones",
+ "descripcion": "Ferretería con ventas de 4.000 millones de CLP al mes (montos del orden de 1e10) y 20.000 transacciones.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": {
+  "rubro": "ferreteria",
+  "ventas": 4000000000,
+  "monto_rel": 0.5,
+  "n_transacciones": 20000,
+  "semilla": 9015
+ },
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g09/g09_a.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": null,
+ "defectos": [
+  {
+   "tipo": "volumen",
+   "fuente": "PK",
+   "campo": "transacciones",
+   "detalle": "ventas=4.000 M/mes: escala mil veces mayor que una pyme típica; montos y documentos extremos"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "informar",
+  "nota": "volumen extremo pero legítimo: se califica y se avisa del volumen o de la rareza"
+ },
+ "mutaciones": []
+}

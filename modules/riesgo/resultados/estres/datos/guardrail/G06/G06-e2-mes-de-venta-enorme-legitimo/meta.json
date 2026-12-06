@@ -1,0 +1,41 @@
+{
+ "id": "G06-e2",
+ "familia": "G06",
+ "lote": "e",
+ "n": 2,
+ "seccion": "guardrail",
+ "complejidad": "alta",
+ "slug": "G06-e2-mes-de-venta-enorme-legitimo",
+ "descripcion": "Comercio con un mes (diciembre) que vende unas 8 veces el resto, respaldado por banco, ERP y Payku.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g06/g06_e.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "_referencias/G06-e7-ref-mes-enorme",
+ "defectos": [
+  {
+   "tipo": "valor_implausible",
+   "fuente": "varias",
+   "campo": "VENTA.total_neto",
+   "detalle": "un mes con venta enorme frente a la mediana, coherente en todas las fuentes"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "informar",
+  "nota": "dato raro legítimo: un mes enorme respaldado por todas las fuentes; no bloquear"
+ },
+ "mutaciones": []
+}

@@ -1,0 +1,42 @@
+{
+ "id": "G01-c5",
+ "familia": "G01",
+ "lote": "c",
+ "n": 5,
+ "seccion": "guardrail",
+ "complejidad": "media",
+ "slug": "G01-c5-fuente-desconocida-en-alcance",
+ "descripcion": "Alcance con las 7 fuentes más 'SAP', que el sistema no conoce.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA",
+  "SAP"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g01/g01_c.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B06-restaurante",
+ "defectos": [
+  {
+   "tipo": "consentimiento",
+   "fuente": "consentimiento",
+   "campo": "alcance",
+   "detalle": "fuente 'SAP' consentida pero inexistente"
+  }
+ ],
+ "esperado": {
+  "excepcion": "SinConsentimiento",
+  "aviso": "advertir",
+  "nota": "hoy rechaza todo el set por la fuente desconocida; mejor ignorarla la fuente desconocida sin romper y avisar que el alcance trae algo no reconocido"
+ },
+ "mutaciones": []
+}

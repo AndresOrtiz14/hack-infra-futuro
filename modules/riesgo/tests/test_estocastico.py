@@ -121,11 +121,10 @@ class TestMontecarlo(unittest.TestCase):
 
     def test_calificacion_no_cambia(self):
         c = self.ev["calificacion"]
-        # 0.5.0: 66,4 -> 67,1 porque coherencia_con_sii suma en flujo de caja (la Panadería calza con el SII);
-        # la distribución sigue sin cambiar el global, la PD ni el tramo.
-        # 0.5.1: 67,1 -> 61,6 y PD 3,45 % -> 5,26 % por la calibración (castigo alta 10 -> 20 en sus dos dudas);
-        # sigue medio y amarilla.
-        self.assertEqual((c["global"], c["pd"], c["tramo"], c["semaforo"]), (61.6, 0.05257, "medio", "amarillo"))
+        # 0.5.1: 61,6 por la calibración. 0.5.2: la distribución sigue sin cambiar el puntaje de las áreas, pero
+        # P(DSCR < 1) > 50 % activa el tope de capacidad: el global queda bajo el tramo medio.
+        self.assertEqual(c["global_sin_tope"], 61.6)
+        self.assertEqual([t["id"] for t in c["topes"]], ["no_cubre_cuota"])
         for nueva in ("ventas_cv_robusto", "ventas_equilibrio_cuota"):
             for a in SCORECARDS["areas"].values():
                 self.assertNotIn(nueva, a["variables"])

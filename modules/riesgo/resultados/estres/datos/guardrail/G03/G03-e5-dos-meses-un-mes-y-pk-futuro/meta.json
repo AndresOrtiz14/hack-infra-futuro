@@ -1,0 +1,66 @@
+{
+ "id": "G03-e5",
+ "familia": "G03",
+ "lote": "e",
+ "n": 5,
+ "seccion": "guardrail",
+ "complejidad": "alta",
+ "slug": "G03-e5-dos-meses-un-mes-y-pk-futuro",
+ "descripcion": "Empresa de servicios TI iniciada oct-2026: ERP, banco y SII traen solo nov-2026 y todas las transacciones de Payku están fechadas en dic-2026 y ene-2027 (ninguna dentro del corte).",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": {
+  "rubro": "servicios_ti",
+  "ventas": 7000000,
+  "n_meses": 2,
+  "inicio_actividades": "2026-10-01",
+  "tendencia": 0.0,
+  "semilla": 355
+ },
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g03/g03_e.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": null,
+ "defectos": [
+  {
+   "tipo": "historia_corta",
+   "fuente": "varias",
+   "campo": "n_meses",
+   "detalle": "2 meses desde oct-2026; las fuentes traen 1"
+  },
+  {
+   "tipo": "ventana_desalineada",
+   "fuente": "ERP",
+   "campo": "ventana",
+   "detalle": "ERP, BA y FA solo con nov-2026"
+  },
+  {
+   "tipo": "fecha_fuera_de_corte",
+   "fuente": "PK",
+   "campo": "created_at",
+   "detalle": "100 % de las transacciones posteriores al corte: Payku sin datos válidos"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "bloquear",
+  "nota": "no calificar: 1 mes de historia y la fuente de ventas digitales no tiene ningún dato dentro de la ventana"
+ },
+ "mutaciones": [
+  "recortar ['2025-11', '2025-12', '2026-01', '2026-02', '2026-03', '2026-04', '2026-05', '2026-06', '2026-07', '2026-08', '2026-09', '2026-10']",
+  "recortar ['2025-11', '2025-12', '2026-01', '2026-02', '2026-03', '2026-04', '2026-05', '2026-06', '2026-07', '2026-08', '2026-09', '2026-10']",
+  "recortar ['2025-11', '2025-12', '2026-01', '2026-02', '2026-03', '2026-04', '2026-05', '2026-06', '2026-07', '2026-08', '2026-09', '2026-10']",
+  "escribir PK",
+  "escribir PK"
+ ]
+}

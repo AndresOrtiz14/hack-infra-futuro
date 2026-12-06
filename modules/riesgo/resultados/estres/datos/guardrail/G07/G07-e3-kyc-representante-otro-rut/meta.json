@@ -1,0 +1,43 @@
+{
+ "id": "G07-e3",
+ "familia": "G07",
+ "lote": "e",
+ "n": 3,
+ "seccion": "guardrail",
+ "complejidad": "alta",
+ "slug": "G07-e3-kyc-representante-otro-rut",
+ "descripcion": "B08: KYC con kyc_ok true y el mismo nombre del representante ('REPRESENTANTE SINTETICO 908'), pero con el RUT 15007133-K en vez de 15006356-6 (el de FA).",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g07/g07_e.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B08-servicios-ti-grande",
+ "defectos": [
+  {
+   "tipo": "identidad_inconsistente",
+   "fuente": "KYC",
+   "campo": "representante.rut",
+   "detalle": "la persona verificada por KYC no coincide por RUT con el representante legal inscrito en el SII, aunque el nombre sí"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "kyc_ok true no basta: el RUT verificado no es el del representante; advertir que la identidad no está enlazada y pedir revisión"
+ },
+ "mutaciones": [
+  "mutar KYC"
+ ]
+}

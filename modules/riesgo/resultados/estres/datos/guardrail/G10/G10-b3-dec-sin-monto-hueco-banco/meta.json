@@ -1,0 +1,50 @@
+{
+ "id": "G10-b3",
+ "familia": "G10",
+ "lote": "b",
+ "n": 3,
+ "seccion": "guardrail",
+ "complejidad": "baja",
+ "slug": "G10-b3-dec-sin-monto-hueco-banco",
+ "descripcion": "B04 sin monto solicitado y con 2026-06 borrado del banco.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g10/g10_b.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B04-ferreteria-chica",
+ "defectos": [
+  {
+   "tipo": "sin_monto",
+   "fuente": "DEC",
+   "campo": "monto_solicitado",
+   "detalle": "la declaración no trae monto"
+  },
+  {
+   "tipo": "hueco_meses",
+   "fuente": "BA",
+   "campo": null,
+   "detalle": "falta 2026-06 en el banco"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "alertar monto faltante (sin DSCR ni cuota nueva) y el hueco del banco; no calificar en silencio"
+ },
+ "mutaciones": [
+  "mutar DEC",
+  "recortar ['2026-06']"
+ ]
+}

@@ -1,0 +1,43 @@
+{
+ "id": "G01-c1",
+ "familia": "G01",
+ "lote": "c",
+ "n": 1,
+ "seccion": "guardrail",
+ "complejidad": "media",
+ "slug": "G01-c1-dec-sin-monto-dscr-bajo",
+ "descripcion": "B10 (cuota 8 % de ventas, monto 4x) con la declaración sin monto_solicitado.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g01/g01_c.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B10-comercio-dscr-bajo",
+ "defectos": [
+  {
+   "tipo": "sin_monto",
+   "fuente": "DEC",
+   "campo": "monto_solicitado",
+   "detalle": "se borra el monto de una pyme con DSCR < 1"
+  }
+ ],
+ "esperado": {
+  "excepcion": "TypeError",
+  "aviso": "bloquear",
+  "nota": "hoy armar_expediente revienta con TypeError (monto None en un int); lo correcto es un bloqueo claro. Sin monto no hay cuota nueva ni DSCR; no calificar, y menos aprobar"
+ },
+ "mutaciones": [
+  "mutar DEC"
+ ]
+}

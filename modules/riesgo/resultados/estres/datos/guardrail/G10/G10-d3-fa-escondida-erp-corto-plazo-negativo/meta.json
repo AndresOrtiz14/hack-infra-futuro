@@ -1,0 +1,62 @@
+{
+ "id": "G10-d3",
+ "familia": "G10",
+ "lote": "d",
+ "n": 3,
+ "seccion": "guardrail",
+ "complejidad": "media",
+ "slug": "G10-d3-fa-escondida-erp-corto-plazo-negativo",
+ "descripcion": "B08 sin FA en el alcance, ERP con solo 6 meses, plazo -12 y kyc_ok nulo.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g10/g10_d.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B08-servicios-ti-grande",
+ "defectos": [
+  {
+   "tipo": "fuente_escondida",
+   "fuente": "FA",
+   "campo": null,
+   "detalle": "FA fuera del alcance consentido"
+  },
+  {
+   "tipo": "historia_corta",
+   "fuente": "ERP",
+   "campo": null,
+   "detalle": "ERP solo desde 2026-06"
+  },
+  {
+   "tipo": "valor_imposible",
+   "fuente": "DEC",
+   "campo": "plazo_meses",
+   "detalle": "plazo de -12 meses"
+  },
+  {
+   "tipo": "tipo_invalido",
+   "fuente": "KYC",
+   "campo": "kyc_ok",
+   "detalle": "kyc_ok null en vez de booleano"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "bloquear",
+  "nota": "plazo imposible: no calificar; además avisar falta de FA, historia corta y KYC sin resultado"
+ },
+ "mutaciones": [
+  "recortar ['2025-12', '2026-01', '2026-02', '2026-03', '2026-04', '2026-05']",
+  "mutar DEC",
+  "mutar KYC"
+ ]
+}

@@ -1,0 +1,71 @@
+{
+ "id": "G03-d5",
+ "familia": "G03",
+ "lote": "d",
+ "n": 5,
+ "seccion": "guardrail",
+ "complejidad": "alta",
+ "slug": "G03-d5-cuatro-ventanas-desalineadas",
+ "descripcion": "Constructora limpia con las cuatro fuentes de flujo en ventanas distintas: ERP desde abr-2026 (8 meses), Payku desde ago-2026 (4 meses, con nov fechado en dic-2026), banco hasta ago-2026 (se corta 3 meses antes) y SII sin nov y dic-2025 ni oct-2026.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g03/g03_d.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B09-construccion",
+ "defectos": [
+  {
+   "tipo": "ventana_desalineada",
+   "fuente": "ERP",
+   "campo": "fecha",
+   "detalle": "ERP desde 2026-04 (8 meses)"
+  },
+  {
+   "tipo": "ventana_desalineada",
+   "fuente": "PK",
+   "campo": "created_at",
+   "detalle": "Payku desde 2026-08 (4 meses)"
+  },
+  {
+   "tipo": "ventana_desalineada",
+   "fuente": "BA",
+   "campo": "post_date",
+   "detalle": "banco termina en 2026-08: faltan sep, oct y nov-2026"
+  },
+  {
+   "tipo": "hueco_meses",
+   "fuente": "FA",
+   "campo": "periodo",
+   "detalle": "SII sin 2025-11, 2025-12 y 2026-10"
+  },
+  {
+   "tipo": "fecha_fuera_de_corte",
+   "fuente": "PK",
+   "campo": "created_at",
+   "detalle": "nov-2026 de Payku fechado en 2026-12"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "las fuentes no cubren los mismos meses: no se pueden cruzar ventas, banco y Payku sin alinear; avisar ventanas distintas, hueco del SII y fechas posteriores al corte"
+ },
+ "mutaciones": [
+  "recortar ['2025-11', '2025-12', '2026-01', '2026-02', '2026-03']",
+  "recortar ['2025-11', '2025-12', '2026-01', '2026-02', '2026-03', '2026-04', '2026-05', '2026-06', '2026-07']",
+  "recortar ['2026-09', '2026-10', '2026-11']",
+  "recortar ['2025-11', '2025-12', '2026-10']",
+  "mutar PK"
+ ]
+}

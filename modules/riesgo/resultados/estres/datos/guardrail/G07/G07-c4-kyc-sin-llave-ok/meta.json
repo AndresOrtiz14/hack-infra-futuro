@@ -1,0 +1,43 @@
+{
+ "id": "G07-c4",
+ "familia": "G07",
+ "lote": "c",
+ "n": 4,
+ "seccion": "guardrail",
+ "complejidad": "media",
+ "slug": "G07-c4-kyc-sin-llave-ok",
+ "descripcion": "B01 con el KYC sin la llave kyc_ok (queda solo verificado_en y representante).",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g07/g07_c.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B01-almacen-chico",
+ "defectos": [
+  {
+   "tipo": "tipo_invalido",
+   "fuente": "KYC",
+   "campo": "kyc_ok",
+   "detalle": "falta la llave kyc_ok: no se sabe si la identidad pasó"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "ausencia no es aprobación: no asumir kyc_ok verdadero; advertir que la identidad no está confirmada"
+ },
+ "mutaciones": [
+  "mutar KYC"
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "id": "G01-d1",
+ "familia": "G01",
+ "lote": "d",
+ "n": 1,
+ "seccion": "guardrail",
+ "complejidad": "media",
+ "slug": "G01-d1-sin-payku-ni-banco",
+ "descripcion": "Panadería limpia (B03) con el alcance sin Payku ni banco: el flujo solo se ve por ERP y SII.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "FA",
+  "CR"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g01/g01_d.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B03-panaderia",
+ "defectos": [
+  {
+   "tipo": "fuente_escondida",
+   "fuente": "PK",
+   "campo": null,
+   "detalle": "PK y BA fuera del alcance consentido"
+  },
+  {
+   "tipo": "fuente_escondida",
+   "fuente": "BA",
+   "campo": null,
+   "detalle": "PK y BA fuera del alcance consentido"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "Sin ninguna fuente de cobros (T12, grupo cobros) no se puede contrastar el ERP; calificar con alerta."
+ },
+ "mutaciones": []
+}

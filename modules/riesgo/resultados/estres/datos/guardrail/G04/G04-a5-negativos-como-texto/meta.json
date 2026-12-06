@@ -1,0 +1,50 @@
+{
+ "id": "G04-a5",
+ "familia": "G04",
+ "lote": "a",
+ "n": 5,
+ "seccion": "guardrail",
+ "complejidad": "baja",
+ "slug": "G04-a5-negativos-como-texto",
+ "descripcion": "B07 con los montos negativos de movimientos ERP y banco como texto ('-1.200.000'); los positivos siguen numéricos.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g04/g04_a.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B07-servicios-ti-chica",
+ "defectos": [
+  {
+   "tipo": "formato_monto",
+   "fuente": "ERP",
+   "campo": "movimientos[].monto",
+   "detalle": "egresos negativos como texto con puntos"
+  },
+  {
+   "tipo": "formato_monto",
+   "fuente": "BA",
+   "campo": "movimientos[].amount",
+   "detalle": "egresos negativos como texto con puntos"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "si los egresos se descartan, el flujo queda inflado: debe normalizar o avisar"
+ },
+ "mutaciones": [
+  "mutar ERP",
+  "mutar BA"
+ ]
+}

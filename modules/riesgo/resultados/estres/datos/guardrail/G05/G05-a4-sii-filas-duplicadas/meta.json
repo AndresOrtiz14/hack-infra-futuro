@@ -1,0 +1,43 @@
+{
+ "id": "G05-a4",
+ "familia": "G05",
+ "lote": "a",
+ "n": 4,
+ "seccion": "guardrail",
+ "complejidad": "baja",
+ "slug": "G05-a4-sii-filas-duplicadas",
+ "descripcion": "B04 con todas las filas del resumen mensual del SII (ventas y compras) repetidas.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g05/g05_a.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B04-ferreteria-chica",
+ "defectos": [
+  {
+   "tipo": "duplicado",
+   "fuente": "FA",
+   "campo": "resumen_mensual.data.data",
+   "detalle": "cada fila periodo-operación aparece dos veces"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "ventas declaradas al doble: no sumar periodo-operación repetidos"
+ },
+ "mutaciones": [
+  "mutar FA"
+ ]
+}

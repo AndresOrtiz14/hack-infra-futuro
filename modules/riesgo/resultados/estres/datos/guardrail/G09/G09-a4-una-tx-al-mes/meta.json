@@ -1,0 +1,47 @@
+{
+ "id": "G09-a4",
+ "familia": "G09",
+ "lote": "a",
+ "n": 4,
+ "seccion": "guardrail",
+ "complejidad": "baja",
+ "slug": "G09-a4-una-tx-al-mes",
+ "descripcion": "Servicios TI con solo 13 transacciones Payku en 13 meses (una al mes, cada una de millones).",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": {
+  "rubro": "servicios_ti",
+  "ventas": 5000000,
+  "pk_share": 0.5,
+  "n_transacciones": 13,
+  "semilla": 9014
+ },
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g09/g09_a.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": null,
+ "defectos": [
+  {
+   "tipo": "volumen",
+   "fuente": "PK",
+   "campo": "transacciones",
+   "detalle": "n_transacciones=13: una transacción Payku por mes, con montos unitarios enormes"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "volumen extremo pero legítimo: se califica y se avisa del volumen o de la rareza"
+ },
+ "mutaciones": []
+}

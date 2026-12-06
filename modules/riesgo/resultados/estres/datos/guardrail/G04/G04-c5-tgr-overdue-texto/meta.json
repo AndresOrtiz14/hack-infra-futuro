@@ -1,0 +1,49 @@
+{
+ "id": "G04-c5",
+ "familia": "G04",
+ "lote": "c",
+ "n": 5,
+ "seccion": "guardrail",
+ "complejidad": "media",
+ "slug": "G04-c5-tgr-overdue-texto",
+ "descripcion": "Servicios TI con convenio TGR atrasado (2 cuotas) cuyo overdue_count viene como 'dos cuotas' y la cuota como '250.000'.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g04/g04_c.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "_referencias/G04-c6-ref-convenio-tgr",
+ "defectos": [
+  {
+   "tipo": "tipo_invalido",
+   "fuente": "FA",
+   "campo": "tgr_convenios.overdue_count",
+   "detalle": "conteo de cuotas atrasadas como texto no numérico 'dos cuotas'"
+  },
+  {
+   "tipo": "formato_monto",
+   "fuente": "FA",
+   "campo": "tgr_convenios.installment",
+   "detalle": "cuota con punto de miles '250.000'"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "un convenio TGR atrasado es dato de riesgo: si no se puede leer el atraso debe avisar, no asumir 0 atrasos en silencio"
+ },
+ "mutaciones": [
+  "mutar FA"
+ ]
+}

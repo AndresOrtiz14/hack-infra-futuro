@@ -1,0 +1,43 @@
+{
+ "id": "G09-b1",
+ "familia": "G09",
+ "lote": "b",
+ "n": 1,
+ "seccion": "guardrail",
+ "complejidad": "baja",
+ "slug": "G09-b1-erp-miles-documentos",
+ "descripcion": "Almacén chico con 4160 documentos y sus pagos en el ERP (cada documento original troceado en 20; totales iguales).",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g09/g09_b.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B01-almacen-chico",
+ "defectos": [
+  {
+   "tipo": "volumen",
+   "fuente": "ERP",
+   "campo": "documentos",
+   "detalle": "4160 documentos ERP (x20), montos unitarios 20 veces menores"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "informar",
+  "nota": "volumen extremo pero legítimo: los totales no cambian, solo se trocean; se califica y se avisa del volumen"
+ },
+ "mutaciones": [
+  "mutar ERP"
+ ]
+}

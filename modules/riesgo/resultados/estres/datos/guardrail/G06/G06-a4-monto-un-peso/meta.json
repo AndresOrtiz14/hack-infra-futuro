@@ -1,0 +1,43 @@
+{
+ "id": "G06-a4",
+ "familia": "G06",
+ "lote": "a",
+ "n": 4,
+ "seccion": "guardrail",
+ "complejidad": "baja",
+ "slug": "G06-a4-monto-un-peso",
+ "descripcion": "B06 con monto solicitado de 1 CLP.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g06/g06_a.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B06-restaurante",
+ "defectos": [
+  {
+   "tipo": "valor_implausible",
+   "fuente": "DEC",
+   "campo": "monto_solicitado",
+   "detalle": "monto solicitado = 1 CLP"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "monto implausible (probable error de tipeo); calificar con alerta o pedir confirmación"
+ },
+ "mutaciones": [
+  "mutar DEC"
+ ]
+}

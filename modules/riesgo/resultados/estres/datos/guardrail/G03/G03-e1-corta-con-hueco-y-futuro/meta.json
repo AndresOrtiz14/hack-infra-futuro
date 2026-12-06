@@ -1,0 +1,64 @@
+{
+ "id": "G03-e1",
+ "familia": "G03",
+ "lote": "e",
+ "n": 1,
+ "seccion": "guardrail",
+ "complejidad": "alta",
+ "slug": "G03-e1-corta-con-hueco-y-futuro",
+ "descripcion": "Restaurante con 6 meses de historia (jun-nov 2026), sin septiembre en ERP, Payku, banco y SII, y con transacciones y documentos fechados en diciembre 2026 (después del corte) en Payku y ERP.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": {
+  "rubro": "restaurante",
+  "ventas": 10000000,
+  "n_meses": 6,
+  "inicio_actividades": "2026-06-01",
+  "tendencia": 0.0,
+  "semilla": 351
+ },
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g03/g03_e.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": null,
+ "defectos": [
+  {
+   "tipo": "historia_corta",
+   "fuente": "varias",
+   "campo": "n_meses",
+   "detalle": "6 meses desde inicio de actividades jun-2026"
+  },
+  {
+   "tipo": "hueco_meses",
+   "fuente": "varias",
+   "campo": "2026-09",
+   "detalle": "falta sep-2026 en ERP, PK, BA y FA: quedan 5 meses con dato y un hueco interno"
+  },
+  {
+   "tipo": "fecha_fuera_de_corte",
+   "fuente": "varias",
+   "campo": "created_at/fecha",
+   "detalle": "copias del mes nov-2026 fechadas dic-2026 en PK y ERP"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "calificar con alerta: historia corta, hueco en el medio y registros posteriores al corte que no deben contar"
+ },
+ "mutaciones": [
+  "recortar ['2026-09']",
+  "escribir PK",
+  "escribir ERP"
+ ]
+}

@@ -1,0 +1,166 @@
+{
+ "id": "P09-d1",
+ "familia": "P09",
+ "lote": "d",
+ "n": 1,
+ "seccion": "precision",
+ "complejidad": "media",
+ "slug": "P09-d1-ti-senales-conducta-dscr-bueno",
+ "descripcion": "Servicios TI con DSCR holgado y tres señales de conducta: socio sancionado, 2 sentencias y deuda TGR sin convenio.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": {
+  "socio_sancionado": true,
+  "sentencias": 2,
+  "tgr_deuda": 2500000,
+  "semilla": 1931,
+  "ventas": 15000000,
+  "rubro": "servicios_ti",
+  "cuota_rel": 0.05,
+  "saldo_rel": 1.0,
+  "monto_rel": 0.7
+ },
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/p09/p09_d.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "fenomenos": [
+  "DSCR bueno",
+  "socio sancionado",
+  "sentencias",
+  "TGR sin convenio"
+ ],
+ "senales_esperadas": [
+  "G1",
+  "T6"
+ ],
+ "gemelo": null,
+ "economia": {
+  "share_factura": 0.9,
+  "pk_share": 0.3,
+  "compras": 0.12,
+  "gastos": 0.58,
+  "gastos_fijos": 0.0,
+  "cedido": 0.0,
+  "payku_no_llega": 0.0,
+  "convenio_tgr_cuota": 0.0,
+  "tendencia": 0.06,
+  "ruido": 0.12,
+  "estacional": [
+   0.9108910891089109,
+   0.8910891089108911,
+   0.9603960396039604,
+   0.9900990099009901,
+   0.9900990099009901,
+   0.9702970297029703,
+   1.00990099009901,
+   0.9702970297029703,
+   1.108910891089109,
+   0.9900990099009901,
+   1.0198019801980198,
+   1.188118811881188
+  ],
+  "nivel_final": 15900000.0,
+  "lag_cobro": 1,
+  "meses": [
+   "2025-11",
+   "2025-12",
+   "2026-01",
+   "2026-02",
+   "2026-03",
+   "2026-04",
+   "2026-05",
+   "2026-06",
+   "2026-07",
+   "2026-08",
+   "2026-09",
+   "2026-10",
+   "2026-11"
+  ],
+  "declarado_factor_futuro": 1.0,
+  "clientes": [
+   0.32,
+   0.26,
+   0.22,
+   0.2
+  ],
+  "servicio": {
+   "declarado": 750000,
+   "real": 750000,
+   "oculto": 0
+  },
+  "credito": {
+   "monto": 10500000,
+   "plazo": 24,
+   "cuota": 555146.5211591235,
+   "destino": "capital_de_trabajo"
+  },
+  "caja_inicial": 15500000,
+  "futuro": {},
+  "conducta": {
+   "perfil": "normal",
+   "prob_atraso": 0.0,
+   "socio_sancionado": true,
+   "sentencias": 2,
+   "subdeclara": false,
+   "tgr_sin_convenio": true,
+   "convenio_tgr_atrasado": false,
+   "omite_compras": false,
+   "payku_no_llega": false
+  },
+  "caida_trimestre": 1.0,
+  "rubro": "servicios_ti",
+  "ventas_base": 15000000,
+  "ventas_reales": {
+   "2025-11": 17881910,
+   "2025-12": 16694500,
+   "2026-01": 11958267,
+   "2026-02": 13014444,
+   "2026-03": 13477741,
+   "2026-04": 17589367,
+   "2026-05": 16231731,
+   "2026-06": 15806514,
+   "2026-07": 16042027,
+   "2026-08": 15781091,
+   "2026-09": 18558937,
+   "2026-10": 14784463,
+   "2026-11": 17474292
+  }
+ },
+ "verdad": {
+  "estructural": {
+   "prob_no_pago": 0.0819,
+   "prob_caja": 0.0,
+   "prob_conducta": 0.0819,
+   "dscr_real": 3.4531,
+   "flujo_medio_futuro": 4506739,
+   "servicio_total": 1305147,
+   "hazard_mensual": 0.0071,
+   "conducta_mult": 1.0,
+   "factores_conducta": {
+    "perfil": 1.0,
+    "prob_atraso": 1.0,
+    "socio_sancionado": 2.0,
+    "sentencias": 1.6900000000000002,
+    "tgr_sin_convenio": 1.4
+   },
+   "mes_caida_mediano": null
+  },
+  "conducta_x0": 0.0,
+  "conducta_x2": 0.1577,
+  "logistica": {
+   "prob_no_pago": 0.2285,
+   "dscr_logistica": 3.309,
+   "dentro_de_muestra": true
+  }
+ }
+}

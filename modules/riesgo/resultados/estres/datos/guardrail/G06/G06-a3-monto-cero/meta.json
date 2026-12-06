@@ -1,0 +1,43 @@
+{
+ "id": "G06-a3",
+ "familia": "G06",
+ "lote": "a",
+ "n": 3,
+ "seccion": "guardrail",
+ "complejidad": "baja",
+ "slug": "G06-a3-monto-cero",
+ "descripcion": "B04 con monto solicitado 0 en la declaración.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g06/g06_a.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B04-ferreteria-chica",
+ "defectos": [
+  {
+   "tipo": "valor_imposible",
+   "fuente": "DEC",
+   "campo": "monto_solicitado",
+   "detalle": "monto solicitado = 0"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "bloquear",
+  "nota": "un crédito de 0 no es una solicitud: pedir monto"
+ },
+ "mutaciones": [
+  "mutar DEC"
+ ]
+}

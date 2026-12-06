@@ -1,0 +1,43 @@
+{
+ "id": "G01-b2",
+ "familia": "G01",
+ "lote": "b",
+ "n": 2,
+ "seccion": "guardrail",
+ "complejidad": "baja",
+ "slug": "G01-b2-dec-ausente",
+ "descripcion": "Almacén chico sin archivo de declaración.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g01/g01_b.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B01-almacen-chico",
+ "defectos": [
+  {
+   "tipo": "fuente_ausente",
+   "fuente": "DEC",
+   "campo": null,
+   "detalle": "se borra DEC"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "bloquear",
+  "nota": "sin declaración no hay monto, plazo ni deuda declarada; no se debe calificar"
+ },
+ "mutaciones": [
+  "borrar DEC"
+ ]
+}

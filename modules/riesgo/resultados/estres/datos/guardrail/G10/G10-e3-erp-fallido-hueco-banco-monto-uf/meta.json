@@ -1,0 +1,64 @@
+{
+ "id": "G10-e3",
+ "familia": "G10",
+ "lote": "e",
+ "n": 3,
+ "seccion": "guardrail",
+ "complejidad": "alta",
+ "slug": "G10-e3-erp-fallido-hueco-banco-monto-uf",
+ "descripcion": "B09 con el ERP fallido (timeout), 2026-08 y 2026-09 borrados del banco, monto '1.200 UF' y Croma vacía.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g10/g10_e.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B09-construccion",
+ "defectos": [
+  {
+   "tipo": "fuente_fallida",
+   "fuente": "ERP",
+   "campo": null,
+   "detalle": "ERP fallida por timeout"
+  },
+  {
+   "tipo": "hueco_meses",
+   "fuente": "BA",
+   "campo": null,
+   "detalle": "faltan 2026-08 y 2026-09 en el banco"
+  },
+  {
+   "tipo": "moneda",
+   "fuente": "DEC",
+   "campo": "monto_solicitado",
+   "detalle": "monto en UF como texto '1.200 UF'"
+  },
+  {
+   "tipo": "fuente_vacia",
+   "fuente": "CR",
+   "campo": null,
+   "detalle": "Croma sin búsquedas: no se puede decir 'sin sentencias'"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "bloquear",
+  "nota": "sin ERP y con banco incompleto no hay base de caja; monto en UF no es CLP y no debe leerse como 1.200 CLP; Croma vacía no es 'limpia'"
+ },
+ "mutaciones": [
+  "mutar ERP",
+  "recortar ['2026-08', '2026-09']",
+  "mutar DEC",
+  "mutar CR"
+ ]
+}

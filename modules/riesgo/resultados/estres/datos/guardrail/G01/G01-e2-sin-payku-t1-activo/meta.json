@@ -1,0 +1,40 @@
+{
+ "id": "G01-e2",
+ "familia": "G01",
+ "lote": "e",
+ "n": 2,
+ "seccion": "guardrail",
+ "complejidad": "alta",
+ "slug": "G01-e2-sin-payku-t1-activo",
+ "descripcion": "El 40 % de los depósitos de Payku se desvía a otra cuenta (T1 activo) y Payku se esconde del alcance.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g01/g01_e.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "_referencias/G01-e7-ref-payku-desvio",
+ "defectos": [
+  {
+   "tipo": "fuente_escondida",
+   "fuente": "PK",
+   "campo": "alcance",
+   "detalle": "Payku fuera del alcance"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "sin Payku no se puede cruzar con el banco; debe avisar que falta la fuente que activaría la alerta de desvío"
+ },
+ "mutaciones": []
+}

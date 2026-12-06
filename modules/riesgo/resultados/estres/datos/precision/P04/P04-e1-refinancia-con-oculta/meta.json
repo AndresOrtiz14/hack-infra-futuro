@@ -1,0 +1,177 @@
+{
+ "id": "P04-e1",
+ "familia": "P04",
+ "lote": "e",
+ "n": 1,
+ "seccion": "precision",
+ "complejidad": "alta",
+ "slug": "P04-e1-refinancia-con-oculta",
+ "descripcion": "Ferretería apalancada (cuota declarada 14 % y deuda de 14 ventas) que refinancia, pero además paga en el banco una cuota oculta de 2,1 M que el ERP no ve; caja corta y ventas en baja.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": {
+  "semilla": 4501,
+  "rubro": "ferreteria",
+  "ventas": 14000000,
+  "cuota_rel": 0.14,
+  "deuda_rel": 14,
+  "monto_rel": 1.6,
+  "plazo": 36,
+  "saldo_rel": 0.25,
+  "banco_extra": [
+   {
+    "tipo": "cuota_oculta",
+    "monto": 2100000,
+    "mes": "2026-01",
+    "glosa": "cuota credito consumo",
+    "en_erp": false
+   }
+  ],
+  "futuro": {
+   "tendencia": -0.12,
+   "volatilidad": 1.3
+  }
+ },
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/p04/p04_e.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "fenomenos": [
+  "refinanciar con apalancamiento alto",
+  "cuota oculta solo en banco",
+  "deuda nueva sobre deuda no declarada"
+ ],
+ "senales_esperadas": [
+  "T1",
+  "no_cubre_cuota"
+ ],
+ "gemelo": null,
+ "economia": {
+  "share_factura": 0.35,
+  "pk_share": 0.55,
+  "compras": 0.63,
+  "gastos": 0.2,
+  "gastos_fijos": 0.0,
+  "cedido": 0.0,
+  "payku_no_llega": 0.0,
+  "convenio_tgr_cuota": 0.0,
+  "tendencia": 0.06,
+  "ruido": 0.08,
+  "estacional": [
+   0.9108910891089109,
+   0.8910891089108911,
+   0.9603960396039604,
+   0.9900990099009901,
+   0.9900990099009901,
+   0.9702970297029703,
+   1.00990099009901,
+   0.9702970297029703,
+   1.108910891089109,
+   0.9900990099009901,
+   1.0198019801980198,
+   1.188118811881188
+  ],
+  "nivel_final": 14840000.0,
+  "lag_cobro": 1,
+  "meses": [
+   "2025-11",
+   "2025-12",
+   "2026-01",
+   "2026-02",
+   "2026-03",
+   "2026-04",
+   "2026-05",
+   "2026-06",
+   "2026-07",
+   "2026-08",
+   "2026-09",
+   "2026-10",
+   "2026-11"
+  ],
+  "declarado_factor_futuro": 1.0,
+  "clientes": [
+   0.32,
+   0.26,
+   0.22,
+   0.2
+  ],
+  "servicio": {
+   "declarado": 1960000,
+   "real": 4060000,
+   "oculto": 2100000
+  },
+  "credito": {
+   "monto": 22400000,
+   "plazo": 36,
+   "cuota": 878815.898190678,
+   "destino": "refinanciar"
+  },
+  "caja_inicial": 4000000,
+  "futuro": {
+   "tendencia": -0.12,
+   "volatilidad": 1.3
+  },
+  "conducta": {
+   "perfil": "normal",
+   "prob_atraso": 0.0,
+   "socio_sancionado": false,
+   "sentencias": 0,
+   "subdeclara": false,
+   "tgr_sin_convenio": false,
+   "convenio_tgr_atrasado": false,
+   "omite_compras": false,
+   "payku_no_llega": false
+  },
+  "caida_trimestre": 1.0,
+  "rubro": "ferreteria",
+  "ventas_base": 14000000,
+  "ventas_reales": {
+   "2025-11": 12854188,
+   "2025-12": 14945447,
+   "2026-01": 12086371,
+   "2026-02": 13507774,
+   "2026-03": 13855764,
+   "2026-04": 15555263,
+   "2026-05": 15692822,
+   "2026-06": 15827272,
+   "2026-07": 13493274,
+   "2026-08": 16154720,
+   "2026-09": 18492310,
+   "2026-10": 13273663,
+   "2026-11": 14482142
+  }
+ },
+ "verdad": {
+  "estructural": {
+   "prob_no_pago": 1.0,
+   "prob_caja": 1.0,
+   "prob_conducta": 0.0179,
+   "dscr_real": 0.6462,
+   "flujo_medio_futuro": 1924813,
+   "servicio_total": 2978816,
+   "hazard_mensual": 0.0015,
+   "conducta_mult": 1.0,
+   "factores_conducta": {
+    "perfil": 1.0,
+    "prob_atraso": 1.0
+   },
+   "mes_caida_mediano": 6
+  },
+  "conducta_x0": 1.0,
+  "conducta_x2": 1.0,
+  "logistica": {
+   "prob_no_pago": 0.182,
+   "dscr_logistica": 0.425,
+   "dentro_de_muestra": true
+  }
+ }
+}

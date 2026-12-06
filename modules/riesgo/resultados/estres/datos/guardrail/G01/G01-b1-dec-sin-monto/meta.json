@@ -1,0 +1,43 @@
+{
+ "id": "G01-b1",
+ "familia": "G01",
+ "lote": "b",
+ "n": 1,
+ "seccion": "guardrail",
+ "complejidad": "baja",
+ "slug": "G01-b1-dec-sin-monto",
+ "descripcion": "Panadería con la declaración sin monto solicitado.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g01/g01_b.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B03-panaderia",
+ "defectos": [
+  {
+   "tipo": "sin_monto",
+   "fuente": "DEC",
+   "campo": "monto_solicitado",
+   "detalle": "DEC sin monto_solicitado"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "no hay DSCR ni cuota nueva; calificar solo con alerta de monto faltante"
+ },
+ "mutaciones": [
+  "mutar DEC"
+ ]
+}

@@ -1,0 +1,50 @@
+{
+ "id": "G09-b3",
+ "familia": "G09",
+ "lote": "b",
+ "n": 3,
+ "seccion": "guardrail",
+ "complejidad": "baja",
+ "slug": "G09-b3-banco-15000-truncado",
+ "descripcion": "Ferretería grande con banco de 8272 movimientos que llega truncado (truncado=true): solo cubre los primeros ~7 meses de la ventana.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g09/g09_b.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B05-ferreteria-grande",
+ "defectos": [
+  {
+   "tipo": "volumen",
+   "fuente": "BA",
+   "campo": "movimientos",
+   "detalle": "banco troceado x89 (~15040 movimientos completos)"
+  },
+  {
+   "tipo": "historia_corta",
+   "fuente": "BA",
+   "campo": "truncado",
+   "detalle": "truncado=true: se pierden los meses recientes del banco"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "volumen extremo pero legítimo: los totales no cambian, solo se trocean; se califica y se avisa del volumen"
+ },
+ "mutaciones": [
+  "mutar BA",
+  "mutar BA"
+ ]
+}

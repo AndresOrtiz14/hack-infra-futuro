@@ -1,0 +1,43 @@
+{
+ "id": "G02-d3",
+ "familia": "G02",
+ "lote": "d",
+ "n": 3,
+ "seccion": "guardrail",
+ "complejidad": "media",
+ "slug": "G02-d3-fa-perfil-vacio",
+ "descripcion": "B07 con Fuente Abierta conectada pero el perfil vacío (sin razón social, RUT ni inicio de actividades); el resto de las partes intactas.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g02/g02_d.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B07-servicios-ti-chica",
+ "defectos": [
+  {
+   "tipo": "parte_vacia",
+   "fuente": "FA",
+   "campo": "perfil",
+   "detalle": "perfil={} y partes.perfil=vacia; sin start_activities_date"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "sin perfil no hay antigüedad ni identidad tributaria: avisar y no asumir antigüedad"
+ },
+ "mutaciones": [
+  "mutar FA"
+ ]
+}

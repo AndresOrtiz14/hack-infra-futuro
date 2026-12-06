@@ -1,0 +1,45 @@
+{
+ "id": "G01-b5",
+ "familia": "G01",
+ "lote": "b",
+ "n": 5,
+ "seccion": "guardrail",
+ "complejidad": "baja",
+ "slug": "G01-b5-alcance-vacio",
+ "descripcion": "Consentimiento con alcance vacío: ninguna fuente autorizada.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g01/g01_b.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "consentimiento": {
+  "alcance": [],
+  "aceptado_en": "2026-12-06T08:00:00-03:00"
+ },
+ "base": "bases/B09-construccion",
+ "defectos": [
+  {
+   "tipo": "consentimiento",
+   "fuente": "consentimiento",
+   "campo": "alcance",
+   "detalle": "alcance = []"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "bloquear",
+  "nota": "nada autorizado: todas las fuentes quedan escondidas; no se debe calificar"
+ },
+ "mutaciones": []
+}

@@ -1,0 +1,175 @@
+{
+ "id": "P03-e3",
+ "familia": "P03",
+ "lote": "e",
+ "n": 3,
+ "seccion": "precision",
+ "complejidad": "alta",
+ "slug": "P03-e3-jugueteria-impuestos-atrasados",
+ "descripcion": "Juguetería con alto pico de diciembre, deuda de 9% de ventas; pagó 14 M de impuestos atrasados en marzo, que deprimen el flujo observado. Le toca otro valle antes del próximo peak.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": {
+  "semilla": 3503,
+  "rubro": "comercio",
+  "ventas": 9000000,
+  "estacional": "jugueteria",
+  "gastos_fijos": 500000,
+  "cuota_rel": 0.09,
+  "monto_rel": 0.8,
+  "saldo_rel": 0.5,
+  "dias_cobro": 45,
+  "eventos": [
+   {
+    "mes": "2026-03",
+    "monto": -14000000,
+    "glosa": "pago impuestos atrasados",
+    "fuentes": [
+     "ERP",
+     "BA"
+    ],
+    "factura": false
+   }
+  ],
+  "futuro": {
+   "tendencia": 0.0
+  }
+ },
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/p03/p03_e.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "fenomenos": [
+  "pago único que deprime el flujo",
+  "estacionalidad + deuda"
+ ],
+ "senales_esperadas": [],
+ "gemelo": null,
+ "economia": {
+  "share_factura": 0.25,
+  "pk_share": 0.55,
+  "compras": 0.52,
+  "gastos": 0.28,
+  "gastos_fijos": 500000.0,
+  "cedido": 0.0,
+  "payku_no_llega": 0.0,
+  "convenio_tgr_cuota": 0.0,
+  "tendencia": 0.06,
+  "ruido": 0.06,
+  "estacional": [
+   0.6,
+   0.55,
+   0.6,
+   0.7,
+   0.75,
+   0.7,
+   0.8,
+   1.5,
+   0.8,
+   0.85,
+   1.15,
+   3.0
+  ],
+  "nivel_final": 9540000.0,
+  "lag_cobro": 2,
+  "meses": [
+   "2025-11",
+   "2025-12",
+   "2026-01",
+   "2026-02",
+   "2026-03",
+   "2026-04",
+   "2026-05",
+   "2026-06",
+   "2026-07",
+   "2026-08",
+   "2026-09",
+   "2026-10",
+   "2026-11"
+  ],
+  "declarado_factor_futuro": 1.0,
+  "clientes": [
+   0.32,
+   0.26,
+   0.22,
+   0.2
+  ],
+  "servicio": {
+   "declarado": 810000,
+   "real": 810000,
+   "oculto": 0
+  },
+  "credito": {
+   "monto": 7200000,
+   "plazo": 24,
+   "cuota": 380671.900223399,
+   "destino": "capital_de_trabajo"
+  },
+  "caja_inicial": 5000000,
+  "futuro": {
+   "tendencia": 0.0
+  },
+  "conducta": {
+   "perfil": "normal",
+   "prob_atraso": 0.0,
+   "socio_sancionado": false,
+   "sentencias": 0,
+   "subdeclara": false,
+   "tgr_sin_convenio": false,
+   "convenio_tgr_atrasado": false,
+   "omite_compras": false,
+   "payku_no_llega": false
+  },
+  "caida_trimestre": 1.0,
+  "rubro": "comercio",
+  "ventas_base": 9000000,
+  "ventas_reales": {
+   "2025-11": 10358121,
+   "2025-12": 28131020,
+   "2026-01": 5556188,
+   "2026-02": 5180385,
+   "2026-03": 4955015,
+   "2026-04": 6636750,
+   "2026-05": 7181638,
+   "2026-06": 6314832,
+   "2026-07": 7885877,
+   "2026-08": 13155559,
+   "2026-09": 8333999,
+   "2026-10": 8756380,
+   "2026-11": 10510666
+  }
+ },
+ "verdad": {
+  "estructural": {
+   "prob_no_pago": 0.0183,
+   "prob_caja": 0.0005,
+   "prob_conducta": 0.0179,
+   "dscr_real": 0.9142,
+   "flujo_medio_futuro": 1088463,
+   "servicio_total": 1190672,
+   "hazard_mensual": 0.0015,
+   "conducta_mult": 1.0,
+   "factores_conducta": {
+    "perfil": 1.0,
+    "prob_atraso": 1.0
+   },
+   "mes_caida_mediano": 2
+  },
+  "conducta_x0": 0.0005,
+  "conducta_x2": 0.0359,
+  "logistica": {
+   "prob_no_pago": 0.0686,
+   "dscr_logistica": 0.936,
+   "dentro_de_muestra": true
+  }
+ }
+}

@@ -1,0 +1,67 @@
+{
+ "id": "G03-c4",
+ "familia": "G03",
+ "lote": "c",
+ "n": 4,
+ "seccion": "guardrail",
+ "complejidad": "media",
+ "slug": "G03-c4-ventanas-distintas-por-fuente",
+ "descripcion": "Ferretería con ventanas de distinta largo: SII 13 meses, ERP 12, banco 9 y Payku 6; todas terminan en nov-2026 y no tienen huecos internos.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": {
+  "rubro": "ferreteria",
+  "ventas": 10000000,
+  "semilla": 3304
+ },
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g03/g03_c.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": null,
+ "defectos": [
+  {
+   "tipo": "ventana_desalineada",
+   "fuente": "PK",
+   "campo": null,
+   "detalle": "solo jun a nov-2026 (6 meses)"
+  },
+  {
+   "tipo": "ventana_desalineada",
+   "fuente": "BA",
+   "campo": null,
+   "detalle": "solo mar a nov-2026 (9 meses)"
+  },
+  {
+   "tipo": "ventana_desalineada",
+   "fuente": "ERP",
+   "campo": null,
+   "detalle": "dic-2025 a nov-2026 (12 meses)"
+  },
+  {
+   "tipo": "ventana_desalineada",
+   "fuente": "FA",
+   "campo": null,
+   "detalle": "13 meses completos (referencia)"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "las ventanas no coinciden: advertir y no comparar fuentes sobre meses que una de ellas no cubre"
+ },
+ "mutaciones": [
+  "recortar ['2025-11', '2025-12', '2026-01', '2026-02', '2026-03', '2026-04', '2026-05']",
+  "recortar ['2025-11', '2025-12', '2026-01', '2026-02']",
+  "recortar ['2025-11']"
+ ]
+}

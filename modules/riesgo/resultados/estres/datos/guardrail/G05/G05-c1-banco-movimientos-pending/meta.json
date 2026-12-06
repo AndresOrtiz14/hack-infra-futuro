@@ -1,0 +1,43 @@
+{
+ "id": "G05-c1",
+ "familia": "G05",
+ "lote": "c",
+ "n": 1,
+ "seccion": "guardrail",
+ "complejidad": "media",
+ "slug": "G05-c1-banco-movimientos-pending",
+ "descripcion": "B01 con un tercio de los movimientos del banco en pending=true (no contabilizados).",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g05/g05_c.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B01-almacen-chico",
+ "defectos": [
+  {
+   "tipo": "estado_desconocido",
+   "fuente": "BA",
+   "campo": "movimientos[].pending",
+   "detalle": "33 % de los abonos y cargos están pendientes, no liquidados"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "los pendientes no son caja confirmada: excluirlos o avisar"
+ },
+ "mutaciones": [
+  "mutar BA"
+ ]
+}

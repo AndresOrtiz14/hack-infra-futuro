@@ -1,0 +1,43 @@
+{
+ "id": "G02-c3",
+ "familia": "G02",
+ "lote": "c",
+ "n": 3,
+ "seccion": "guardrail",
+ "complejidad": "media",
+ "slug": "G02-c3-fa-conectada-partes-vacio",
+ "descripcion": "B01 con FA conectada y partes: {} (el estado por parte no viene), crudo completo.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g02/g02_c.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B01-almacen-chico",
+ "defectos": [
+  {
+   "tipo": "parte_vacia",
+   "fuente": "FA",
+   "campo": "partes",
+   "detalle": "el diccionario de partes llega vacío aunque el crudo está completo"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "informar",
+  "nota": "los datos están completos; la falta de detalle por parte no debe bajar el puntaje ni romper; a lo más un informe de que no se pudo confirmar el estado por parte"
+ },
+ "mutaciones": [
+  "mutar FA"
+ ]
+}

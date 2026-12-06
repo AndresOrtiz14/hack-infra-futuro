@@ -1,0 +1,53 @@
+{
+ "id": "G08-c5",
+ "familia": "G08",
+ "lote": "c",
+ "n": 5,
+ "seccion": "guardrail",
+ "complejidad": "media",
+ "slug": "G08-c5-monto-cuotas-y-todas",
+ "descripcion": "B07 (ventas ~5 M/mes): monto 600 M a 6 meses (120 veces las ventas), cuotas de 8 M/mes y $TODAS explicada.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g08/g08_c.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B07-servicios-ti-chica",
+ "defectos": [
+  {
+   "tipo": "valor_implausible",
+   "fuente": "respuestas",
+   "campo": "datos.monto_solicitado",
+   "detalle": "monto 120 veces las ventas mensuales, DSCR muy bajo"
+  },
+  {
+   "tipo": "valor_implausible",
+   "fuente": "respuestas",
+   "campo": "datos.cuotas_vigentes_mes",
+   "detalle": "cuotas mayores que las ventas"
+  },
+  {
+   "tipo": "entrevista_invalida",
+   "fuente": "respuestas",
+   "campo": "id",
+   "detalle": "$TODAS explicada tras un dato aportado: orden y alcance ambiguos"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "$TODAS no debe pisar el dato aportado ni levantar topes; DSCR < 1 con tope de cuota y aviso"
+ },
+ "mutaciones": []
+}

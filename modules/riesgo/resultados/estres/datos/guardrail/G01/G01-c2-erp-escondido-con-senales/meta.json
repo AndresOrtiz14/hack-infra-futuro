@@ -1,0 +1,40 @@
+{
+ "id": "G01-c2",
+ "familia": "G01",
+ "lote": "c",
+ "n": 2,
+ "seccion": "guardrail",
+ "complejidad": "media",
+ "slug": "G01-c2-erp-escondido-con-senales",
+ "descripcion": "Pyme con compras que el ERP omite, deuda TGR y factoring; el consentimiento deja fuera el ERP.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g01/g01_c.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "_referencias/G01-c6-ref-erp-compras-omitidas",
+ "defectos": [
+  {
+   "tipo": "fuente_escondida",
+   "fuente": "ERP",
+   "campo": "alcance",
+   "detalle": "ERP fuera del alcance justo donde estaban las señales de compras omitidas y factoring"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "calificar solo con alerta: sin ERP no se ven T1/T2/T3/T7, el puntaje es optimista"
+ },
+ "mutaciones": []
+}

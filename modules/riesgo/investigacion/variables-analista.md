@@ -1,6 +1,6 @@
 # Variables, ratios y parámetros de un analista de crédito e inversión para pymes
 
-Autor: investigación para Marco (`modules/riesgo`). Fecha: 06-12-2026. Estado: **solo lectura y propuesta**. No cambia código ni otros archivos.
+Autor: investigación para Marco (`modules/riesgo`). Fecha: 06-12-2026, §6 actualizada contra el modelo v0.5.1. Estado: **solo lectura y propuesta**. No cambia código ni otros archivos.
 
 Para qué sirve: comparar lo que mira un analista real (banca, deuda privada, factoring, venture debt y comités de crédito) con lo que ya calcula nuestro modelo (`VARIABLES.md`, `MODELO.md`). Así sabemos qué decir en el pitch ("medimos lo mismo que un comité de crédito") y qué nos falta.
 
@@ -134,7 +134,7 @@ Fuente: [Compendio de Normas Contables para Bancos (PDF vigente)](https://www.cm
 | En incumplimiento | 100 % | 100 % | 100 % |
 
 - **Esto confirma el ancla de `MODELO.md`:** 4,91 % es la PI de una colocación comercial genérica **al día y sin garantía**.
-- **La PDI de este literal no se pudo extraer**: en el PDF la tabla está como imagen (hoja 14). Hay que leerla a mano en el PDF antes de usar una LGD en el informe. **(por verificar)**
+- **La PDI de este literal no se pudo extraer**: en el PDF la tabla está como imagen (hoja 14). Hay que leerla a mano. **(por verificar)** Mientras tanto, el modelo usa como referencia una LGD de 45 %: la de Basilea F-IRB para deuda senior sin garantía ([BCBS CRE32](https://www.bis.org/basel_framework/chapter/CRE/32.htm)).
 - Con la PI de la tabla, una pyme con **1 a 29 días de mora** sube de 4,91 % a 22,93 %. Es un buen dato para el pitch: un atraso chico multiplica la PD por casi 5.
 
 Los otros dos métodos estándar comerciales del mismo §3.1.2 (como referencia):
@@ -248,76 +248,107 @@ Resumen: para una pyme que pide crédito, el banco no busca rentabilidad del cap
 
 ---
 
-## 6. Comparación con nuestro inventario (`VARIABLES.md` y `MODELO.md`)
+## 6. Comparación con el modelo actual (v0.5.1, revisado el 06-12)
 
-### 6.1 Las 5 C frente a nuestras áreas
+La primera versión de esta sección comparaba con `VARIABLES.md` y `MODELO.md` cuando el modelo todavía era solo diseño. Desde entonces, la sesión principal llevó el modelo a código y salieron tres versiones:
+- **v0.3.0** tomó la mayor parte de la propuesta de §6.4: EBITDA, DPO, DSCR con cuotas vigentes y estresado, deuda/EBITDA, PTVG, tabla de la CMF y pérdida esperada. Además agregó `estandar.py` con las 5 C y la tabla de indicadores para la ficha.
+- **v0.4.0** agregó las distribuciones: Monte Carlo del DSCR, punto de equilibrio y CV robusto (`investigacion/distribuciones-estocasticas.md`).
+- **v0.5.0 y v0.5.1** (D-016 y D-017, de Danilo; Marco los revisa) suman el banco por Fintoc (`BA`), un piso para lo que falta y pesos calibrados con pymes sintéticas.
 
-| 5 C | Nuestra área (D-013) | Cobertura |
+Esta sección compara ese estado con el estándar de §1 a §5.
+
+### 6.1 Las 5 C frente al modelo
+
+`estandar.py` ya arma las 5 C en la ficha del banco: lee cada C según su peor indicador y le pone una cobertura (alta, media o baja). Los umbrales son los de §2 de este documento, copiados en `scorecards.json["estandar"]`, y **no suman al puntaje**.
+
+| C | Indicadores en el modelo | Cobertura real | Lo que falta (según `cinco_c.falta`) |
+|---|---|---|---|
+| Capacidad | DSCR, DSCR estresado, deuda/EBITDA, margen bruto y EBITDA, DSO, DPO, ciclo de caja, días de caja, volatilidad, crecimiento anual, carga de cuota | **alta** | deuda financiera verificada (hoy se declara) y flujo proyectado del proyecto |
+| Carácter | antigüedad (más A5 en el puntaje: KYC, socios, sanciones, sentencias, TGR) | **media** | mora en el sistema (informe de deuda de la CMF) y protestos |
+| Capital | deuda/patrimonio | **baja**: siempre sin dato (`balance_f22_por_mapear`) | balance del F22 |
+| Colateral | PTVG | **media**: solo si la pyme declara una garantía | tasación verificada |
+| Condiciones | monto/ventas, destino, concentración top 1, top 5, HHI | **alta** | mora por rubro |
+
+### 6.2 Ratios de §2: qué cubre el modelo hoy
+
+Estado: **en código** (calculada en `variables.py`), **declarada** (en código, pero depende de un dato que da la pyme), **sin dato** (definida, pero hoy siempre vacía) y **falta**.
+
+| Ratio estándar | Estado | Variable del modelo | Nota del analista |
+|---|---|---|---|
+| Días de caja | en código | `meses_de_caja` → `dias_de_caja` | ok |
+| Razón corriente, prueba ácida | falta | — | necesita el F22 o el balance del ERP |
+| Capital de trabajo operativo | en código (parcial) | `cxc_vencidas`, `cxp_pendiente`, `ciclo_caja` | sin inventario |
+| EBITDA y margen EBITDA | en código | `ebitda_mes`, `margen_ebitda` | proxy de flujo, no contable: decirlo en la ficha |
+| Deuda / EBITDA | declarada | `deuda_financiera_ebitda` | depende de `deuda_financiera` declarada; un banco no la aceptará sin el informe de la CMF |
+| Deuda / patrimonio | sin dato | `deuda_patrimonio` | F22 por mapear |
+| DSCR | en código | `cobertura_cuota` (con cuotas vigentes) | igual que el estándar (EBA, SBA) |
+| DSCR estresado | en código | `cobertura_cuota_estresada` (ventas −20 %, tasa +2 pp) | igual que el estrés de la EBA |
+| P(DSCR < 1) | en código | `cobertura_cuota.distribucion` | va más allá del estándar: ningún banco pyme lo muestra |
+| ICR | falta | — | si hay cuotas vigentes, el DSCR ya lo cubre en lo esencial |
+| Carga de cuota / ventas | en código | `carga_cuota_ventas` | ok |
+| Margen bruto | en código | `margen_bruto` | umbral genérico 30 %/15 %; falta comparar con el rubro |
+| ROA, ROE | falta | — | F22; poco valor para el demo |
+| DSO | en código | `dso` | ok |
+| DPO | declarada | `dpo` | ok |
+| DIO | falta | — | sin inventario en el modelo común; en panadería es casi 0 |
+| Ciclo de caja | declarada | `ciclo_caja` (DSO − DPO, sin DIO) | ok |
+| Crecimiento anual | sin dato | `crecimiento_anual` (`menos_de_24_meses`) | **pedir 24 meses a Fapro** la activa |
+| Volatilidad de ventas | en código | `ventas_volatilidad`, `ventas_cv_robusto` | cortes recalibrados en 0.5.1 |
+| Concentración (top 1, top 5, HHI, proveedor) | en código | `concentracion_cliente_top1`, `top5_clientes`, `hhi_clientes`, `concentracion_prov_top1` | ok |
+| Punto de equilibrio | en código | `ventas_equilibrio_cuota` | va más allá del estándar; muy útil para "qué pulir" |
+| Monto / ventas | en código | `monto_sobre_ventas` | ok |
+
+### 6.3 Pérdida esperada, cualitativas y fraude
+
+| Concepto | Estado | Dónde | Nota |
+|---|---|---|---|
+| PD | en código | logística, ancla 4,91 %, pendiente 0,08, tramos 75/50 | ancla confirmada en el cap. B-1. Ver §6.4, punto 1 |
+| Tabla de la CMF | en código | `scorecards.json["cmf_b1"]` (genéricas e individual, copiadas de §3.2) | ok, y la sensibilidad a la mora va al informe de la pyme |
+| LGD | referencia | `lgd_referencia` = 45 % (Basilea F-IRB, deuda senior sin garantía) | razonable mientras no se lea la PDI de genéricas de la CMF (hoja 14, imagen) |
+| EAD | en código | EAD = monto solicitado | si se pide una línea, falta sumar el FCC del cap. B-3 (40 % de lo no girado) |
+| EL | en código | `calificacion.perdida_esperada` | ok |
+| Mora en el sistema y protestos | falta | — | es la variable de más peso para un banco chileno |
+| Antigüedad | en código | `antiguedad_meses` | ok |
+| Experiencia de los socios | falta | — | se puede preguntar en la entrevista |
+| Gobierno corporativo | en código | A5 | ok |
+| Garantías | declarada | `ptvg` | ok |
+| Uso de fondos | en código | `destino_fondos`, T11 | "refinanciar o pagar otra deuda" se lee como alerta |
+| Alertas tempranas | en código | T3 a T9, TGR, F29 | `f29_al_dia` sigue sin dato (casillas por mapear) |
+| Ventas cobradas frente a declaradas | en código | T1 (Payku) y, desde 0.5.0, `x_banco_vs_sii` (Fintoc) | con el banco el cruce es más fuerte, como en §4.3 |
+| Cruce compra-venta, deuda oculta | en código | `x_cruce_compra_venta`, T3 | ok |
+| Doble cesión de facturas | falta | — | se puede detectar con FA `cesiones[]` |
+| Altman Z'' | falta | — | F22 |
+
+### 6.4 Lo que un analista diría del modelo hoy
+
+1. **El DSCR menor a 1 en tramo bajo es la objeción más fuerte.** Según `MODELO.md`, en la población sintética 3.417 de 7.105 pymes con DSCR < 1 quedan en tramo bajo, y la PD media da 1,7 % contra 16,9 % de la verdad sintética.
+   - En la práctica (§2.3), un **DSCR < 1 es casi siempre causal de rechazo o exige garantía**: el flujo no paga la cuota. Ningún comité lo aceptaría en el mejor tramo.
+   - **Propuesta (sin recalibrar con datos inventados):** una regla de comité en código, aparte de la PD. Con DSCR < 1, el tramo no puede ser "bajo", el semáforo no puede ser "verde" y el informe dice cuánto tendría que vender (`ventas_equilibrio_cuota`). Es la misma lógica de §2: los límites van en el código.
+   - La calibración completa (tramos 88,1/72,8, ancla 11 %) ajusta la PD a una verdad sintética y deja a la panadería con PD 52 %. **No conviene adoptarla** para el demo. El ancla en la CMF es defendible ante un jurado y una verdad inventada no lo es.
+2. **Los pesos de 0.5.1 dejan Identidad (27,9) sobre Flujo de caja (26,1), y Gestión en 5,2.** Para un analista, la capacidad de pago es la primera C. Que identidad pese más es defendible solo como filtro de fraude. Conviene **decirlo así en el pitch** ("primero que seas quien dices ser, después que puedas pagar"), o subir Flujo si Marco no está de acuerdo con la calibración.
+3. **Las variables declaradas tienen que verse como declaradas en la ficha del banco.** Deuda/EBITDA, DPO, PTVG y las cuotas vigentes dependen de lo que dice la pyme. Un banco las va a re-verificar. La calidad `declarado` ya existe en cada variable; falta que la ficha la muestre junto al indicador.
+4. **Para completar las 5 C faltan dos fuentes:**
+   - el informe de deuda de la CMF, para carácter y capacidad;
+   - el F22, para capital.
+   
+   Sin ellas, capital queda siempre "sin dato". Mejor decirlo en la ficha que mostrarlo vacío.
+5. **Arreglos baratos que quedan:**
+   - pedir 24 meses a Fapro (activa `crecimiento_anual`);
+   - sumar el FCC del B-3 si la pyme pide una línea;
+   - leer a mano la PDI de la hoja 14 para reemplazar el 45 % de Basilea.
+
+### 6.5 Estado de la propuesta original (primera versión de este documento)
+
+| # | Propuesta | Estado en v0.5.1 |
 |---|---|---|
-| Capacidad | A1 Flujo de caja + A2 Capacidad de pago | **Alta** en flujo; falta la deuda financiera |
-| Carácter | A5 Identidad y socios + A4 Gestión | **Alta** (KYC, socios, sanciones, sentencias, TGR); falta el historial de mora en el sistema |
-| Capital | — | **Baja:** no tenemos patrimonio ni balance |
-| Colateral | A2 (`garantia_inmuebles`) | **Baja:** solo inmuebles, sin PTVG |
-| Condiciones | A2 Uso de fondos + A3 Industria | **Media:** monto, plazo y destino vía entrevista; falta la referencia por rubro |
+| 1 | Tabla de la CMF en el informe | **hecha** (`cmf_b1`, sensibilidad en el informe de la pyme) |
+| 2 | DPO y crecimiento año contra año | DPO **hecho**; crecimiento **sin dato** (faltan 24 meses) |
+| 3 | Margen EBITDA y deuda/EBITDA | **hechos**; la deuda es declarada |
+| 4 | DSCR con cuotas vigentes | **hecho**, también estresado y con distribución |
+| 5 | PTVG | **hecho** (declarado) |
+| 6 | PDI de la hoja 14 y EL | EL **hecha** con LGD de referencia 45 %; la PDI de la CMF sigue **por leer** |
+| 7 | F22, informe de deuda de la CMF y Altman Z'' | **pendiente** (después del demo) |
 
-### 6.2 Ratios estándar: qué cubrimos, qué falta y qué se puede calcular
-
-Leyenda de la columna "Estado": **cubierta** (ya está en `VARIABLES.md`), **parcial** (hay un proxy), **falta**.
-
-| Ratio estándar | Estado | Nuestra variable | ¿Se puede calcular con ERP, Payku, Fapro/SII o Croma? |
-|---|---|---|---|
-| Días de caja | **cubierta** | `meses_de_caja` | sí (ERP `cuenta`, `movimiento`) |
-| Razón corriente y prueba ácida | falta | — | **con F22** (balance de la carpeta tributaria de Fapro, casillas por mapear) o con el balance del ERP si el adaptador lo trae |
-| Capital de trabajo operativo | parcial | `cxc_vencidas`, `cxp_pendiente` | sí: CxC del ERP + CxP de FA `list_docs_purchases` − pagos del ERP (sin inventario) |
-| Deuda / EBITDA | falta | — | EBITDA **sí** como proxy (ventas − compras − gastos pagados: FA + ERP); deuda financiera **no**: hace falta el informe de deuda de la CMF o el Registro de Deuda Consolidada (`VARIABLES.md` §6) |
-| Deuda / patrimonio | falta | — | **con F22** (patrimonio) + informe de deuda |
-| DSCR | **parcial** | `cobertura_cuota` (flujo neto / cuota nueva) | sí, mejor si se suman las **cuotas que ya paga**: se pueden detectar en ERP `movimiento` (cargos recurrentes a bancos) o en el informe de deuda |
-| ICR | falta | — | parcial: gastos financieros desde ERP `movimiento` si hay categoría de gasto (campo `categoria_gasto` propuesto) |
-| Margen bruto | **cubierta** | `margen_bruto` | sí |
-| Margen EBITDA | falta | — | sí como proxy con FA (ventas y compras) + ERP (gastos); depende de `categoria_gasto` |
-| ROA, ROE | falta | — | solo **con F22**; poco valor para el demo |
-| DSO | **cubierta** | `dso` | sí |
-| DPO | parcial | `dias_atraso_prov`, `pct_atraso_30d` (miden atraso, no días de pago) | sí: CxP / compras × 365 con FA (facturas recibidas) + ERP (pagos) |
-| DIO | falta | — | **no** con el modelo común actual (no hay inventario); en panadería es casi 0 y se puede omitir |
-| Ciclo de conversión de caja | falta | — | parcial: DSO + DPO sin DIO |
-| Crecimiento anual | parcial | `ventas_tendencia` | sí: con 24 meses de FA (`consolidated_summaries_month_closed`) se puede calcular el año contra año |
-| Volatilidad de ventas | **cubierta** | `ventas_volatilidad` | sí |
-| Concentración de clientes (top 1, HHI) | **cubierta** | `concentracion_cliente_top1`, `hhi_clientes` | sí |
-| Top 5 clientes | falta | — | sí, con FA `main_customers` (solo agregado) |
-| Concentración de proveedores | **cubierta** | `concentracion_prov_top1` | sí |
-| Ingreso recurrente | parcial (pitch) | `ingreso_recurrente` | requiere token privado de Payku; se deja fuera |
-
-### 6.3 Pérdida esperada y cualitativas
-
-| Concepto estándar | Estado | Nuestra variable o parte | Comentario |
-|---|---|---|---|
-| PD | **cubierta** | PD logística anclada en 4,91 % | **Ancla confirmada** contra la tabla del cap. B-1 (genéricas, 0 días, sin garantía). Se podría ajustar la PD con garantía (1,86 % o 2,68 %) si la pyme ofrece una garantía real |
-| LGD | falta | — | La PDI estándar de la CMF para genéricas está como imagen en la hoja 14 del cap. B-1: **leerla a mano** antes de mostrar una LGD. Con eso se puede mostrar **EL = PD × LGD × monto pedido** en el informe |
-| EAD | parcial | `monto_solicitado` | Si la pyme pide una línea, sumar FCC (40 % de lo no girado, cap. B-3) |
-| Mora en el sistema financiero | falta | — | La variable de más peso para la CMF; necesita informe de deuda de la CMF subido por la pyme o el Registro de Deuda Consolidada |
-| Protestos y morosidad comercial | falta | — | Boletín Comercial; en pitch |
-| Antigüedad | **cubierta** | `antiguedad_meses` | — |
-| Experiencia de los socios | falta | — | Se puede preguntar en la **entrevista de voz** (A4); no hay fuente verificada |
-| Gobierno corporativo | **cubierta** | `socios[]`, `representante_vigente`, `estatutos_vigentes`, `pct_capital_validado` | Falta beneficiario final explícito (se obtiene de `participacion_efectiva`) |
-| Garantías | parcial | `garantia_inmuebles` | Falta convertirla en PTVG = monto pedido / garantía para usar la tabla de la CMF |
-| Uso de fondos | **cubierta** | `destino_fondos`, T11 | Agregar una regla: destino "pagar otra deuda" sube la severidad |
-| Alertas: TGR, F29, factoring, proveedores, caída de ventas, concentración | **cubiertas** | T3 a T9, `deuda_tgr`, `f29_al_dia` | Calzan con las alertas tempranas de la EBA |
-| Fraude: ventas cobradas vs. declaradas, cruce compra-venta, deuda oculta | **cubiertas** | T1, T3, `x_cruce_compra_venta` | Es nuestra ventaja: un banco normal no cruza Payku con el SII |
-| Fraude: doble cesión de facturas | parcial | `facturas_propias_cedidas` | Se podría detectar con FA `cesiones[]` si una factura aparece con dos cesionarios |
-| Altman Z'' | falta | — | Solo **con F22** (capital de trabajo, utilidades retenidas, EBIT, patrimonio y pasivo). Útil como segunda opinión en el informe, no como insumo del puntaje |
-| VAN, TIR y payback del proyecto | falta | — | Se podrían calcular si la entrevista pide el flujo esperado del proyecto; fuera del guion del demo |
-
-### 6.4 Propuesta priorizada (para que Marco decida)
-
-Ordenadas por valor para el demo y facilidad con lo que ya tenemos:
-
-1. **Mostrar la tabla de la CMF en el informe** (sin código nuevo de fuentes): "tu PD estándar es 4,91 %; con 1 día de mora sube a 22,93 %; con una garantía real que cubra el crédito baja a 1,86 %". Es accionable para la pyme y creíble para el jurado.
-2. **DPO y crecimiento año contra año**: salen de Fapro y el ERP que ya leemos.
-3. **Margen EBITDA proxy y Deuda/EBITDA con la deuda declarada en la entrevista**: la deuda financiera queda como `declarado` hasta tener el informe de la CMF.
-4. **DSCR completo**: sumar las cuotas que ya paga (cargos recurrentes en el ERP o lo que declare la entrevista) a la cuota nueva.
-5. **PTVG** a partir de `garantia_inmuebles` y el monto pedido, para elegir la columna de la tabla de la CMF.
-6. **Leer a mano la PDI de la hoja 14 del cap. B-1** y mostrar EL = PD × LGD × monto.
-7. Después del demo: mapear el **F22** (balance) para liquidez, leverage, ROA/ROE y Altman Z''; e integrar el informe de deuda de la CMF.
 
 ---
 

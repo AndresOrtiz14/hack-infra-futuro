@@ -1,0 +1,50 @@
+{
+ "id": "G09-b4",
+ "familia": "G09",
+ "lote": "b",
+ "n": 4,
+ "seccion": "guardrail",
+ "complejidad": "baja",
+ "slug": "G09-b4-erp-documentos-y-movimientos",
+ "descripcion": "Constructora con 2496 documentos, 1716 pagos y 4680 movimientos en el ERP (troceados; totales iguales).",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g09/g09_b.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B09-construccion",
+ "defectos": [
+  {
+   "tipo": "volumen",
+   "fuente": "ERP",
+   "campo": "documentos",
+   "detalle": "2496 documentos y 1716 pagos (x12)"
+  },
+  {
+   "tipo": "volumen",
+   "fuente": "ERP",
+   "campo": "movimientos",
+   "detalle": "4680 movimientos ERP (x40)"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "informar",
+  "nota": "volumen extremo pero legítimo: los totales no cambian, solo se trocean; se califica y se avisa del volumen"
+ },
+ "mutaciones": [
+  "mutar ERP",
+  "mutar ERP"
+ ]
+}

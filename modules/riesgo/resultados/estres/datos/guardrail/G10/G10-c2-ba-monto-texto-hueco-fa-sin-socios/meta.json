@@ -1,0 +1,57 @@
+{
+ "id": "G10-c2",
+ "familia": "G10",
+ "lote": "c",
+ "n": 2,
+ "seccion": "guardrail",
+ "complejidad": "media",
+ "slug": "G10-c2-ba-monto-texto-hueco-fa-sin-socios",
+ "descripcion": "B05 con todos los montos del banco como texto '1.234.567', un hueco de 3 meses (mar-may 2026) en el banco y la lista de socios del SII vacía. El formato de texto puede hacer que el banco se descarte entero y así el hueco ni se note.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g10/g10_c.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B05-ferreteria-grande",
+ "defectos": [
+  {
+   "tipo": "formato_monto",
+   "fuente": "BA",
+   "campo": "movimientos[].amount",
+   "detalle": "montos como texto con puntos de miles"
+  },
+  {
+   "tipo": "hueco_meses",
+   "fuente": "BA",
+   "campo": "movimientos",
+   "detalle": "faltan 2026-03, 2026-04 y 2026-05"
+  },
+  {
+   "tipo": "parte_vacia",
+   "fuente": "FA",
+   "campo": "socios",
+   "detalle": "Socios vacío en una empresa con socios"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "no debe leer '1.234.567' como 1,234567 ni descartar el banco sin avisar; avisar el formato, el hueco y que no se revisaron socios"
+ },
+ "mutaciones": [
+  "mutar BA",
+  "recortar ['2026-03', '2026-04', '2026-05']",
+  "mutar FA"
+ ]
+}

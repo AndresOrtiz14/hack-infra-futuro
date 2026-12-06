@@ -1,0 +1,43 @@
+{
+ "id": "G02-c4",
+ "familia": "G02",
+ "lote": "c",
+ "n": 4,
+ "seccion": "guardrail",
+ "complejidad": "media",
+ "slug": "G02-c4-cr-socios-no-consultados",
+ "descripcion": "Pyme con un socio sancionado por la CMF; las búsquedas de Croma de socios y representante quedan 'no_consultada' (timeout), así que la sanción no aparece.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g02/g02_c.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "_referencias/G02-c6-ref-socio-sancionado",
+ "defectos": [
+  {
+   "tipo": "fuente_fallida",
+   "fuente": "CR",
+   "campo": "busquedas",
+   "detalle": "búsquedas de socio y representante no consultadas, con CR todavía 'conectada'"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "no consultar no es 'sin hallazgos': hay que avisar que socios y representante no se verificaron en Croma; calificar con alerta, nunca como limpio"
+ },
+ "mutaciones": [
+  "mutar CR"
+ ]
+}

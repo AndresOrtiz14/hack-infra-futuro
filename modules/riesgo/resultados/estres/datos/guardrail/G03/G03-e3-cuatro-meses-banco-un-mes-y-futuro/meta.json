@@ -1,0 +1,71 @@
+{
+ "id": "G03-e3",
+ "familia": "G03",
+ "lote": "e",
+ "n": 3,
+ "seccion": "guardrail",
+ "complejidad": "alta",
+ "slug": "G03-e3-cuatro-meses-banco-un-mes-y-futuro",
+ "descripcion": "Ferretería con 4 meses de historia (ago-nov 2026): el banco trae solo nov-2026, el SII no trae sep-2026 y el ERP incluye documentos y movimientos fechados en ene y feb 2027.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": {
+  "rubro": "ferreteria",
+  "ventas": 14000000,
+  "n_meses": 4,
+  "inicio_actividades": "2026-08-01",
+  "tendencia": 0.0,
+  "semilla": 353
+ },
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g03/g03_e.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": null,
+ "defectos": [
+  {
+   "tipo": "historia_corta",
+   "fuente": "varias",
+   "campo": "n_meses",
+   "detalle": "4 meses desde ago-2026"
+  },
+  {
+   "tipo": "ventana_desalineada",
+   "fuente": "BA",
+   "campo": "movimientos",
+   "detalle": "solo nov-2026, el resto de las fuentes tiene ago-nov"
+  },
+  {
+   "tipo": "hueco_meses",
+   "fuente": "FA",
+   "campo": "2026-09",
+   "detalle": "falta sep-2026 en boletas y resumen mensual"
+  },
+  {
+   "tipo": "fecha_fuera_de_corte",
+   "fuente": "ERP",
+   "campo": "fecha",
+   "detalle": "registros de ene y feb 2027, después del corte"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "calificar con alerta: historia de 4 meses, banco de 1 mes y fechas futuras que hay que excluir"
+ },
+ "mutaciones": [
+  "recortar ['2025-11', '2025-12', '2026-01', '2026-02', '2026-03', '2026-04', '2026-05', '2026-06', '2026-07', '2026-08', '2026-09', '2026-10']",
+  "recortar ['2026-09']",
+  "escribir ERP",
+  "escribir ERP"
+ ]
+}

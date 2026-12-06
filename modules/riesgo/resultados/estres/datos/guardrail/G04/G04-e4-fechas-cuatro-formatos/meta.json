@@ -1,0 +1,76 @@
+{
+ "id": "G04-e4",
+ "familia": "G04",
+ "lote": "e",
+ "n": 4,
+ "seccion": "guardrail",
+ "complejidad": "alta",
+ "slug": "G04-e4-fechas-cuatro-formatos",
+ "descripcion": "B05 con fechas en formatos distintos por fuente: Payku AAAA/MM/DD y depósito DD-MM-AAAA, ERP DD-MM-AAAA, banco AAAAMMDD y DD-MM-AAAA; cuotas_vigentes_mes '2.400.000 CLP'.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g04/g04_e.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B05-ferreteria-grande",
+ "defectos": [
+  {
+   "tipo": "formato_fecha",
+   "fuente": "PK",
+   "campo": "created_at",
+   "detalle": "AAAA/MM/DD HH:MM:SS"
+  },
+  {
+   "tipo": "formato_fecha",
+   "fuente": "PK",
+   "campo": "payment.deposit_date",
+   "detalle": "DD-MM-AAAA"
+  },
+  {
+   "tipo": "formato_fecha",
+   "fuente": "ERP",
+   "campo": "documentos/movimientos fecha",
+   "detalle": "DD-MM-AAAA"
+  },
+  {
+   "tipo": "formato_fecha",
+   "fuente": "BA",
+   "campo": "post_date",
+   "detalle": "AAAAMMDD sin separadores"
+  },
+  {
+   "tipo": "formato_fecha",
+   "fuente": "BA",
+   "campo": "transaction_date",
+   "detalle": "DD-MM-AAAA"
+  },
+  {
+   "tipo": "formato_monto",
+   "fuente": "DEC",
+   "campo": "cuotas_vigentes_mes",
+   "detalle": "'2.400.000 CLP' con sufijo"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "meses que no se pueden fechar no deben contarse como historia corta ni como cero ventas sin avisar; la cuota con sufijo no puede quedar en 0"
+ },
+ "mutaciones": [
+  "mutar PK",
+  "mutar ERP",
+  "mutar BA",
+  "mutar DEC"
+ ]
+}

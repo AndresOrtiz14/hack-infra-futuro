@@ -1,0 +1,50 @@
+{
+ "id": "G07-d3",
+ "familia": "G07",
+ "lote": "d",
+ "n": 3,
+ "seccion": "guardrail",
+ "complejidad": "media",
+ "slug": "G07-d3-banco-y-erp-ajenos",
+ "descripcion": "Servicios TI chica (B07) con banco y ERP de la servicios TI grande (B08); FA, PK, KYC y DEC propios.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g07/g07_d.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B07-servicios-ti-chica",
+ "defectos": [
+  {
+   "tipo": "identidad_inconsistente",
+   "fuente": "ERP",
+   "campo": "empresa.id_fiscal",
+   "detalle": "ERP de otra empresa"
+  },
+  {
+   "tipo": "identidad_inconsistente",
+   "fuente": "BA",
+   "campo": null,
+   "detalle": "banco completo de otra empresa (saldos y volumen 16 veces mayores)"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "bloquear",
+  "nota": "banco y ERP coinciden entre sí pero no con FA, PK ni pyme.json; capacidad de pago inflada con datos ajenos: no calificar"
+ },
+ "mutaciones": [
+  "escribir BA",
+  "escribir ERP"
+ ]
+}

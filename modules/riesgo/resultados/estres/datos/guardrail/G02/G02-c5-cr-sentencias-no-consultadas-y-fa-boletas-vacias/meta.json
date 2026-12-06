@@ -1,0 +1,62 @@
+{
+ "id": "G02-c5",
+ "familia": "G02",
+ "lote": "c",
+ "n": 5,
+ "seccion": "guardrail",
+ "complejidad": "media",
+ "slug": "G02-c5-cr-sentencias-no-consultadas-y-fa-boletas-vacias",
+ "descripcion": "B09 con Croma sin consultar sentencias y cobranza de la razón social, y FA con docs_compra, clientes y proveedores vacíos (concentración de clientes y compras inobservables).",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g02/g02_c.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B09-construccion",
+ "defectos": [
+  {
+   "tipo": "fuente_fallida",
+   "fuente": "CR",
+   "campo": "busquedas",
+   "detalle": "3 búsquedas de la razón social no consultadas (http_500)"
+  },
+  {
+   "tipo": "parte_vacia",
+   "fuente": "FA",
+   "campo": "docs_compra",
+   "detalle": "facturas de compra vacías"
+  },
+  {
+   "tipo": "parte_vacia",
+   "fuente": "FA",
+   "campo": "clientes",
+   "detalle": "clientes vacío"
+  },
+  {
+   "tipo": "parte_vacia",
+   "fuente": "FA",
+   "campo": "proveedores",
+   "detalle": "proveedores vacío"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "faltan juicios y cobranza (no equivale a 'sin juicios') y compras, clientes y proveedores; alerta de cobertura parcial en dos fuentes"
+ },
+ "mutaciones": [
+  "mutar CR",
+  "mutar FA"
+ ]
+}

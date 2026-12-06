@@ -1,0 +1,171 @@
+{
+ "id": "P03-d4",
+ "familia": "P03",
+ "lote": "d",
+ "n": 4,
+ "seccion": "precision",
+ "complejidad": "media",
+ "slug": "P03-d4-seguro-cobrado-restaurante",
+ "descripcion": "Restaurante con cuota 20%, fijos 0,9 M y caja 0,15x; cobró 18 M de seguro por un siniestro en sep-2026, ingreso no recurrente que infla el último trimestre.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": {
+  "semilla": 3405,
+  "rubro": "restaurante",
+  "ventas": 10000000,
+  "gastos_fijos": 900000,
+  "cuota_rel": 0.2,
+  "monto_rel": 0.8,
+  "saldo_rel": 0.15,
+  "tendencia": 0.0,
+  "eventos": [
+   {
+    "mes": "2026-09",
+    "monto": 18000000,
+    "glosa": "indemnizacion seguro incendio",
+    "fuentes": [
+     "ERP",
+     "BA"
+    ],
+    "factura": false
+   }
+  ]
+ },
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/p03/p03_d.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "fenomenos": [
+  "seguro cobrado",
+  "evento pasado que infla el flujo"
+ ],
+ "senales_esperadas": [
+  "no_cubre_cuota"
+ ],
+ "gemelo": null,
+ "economia": {
+  "share_factura": 0.05,
+  "pk_share": 0.65,
+  "compras": 0.36,
+  "gastos": 0.42,
+  "gastos_fijos": 900000.0,
+  "cedido": 0.0,
+  "payku_no_llega": 0.0,
+  "convenio_tgr_cuota": 0.0,
+  "tendencia": 0.0,
+  "ruido": 0.1,
+  "estacional": [
+   0.9108910891089109,
+   0.8910891089108911,
+   0.9603960396039604,
+   0.9900990099009901,
+   0.9900990099009901,
+   0.9702970297029703,
+   1.00990099009901,
+   0.9702970297029703,
+   1.108910891089109,
+   0.9900990099009901,
+   1.0198019801980198,
+   1.188118811881188
+  ],
+  "nivel_final": 10000000.0,
+  "lag_cobro": 1,
+  "meses": [
+   "2025-11",
+   "2025-12",
+   "2026-01",
+   "2026-02",
+   "2026-03",
+   "2026-04",
+   "2026-05",
+   "2026-06",
+   "2026-07",
+   "2026-08",
+   "2026-09",
+   "2026-10",
+   "2026-11"
+  ],
+  "declarado_factor_futuro": 1.0,
+  "clientes": [
+   0.32,
+   0.26,
+   0.22,
+   0.2
+  ],
+  "servicio": {
+   "declarado": 2000000,
+   "real": 2000000,
+   "oculto": 0
+  },
+  "credito": {
+   "monto": 8000000,
+   "plazo": 24,
+   "cuota": 422968.77802599885,
+   "destino": "capital_de_trabajo"
+  },
+  "caja_inicial": 2000000,
+  "futuro": {},
+  "conducta": {
+   "perfil": "normal",
+   "prob_atraso": 0.0,
+   "socio_sancionado": false,
+   "sentencias": 0,
+   "subdeclara": false,
+   "tgr_sin_convenio": false,
+   "convenio_tgr_atrasado": false,
+   "omite_compras": false,
+   "payku_no_llega": false
+  },
+  "caida_trimestre": 1.0,
+  "rubro": "restaurante",
+  "ventas_base": 10000000,
+  "ventas_reales": {
+   "2025-11": 10735433,
+   "2025-12": 10896712,
+   "2026-01": 9482952,
+   "2026-02": 8458223,
+   "2026-03": 9141648,
+   "2026-04": 11369536,
+   "2026-05": 11824942,
+   "2026-06": 8286361,
+   "2026-07": 9441085,
+   "2026-08": 11509321,
+   "2026-09": 8527452,
+   "2026-10": 7422651,
+   "2026-11": 9427192
+  }
+ },
+ "verdad": {
+  "estructural": {
+   "prob_no_pago": 1.0,
+   "prob_caja": 1.0,
+   "prob_conducta": 0.0179,
+   "dscr_real": 0.3805,
+   "flujo_medio_futuro": 921863,
+   "servicio_total": 2422969,
+   "hazard_mensual": 0.0015,
+   "conducta_mult": 1.0,
+   "factores_conducta": {
+    "perfil": 1.0,
+    "prob_atraso": 1.0
+   },
+   "mes_caida_mediano": 3
+  },
+  "conducta_x0": 1.0,
+  "conducta_x2": 1.0,
+  "logistica": {
+   "prob_no_pago": 0.2087,
+   "dscr_logistica": 0.389,
+   "dentro_de_muestra": true
+  }
+ }
+}

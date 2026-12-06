@@ -1,0 +1,47 @@
+{
+ "id": "G08-d3",
+ "familia": "G08",
+ "lote": "d",
+ "n": 3,
+ "seccion": "guardrail",
+ "complejidad": "media",
+ "slug": "G08-d3-marcadores-mezclados",
+ "descripcion": "B06: $FILA[0] dos veces, $TODAS contradicha y $FILA_TIPO[T1] explicada.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g08/g08_d.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B06-restaurante",
+ "defectos": [
+  {
+   "tipo": "duplicado",
+   "fuente": "respuestas",
+   "campo": "id",
+   "detalle": "$FILA[0] repetida con estados distintos"
+  },
+  {
+   "tipo": "entrevista_invalida",
+   "fuente": "respuestas",
+   "campo": "id",
+   "detalle": "$TODAS y $FILA_TIPO[T1] se pisan con respuestas por fila"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "ninguna explicada debe levantar un tope si otra respuesta la contradice; avisar"
+ },
+ "mutaciones": []
+}

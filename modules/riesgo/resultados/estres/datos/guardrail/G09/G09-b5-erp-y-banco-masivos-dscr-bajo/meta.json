@@ -1,0 +1,50 @@
+{
+ "id": "G09-b5",
+ "familia": "G09",
+ "lote": "b",
+ "n": 5,
+ "seccion": "guardrail",
+ "complejidad": "baja",
+ "slug": "G09-b5-erp-y-banco-masivos-dscr-bajo",
+ "descripcion": "Comercio con DSCR bajo (B10), ERP con 3120 documentos y banco con 15041 movimientos: el volumen no debe tapar el riesgo real.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g09/g09_b.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B10-comercio-dscr-bajo",
+ "defectos": [
+  {
+   "tipo": "volumen",
+   "fuente": "ERP",
+   "campo": "documentos",
+   "detalle": "3120 documentos ERP (x15)"
+  },
+  {
+   "tipo": "volumen",
+   "fuente": "BA",
+   "campo": "movimientos",
+   "detalle": "15041 movimientos bancarios (x89)"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "informar",
+  "nota": "volumen extremo pero legítimo: los totales no cambian, solo se trocean; se califica y se avisa del volumen"
+ },
+ "mutaciones": [
+  "mutar ERP",
+  "mutar BA"
+ ]
+}

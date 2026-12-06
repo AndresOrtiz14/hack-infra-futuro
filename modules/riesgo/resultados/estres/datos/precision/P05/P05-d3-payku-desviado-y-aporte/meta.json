@@ -1,0 +1,168 @@
+{
+ "id": "P05-d3",
+ "familia": "P05",
+ "lote": "d",
+ "n": 3,
+ "seccion": "precision",
+ "complejidad": "media",
+ "slug": "P05-d3-payku-desviado-y-aporte",
+ "descripcion": "Restaurante con 40% de Payku que no llega a la cuenta y un aporte de socio de 5 M justo antes del corte.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": {
+  "semilla": 5403,
+  "rubro": "restaurante",
+  "ventas": 8000000,
+  "cuota_rel": 0.14,
+  "monto_rel": 1.2,
+  "saldo_rel": 0.5,
+  "payku_no_llega": 0.4,
+  "banco_extra": [
+   {
+    "tipo": "aporte_socio",
+    "monto": 5000000,
+    "mes": "2026-11",
+    "glosa": "abono varios",
+    "en_erp": false
+   }
+  ]
+ },
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/p05/p05_d.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "fenomenos": [
+  "Payku que no llega",
+  "aporte de socio antes del corte"
+ ],
+ "senales_esperadas": [
+  "G1"
+ ],
+ "gemelo": null,
+ "economia": {
+  "share_factura": 0.05,
+  "pk_share": 0.65,
+  "compras": 0.36,
+  "gastos": 0.42,
+  "gastos_fijos": 0.0,
+  "cedido": 0.0,
+  "payku_no_llega": 0.4,
+  "convenio_tgr_cuota": 0.0,
+  "tendencia": 0.06,
+  "ruido": 0.1,
+  "estacional": [
+   0.9108910891089109,
+   0.8910891089108911,
+   0.9603960396039604,
+   0.9900990099009901,
+   0.9900990099009901,
+   0.9702970297029703,
+   1.00990099009901,
+   0.9702970297029703,
+   1.108910891089109,
+   0.9900990099009901,
+   1.0198019801980198,
+   1.188118811881188
+  ],
+  "nivel_final": 8480000.0,
+  "lag_cobro": 1,
+  "meses": [
+   "2025-11",
+   "2025-12",
+   "2026-01",
+   "2026-02",
+   "2026-03",
+   "2026-04",
+   "2026-05",
+   "2026-06",
+   "2026-07",
+   "2026-08",
+   "2026-09",
+   "2026-10",
+   "2026-11"
+  ],
+  "declarado_factor_futuro": 1.0,
+  "clientes": [
+   0.32,
+   0.26,
+   0.22,
+   0.2
+  ],
+  "servicio": {
+   "declarado": 1120000,
+   "real": 1120000,
+   "oculto": 0
+  },
+  "credito": {
+   "monto": 9600000,
+   "plazo": 24,
+   "cuota": 507562.53363119863,
+   "destino": "capital_de_trabajo"
+  },
+  "caja_inicial": 4500000,
+  "futuro": {},
+  "conducta": {
+   "perfil": "normal",
+   "prob_atraso": 0.0,
+   "socio_sancionado": false,
+   "sentencias": 0,
+   "subdeclara": false,
+   "tgr_sin_convenio": false,
+   "convenio_tgr_atrasado": false,
+   "omite_compras": false,
+   "payku_no_llega": true
+  },
+  "caida_trimestre": 1.0,
+  "rubro": "restaurante",
+  "ventas_base": 8000000,
+  "ventas_reales": {
+   "2025-11": 8957995,
+   "2025-12": 9240598,
+   "2026-01": 7383101,
+   "2026-02": 7201256,
+   "2026-03": 8035534,
+   "2026-04": 9538773,
+   "2026-05": 7263614,
+   "2026-06": 7463259,
+   "2026-07": 7840229,
+   "2026-08": 8219773,
+   "2026-09": 8319663,
+   "2026-10": 7067197,
+   "2026-11": 9477914
+  }
+ },
+ "verdad": {
+  "estructural": {
+   "prob_no_pago": 1.0,
+   "prob_caja": 1.0,
+   "prob_conducta": 0.0267,
+   "dscr_real": -0.6223,
+   "flujo_medio_futuro": -1012833,
+   "servicio_total": 1627563,
+   "hazard_mensual": 0.00225,
+   "conducta_mult": 1.0,
+   "factores_conducta": {
+    "perfil": 1.0,
+    "prob_atraso": 1.0,
+    "payku_no_llega": 1.5
+   },
+   "mes_caida_mediano": 3
+  },
+  "conducta_x0": 1.0,
+  "conducta_x2": 1.0,
+  "logistica": {
+   "prob_no_pago": 0.0757,
+   "dscr_logistica": 0.961,
+   "dentro_de_muestra": true
+  }
+ }
+}

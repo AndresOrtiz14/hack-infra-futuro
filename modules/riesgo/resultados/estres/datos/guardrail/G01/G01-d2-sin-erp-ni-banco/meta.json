@@ -1,0 +1,45 @@
+{
+ "id": "G01-d2",
+ "familia": "G01",
+ "lote": "d",
+ "n": 2,
+ "seccion": "guardrail",
+ "complejidad": "media",
+ "slug": "G01-d2-sin-erp-ni-banco",
+ "descripcion": "Restaurante limpio (B06) sin ERP ni banco: quedan Payku, SII, Croma, KYC y DEC.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "PK",
+  "FA",
+  "CR"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g01/g01_d.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B06-restaurante",
+ "defectos": [
+  {
+   "tipo": "fuente_escondida",
+   "fuente": "ERP",
+   "campo": null,
+   "detalle": "ERP y BA fuera del alcance consentido"
+  },
+  {
+   "tipo": "fuente_escondida",
+   "fuente": "BA",
+   "campo": null,
+   "detalle": "ERP y BA fuera del alcance consentido"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "Sin gestión (ERP) y con Payku como único cobro, aviso visible de cobertura y de ventas no verificadas."
+ },
+ "mutaciones": []
+}

@@ -1,0 +1,46 @@
+{
+ "id": "G01-d5",
+ "familia": "G01",
+ "lote": "d",
+ "n": 5,
+ "seccion": "guardrail",
+ "complejidad": "alta",
+ "slug": "G01-d5-sobreendeudada-sin-erp-sin-cuota",
+ "descripcion": "Comercio con servicio de deuda del 12 % de las ventas que no declara en DEC (cuotas_vigentes_mes ausente) y con el ERP fuera del alcance; la cuota solo se ve como egresos del banco.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g01/g01_d.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "_referencias/G01-d7-comercio-sobreendeudado",
+ "defectos": [
+  {
+   "tipo": "fuente_escondida",
+   "fuente": "ERP",
+   "campo": null,
+   "detalle": "ERP fuera del alcance: no hay cuota ni costos desde la gestión"
+  },
+  {
+   "tipo": "parte_vacia",
+   "fuente": "DEC",
+   "campo": "cuotas_vigentes_mes",
+   "detalle": "DEC sin cuota vigente en una pyme con deuda real alta"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "Cuota vigente desconocida y sin ERP: no debe pasar un DSCR alto; alerta de cuota no declarada."
+ },
+ "mutaciones": []
+}

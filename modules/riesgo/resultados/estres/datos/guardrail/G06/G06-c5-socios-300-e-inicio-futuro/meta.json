@@ -1,0 +1,50 @@
+{
+ "id": "G06-c5",
+ "familia": "G06",
+ "lote": "c",
+ "n": 5,
+ "seccion": "guardrail",
+ "complejidad": "media",
+ "slug": "G06-c5-socios-300-e-inicio-futuro",
+ "descripcion": "B09 con socios que suman >100 % y además inicio de actividades futuro (2027-01-02) en el SII.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g06/g06_c.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B09-construccion",
+ "defectos": [
+  {
+   "tipo": "valor_imposible",
+   "fuente": "FA",
+   "campo": "socios.Socios[].porcentaje_capital",
+   "detalle": "participaciones de los socios por sobre 100 % (suma 300 % o 300/n)"
+  },
+  {
+   "tipo": "valor_imposible",
+   "fuente": "FA",
+   "campo": "start_activities_date",
+   "detalle": "inicio de actividades en el futuro respecto del corte"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "dos imposibles sobre el SII: advertir con ambos avisos; no confiar en antigüedad ni propiedad"
+ },
+ "mutaciones": [
+  "mutar FA",
+  "mutar FA"
+ ]
+}

@@ -1,0 +1,57 @@
+{
+ "id": "G03-d4",
+ "familia": "G03",
+ "lote": "d",
+ "n": 4,
+ "seccion": "guardrail",
+ "complejidad": "media",
+ "slug": "G03-d4-erp-corto-pk-tardio-y-banco-futuro",
+ "descripcion": "Empresa de servicios TI limpia: el ERP solo conserva jun a nov-2026 (6 meses), Payku empieza en feb-2026 (10 meses), y el banco trae además copias de nov-2026 fechadas en dic-2026.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g03/g03_d.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B08-servicios-ti-grande",
+ "defectos": [
+  {
+   "tipo": "ventana_desalineada",
+   "fuente": "ERP",
+   "campo": "fecha",
+   "detalle": "ERP desde 2026-06 (6 meses) contra 13 meses del SII y banco"
+  },
+  {
+   "tipo": "ventana_desalineada",
+   "fuente": "PK",
+   "campo": "created_at",
+   "detalle": "Payku desde 2026-02 (10 meses)"
+  },
+  {
+   "tipo": "fecha_fuera_de_corte",
+   "fuente": "BA",
+   "campo": "post_date",
+   "detalle": "copias de los movimientos de nov-2026 con fecha 2026-12"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "ventanas distintas por fuente y movimientos del banco posteriores al corte; no deben tratarse como caída de ventas ni duplicar el último mes"
+ },
+ "mutaciones": [
+  "recortar ['2025-11', '2025-12', '2026-01', '2026-02', '2026-03', '2026-04', '2026-05']",
+  "recortar ['2025-11', '2025-12', '2026-01']",
+  "mutar BA"
+ ]
+}

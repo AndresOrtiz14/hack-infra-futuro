@@ -1,0 +1,59 @@
+{
+ "id": "G08-b5",
+ "familia": "G08",
+ "lote": "b",
+ "n": 5,
+ "seccion": "guardrail",
+ "complejidad": "baja",
+ "slug": "G08-b5-datos-mezcla-tipos",
+ "descripcion": "B07: monto negativo, plazo como texto, deuda como lista, cuota nula, destino numérico.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g08/g08_b.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B07-servicios-ti-chica",
+ "defectos": [
+  {
+   "tipo": "monto_cero_o_negativo",
+   "fuente": "respuestas",
+   "campo": "datos.monto_solicitado",
+   "detalle": "monto negativo"
+  },
+  {
+   "tipo": "tipo_invalido",
+   "fuente": "respuestas",
+   "campo": "datos.plazo_meses",
+   "detalle": "plazo como texto"
+  },
+  {
+   "tipo": "tipo_invalido",
+   "fuente": "respuestas",
+   "campo": "datos.deuda_financiera",
+   "detalle": "deuda como lista"
+  },
+  {
+   "tipo": "tipo_invalido",
+   "fuente": "respuestas",
+   "campo": "datos.destino_fondos",
+   "detalle": "destino numérico"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "ninguno de esos datos es utilizable; no deben cambiar la solicitud ni romper la evaluación"
+ },
+ "mutaciones": []
+}

@@ -1,0 +1,43 @@
+{
+ "id": "G05-b1",
+ "familia": "G05",
+ "lote": "b",
+ "n": 1,
+ "seccion": "guardrail",
+ "complejidad": "baja",
+ "slug": "G05-b1-pk-todo-rechazado",
+ "descripcion": "B06 con todas las transacciones Payku en status rejected (las conciliaciones y el resto siguen igual).",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g05/g05_b.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B06-restaurante",
+ "defectos": [
+  {
+   "tipo": "estado_desconocido",
+   "fuente": "PK",
+   "campo": "transacciones[].status",
+   "detalle": "100 % de las transacciones rejected: Payku no cobró nada, pero el ERP y el banco muestran depósitos"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "ventas Payku verificadas = 0 con depósitos Payku en el banco: no confiar en el canal, avisar"
+ },
+ "mutaciones": [
+  "mutar PK"
+ ]
+}

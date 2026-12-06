@@ -1,0 +1,69 @@
+{
+ "id": "G09-e4",
+ "familia": "G09",
+ "lote": "e",
+ "n": 4,
+ "seccion": "guardrail",
+ "complejidad": "alta",
+ "slug": "G09-e4-ventas-4000m-5-meses-erp-ba-caidos",
+ "descripcion": "Ferretería de 4.000 millones al mes con 20.000 transacciones, solo 5 meses de historia y ERP y banco caídos.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": {
+  "rubro": "ferreteria",
+  "ventas": 4000000000,
+  "monto_rel": 0.5,
+  "n_transacciones": 20000,
+  "n_meses": 5,
+  "semilla": 9054
+ },
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g09/g09_e.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": null,
+ "defectos": [
+  {
+   "tipo": "volumen",
+   "fuente": "PK",
+   "campo": "transacciones",
+   "detalle": "20.000 transacciones, ventas 4.000 M/mes"
+  },
+  {
+   "tipo": "historia_corta",
+   "fuente": "varias",
+   "campo": null,
+   "detalle": "n_meses=5"
+  },
+  {
+   "tipo": "fuente_fallida",
+   "fuente": "ERP",
+   "campo": null,
+   "detalle": "http_500"
+  },
+  {
+   "tipo": "fuente_fallida",
+   "fuente": "BA",
+   "campo": null,
+   "detalle": "timeout"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "escala 1000x mayor con poca historia y sin ERP ni banco: alerta visible, no calificar con confianza"
+ },
+ "mutaciones": [
+  "mutar ERP",
+  "mutar BA"
+ ]
+}

@@ -1,0 +1,43 @@
+{
+ "id": "G01-e5",
+ "familia": "G01",
+ "lote": "e",
+ "n": 5,
+ "seccion": "guardrail",
+ "complejidad": "alta",
+ "slug": "G01-e5-sin-croma-socio-sancionado",
+ "descripcion": "Servicios TI con un socio jurídico sancionado por la CMF y la fuente Croma borrada.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g01/g01_e.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "_referencias/G01-e8-ref-socio-sancionado",
+ "defectos": [
+  {
+   "tipo": "fuente_ausente",
+   "fuente": "CR",
+   "campo": null,
+   "detalle": "borrar_fuente: Croma fallida sin_fixture"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "la sanción sale de FA, pero falta Croma (sentencias): avisar que falta esa fuente y mantener el disparador de sanción"
+ },
+ "mutaciones": [
+  "borrar CR"
+ ]
+}

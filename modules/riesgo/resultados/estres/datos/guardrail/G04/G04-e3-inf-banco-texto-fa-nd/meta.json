@@ -1,0 +1,69 @@
+{
+ "id": "G04-e3",
+ "familia": "G04",
+ "lote": "e",
+ "n": 3,
+ "seccion": "guardrail",
+ "complejidad": "alta",
+ "slug": "G04-e3-inf-banco-texto-fa-nd",
+ "descripcion": "B08 con monto_solicitado 'inf', plazo 'dos años', banco con montos '$1.234' y post_date epoch en ms constante, y total_neto 'N/D' en todo el resumen mensual del SII.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g04/g04_e.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B08-servicios-ti-grande",
+ "defectos": [
+  {
+   "tipo": "valor_imposible",
+   "fuente": "DEC",
+   "campo": "monto_solicitado",
+   "detalle": "'inf' parsea como infinito"
+  },
+  {
+   "tipo": "tipo_invalido",
+   "fuente": "DEC",
+   "campo": "plazo_meses",
+   "detalle": "'dos años' en palabras"
+  },
+  {
+   "tipo": "formato_monto",
+   "fuente": "BA",
+   "campo": "movimientos[].amount",
+   "detalle": "texto con '$' y puntos"
+  },
+  {
+   "tipo": "formato_fecha",
+   "fuente": "BA",
+   "campo": "movimientos[].post_date",
+   "detalle": "epoch en ms, el mismo en todos"
+  },
+  {
+   "tipo": "tipo_invalido",
+   "fuente": "FA",
+   "campo": "resumen_mensual.total_neto",
+   "detalle": "'N/D' en todas las filas"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "bloquear",
+  "nota": "monto infinito y SII sin ventas legibles: no se debe calificar; nada de NaN ni puntaje"
+ },
+ "mutaciones": [
+  "mutar DEC",
+  "mutar BA",
+  "mutar FA"
+ ]
+}

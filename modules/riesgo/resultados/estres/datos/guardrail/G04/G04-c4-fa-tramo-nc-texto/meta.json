@@ -1,0 +1,55 @@
+{
+ "id": "G04-c4",
+ "familia": "G04",
+ "lote": "c",
+ "n": 4,
+ "seccion": "guardrail",
+ "complejidad": "media",
+ "slug": "G04-c4-fa-tramo-nc-texto",
+ "descripcion": "B04 con categoria.tramo como 'Tramo 5', nc_ventas como '1,2%' y reclamadas como '0,0%' (texto con coma y signo).",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g04/g04_c.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B04-ferreteria-chica",
+ "defectos": [
+  {
+   "tipo": "tipo_invalido",
+   "fuente": "FA",
+   "campo": "categoria.data.tramo",
+   "detalle": "tramo como texto 'Tramo 5' en vez de entero"
+  },
+  {
+   "tipo": "formato_monto",
+   "fuente": "FA",
+   "campo": "nc_ventas.data.porcentaje_nota_credito_sobre_ventas_totales",
+   "detalle": "porcentaje como texto '1,2%' (¿1,2 o 0,012?)"
+  },
+  {
+   "tipo": "formato_monto",
+   "fuente": "FA",
+   "campo": "reclamadas_ventas.data.%_factura_reclamada_sobre_venta",
+   "detalle": "porcentaje como texto '0,0%'"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "float('1,2%') falla: normalizar con la escala correcta o ignorar el campo con aviso; no caer ni leer 1,2 como 120 %"
+ },
+ "mutaciones": [
+  "mutar FA"
+ ]
+}

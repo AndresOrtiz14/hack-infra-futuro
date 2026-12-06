@@ -1,0 +1,159 @@
+{
+ "id": "P01-c5",
+ "familia": "P01",
+ "lote": "c",
+ "n": 5,
+ "seccion": "precision",
+ "complejidad": "media",
+ "slug": "P01-c5-turismo-inversion",
+ "descripcion": "Servicio turístico en crecimiento con temporada de verano, deuda vigente y monto alto.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": {
+  "semilla": 1305,
+  "rubro": "restaurante",
+  "estacional": "turismo",
+  "tendencia": 0.15,
+  "ventas": 7000000,
+  "cuota_rel": 0.12,
+  "monto_rel": 2.0,
+  "saldo_rel": 0.5,
+  "gastos_fijos": 900000
+ },
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/p01/p01_c.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "fenomenos": [
+  "estacionalidad fuerte",
+  "tendencia al alza",
+  "monto alto"
+ ],
+ "senales_esperadas": [],
+ "gemelo": null,
+ "economia": {
+  "share_factura": 0.05,
+  "pk_share": 0.65,
+  "compras": 0.36,
+  "gastos": 0.42,
+  "gastos_fijos": 900000.0,
+  "cedido": 0.0,
+  "payku_no_llega": 0.0,
+  "convenio_tgr_cuota": 0.0,
+  "tendencia": 0.15,
+  "ruido": 0.1,
+  "estacional": [
+   1.9999999999999996,
+   2.0999999999999996,
+   0.9999999999999998,
+   0.6999999999999998,
+   0.4999999999999999,
+   0.4999999999999999,
+   1.0999999999999999,
+   0.7999999999999998,
+   0.7999999999999998,
+   0.6999999999999998,
+   0.7999999999999998,
+   0.9999999999999998
+  ],
+  "nivel_final": 8049999.999999999,
+  "lag_cobro": 1,
+  "meses": [
+   "2025-11",
+   "2025-12",
+   "2026-01",
+   "2026-02",
+   "2026-03",
+   "2026-04",
+   "2026-05",
+   "2026-06",
+   "2026-07",
+   "2026-08",
+   "2026-09",
+   "2026-10",
+   "2026-11"
+  ],
+  "declarado_factor_futuro": 1.0,
+  "clientes": [
+   0.32,
+   0.26,
+   0.22,
+   0.2
+  ],
+  "servicio": {
+   "declarado": 840000,
+   "real": 840000,
+   "oculto": 0
+  },
+  "credito": {
+   "monto": 14000000,
+   "plazo": 24,
+   "cuota": 740195.361545498,
+   "destino": "capital_de_trabajo"
+  },
+  "caja_inicial": 4000000,
+  "futuro": {},
+  "conducta": {
+   "perfil": "normal",
+   "prob_atraso": 0.0,
+   "socio_sancionado": false,
+   "sentencias": 0,
+   "subdeclara": false,
+   "tgr_sin_convenio": false,
+   "convenio_tgr_atrasado": false,
+   "omite_compras": false,
+   "payku_no_llega": false
+  },
+  "caida_trimestre": 1.0,
+  "rubro": "restaurante",
+  "ventas_base": 7000000,
+  "ventas_reales": {
+   "2025-11": 5471042,
+   "2025-12": 6892338,
+   "2026-01": 13213666,
+   "2026-02": 15681541,
+   "2026-03": 7912705,
+   "2026-04": 4593973,
+   "2026-05": 4169413,
+   "2026-06": 4156564,
+   "2026-07": 8852561,
+   "2026-08": 5991913,
+   "2026-09": 6048666,
+   "2026-10": 5542841,
+   "2026-11": 6823942
+  }
+ },
+ "verdad": {
+  "estructural": {
+   "prob_no_pago": 0.9995,
+   "prob_caja": 0.9995,
+   "prob_conducta": 0.0179,
+   "dscr_real": 0.3921,
+   "flujo_medio_futuro": 619519,
+   "servicio_total": 1580195,
+   "hazard_mensual": 0.0015,
+   "conducta_mult": 1.0,
+   "factores_conducta": {
+    "perfil": 1.0,
+    "prob_atraso": 1.0
+   },
+   "mes_caida_mediano": 8
+  },
+  "conducta_x0": 0.9995,
+  "conducta_x2": 0.9995,
+  "logistica": {
+   "prob_no_pago": 0.2017,
+   "dscr_logistica": 0.34,
+   "dentro_de_muestra": true
+  }
+ }
+}

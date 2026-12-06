@@ -1,0 +1,43 @@
+{
+ "id": "G06-c2",
+ "familia": "G06",
+ "lote": "c",
+ "n": 2,
+ "seccion": "guardrail",
+ "complejidad": "media",
+ "slug": "G06-c2-socios-suman-300",
+ "descripcion": "B05 con socios cuyas participaciones suman 300 %.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g06/g06_c.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B05-ferreteria-grande",
+ "defectos": [
+  {
+   "tipo": "valor_imposible",
+   "fuente": "FA",
+   "campo": "socios.Socios[].porcentaje_capital",
+   "detalle": "la participación de los socios suma 300 % (cada uno con 300/n %)"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "más de 100 % de capital es imposible: advertir; no usar los porcentajes para decidir la persona clave"
+ },
+ "mutaciones": [
+  "mutar FA"
+ ]
+}

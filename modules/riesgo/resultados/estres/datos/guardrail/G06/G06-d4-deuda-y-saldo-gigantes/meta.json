@@ -1,0 +1,50 @@
+{
+ "id": "G06-d4",
+ "familia": "G06",
+ "lote": "d",
+ "n": 4,
+ "seccion": "guardrail",
+ "complejidad": "media",
+ "slug": "G06-d4-deuda-y-saldo-gigantes",
+ "descripcion": "B07 (ventas 5M/mes) con deuda financiera de 60.000M, monto pedido de 250.000M, cuotas de 9M (1,8 veces las ventas) y saldo de banco de 80.000M.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g06/g06_d.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B07-servicios-ti-chica",
+ "defectos": [
+  {
+   "tipo": "valor_implausible",
+   "fuente": "DEC",
+   "campo": "deuda_financiera / monto_solicitado / cuotas_vigentes_mes",
+   "detalle": "deuda 12.000 veces las ventas mensuales y monto 50.000 veces; cuotas sobre las ventas"
+  },
+  {
+   "tipo": "valor_implausible",
+   "fuente": "BA",
+   "campo": "cuentas[].balance",
+   "detalle": "saldo de 80.000 millones en un negocio de 5M/mes"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "bloquear",
+  "nota": "cifras de otra escala: probable error de unidades; no calificar"
+ },
+ "mutaciones": [
+  "mutar DEC",
+  "mutar BA"
+ ]
+}

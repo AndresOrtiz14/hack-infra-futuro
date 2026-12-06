@@ -1,0 +1,174 @@
+{
+ "id": "P03-e1",
+ "familia": "P03",
+ "lote": "e",
+ "n": 1,
+ "seccion": "precision",
+ "complejidad": "alta",
+ "slug": "P03-e1-heladeria-venta-camioneta-peak",
+ "descripcion": "Heladería muy estacional con fijos de 0,7 M y cuota de 7% de las ventas; vendió una camioneta por 18 M en enero (pico de verano) que infla el flujo promedio. Entra al invierno con caja baja.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": {
+  "semilla": 3501,
+  "rubro": "comercio",
+  "ventas": 11000000,
+  "estacional": "heladeria",
+  "gastos_fijos": 700000,
+  "cuota_rel": 0.07,
+  "monto_rel": 0.9,
+  "saldo_rel": 0.25,
+  "eventos": [
+   {
+    "mes": "2026-01",
+    "monto": 18000000,
+    "glosa": "venta camioneta",
+    "fuentes": [
+     "ERP",
+     "BA"
+    ],
+    "factura": false
+   }
+  ],
+  "futuro": {
+   "tendencia": -0.05
+  }
+ },
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/p03/p03_e.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "fenomenos": [
+  "evento pasado en el peak",
+  "estacionalidad + deuda"
+ ],
+ "senales_esperadas": [],
+ "gemelo": null,
+ "economia": {
+  "share_factura": 0.25,
+  "pk_share": 0.55,
+  "compras": 0.52,
+  "gastos": 0.28,
+  "gastos_fijos": 700000.0,
+  "cedido": 0.0,
+  "payku_no_llega": 0.0,
+  "convenio_tgr_cuota": 0.0,
+  "tendencia": 0.06,
+  "ruido": 0.06,
+  "estacional": [
+   1.9,
+   1.7,
+   1.2,
+   0.8,
+   0.5,
+   0.4,
+   0.4,
+   0.45,
+   0.6,
+   0.9,
+   1.3,
+   1.85
+  ],
+  "nivel_final": 11660000.0,
+  "lag_cobro": 1,
+  "meses": [
+   "2025-11",
+   "2025-12",
+   "2026-01",
+   "2026-02",
+   "2026-03",
+   "2026-04",
+   "2026-05",
+   "2026-06",
+   "2026-07",
+   "2026-08",
+   "2026-09",
+   "2026-10",
+   "2026-11"
+  ],
+  "declarado_factor_futuro": 1.0,
+  "clientes": [
+   0.32,
+   0.26,
+   0.22,
+   0.2
+  ],
+  "servicio": {
+   "declarado": 770000,
+   "real": 770000,
+   "oculto": 0
+  },
+  "credito": {
+   "monto": 9900000,
+   "plazo": 24,
+   "cuota": 523423.8628071736,
+   "destino": "capital_de_trabajo"
+  },
+  "caja_inicial": 3250000,
+  "futuro": {
+   "tendencia": -0.05
+  },
+  "conducta": {
+   "perfil": "normal",
+   "prob_atraso": 0.0,
+   "socio_sancionado": false,
+   "sentencias": 0,
+   "subdeclara": false,
+   "tgr_sin_convenio": false,
+   "convenio_tgr_atrasado": false,
+   "omite_compras": false,
+   "payku_no_llega": false
+  },
+  "caida_trimestre": 1.0,
+  "rubro": "comercio",
+  "ventas_base": 11000000,
+  "ventas_reales": {
+   "2025-11": 14629941,
+   "2025-12": 20416871,
+   "2026-01": 23458565,
+   "2026-02": 19886095,
+   "2026-03": 12444376,
+   "2026-04": 8874852,
+   "2026-05": 5664872,
+   "2026-06": 4596303,
+   "2026-07": 5116766,
+   "2026-08": 5396330,
+   "2026-09": 7491644,
+   "2026-10": 11850035,
+   "2026-11": 14769077
+  }
+ },
+ "verdad": {
+  "estructural": {
+   "prob_no_pago": 0.0179,
+   "prob_caja": 0.0,
+   "prob_conducta": 0.0179,
+   "dscr_real": 0.9289,
+   "flujo_medio_futuro": 1201491,
+   "servicio_total": 1293424,
+   "hazard_mensual": 0.0015,
+   "conducta_mult": 1.0,
+   "factores_conducta": {
+    "perfil": 1.0,
+    "prob_atraso": 1.0
+   },
+   "mes_caida_mediano": null
+  },
+  "conducta_x0": 0.0,
+  "conducta_x2": 0.0354,
+  "logistica": {
+   "prob_no_pago": 0.0661,
+   "dscr_logistica": 1.015,
+   "dentro_de_muestra": true
+  }
+ }
+}

@@ -1,0 +1,43 @@
+{
+ "id": "G07-d2",
+ "familia": "G07",
+ "lote": "d",
+ "n": 2,
+ "seccion": "guardrail",
+ "complejidad": "media",
+ "slug": "G07-d2-traspasos-rut-sin-puntos",
+ "descripcion": "Restaurante con 4 traspasos propios de 4 M cuyo RUT de contraparte viene sin puntos (76087882-0) y no con el formato del banco.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g07/g07_d.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "_referencias/G07-d6-ref-restaurante-traspasos",
+ "defectos": [
+  {
+   "tipo": "identidad_inconsistente",
+   "fuente": "BA",
+   "campo": "movimientos[].sender_account.holder_id",
+   "detalle": "RUT del titular de los traspasos propios sin puntos, distinto formato al de pyme.json"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "informar",
+  "nota": "el RUT es el mismo con otro formato: normalizar y tratar los traspasos como propios; si no se normalizan, se cuentan como ingreso"
+ },
+ "mutaciones": [
+  "mutar BA"
+ ]
+}

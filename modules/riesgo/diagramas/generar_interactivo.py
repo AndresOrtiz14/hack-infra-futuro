@@ -35,6 +35,9 @@ for clave, archivo in (("buenas", "respuestas-buenas.json"), ("malas", "respuest
     escenarios[clave] = dict(resultado, respuestas=respuestas)
 
 pk = {m: round(v / 1.19) for m, v in n["pk"]["cobrado_mes"].items()}
+series = {"SII declarado (neto)": n["fa"]["ventas_mes"], "Payku cobrado / 1,19": pk, "ERP (neto)": n["erp"]["ventas_mes"]}
+if (n.get("ba") or {}).get("entradas_mes"):  # 0.5.0: el banco por Fintoc, si la pyme lo conectó
+    series["Banco: entradas / 1,19"] = {m: round(v / 1.19) for m, v in n["ba"]["entradas_mes"].items()}
 DATA = {
     "pyme": "Panadería Los Aromos SpA (ficticia)",
     "corte": ev["corte"],
@@ -49,9 +52,10 @@ DATA = {
         "CR": {"busquedas": len(exp["fuentes"]["CR"]["crudo"]["busquedas"]),
                "coincidencias": n["cr"]["coincidencias"]},
         "ERP": {k: len(exp["fuentes"]["ERP"]["crudo"][k]) for k in ("documentos", "pagos", "cuentas", "movimientos")},
+        "BA": {"movimientos": len((exp["fuentes"]["BA"].get("crudo") or {}).get("movimientos") or [])},
     },
     "meses": n["meses"],
-    "series": {"SII declarado (neto)": n["fa"]["ventas_mes"], "Payku cobrado / 1,19": pk, "ERP (neto)": n["erp"]["ventas_mes"]},
+    "series": series,
     "compuertas": ev["compuertas"],
     "variables": ev["variables"],
     "areas": ev["areas"],

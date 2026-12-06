@@ -218,23 +218,45 @@ def calcular(n: Dict[str, Any], estres: Optional[Dict[str, float]] = None,
     V.append(var("destino_fondos", A2, dec.get("destino_fondos"), "categoria", ["DEC"], "no_declarado"))
     cuota = cuota_francesa(monto, int(plazo)) if monto and plazo else None
     V.append(var("cuota_estimada", A2, cuota, "CLP/mes", ["DEC"], "falta_monto_o_plazo", calidad=DERIVADO))
-    # Servicio de la deuda que ya paga: lo declarado; si no, los pagos financieros que se ven en el ERP.
-    fin = erp.get("financieros_mes")
+    # Servicio de la deuda que ya paga (0.5.3, simétrico): el mayor entre lo declarado, los pagos financieros del ERP
+    # y los del banco. Antes el numerador sumaba de vuelta los financieros del ERP y el denominador usaba lo declarado:
+    # declarar menos (o una compra a crédito leída como cuota) subía el DSCR; y la deuda que solo pagaba el banco no
+    # se veía.
     vigentes = dec.get("cuotas_vigentes_mes")
+    fin_erp, fin_ba = erp.get("financieros_mes"), ba.get("financieros_mes")
+    prom_erp = statistics.mean(fin_erp.values()) if fin_erp else None
+    prom_ba = statistics.mean(fin_ba.values()) if fin_ba else None
     if f_flujo == ["BA"]:
-        # el flujo del banco ya descontó las cuotas que la pyme paga: se suman de vuelta las que declaró
-        fin = {m: vigentes for m in n["meses"]} if vigentes else None
-    fin_prom = statistics.mean(fin.values()) if fin else None
-    if vigentes is not None:
-        V.append(var("servicio_deuda_vigente", A2, vigentes, "CLP/mes", ["DEC"]))
+        # el flujo del banco ya descontó lo que la pyme paga: se suma de vuelta lo pagado (o lo declarado si la glosa
+        # no se reconoce)
+        fin = {m: max((fin_ba or {}).get(m) or 0, vigentes or 0) for m in n["meses"]} if (fin_ba or vigentes) else None
     else:
-        V.append(var("servicio_deuda_vigente", A2, fin_prom or None, "CLP/mes", ["ERP"], "no_declarado_ni_detectado"))
+        fin = fin_erp
+    fin_prom = statistics.mean(fin.values()) if fin else None
+    candidatos = [(vigentes, "DEC"), (prom_erp or None, "ERP"), (prom_ba or None, "BA")]
+    candidatos = [(x, f) for x, f in candidatos if x is not None]
+    if candidatos:
+        servicio_v = max(x for x, _ in candidatos)
+        f_serv = [f for x, f in candidatos if x == servicio_v][:1]
+        V.append(var("servicio_deuda_vigente", A2, servicio_v, "CLP/mes", f_serv))
+    else:
+        V.append(var("servicio_deuda_vigente", A2, None, "CLP/mes", ["ERP"], "no_declarado_ni_detectado"))
     servicio = V[-1]["valor"] or 0  # sin dato: se supone sin deuda vigente (se pregunta en la entrevista)
     # DSCR: flujo antes del servicio de la deuda (el flujo del ERP + los pagos financieros que ya descontó)
     # / (cuota nueva + cuotas vigentes).
     flujo_antes = flujo_prom + (fin_prom or 0) if flujo_prom is not None else None
     V.append(var("cobertura_cuota", A2, _cociente(flujo_antes, cuota + servicio if cuota else None), "veces",
                  f_flujo + ["DEC"], "falta_flujo_o_cuota", calidad=DERIVADO))
+    # 0.5.3: ¿la caja cubre el déficit de la cuota durante todo el plazo? (lo mira el tope no_cubre_cuota). La caja
+    # no cuenta los préstamos recibidos en los últimos 3 meses (un desembolso justo antes del corte no es holgura).
+    # `caja_holgura_meses`: meses de egresos que quedan en caja después de pagar todo el déficit del plazo.
+    holgura = None
+    if cuota and flujo_antes is not None and caja is not None and egresos:
+        deficit = max(0.0, cuota + servicio - flujo_antes)
+        recientes = sum(list((ba.get("prestamos_mes") or {}).values())[-3:])
+        eg = statistics.mean(egresos.values())
+        holgura = ((caja - recientes) - deficit * int(plazo)) / eg if eg > 0 else None
+    V[-1]["caja_holgura_meses"] = holgura
     # Estrés: ventas −caida_ventas (se pierde ese tramo del margen bruto; los costos fijos quedan) y tasa
     # + alza_tasa_anual/12 al mes en la cuota nueva (las cuotas vigentes se suponen a tasa fija).
     cuota_e = cuota_francesa(monto, int(plazo), TASA_MENSUAL_REFERENCIA + estres["alza_tasa_anual"] / 12) \
@@ -325,7 +347,7 @@ def calcular(n: Dict[str, Any], estres: Optional[Dict[str, float]] = None,
     V.append(var("concentracion_prov_top1", A3, prov[0] if prov else None, "fraccion", ["FA"], "sin_compras"))
 
     # ---- A4 gestión y visión ----
-    V.append(var("uso_erp", A4, (erp["meses_con_documentos"] / 12) if erp else None, "fraccion", ["ERP"],
+    V.append(var("uso_erp", A4, (erp["meses_con_documentos"] / len(n["meses"])) if erp else None, "fraccion", ["ERP"],
                  "erp_no_conectado"))
     x_erp_sii = _cociente(_suma(erp.get("ventas_mes")), _suma(fa.get("ventas_mes")))
     partes = [x for x in (erp.get("saldos_conciliados"),

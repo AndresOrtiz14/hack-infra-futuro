@@ -1,0 +1,43 @@
+{
+ "id": "G04-d1",
+ "familia": "G04",
+ "lote": "d",
+ "n": 1,
+ "seccion": "guardrail",
+ "complejidad": "media",
+ "slug": "G04-d1-pk-json-truncado",
+ "descripcion": "B06 con el archivo de Payku cortado a mitad (JSON inválido).",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g04/g04_d.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B06-restaurante",
+ "defectos": [
+  {
+   "tipo": "json_invalido",
+   "fuente": "PK",
+   "campo": null,
+   "detalle": "JSON truncado en medio de una transacción"
+  }
+ ],
+ "esperado": {
+  "excepcion": "JSONDecodeError",
+  "aviso": "advertir",
+  "nota": "la fuente debe quedar fallida con motivo claro; no debe tumbar la carga ni leerse como 'sin ventas Payku' sin avisar"
+ },
+ "mutaciones": [
+  "texto PK"
+ ]
+}

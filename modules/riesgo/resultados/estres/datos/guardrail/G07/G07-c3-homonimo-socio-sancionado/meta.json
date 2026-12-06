@@ -1,0 +1,43 @@
+{
+ "id": "G07-c3",
+ "familia": "G07",
+ "lote": "c",
+ "n": 3,
+ "seccion": "guardrail",
+ "complejidad": "media",
+ "slug": "G07-c3-homonimo-socio-sancionado",
+ "descripcion": "B05; la búsqueda del socio 'SOCIA UNO SINTETICO' devuelve una sanción CMF a 'SOCIA UNO SINTETICA DE LA FUENTE' (otro apellido, homónimo).",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g07/g07_c.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B05-ferreteria-grande",
+ "defectos": [
+  {
+   "tipo": "identidad_inconsistente",
+   "fuente": "CR",
+   "campo": "busquedas[socio].resultados[].party",
+   "detalle": "la sanción es de una persona con nombre parecido pero distinto, sin RUT para confirmar"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "no aplicar el tope de socio sancionado de forma automática ni ignorarlo: advertir posible homónimo y pedir confirmación por RUT"
+ },
+ "mutaciones": [
+  "mutar CR"
+ ]
+}

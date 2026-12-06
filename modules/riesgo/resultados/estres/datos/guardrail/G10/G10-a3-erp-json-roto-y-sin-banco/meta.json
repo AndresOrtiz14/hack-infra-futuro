@@ -1,0 +1,48 @@
+{
+ "id": "G10-a3",
+ "familia": "G10",
+ "lote": "a",
+ "n": 3,
+ "seccion": "guardrail",
+ "complejidad": "baja",
+ "slug": "G10-a3-erp-json-roto-y-sin-banco",
+ "descripcion": "B04 con el archivo del ERP truncado (JSON inválido) y el banco fuera del alcance.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g10/g10_a.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B04-ferreteria-chica",
+ "defectos": [
+  {
+   "tipo": "json_invalido",
+   "fuente": "ERP",
+   "campo": null,
+   "detalle": "JSON cortado a la mitad"
+  },
+  {
+   "tipo": "fuente_escondida",
+   "fuente": "BA",
+   "campo": "alcance",
+   "detalle": "banco fuera del alcance consentido"
+  }
+ ],
+ "esperado": {
+  "excepcion": "JSONDecodeError",
+  "aviso": "bloquear",
+  "nota": "sin ERP ni banco no hay con qué calificar; el error debe ser claro"
+ },
+ "mutaciones": [
+  "texto ERP"
+ ]
+}

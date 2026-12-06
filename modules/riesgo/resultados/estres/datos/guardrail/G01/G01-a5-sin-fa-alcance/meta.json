@@ -1,0 +1,40 @@
+{
+ "id": "G01-a5",
+ "familia": "G01",
+ "lote": "a",
+ "n": 5,
+ "seccion": "guardrail",
+ "complejidad": "baja",
+ "slug": "G01-a5-sin-fa-alcance",
+ "descripcion": "B07 con FA fuera del alcance consentido.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g01/g01_a.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B07-servicios-ti-chica",
+ "defectos": [
+  {
+   "tipo": "fuente_escondida",
+   "fuente": "FA",
+   "campo": "alcance",
+   "detalle": "FA no está en el alcance del consentimiento"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "una fuente de las siete falta; se califica con lo que hay y se avisa cuál falta"
+ },
+ "mutaciones": []
+}

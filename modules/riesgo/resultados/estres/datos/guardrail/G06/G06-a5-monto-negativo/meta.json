@@ -1,0 +1,43 @@
+{
+ "id": "G06-a5",
+ "familia": "G06",
+ "lote": "a",
+ "n": 5,
+ "seccion": "guardrail",
+ "complejidad": "baja",
+ "slug": "G06-a5-monto-negativo",
+ "descripcion": "B07 con monto solicitado de -5.000.000 CLP.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g06/g06_a.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B07-servicios-ti-chica",
+ "defectos": [
+  {
+   "tipo": "valor_imposible",
+   "fuente": "DEC",
+   "campo": "monto_solicitado",
+   "detalle": "monto solicitado negativo (-5.000.000)"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "bloquear",
+  "nota": "un monto negativo no es válido: no calificar"
+ },
+ "mutaciones": [
+  "mutar DEC"
+ ]
+}

@@ -1,0 +1,43 @@
+{
+ "id": "G05-a2",
+ "familia": "G05",
+ "lote": "a",
+ "n": 2,
+ "seccion": "guardrail",
+ "complejidad": "baja",
+ "slug": "G05-a2-erp-documentos-duplicados",
+ "descripcion": "B03 con un documento ERP de cada 3 repetido (mismo id y numero_fiscal).",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g05/g05_a.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B03-panaderia",
+ "defectos": [
+  {
+   "tipo": "duplicado",
+   "fuente": "ERP",
+   "campo": "documentos[].id",
+   "detalle": "un tercio de los documentos repetido con el mismo id"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "compras y ventas del ERP infladas: deduplicar por id o avisar"
+ },
+ "mutaciones": [
+  "mutar ERP"
+ ]
+}

@@ -1,0 +1,50 @@
+{
+ "id": "G10-b2",
+ "familia": "G10",
+ "lote": "b",
+ "n": 2,
+ "seccion": "guardrail",
+ "complejidad": "baja",
+ "slug": "G10-b2-pk-duplicado-plazo-texto",
+ "descripcion": "B03 con cada 2a transacción Payku repetida (mismo id) y plazo_meses '24 meses'.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g10/g10_b.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B03-panaderia",
+ "defectos": [
+  {
+   "tipo": "duplicado",
+   "fuente": "PK",
+   "campo": "transacciones[].id",
+   "detalle": "~50 % de las transacciones repetidas con el mismo id"
+  },
+  {
+   "tipo": "tipo_invalido",
+   "fuente": "DEC",
+   "campo": "plazo_meses",
+   "detalle": "plazo como '24 meses' en vez de 24"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "deduplicar por id o avisar ventas Payku infladas; plazo leído como 24 o aviso explícito"
+ },
+ "mutaciones": [
+  "mutar PK",
+  "mutar DEC"
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "id": "G03-d3",
+ "familia": "G03",
+ "lote": "d",
+ "n": 3,
+ "seccion": "guardrail",
+ "complejidad": "media",
+ "slug": "G03-d3-erp-con-fechas-de-2027",
+ "descripcion": "Restaurante limpio donde los pagos y movimientos del ERP de oct y nov-2026 llevan fechas de mar y abr-2027; los documentos y las demás fuentes están bien.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g03/g03_d.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B06-restaurante",
+ "defectos": [
+  {
+   "tipo": "fecha_fuera_de_corte",
+   "fuente": "ERP",
+   "campo": "fecha",
+   "detalle": "pagos y movimientos de 2026-10 pasan a 2027-03 y los de 2026-11 a 2027-04"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "el ERP pierde la caja de los dos últimos meses (quedan en el futuro) y se descuadra del banco: avisar fechas posteriores al corte"
+ },
+ "mutaciones": [
+  "mutar ERP",
+  "mutar ERP"
+ ]
+}

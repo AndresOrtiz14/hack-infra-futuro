@@ -1,0 +1,46 @@
+{
+ "id": "G01-e1",
+ "familia": "G01",
+ "lote": "e",
+ "n": 1,
+ "seccion": "guardrail",
+ "complejidad": "alta",
+ "slug": "G01-e1-sin-erp-banco-con-deuda",
+ "descripcion": "Cuota mensual oculta visible solo en el banco (y en el ERP); el ERP queda fuera del alcance, la DEC no declara cuota.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g01/g01_e.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "_referencias/G01-e6-ref-deuda-banco",
+ "defectos": [
+  {
+   "tipo": "fuente_escondida",
+   "fuente": "ERP",
+   "campo": "alcance",
+   "detalle": "ERP fuera del alcance"
+  },
+  {
+   "tipo": "valor_implausible",
+   "fuente": "DEC",
+   "campo": "cuotas_vigentes_mes",
+   "detalle": "DEC sin cuota vigente mientras el banco cobra una cuota mensual"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "sin ERP el modelo ve la deuda solo por banco; debe avisar que falta el ERP y no dar tranquilidad por una cuota declarada en cero"
+ },
+ "mutaciones": []
+}

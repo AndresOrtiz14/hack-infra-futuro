@@ -1,0 +1,43 @@
+{
+ "id": "G07-c1",
+ "familia": "G07",
+ "lote": "c",
+ "n": 1,
+ "seccion": "guardrail",
+ "complejidad": "media",
+ "slug": "G07-c1-kyc-sin-rut",
+ "descripcion": "B04 con el KYC sin el RUT del representante (queda solo el nombre).",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g07/g07_c.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B04-ferreteria-chica",
+ "defectos": [
+  {
+   "tipo": "tipo_invalido",
+   "fuente": "KYC",
+   "campo": "representante.rut",
+   "detalle": "falta la llave rut; el KYC dice verificado pero no se puede cruzar con el RUT del representante en el SII"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "la identidad del representante no se puede enlazar: advertir; no tratar kyc_ok como verificación completa"
+ },
+ "mutaciones": [
+  "mutar KYC"
+ ]
+}

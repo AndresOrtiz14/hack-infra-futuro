@@ -1,0 +1,43 @@
+{
+ "id": "G04-c3",
+ "familia": "G04",
+ "lote": "c",
+ "n": 3,
+ "seccion": "guardrail",
+ "complejidad": "media",
+ "slug": "G04-c3-pk-nullify-texto",
+ "descripcion": "B03 con nullify como texto en todas las transacciones Payku: 'false' en casi todas y 'true' en 3. En Python el texto 'false' es verdadero.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g04/g04_c.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B03-panaderia",
+ "defectos": [
+  {
+   "tipo": "tipo_invalido",
+   "fuente": "PK",
+   "campo": "transacciones[].nullify",
+   "detalle": "booleano como texto 'true'/'false'; bool('false') es True y anularía todo"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "no debe tratar todas las ventas como anuladas ni contar las anuladas como vendidas; normalizar el texto o avisar"
+ },
+ "mutaciones": [
+  "mutar PK"
+ ]
+}

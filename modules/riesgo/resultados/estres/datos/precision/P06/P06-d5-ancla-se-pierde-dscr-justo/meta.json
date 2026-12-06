@@ -1,0 +1,180 @@
+{
+ "id": "P06-d5",
+ "familia": "P06",
+ "lote": "d",
+ "n": 5,
+ "seccion": "precision",
+ "complejidad": "alta",
+ "slug": "P06-d5-ancla-se-pierde-dscr-justo",
+ "descripcion": "Cliente principal del 65 % que se pierde en el mes 2 con cuota del 28 % (DSCR justo), cobro a 75 días, 20 % cedido y caja de 0,2 meses; hoy todo se ve pagable.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": {
+  "semilla": 1645,
+  "rubro": "servicios_ti",
+  "ventas": 16000000,
+  "share_factura": 0.9,
+  "clientes": [
+   0.65,
+   0.15,
+   0.12,
+   0.08
+  ],
+  "dias_cobro": 75,
+  "cedido": 0.2,
+  "cuota_rel": 0.28,
+  "monto_rel": 1.0,
+  "saldo_rel": 0.2,
+  "futuro": {
+   "pierde_cliente": {
+    "mes": 2,
+    "fraccion": 1.0
+   }
+  }
+ },
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/p06/p06_d.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "fenomenos": [
+  "concentración alta",
+  "pérdida del cliente principal",
+  "DSCR justo",
+  "DSO largo",
+  "factoring"
+ ],
+ "senales_esperadas": [
+  "T9"
+ ],
+ "gemelo": null,
+ "economia": {
+  "share_factura": 0.9,
+  "pk_share": 0.3,
+  "compras": 0.12,
+  "gastos": 0.58,
+  "gastos_fijos": 0.0,
+  "cedido": 0.2,
+  "payku_no_llega": 0.0,
+  "convenio_tgr_cuota": 0.0,
+  "tendencia": 0.06,
+  "ruido": 0.12,
+  "estacional": [
+   0.9108910891089109,
+   0.8910891089108911,
+   0.9603960396039604,
+   0.9900990099009901,
+   0.9900990099009901,
+   0.9702970297029703,
+   1.00990099009901,
+   0.9702970297029703,
+   1.108910891089109,
+   0.9900990099009901,
+   1.0198019801980198,
+   1.188118811881188
+  ],
+  "nivel_final": 16960000.0,
+  "lag_cobro": 2,
+  "meses": [
+   "2025-11",
+   "2025-12",
+   "2026-01",
+   "2026-02",
+   "2026-03",
+   "2026-04",
+   "2026-05",
+   "2026-06",
+   "2026-07",
+   "2026-08",
+   "2026-09",
+   "2026-10",
+   "2026-11"
+  ],
+  "declarado_factor_futuro": 1.0,
+  "clientes": [
+   0.65,
+   0.15,
+   0.12,
+   0.08
+  ],
+  "servicio": {
+   "declarado": 4480000,
+   "real": 4480000,
+   "oculto": 0
+  },
+  "credito": {
+   "monto": 16000000,
+   "plazo": 24,
+   "cuota": 845937.5560519977,
+   "destino": "capital_de_trabajo"
+  },
+  "caja_inicial": 3700000,
+  "futuro": {
+   "pierde_cliente": {
+    "mes": 2,
+    "fraccion": 1.0
+   }
+  },
+  "conducta": {
+   "perfil": "normal",
+   "prob_atraso": 0.0,
+   "socio_sancionado": false,
+   "sentencias": 0,
+   "subdeclara": false,
+   "tgr_sin_convenio": false,
+   "convenio_tgr_atrasado": false,
+   "omite_compras": false,
+   "payku_no_llega": false
+  },
+  "caida_trimestre": 1.0,
+  "rubro": "servicios_ti",
+  "ventas_base": 16000000,
+  "ventas_reales": {
+   "2025-11": 15053472,
+   "2025-12": 20402158,
+   "2026-01": 14628542,
+   "2026-02": 13016014,
+   "2026-03": 17324401,
+   "2026-04": 17686156,
+   "2026-05": 15860135,
+   "2026-06": 19113059,
+   "2026-07": 15576903,
+   "2026-08": 15513778,
+   "2026-09": 15567550,
+   "2026-10": 19415769,
+   "2026-11": 17046735
+  }
+ },
+ "verdad": {
+  "estructural": {
+   "prob_no_pago": 1.0,
+   "prob_caja": 1.0,
+   "prob_conducta": 0.0179,
+   "dscr_real": 0.7795,
+   "flujo_medio_futuro": 4151574,
+   "servicio_total": 5325938,
+   "hazard_mensual": 0.0015,
+   "conducta_mult": 1.0,
+   "factores_conducta": {
+    "perfil": 1.0,
+    "prob_atraso": 1.0
+   },
+   "mes_caida_mediano": 10
+  },
+  "conducta_x0": 1.0,
+  "conducta_x2": 1.0,
+  "logistica": {
+   "prob_no_pago": 0.1725,
+   "dscr_logistica": 0.857,
+   "dentro_de_muestra": true
+  }
+ }
+}

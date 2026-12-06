@@ -1,0 +1,177 @@
+{
+ "id": "P10-c3",
+ "familia": "P10",
+ "lote": "c",
+ "n": 3,
+ "seccion": "precision",
+ "complejidad": "media",
+ "slug": "P10-c3-servicios-cliente-unico",
+ "descripcion": "Igual a c1 (semilla 1031) salvo que el cliente principal pesa 90 % de las facturas.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": {
+  "clientes": [
+   0.9,
+   0.05,
+   0.03,
+   0.02
+  ],
+  "semilla": 1031,
+  "rubro": "servicios_ti",
+  "ventas": 12000000,
+  "share_factura": 0.9,
+  "cuota": 2000000,
+  "monto": 10000000,
+  "saldo_rel": 0.5,
+  "futuro": {
+   "pierde_cliente": {
+    "mes": 4,
+    "fraccion": 1.0
+   }
+  }
+ },
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/p10/p10_c.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "fenomenos": [
+  "cliente único casi total",
+  "pérdida futura del cliente principal crítica"
+ ],
+ "senales_esperadas": [],
+ "gemelo": {
+  "de": "P10-c2",
+  "factor": "concentración del cliente principal (60 % vs 90 %)",
+  "mas_riesgoso": "P10-c3"
+ },
+ "economia": {
+  "share_factura": 0.9,
+  "pk_share": 0.3,
+  "compras": 0.12,
+  "gastos": 0.58,
+  "gastos_fijos": 0.0,
+  "cedido": 0.0,
+  "payku_no_llega": 0.0,
+  "convenio_tgr_cuota": 0.0,
+  "tendencia": 0.06,
+  "ruido": 0.12,
+  "estacional": [
+   0.9108910891089109,
+   0.8910891089108911,
+   0.9603960396039604,
+   0.9900990099009901,
+   0.9900990099009901,
+   0.9702970297029703,
+   1.00990099009901,
+   0.9702970297029703,
+   1.108910891089109,
+   0.9900990099009901,
+   1.0198019801980198,
+   1.188118811881188
+  ],
+  "nivel_final": 12720000.0,
+  "lag_cobro": 1,
+  "meses": [
+   "2025-11",
+   "2025-12",
+   "2026-01",
+   "2026-02",
+   "2026-03",
+   "2026-04",
+   "2026-05",
+   "2026-06",
+   "2026-07",
+   "2026-08",
+   "2026-09",
+   "2026-10",
+   "2026-11"
+  ],
+  "declarado_factor_futuro": 1.0,
+  "clientes": [
+   0.9,
+   0.05,
+   0.03,
+   0.02
+  ],
+  "servicio": {
+   "declarado": 2000000,
+   "real": 2000000,
+   "oculto": 0
+  },
+  "credito": {
+   "monto": 10000000,
+   "plazo": 24,
+   "cuota": 528710.9725324985,
+   "destino": "capital_de_trabajo"
+  },
+  "caja_inicial": 6500000,
+  "futuro": {
+   "pierde_cliente": {
+    "mes": 4,
+    "fraccion": 1.0
+   }
+  },
+  "conducta": {
+   "perfil": "normal",
+   "prob_atraso": 0.0,
+   "socio_sancionado": false,
+   "sentencias": 0,
+   "subdeclara": false,
+   "tgr_sin_convenio": false,
+   "convenio_tgr_atrasado": false,
+   "omite_compras": false,
+   "payku_no_llega": false
+  },
+  "caida_trimestre": 1.0,
+  "rubro": "servicios_ti",
+  "ventas_base": 12000000,
+  "ventas_reales": {
+   "2025-11": 14492013,
+   "2025-12": 16976269,
+   "2026-01": 9929431,
+   "2026-02": 9901270,
+   "2026-03": 10773825,
+   "2026-04": 13070674,
+   "2026-05": 13224582,
+   "2026-06": 11909878,
+   "2026-07": 12987241,
+   "2026-08": 13990055,
+   "2026-09": 15558106,
+   "2026-10": 14741844,
+   "2026-11": 10877836
+  }
+ },
+ "verdad": {
+  "estructural": {
+   "prob_no_pago": 0.0183,
+   "prob_caja": 0.0005,
+   "prob_conducta": 0.0179,
+   "dscr_real": 0.8412,
+   "flujo_medio_futuro": 2127226,
+   "servicio_total": 2528711,
+   "hazard_mensual": 0.0015,
+   "conducta_mult": 1.0,
+   "factores_conducta": {
+    "perfil": 1.0,
+    "prob_atraso": 1.0
+   },
+   "mes_caida_mediano": 12
+  },
+  "conducta_x0": 0.0005,
+  "conducta_x2": 0.0359,
+  "logistica": {
+   "prob_no_pago": 0.0948,
+   "dscr_logistica": 1.386,
+   "dentro_de_muestra": true
+  }
+ }
+}

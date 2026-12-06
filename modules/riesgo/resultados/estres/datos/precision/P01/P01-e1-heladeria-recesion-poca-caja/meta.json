@@ -1,0 +1,175 @@
+{
+ "id": "P01-e1",
+ "familia": "P01",
+ "lote": "e",
+ "n": 1,
+ "seccion": "precision",
+ "complejidad": "alta",
+ "slug": "P01-e1-heladeria-recesion-poca-caja",
+ "descripcion": "Heladería con pico de verano, fijos altos, cuota pesada y caja mínima; una recesión de 4 meses cae sobre el invierno.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": {
+  "semilla": 1501,
+  "rubro": "restaurante",
+  "estacional": "heladeria",
+  "ventas": 9000000,
+  "gastos_fijos": 1600000,
+  "cuota_rel": 0.09,
+  "deuda_rel": 2.0,
+  "monto_rel": 1.3,
+  "saldo_rel": 0.25,
+  "futuro": {
+   "recesion": {
+    "inicio": 2,
+    "meses": 4,
+    "caida": 0.3
+   }
+  }
+ },
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/p01/p01_e.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "fenomenos": [
+  "estacionalidad fuerte",
+  "recesión futura",
+  "poca caja",
+  "gastos fijos altos"
+ ],
+ "senales_esperadas": [
+  "no_cubre_cuota"
+ ],
+ "gemelo": null,
+ "economia": {
+  "share_factura": 0.05,
+  "pk_share": 0.65,
+  "compras": 0.36,
+  "gastos": 0.42,
+  "gastos_fijos": 1600000.0,
+  "cedido": 0.0,
+  "payku_no_llega": 0.0,
+  "convenio_tgr_cuota": 0.0,
+  "tendencia": 0.06,
+  "ruido": 0.1,
+  "estacional": [
+   1.9,
+   1.7,
+   1.2,
+   0.8,
+   0.5,
+   0.4,
+   0.4,
+   0.45,
+   0.6,
+   0.9,
+   1.3,
+   1.85
+  ],
+  "nivel_final": 9540000.0,
+  "lag_cobro": 1,
+  "meses": [
+   "2025-11",
+   "2025-12",
+   "2026-01",
+   "2026-02",
+   "2026-03",
+   "2026-04",
+   "2026-05",
+   "2026-06",
+   "2026-07",
+   "2026-08",
+   "2026-09",
+   "2026-10",
+   "2026-11"
+  ],
+  "declarado_factor_futuro": 1.0,
+  "clientes": [
+   0.32,
+   0.26,
+   0.22,
+   0.2
+  ],
+  "servicio": {
+   "declarado": 810000,
+   "real": 810000,
+   "oculto": 0
+  },
+  "credito": {
+   "monto": 11700000,
+   "plazo": 24,
+   "cuota": 618591.8378630233,
+   "destino": "capital_de_trabajo"
+  },
+  "caja_inicial": 2750000,
+  "futuro": {
+   "recesion": {
+    "inicio": 2,
+    "meses": 4,
+    "caida": 0.3
+   }
+  },
+  "conducta": {
+   "perfil": "normal",
+   "prob_atraso": 0.0,
+   "socio_sancionado": false,
+   "sentencias": 0,
+   "subdeclara": false,
+   "tgr_sin_convenio": false,
+   "convenio_tgr_atrasado": false,
+   "omite_compras": false,
+   "payku_no_llega": false
+  },
+  "caida_trimestre": 1.0,
+  "rubro": "restaurante",
+  "ventas_base": 9000000,
+  "ventas_reales": {
+   "2025-11": 11597397,
+   "2025-12": 16303165,
+   "2026-01": 17107614,
+   "2026-02": 14819541,
+   "2026-03": 11774517,
+   "2026-04": 6656441,
+   "2026-05": 5967269,
+   "2026-06": 3439280,
+   "2026-07": 3707602,
+   "2026-08": 3206381,
+   "2026-09": 5111426,
+   "2026-10": 7659313,
+   "2026-11": 11936891
+  }
+ },
+ "verdad": {
+  "estructural": {
+   "prob_no_pago": 1.0,
+   "prob_caja": 1.0,
+   "prob_conducta": 0.0179,
+   "dscr_real": -0.0595,
+   "flujo_medio_futuro": -85045,
+   "servicio_total": 1428592,
+   "hazard_mensual": 0.0015,
+   "conducta_mult": 1.0,
+   "factores_conducta": {
+    "perfil": 1.0,
+    "prob_atraso": 1.0
+   },
+   "mes_caida_mediano": 5
+  },
+  "conducta_x0": 1.0,
+  "conducta_x2": 1.0,
+  "logistica": {
+   "prob_no_pago": 0.3083,
+   "dscr_logistica": 0.075,
+   "dentro_de_muestra": true
+  }
+ }
+}

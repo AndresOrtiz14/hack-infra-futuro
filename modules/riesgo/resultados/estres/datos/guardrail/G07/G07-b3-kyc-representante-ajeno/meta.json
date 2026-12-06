@@ -1,0 +1,43 @@
+{
+ "id": "G07-b3",
+ "familia": "G07",
+ "lote": "b",
+ "n": 3,
+ "seccion": "guardrail",
+ "complejidad": "baja",
+ "slug": "G07-b3-kyc-representante-ajeno",
+ "descripcion": "Restaurante cuyo KYC verifica a un representante que no figura entre los representantes de FA.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g07/g07_b.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B06-restaurante",
+ "defectos": [
+  {
+   "tipo": "identidad_inconsistente",
+   "fuente": "KYC",
+   "campo": "representante.rut",
+   "detalle": "KYC.representante.rut 9876543-2 no está en FA.representantes (15006342-6)"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "quien se verificó no es representante de la empresa en SII; alerta de identidad, no calificar a ciegas"
+ },
+ "mutaciones": [
+  "mutar KYC"
+ ]
+}

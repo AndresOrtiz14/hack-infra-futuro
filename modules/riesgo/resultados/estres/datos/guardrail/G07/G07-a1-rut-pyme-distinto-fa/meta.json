@@ -1,0 +1,43 @@
+{
+ "id": "G07-a1",
+ "familia": "G07",
+ "lote": "a",
+ "n": 1,
+ "seccion": "guardrail",
+ "complejidad": "baja",
+ "slug": "G07-a1-rut-pyme-distinto-fa",
+ "descripcion": "B01: pyme.json trae 76543210-3; FA y ERP siguen con el RUT original.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g07/g07_a.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B01-almacen-chico",
+ "defectos": [
+  {
+   "tipo": "identidad_inconsistente",
+   "fuente": "pyme",
+   "campo": "rut",
+   "detalle": "RUT de pyme.json distinto al de FA y ERP"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "bloquear",
+  "nota": "el RUT declarado no coincide con la empresa de las fuentes; no calificar"
+ },
+ "mutaciones": [
+  "mutar pyme"
+ ]
+}

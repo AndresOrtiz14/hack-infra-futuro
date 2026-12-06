@@ -1,0 +1,49 @@
+{
+ "id": "G05-d2",
+ "familia": "G05",
+ "lote": "d",
+ "n": 2,
+ "seccion": "guardrail",
+ "complejidad": "media",
+ "slug": "G05-d2-erp-pagos-doble-banco-uno",
+ "descripcion": "B03 con la mitad de los pagos del ERP repetidos con otro id (misma fecha, monto y documento); el banco registra cada pago una vez.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g05/g05_d.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B03-panaderia",
+ "defectos": [
+  {
+   "tipo": "duplicado",
+   "fuente": "ERP",
+   "campo": "pagos[]",
+   "detalle": "pagos repetidos con id distinto: mismo documento, fecha y monto"
+  },
+  {
+   "tipo": "doble_conteo",
+   "fuente": "varias",
+   "campo": "pagos vs BA.movimientos",
+   "detalle": "el ERP muestra el doble de egresos que el banco"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "egresos ERP inflados frente al banco: deduplicar por documento-fecha-monto o avisar"
+ },
+ "mutaciones": [
+  "mutar ERP"
+ ]
+}

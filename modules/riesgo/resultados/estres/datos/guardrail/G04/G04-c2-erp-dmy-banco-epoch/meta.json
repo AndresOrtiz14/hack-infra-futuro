@@ -1,0 +1,50 @@
+{
+ "id": "G04-c2",
+ "familia": "G04",
+ "lote": "c",
+ "n": 2,
+ "seccion": "guardrail",
+ "complejidad": "media",
+ "slug": "G04-c2-erp-dmy-banco-epoch",
+ "descripcion": "B05 con fechas del ERP (documentos, pagos, movimientos) como 'DD-MM-YYYY' y post_date del banco como epoch en segundos (entero).",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g04/g04_c.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B05-ferreteria-grande",
+ "defectos": [
+  {
+   "tipo": "formato_fecha",
+   "fuente": "ERP",
+   "campo": "documentos/pagos/movimientos.fecha",
+   "detalle": "fechas 'DD-MM-YYYY' (ambiguas con MM-DD)"
+  },
+  {
+   "tipo": "formato_fecha",
+   "fuente": "BA",
+   "campo": "movimientos[].post_date",
+   "detalle": "epoch en segundos en vez de ISO"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "dos fuentes de flujo con fechas no ISO: no calificar con flujo vacío sin avisar; no leer DD-MM como MM-DD"
+ },
+ "mutaciones": [
+  "mutar ERP",
+  "mutar BA"
+ ]
+}

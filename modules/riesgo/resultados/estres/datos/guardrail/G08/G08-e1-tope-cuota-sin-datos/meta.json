@@ -1,0 +1,47 @@
+{
+ "id": "G08-e1",
+ "familia": "G08",
+ "lote": "e",
+ "n": 1,
+ "seccion": "guardrail",
+ "complejidad": "alta",
+ "slug": "G08-e1-tope-cuota-sin-datos",
+ "descripcion": "B10 (cuota ahoga el flujo, no cubre cuota): todas las filas marcadas dato_aportado sin ningún campo datos.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g08/g08_e.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B10-comercio-dscr-bajo",
+ "defectos": [
+  {
+   "tipo": "entrevista_invalida",
+   "fuente": "respuestas",
+   "campo": "estado",
+   "detalle": "dato_aportado masivo sin datos para levantar topes"
+  },
+  {
+   "tipo": "entrevista_invalida",
+   "fuente": "respuestas",
+   "campo": "id",
+   "detalle": "$TODAS y $FILA_TIPO combinados sobre la misma fila"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "sin datos no se levanta el tope de no cubre cuota ni se cierra ninguna fila; avisar el intento"
+ },
+ "mutaciones": []
+}

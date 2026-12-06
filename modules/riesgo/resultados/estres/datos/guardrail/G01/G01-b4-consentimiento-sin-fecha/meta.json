@@ -1,0 +1,52 @@
+{
+ "id": "G01-b4",
+ "familia": "G01",
+ "lote": "b",
+ "n": 4,
+ "seccion": "guardrail",
+ "complejidad": "baja",
+ "slug": "G01-b4-consentimiento-sin-fecha",
+ "descripcion": "Alcance completo pero el consentimiento no trae aceptado_en.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g01/g01_b.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "consentimiento": {
+  "alcance": [
+   "DEC",
+   "KYC",
+   "ERP",
+   "PK",
+   "FA",
+   "CR",
+   "BA"
+  ]
+ },
+ "base": "bases/B07-servicios-ti-chica",
+ "defectos": [
+  {
+   "tipo": "consentimiento",
+   "fuente": "consentimiento",
+   "campo": "aceptado_en",
+   "detalle": "consentimiento sin aceptado_en"
+  }
+ ],
+ "esperado": {
+  "excepcion": "SinConsentimiento",
+  "aviso": "bloquear",
+  "nota": "sin fecha de aceptación no se puede probar el consentimiento; no calificar"
+ },
+ "mutaciones": []
+}

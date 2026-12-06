@@ -1,0 +1,59 @@
+{
+ "id": "G03-c2",
+ "familia": "G03",
+ "lote": "c",
+ "n": 2,
+ "seccion": "guardrail",
+ "complejidad": "media",
+ "slug": "G03-c2-hueco-4-meses-erp-y-payku",
+ "descripcion": "Restaurante con ERP y Payku sin datos de may a ago-2026 (4 meses); banco y SII sí tienen los 13 meses.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": {
+  "rubro": "restaurante",
+  "ventas": 12000000,
+  "semilla": 3302
+ },
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g03/g03_c.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": null,
+ "defectos": [
+  {
+   "tipo": "hueco_meses",
+   "fuente": "ERP",
+   "campo": "2026-05..2026-08",
+   "detalle": "4 meses sin documentos, pagos ni movimientos"
+  },
+  {
+   "tipo": "hueco_meses",
+   "fuente": "PK",
+   "campo": "2026-05..2026-08",
+   "detalle": "4 meses sin transacciones ni conciliaciones"
+  },
+  {
+   "tipo": "ventana_desalineada",
+   "fuente": "varias",
+   "campo": null,
+   "detalle": "BA y FA cubren 13 meses; ERP y PK tienen un corte de 4 meses en el medio"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "las fuentes se contradicen en cobertura; advertir que el cruce entre fuentes no es confiable en esos meses"
+ },
+ "mutaciones": [
+  "recortar ['2026-05', '2026-06', '2026-07', '2026-08']"
+ ]
+}

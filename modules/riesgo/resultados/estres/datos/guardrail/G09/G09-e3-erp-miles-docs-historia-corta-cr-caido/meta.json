@@ -1,0 +1,62 @@
+{
+ "id": "G09-e3",
+ "familia": "G09",
+ "lote": "e",
+ "n": 3,
+ "seccion": "guardrail",
+ "complejidad": "alta",
+ "slug": "G09-e3-erp-miles-docs-historia-corta-cr-caido",
+ "descripcion": "Ferretería con documentos ERP multiplicados por 10, 7 meses de historia recortados y Croma caída por credenciales.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": {
+  "rubro": "ferreteria",
+  "ventas": 40000000,
+  "n_transacciones": 8000,
+  "semilla": 9053
+ },
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g09/g09_e.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": null,
+ "defectos": [
+  {
+   "tipo": "volumen",
+   "fuente": "ERP",
+   "campo": "documentos",
+   "detalle": "documentos ERP x10 (ids con sufijo)"
+  },
+  {
+   "tipo": "historia_corta",
+   "fuente": "varias",
+   "campo": null,
+   "detalle": "recortados 2025-11 a 2026-05"
+  },
+  {
+   "tipo": "fuente_fallida",
+   "fuente": "CR",
+   "campo": null,
+   "detalle": "credenciales"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "calificar con alerta de historia corta y Croma sin consultar"
+ },
+ "mutaciones": [
+  "mutar ERP",
+  "recortar ['2025-11', '2025-12', '2026-01', '2026-02', '2026-03', '2026-04', '2026-05']",
+  "mutar CR"
+ ]
+}

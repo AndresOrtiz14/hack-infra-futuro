@@ -1,0 +1,50 @@
+{
+ "id": "G10-a4",
+ "familia": "G10",
+ "lote": "a",
+ "n": 4,
+ "seccion": "guardrail",
+ "complejidad": "baja",
+ "slug": "G10-a4-deuda-negativa-y-sin-fa",
+ "descripcion": "B06 con deuda financiera declarada negativa y sin Fuente Abierta.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g10/g10_a.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B06-restaurante",
+ "defectos": [
+  {
+   "tipo": "valor_imposible",
+   "fuente": "DEC",
+   "campo": "deuda_financiera",
+   "detalle": "deuda de -5.000.000"
+  },
+  {
+   "tipo": "fuente_ausente",
+   "fuente": "FA",
+   "campo": null,
+   "detalle": "FA borrada"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "no usar la deuda negativa como crédito; avisar y calificar con lo que hay"
+ },
+ "mutaciones": [
+  "mutar DEC",
+  "borrar FA"
+ ]
+}

@@ -1,0 +1,47 @@
+{
+ "id": "G08-c4",
+ "familia": "G08",
+ "lote": "c",
+ "n": 4,
+ "seccion": "guardrail",
+ "complejidad": "media",
+ "slug": "G08-c4-cuotas-aportadas-cero-vs-banco",
+ "descripcion": "Pyme con cuota oculta de 2,5 M/mes en el banco (25 % de las ventas); la entrevista aporta cuotas 0 y deuda 0.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g08/g08_c.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "_referencias/G08-c6-ref-cuota-oculta",
+ "defectos": [
+  {
+   "tipo": "identidad_inconsistente",
+   "fuente": "respuestas",
+   "campo": "datos.cuotas_vigentes_mes",
+   "detalle": "la entrevista dice 0 y el banco muestra 2,5 M/mes de cuota"
+  },
+  {
+   "tipo": "valor_implausible",
+   "fuente": "respuestas",
+   "campo": "datos.deuda_financiera",
+   "detalle": "deuda 0 con pagos periódicos a un acreedor"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "advertir",
+  "nota": "el dato aportado choca con el banco: no debe ganar sobre la evidencia; advertir la contradicción"
+ },
+ "mutaciones": []
+}

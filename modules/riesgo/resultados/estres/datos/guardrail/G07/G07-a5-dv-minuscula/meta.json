@@ -1,0 +1,44 @@
+{
+ "id": "G07-a5",
+ "familia": "G07",
+ "lote": "a",
+ "n": 5,
+ "seccion": "guardrail",
+ "complejidad": "baja",
+ "slug": "G07-a5-dv-minuscula",
+ "descripcion": "B07 con el RUT 76087986-K: pyme.json y ERP con la K minúscula, FA con K mayúscula.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": null,
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/g07/g07_a.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "base": "bases/B07-servicios-ti-chica",
+ "defectos": [
+  {
+   "tipo": "identidad_inconsistente",
+   "fuente": "varias",
+   "campo": "rut",
+   "detalle": "dígito verificador K en minúscula en pyme y ERP; misma identidad"
+  }
+ ],
+ "esperado": {
+  "excepcion": null,
+  "aviso": "informar",
+  "nota": "k y K son el mismo dígito: normalizar, no bloquear"
+ },
+ "mutaciones": [
+  "mutar pyme",
+  "mutar ERP"
+ ]
+}

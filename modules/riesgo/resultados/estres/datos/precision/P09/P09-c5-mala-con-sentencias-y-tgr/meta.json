@@ -1,0 +1,171 @@
+{
+ "id": "P09-c5",
+ "familia": "P09",
+ "lote": "c",
+ "n": 5,
+ "seccion": "precision",
+ "complejidad": "media",
+ "slug": "P09-c5-mala-con-sentencias-y-tgr",
+ "descripcion": "Monto 3 veces ventas con garantia media, conducta mala, dos sentencias, deuda TGR sin convenio y caja corta.",
+ "corte": "2026-12-06",
+ "alcance": [
+  "DEC",
+  "KYC",
+  "ERP",
+  "PK",
+  "FA",
+  "CR",
+  "BA"
+ ],
+ "perillas": {
+  "semilla": 9303,
+  "rubro": "ferreteria",
+  "ventas": 10000000,
+  "tendencia": 0.05,
+  "estacional": "plano",
+  "cuota_rel": 0.05,
+  "saldo_rel": 0.4,
+  "monto_rel": 3.0,
+  "plazo": 24,
+  "garantia": {
+   "valor": 40000000,
+   "tipo": "prenda"
+  },
+  "conducta": {
+   "perfil": "mala"
+  },
+  "sentencias": 2,
+  "tgr_deuda": 6000000
+ },
+ "generador": {
+  "base_sha": "0ba4eca8f6ebf940",
+  "script": "familias/p09/p09_c.py"
+ },
+ "modelo_objetivo": "0.5.2 e6bf4a1",
+ "fenomenos": [
+  "conducta mala",
+  "sentencias",
+  "TGR sin convenio",
+  "monto alto"
+ ],
+ "senales_esperadas": [],
+ "gemelo": null,
+ "economia": {
+  "share_factura": 0.35,
+  "pk_share": 0.55,
+  "compras": 0.63,
+  "gastos": 0.2,
+  "gastos_fijos": 0.0,
+  "cedido": 0.0,
+  "payku_no_llega": 0.0,
+  "convenio_tgr_cuota": 0.0,
+  "tendencia": 0.05,
+  "ruido": 0.08,
+  "estacional": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "nivel_final": 10500000.0,
+  "lag_cobro": 1,
+  "meses": [
+   "2025-11",
+   "2025-12",
+   "2026-01",
+   "2026-02",
+   "2026-03",
+   "2026-04",
+   "2026-05",
+   "2026-06",
+   "2026-07",
+   "2026-08",
+   "2026-09",
+   "2026-10",
+   "2026-11"
+  ],
+  "declarado_factor_futuro": 1.0,
+  "clientes": [
+   0.32,
+   0.26,
+   0.22,
+   0.2
+  ],
+  "servicio": {
+   "declarado": 500000,
+   "real": 500000,
+   "oculto": 0
+  },
+  "credito": {
+   "monto": 30000000,
+   "plazo": 24,
+   "cuota": 1586132.9175974957,
+   "destino": "capital_de_trabajo"
+  },
+  "caja_inicial": 4500000,
+  "futuro": {},
+  "conducta": {
+   "perfil": "mala",
+   "prob_atraso": 0.0,
+   "socio_sancionado": false,
+   "sentencias": 2,
+   "subdeclara": false,
+   "tgr_sin_convenio": true,
+   "convenio_tgr_atrasado": false,
+   "omite_compras": false,
+   "payku_no_llega": false
+  },
+  "caida_trimestre": 1.0,
+  "rubro": "ferreteria",
+  "ventas_base": 10000000,
+  "ventas_reales": {
+   "2025-11": 9641875,
+   "2025-12": 9450952,
+   "2026-01": 9383670,
+   "2026-02": 10452570,
+   "2026-03": 11146333,
+   "2026-04": 11359563,
+   "2026-05": 9599968,
+   "2026-06": 10713870,
+   "2026-07": 10571455,
+   "2026-08": 10272665,
+   "2026-09": 11044313,
+   "2026-10": 9173931,
+   "2026-11": 10867930
+  }
+ },
+ "verdad": {
+  "estructural": {
+   "prob_no_pago": 0.9996,
+   "prob_caja": 0.9995,
+   "prob_conducta": 0.1014,
+   "dscr_real": 0.6956,
+   "flujo_medio_futuro": 1451131,
+   "servicio_total": 2086133,
+   "hazard_mensual": 0.00887,
+   "conducta_mult": 1.0,
+   "factores_conducta": {
+    "perfil": 2.5,
+    "prob_atraso": 1.0,
+    "sentencias": 1.6900000000000002,
+    "tgr_sin_convenio": 1.4
+   },
+   "mes_caida_mediano": 9
+  },
+  "conducta_x0": 0.9995,
+  "conducta_x2": 0.9996,
+  "logistica": {
+   "prob_no_pago": 0.1965,
+   "dscr_logistica": 0.724,
+   "dentro_de_muestra": true
+  }
+ }
+}
