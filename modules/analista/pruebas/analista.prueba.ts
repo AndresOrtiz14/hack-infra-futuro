@@ -123,6 +123,7 @@ describe('Claude redacta y el código revisa', () => {
     const e = { faltantes: [g1], disparadores: [], informe: [] } as unknown as Parameters<typeof detectarRuido>[0];
     const sinCotizacion = { ...PANADERIA.declarado, destinoFondos: 'capital_de_trabajo' as const };
     assert.deepEqual(detectarRuido(e, x, sinCotizacion).map((r) => r.id), ['G1-representante']);
+    assert.equal(detectarRuido(e, x, sinCotizacion)[0].titulo, 'Quién representa a la empresa', 'en palabras, no "G1"');
     const persona = { ...x, pyme: { ...x.pyme, rut: '12.345.678-5' }, fuentes: { ...x.fuentes, KYC: { ...x.fuentes.KYC, crudo: { kyc_ok: true, representante: { rut: '12345678-5' } } } } };
     assert.deepEqual(detectarRuido(e, persona, sinCotizacion).map((r) => r.id), []);
   });

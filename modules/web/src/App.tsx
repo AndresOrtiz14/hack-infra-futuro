@@ -44,8 +44,9 @@ export function App() {
         {config.ladoBanco && <Route path="banco/cartera" element={<BancoCartera />} />}
         {config.ladoBanco && <Route path="banco/cartera/:id" element={<BancoCliente />} />}
         {config.ladoBanco && <Route path="banco/:id" element={<BancoFicha />} />}
-        <Route path="mockups" element={<Mockups />} />
-        <Route path="estilos" element={<Estilos />} />
+        {/* Pantallas de trabajo del equipo: solo en desarrollo, no en el sitio publicado. */}
+        {import.meta.env.DEV && <Route path="mockups" element={<Mockups />} />}
+        {import.meta.env.DEV && <Route path="estilos" element={<Estilos />} />}
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
     </Routes>
