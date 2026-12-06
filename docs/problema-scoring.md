@@ -23,6 +23,15 @@ Antes de financiar a una pyme, quien presta necesita saber quién es, cómo oper
 - El problema que ven: mucho ruido y trabas, y nada que centralice toda la información. Llegar a nivel profundo está muy regulado; se podría resolver con carteras.
 - **Idea que les gustó mucho**: vender el scoring promedio de **carteras de negocios anónimos** que nosotros hayamos calificado, al estilo de los bonos hipotecarios. Eso quita la limitación de compartir datos de una empresa puntual.
 
+## Entrevista con el gerente de riesgo de Itaú (sáb ~23:30)
+Antes fue gerente en Scotiabank. Resumen de Kuro (Martín):
+- "Vamos 2-3 años tarde con la idea original. El cliente final debieran ser las pymes."
+- Alrededor del 50% de las pymes que piden crédito se rechaza por no tener la información ordenada.
+- Flujo de hoy: ejecutivo junta lo básico → crédito devuelve un correo con preguntas → la pyme se demora en juntar más información.
+- Lo básico es el flujo de caja (uso de fondos, cómo va a pagar); después, la industria y el negocio en particular; al final, conocer al gerente general.
+- "Quizás haya un nicho en estandarización de entrevistas con IA para ahorrar tiempo y plata en viajes."
+- Esto dio origen a D-013 (`docs/idea.md`).
+
 ## Por qué el problema es real (cifras con fuente)
 | Dato | Cifra | Fuente |
 |---|---|---|

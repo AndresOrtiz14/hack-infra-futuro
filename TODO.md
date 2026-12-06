@@ -18,6 +18,10 @@ Roles (detalle en `CLAUDE.md`): **Martín** comercial y pitch · **Andrés** apo
 - [ ] [Danilo · gestion, fidelizacion] subir los dos módulos reciclados al proyecto `hackaton` de Dokploy
 
 ## Pendiente
+- [ ] [Danilo + Marco] confirmar D-013 (entrevista de voz + informe por áreas) y decir qué cambia en lo que ya construyeron
+- [ ] [Danilo · entrevista] agente de voz de ElevenLabs con las preguntas de un analista de crédito (panadería) que lee el flujo de caja y repregunta; grabar una entrevista buena de respaldo
+- [ ] [Marco · riesgo] puntaje por área (flujo de caja, uso de fondos y capacidad de pago, industria, gestión y visión, identidad y socios) con lo que falta
+- [ ] [? · legal] responder el "Pendiente legal" de `docs/idea.md` (otra sesión lo investiga)
 Idea nueva (D-011). Lo del fiado (`plata`, cobranza, sobres) queda sin efecto.
 - [ ] [Martín] modelo de negocio en `docs/negocio/`: quién paga (financista por cartera o suscripción; pyme gratis) y cuánto
 - [ ] [Martín + Andrés] esqueleto del pitch en `docs/pitch/` con las cifras de `docs/problema-scoring.md`
