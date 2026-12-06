@@ -32,4 +32,23 @@ export const config = {
   tema: 'apta' as 'neu' | 'apta',
   /** Velocidad de la entrevista grabada (1 = tiempo real). */
   velocidadEntrevista: 1,
+  /** Demo rápido (Andrés, 06-12): en /pyme/datos, "Seguir" con la pregunta vacía la rellena con estos datos y
+   *  avanza, para no escribir las 14 respuestas frente al jurado. Con null, "Seguir" exige la respuesta.
+   *  Es el negocio de prueba `almacenlastresmarias` de modules/senales (ficticio, todo cuadra). */
+  datosDeEjemplo: {
+    nombre: 'Amaranta Quiroz Belmar',
+    rut: '15.432.871-8',
+    empresaRut: '77.910.234-3',
+    empresaNombre: 'Comercial Las Tres Marias SpA',
+    rubro: 'Almacén o minimarket',
+    region: 'Biobío',
+    desde: 2019,
+    ventasMes: 8_000_000,
+    medios: ['Efectivo', 'Tarjeta o link de pago', 'Transferencia'],
+    registro: 'En un sistema de ventas, como HiGestio',
+    paraQue: 'Capital de trabajo',
+  } as {
+    nombre: string; rut: string; empresaRut: string; empresaNombre: string; rubro: string; region: string; desde: number
+    ventasMes: number; medios: string[]; registro: string; paraQue: string
+  } | null,
 }

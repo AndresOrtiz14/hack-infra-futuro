@@ -103,11 +103,18 @@ export function PymeDatos() {
     paraQue: d.paraQue.trim().length > 2,
   }
   const ultimo = i === PREGUNTAS.length - 1
+  const ejemplo = config.datosDeEjemplo
   const seguir = (e?: FormEvent) => {
     e?.preventDefault()
-    if (!valido[p.id]) return
+    let listos = d
+    if (!valido[p.id]) {
+      // Demo rápido: la pregunta vacía se rellena con el dato de ejemplo (config.datosDeEjemplo) y se avanza.
+      if (!ejemplo || p.id === 'cargo' || p.id === 'monto' || p.id === 'plazo') return
+      listos = { ...d, [p.id]: ejemplo[p.id] }
+      setD(listos)
+    }
     if (!ultimo) return ir(i + 1)
-    cambiar({ datos: d })
+    cambiar({ datos: listos })
     navegar('/pyme')
   }
   /** Las preguntas de una sola opción avanzan solas al elegir. */
@@ -306,7 +313,7 @@ export function PymeDatos() {
           ) : (
             <span />
           )}
-          <button type="submit" className="btn btn-primario" style={{ width: 'auto' }} disabled={!valido[p.id]}>
+          <button type="submit" className="btn btn-primario" style={{ width: 'auto' }} disabled={!valido[p.id] && (!ejemplo || p.id === 'cargo' || p.id === 'monto' || p.id === 'plazo')}>
             {ultimo ? 'Conectar mis datos →' : 'Seguir →'}
           </button>
         </div>

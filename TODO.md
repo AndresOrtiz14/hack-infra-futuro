@@ -46,6 +46,7 @@ Idea nueva (D-011). Lo del fiado (`plata`, cobranza, sobres) queda sin efecto.
 - [ ] [Martín] anotar en `docs/evento.md` la rúbrica, la URL y los modelos de Velum, y el hotspot de respaldo
 
 ## Hecho
+- [x] [Andrés · interfaz] demo rápido en `/pyme/datos`: "Seguir" con la pregunta vacía la rellena con `config.datosDeEjemplo` (Almacén Las Tres Marías, ficticio) y avanza
 - [x] [Andrés · negocio] modelo de negocio en `docs/negocio/modelo.md` y D-014 (deja sin efecto D-012)
 - [x] [Martín · pitch] análisis de competencia en `docs/pitch/competencia.md`
 - [x] [Martín · docs] roles y dueños por carpeta en `CLAUDE.md`; borrador del contrato de `riesgo` en `shared/CONTRATOS.md`
