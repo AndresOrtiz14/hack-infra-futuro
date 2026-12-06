@@ -12,7 +12,7 @@ from . import calificacion, compuertas, disparadores, estandar, estocastico, nor
 from .comun import ESTADOS, FUENTES, FUENTES_OPCIONALES, ExpedienteInvalido, SinConsentimiento
 from .faltantes import DATO_FALTANTE, MEDIA, castigo_base, fila, ordenar
 
-VERSION_MODELO = "0.5.2"
+VERSION_MODELO = "0.5.3"
 SCORECARDS = scorecard.cargar_config()
 
 

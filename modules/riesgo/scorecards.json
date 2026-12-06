@@ -1,6 +1,6 @@
 {
   "_nota": "Scorecards expertos iniciales (MODELO.md §1.4). Cada variable: peso interno y tramos ascendentes; el primer tramo cuyo 'hasta' es >= valor da los puntos (0 a 10); el último tramo, sin 'hasta', toma el resto. Se calibran con datos reales sin tocar el código.",
-  "version": "0.5.2",
+  "version": "0.5.3",
   "calidad": {"verificado": 1.0, "derivado": 0.8, "declarado": 0.6},
   "cobertura_minima": 0.4,
   "disparadores": {
@@ -28,9 +28,12 @@
                    "_topes": "0.5.2 (Marco): reglas de analista que el promedio no compensa; se aplican después del piso. Miran datos, no dudas: la entrevista no los quita.",
                    "topes": [
                      {"id": "no_cubre_cuota", "variable": "cobertura_cuota", "prob": "bajo_1", "prob_max": 0.5, "valor_min": 1.0, "global_max": 49.9,
+                      "salvo_caja": {"holgura_meses": 3}, "proporcional": {"piso": 0.4},
+                      "_053": "0.5.3 (Marco, estrés de V6 con 500 sets): no se aplica si la caja (sin préstamos recibidos en los últimos 3 meses) paga el déficit de la cuota durante todo el plazo y aún le quedan 3 meses de egresos; y el máximo es global_max × DSCR (mínimo piso × global_max), para que bajo el tope se conserve el orden por capacidad de pago",
                       "motivo": "el flujo no alcanza para la cuota en la mayoría de los escenarios",
                       "fuente": "SBA SOP 50 10 y EBA/GL/2020/06: la capacidad de pago es condición, no un factor que se compensa"},
-                     {"id": "capacidad_sin_verificar", "sin_dato": "flujo_neto_mes", "global_max": 49.9,
+                     {"id": "capacidad_sin_verificar", "sin_dato": "flujo_neto_mes", "global_max": 20.0,
+                      "_053": "0.5.3: igual al mínimo del tope proporcional (49,9 × 0,4): esconder el ERP y el banco nunca queda mejor que mostrar un flujo que no cubre la cuota",
                       "motivo": "sin flujo de caja (ni ERP ni banco) no se puede verificar que cubra la cuota: conectar el ERP o el banco"},
                      {"id": "ventas_en_caida", "disparador": "T4", "global_max": 74.9,
                       "motivo": "las ventas vienen cayendo (T4): no puede quedar en tramo bajo"}]},
@@ -79,7 +82,8 @@
     }
   },
   "entrevista": {"_nota": "§8b: explicada recupera una fracción del castigo, contradicha lo sube. Los disparadores en no_cambian son verificados por terceros.",
-                 "explicada_recupera": 0.5, "contradicha_sube": 0.5, "no_cambian": ["T6"]},
+                 "explicada_recupera": 0.5, "contradicha_sube": 0.5, "no_cambian": ["T6"],
+                 "limites_datos": {"_nota": "0.5.3 (Marco): un dato aportado fuera de estos límites se ignora con aviso (un plazo de 600 meses o un monto de 1 CLP levantaban el tope de capacidad de pago)", "plazo_meses_max": 120, "monto_solicitado_min": 500000}},
   "filtro": {"fuentes_requeridas": ["FA", "CR"], "al_menos_una_de": [["PK", "BA"]],
              "_nota": "0.5.0 (Danilo, 06-12): antes pedía ERP, PK, FA y CR. Ahora el SII y Croma, y una fuente de cobros reales (Payku o el banco). Sin ERP no se excluye: baja el global"},
   "coherencia_con_sii": {"banco_min": 0.70,

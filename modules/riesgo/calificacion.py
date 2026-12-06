@@ -7,6 +7,9 @@
   (P(DSCR < 1) > `prob_max`, o DSCR puntual < 1 sin distribución), el global queda bajo el tramo medio; sin flujo
   de caja (ni ERP ni banco) la capacidad no se puede verificar y queda igual; si sus ventas caen (T4), no llega al
   tramo bajo. Los topes miran datos, no dudas: explicar en la entrevista no los quita.
+- 0.5.3 (estrés de V6 con 500 sets): el tope no_cubre_cuota no se aplica si la caja cubre el déficit durante todo
+  el plazo y aún le quedan `holgura_meses` de egresos (`caja_holgura_meses` de cobertura_cuota) y su máximo es global_max × DSCR (con piso), para conservar el
+  orden por capacidad de pago bajo el tope.
 - PD logística anclada: en el centro del tramo medio vale `pd_ancla` (4,91 %, CMF B-1); más global, menos PD.
 - Semáforo: rojo si falla una compuerta o el tramo es alto; verde si el tramo es bajo o medio y no hay
   filas abiertas en la base de faltantes; amarillo en otro caso.
@@ -71,8 +74,15 @@ def topes(vs_por_codigo: Dict[str, Dict[str, Any]], activos: List[str], cfg: Dic
             si, dato = v["valor"] < t["valor_min"], f"valor puntual {v['valor']:.2f}, sin distribución"
         else:
             si = False
+        sc = t.get("salvo_caja")
+        if si and sc and (v.get("caja_holgura_meses") or -1) >= sc.get("holgura_meses", 3):
+            continue  # 0.5.3: la caja paga el déficit de todo el plazo y aún le quedan meses de egresos
         if si:
-            out.append({"id": t["id"], "global_max": t["global_max"], "motivo": f"{t['motivo']} ({dato})"})
+            g_max = t["global_max"]
+            if t.get("proporcional") and v.get("valor") is not None:
+                # 0.5.3: bajo el tope se conserva el orden por capacidad de pago (antes todo empataba en 49,9)
+                g_max = round(t["global_max"] * max(t["proporcional"].get("piso", 0.0), min(1.0, v["valor"])), 1)
+            out.append({"id": t["id"], "global_max": g_max, "motivo": f"{t['motivo']} ({dato})"})
     return out
 
 

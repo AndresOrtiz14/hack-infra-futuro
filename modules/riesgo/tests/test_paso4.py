@@ -152,7 +152,10 @@ class TestCalificacion(unittest.TestCase):
         ev = riesgo.evaluar_pyme(expediente_demo())
         c = ev["calificacion"]
         self.assertEqual([t["id"] for t in c["topes"]], ["no_cubre_cuota"])
-        self.assertEqual(c["global"], 49.9)
+        # 0.5.3: el tope es 49,9 × DSCR (piso 0,4), para conservar el orden por capacidad de pago bajo el tope
+        dscr = next(v for v in ev["variables"] if v["codigo"] == "cobertura_cuota")["valor"]
+        self.assertEqual(c["global"], round(49.9 * max(0.4, min(1.0, dscr)), 1))
+        self.assertLess(c["global"], 49.9)
         self.assertGreater(c["global_sin_tope"], 50)  # sin el tope quedaría en tramo medio
         self.assertEqual((c["tramo"], c["semaforo"]), ("alto", "rojo"))
         area = next(a for a in ev["areas"] if a["area"] == "flujo_de_caja")

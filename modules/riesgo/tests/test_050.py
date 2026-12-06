@@ -263,7 +263,7 @@ class TestDisparadores050(unittest.TestCase):
 class TestVersion(unittest.TestCase):
     def test_version(self):
         ev = riesgo.evaluar_pyme(expediente())
-        self.assertEqual(ev["version_modelo"], "0.5.2")
+        self.assertEqual(ev["version_modelo"], "0.5.3")
         self.assertIn("BA", riesgo.FUENTES)
 
 

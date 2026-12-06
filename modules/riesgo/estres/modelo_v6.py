@@ -47,8 +47,13 @@ def asegurar_copia() -> str:
     return COPIA
 
 
+# ESTRES_MODELO=actual corre contra modules/riesgo tal como está en el árbol de trabajo (para medir una versión
+# nueva contra la misma verdad); sin la variable, contra la copia fija de V6.
+ACTUAL = os.environ.get("ESTRES_MODELO") == "actual"
+
+
 def _importar():
-    copia = asegurar_copia()
+    copia = os.path.join(RAIZ, "modules") if ACTUAL else asegurar_copia()
     previo = sys.modules.get("riesgo")
     if previo is not None and not os.path.abspath(previo.__file__).startswith(copia):
         raise ImportError(f"`riesgo` ya estaba importado desde {previo.__file__}; importa modelo_v6 antes")
@@ -62,7 +67,9 @@ riesgo = _importar()
 from riesgo import evaluar as _evaluar  # noqa: E402
 
 VERSION = _evaluar.VERSION_MODELO
-if VERSION != "0.5.2":
+if ACTUAL:
+    COMMIT = "árbol de trabajo"
+elif VERSION != "0.5.2":
     raise ImportError(f"la copia dice versión {VERSION}; se esperaba 0.5.2 (V6, {COMMIT})")
 
 __all__ = ["riesgo", "COMMIT", "VERSION", "COPIA", "RAIZ", "RESULTADOS"]

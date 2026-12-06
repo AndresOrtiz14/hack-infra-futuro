@@ -21,6 +21,7 @@ from . import calificacion
 from .comun import CONECTADA
 from .evaluar import SCORECARDS, evaluar_pyme
 from .faltantes import castigo_base, es_alta, ordenar
+from .normalizar import a_clp, a_meses
 
 ESTADOS_RESPUESTA = ("explicada", "contradicha", "sin_respuesta", "dato_aportado")
 ABIERTOS = ("abierta", "sin_respuesta", "contradicha")
@@ -33,15 +34,57 @@ CONDICIONES = {
 }
 
 
-def _validar(respuestas: List[Dict[str, Any]]) -> Dict[str, Dict[str, Any]]:
-    por_id = {}
+def _validar(respuestas: List[Dict[str, Any]]):
+    """`(por_id, duplicadas)`. 0.5.3: con un id repetido vale la primera respuesta y las otras se ignoran con aviso
+    (antes ganaba la última, y una respuesta posterior podía tapar una contradicción)."""
+    por_id: Dict[str, Dict[str, Any]] = {}
+    duplicadas: List[str] = []
     for r in respuestas or []:
         if not isinstance(r, dict) or not r.get("id"):
             raise ValueError(f"respuesta sin id: {r!r}")
         if r.get("estado") not in ESTADOS_RESPUESTA:
             raise ValueError(f"{r['id']}: estado inválido {r.get('estado')!r}; usar uno de {ESTADOS_RESPUESTA}")
-        por_id[r["id"]] = r
-    return por_id
+        if str(r["id"]) in por_id:
+            duplicadas.append(str(r["id"]))
+            continue
+        por_id[str(r["id"])] = r
+    return por_id, duplicadas
+
+
+DATOS_MONTO = ("monto_solicitado", "deuda_financiera", "cuotas_vigentes_mes", "garantia_valor")
+DATOS_TEXTO = ("destino_fondos", "garantia_tipo")
+
+
+def _limpiar_datos(datos: Any, cfg: Dict[str, Any]):
+    """0.5.3: solo los datos conocidos y con valores posibles. `(limpios, avisos)`. Un monto, un plazo o unas
+    cuotas absurdas ya no levantan el tope de capacidad de pago: se descartan y se avisa."""
+    lim = (cfg.get("entrevista") or {}).get("limites_datos") or {}
+    plazo_max, monto_min = lim.get("plazo_meses_max", 120), lim.get("monto_solicitado_min", 500000)
+    limpios: Dict[str, Any] = {}
+    avisos: List[str] = []
+    if not isinstance(datos, dict):
+        return limpios, ["datos aportados que no son un objeto: se ignoran"]
+    for k, v in datos.items():
+        if k == "plazo_meses":
+            x = a_meses(v)
+            if x is None or x > plazo_max:
+                avisos.append(f"plazo_meses aportado inválido ({v!r}; entre 1 y {plazo_max}): se ignora")
+                continue
+        elif k in DATOS_MONTO:
+            x = a_clp(v)
+            if x is None or x < 0 or (k == "monto_solicitado" and x < monto_min):
+                avisos.append(f"{k} aportado inválido ({v!r}): se ignora")
+                continue
+        elif k in DATOS_TEXTO:
+            if not isinstance(v, str) or not v.strip():
+                avisos.append(f"{k} aportado vacío o no es texto: se ignora")
+                continue
+            x = v.strip()[:200]
+        else:
+            avisos.append(f"dato aportado desconocido {k!r}: se ignora")
+            continue
+        limpios[k] = x
+    return limpios, avisos
 
 
 def _reevaluar(expediente: Dict[str, Any], datos: Dict[str, Any], scorecards: Optional[Dict[str, Any]]):
@@ -281,13 +324,26 @@ def aplicar_respuestas(evaluacion: Dict[str, Any], respuestas: List[Dict[str, An
                        scorecards: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
     """`respuestas`: `[{id, estado: explicada|contradicha|sin_respuesta|dato_aportado, resumen, datos?}]`."""
     cfg = dict(SCORECARDS, **(scorecards or {}))
-    por_id = _validar(respuestas)
+    por_id, duplicadas = _validar(respuestas)
     ids = {f["id"] for f in evaluacion["faltantes"]}
+    avisos = [f"respuesta repetida para {i}: vale la primera" for i in duplicadas]
     datos: Dict[str, Any] = {}
-    for r in por_id.values():
-        if r["estado"] == "dato_aportado" and r.get("datos"):
-            datos.update(r["datos"])
-    avisos = []
+    for i, r in list(por_id.items()):
+        if r["estado"] != "dato_aportado":
+            continue
+        if i not in ids:  # 0.5.3: un id que no es fila de la base no aporta datos
+            if r.get("datos"):
+                avisos.append(f"{i} no es una fila de la base: sus datos se ignoran")
+            continue
+        limpios, av = _limpiar_datos(r.get("datos"), cfg) if r.get("datos") is not None else ({}, [])
+        avisos += [f"{i}: {a}" for a in av]
+        if not limpios:
+            # 0.5.3: dato_aportado sin un dato válido no cierra la fila: cuenta como explicada
+            por_id[i] = dict(r, estado="explicada",
+                             resumen=(r.get("resumen") or "") + " [dato_aportado sin datos válidos: cuenta como explicada]")
+            avisos.append(f"{i}: dato_aportado sin datos válidos, cuenta como explicada")
+            continue
+        datos.update(limpios)
     ev = evaluacion
     if datos and expediente is not None:
         ev = _reevaluar(expediente, datos, scorecards)

@@ -53,9 +53,15 @@ def puntuar_area(area: str, cfg_area: Dict[str, Any], variables: Dict[str, Dict[
             sin_dato_vars.append({"codigo": codigo, "motivo": v["motivo_sin_dato"] if v else "no_calculada",
                               "peso": cv["peso"], "castiga": castiga})
             continue
-        if not isinstance(v["valor"], (int, float)):
-            raise ValueError(f"{codigo}: el scorecard solo puntúa valores numéricos")
-        i, pts = tramo(float(v["valor"]), cv["tramos"])
+        try:
+            x = float(v["valor"])  # 0.5.3: un número como texto ("2") se puntúa; un texto que no es número, no
+            ok = x == x and x not in (float("inf"), float("-inf")) and not isinstance(v["valor"], bool)
+        except (TypeError, ValueError):
+            ok = False
+        if not ok:
+            sin_dato_vars.append({"codigo": codigo, "motivo": "valor_no_numerico", "peso": cv["peso"], "castiga": False})
+            continue
+        i, pts = tramo(x, cv["tramos"])
         obtenidos += pts * cv["peso"]
         maximos += PUNTOS_MAX * cv["peso"]
         peso_con_dato += cv["peso"]
