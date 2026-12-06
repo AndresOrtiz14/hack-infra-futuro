@@ -386,6 +386,31 @@ describe('empresa real: informe, voz y carpeta', () => {
     assert.ok(!llamadasAfuera.some((x) => x.url.includes('elevenlabs')), 'ni siquiera se pide el token');
   });
 
+  test('la orientación pagada dice qué documento conseguir, no repite la revisión gratis (Danilo, 06-12)', async () => {
+    // "el sistema muestra la misma pantalla de la consulta gratuita con el agente al pagar el payku directo".
+    entorno({ ...conHiGestio, ...conFapro });
+    const id = await conectarTodo();
+    assert.equal((await pedir(`/api/sesion/${id}/orientacion`)).body.contenido, null, 'sin pagar no trae nada');
+    await pedir(`/api/sesion/${id}/informe`);
+    const s = buscarSesion(id)!;
+    // Una fuente que la pyme no conectó (T12) no es un documento que le falte. Y una de ventas sí lo es.
+    s.dudas.push(
+      { id: 'T12-PK', tema: 'modelo', titulo: 'Fuente no conectada', queNoCalza: 'PK: fallida (no está conectada)', estado: 'abierta', conQue: null, loQueDijo: null, actualizada: null },
+      { id: 'R-VENTAS-PRUEBA', tema: 'ventas', titulo: 'Lo que declara no calza con el SII', queNoCalza: 'Declaró 5,5 millones y el SII dice 4,0.', estado: 'abierta', conQue: null, loQueDijo: null, actualizada: null },
+    );
+    assert.equal((await pedir(`/api/sesion/${id}/orientacion`, {})).body.pagado, true);
+    const c = (await pedir(`/api/sesion/${id}/orientacion`)).body.contenido;
+    assert.ok(Array.isArray(c.porConseguir) && typeof c.soloConversando === 'number', JSON.stringify(c).slice(0, 300));
+    const ventas = c.porConseguir.find((x: any) => x.duda === 'Lo que declara no calza con el SII');
+    assert.ok(ventas, 'la duda de ventas trae su documento');
+    assert.match(ventas.titulo, /cartola|libro de ventas/i);
+    assert.ok(!JSON.stringify(c.porConseguir).includes('Fuente no conectada'), 'sin las fuentes no conectadas');
+    assert.ok(!JSON.stringify(c.porConseguir).includes('Cierra la duda'), 'sin la frase interna');
+    const abiertas = s.dudas.filter((x) => x.estado === 'abierta' && !x.id.startsWith('T12'));
+    assert.ok(c.porConseguir.length + c.soloConversando <= abiertas.length);
+    assert.ok(c.porConseguir.length + c.soloConversando >= 1);
+  });
+
   test('la carpeta: solo con la orientación pagada; se descarga en un zip con todos los datos y se manda por Resend sin fingir', async () => {
     entorno({ ...conHiGestio, ...conFapro });
     const id = await conectarTodo();

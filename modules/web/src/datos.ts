@@ -538,6 +538,14 @@ export interface FichaFinancista {
   notas?: string[]
 }
 
+export interface PorConseguir {
+  /** El documento, en simple ("Cartola del banco o libro de ventas de los últimos 3 meses"). */
+  titulo: string
+  paraQue: string
+  /** La duda que respalda. */
+  duda: string
+}
+
 export interface Orientacion {
   pagado: boolean
   precio: number
@@ -548,6 +556,10 @@ export interface Orientacion {
   guiaDocumentos: (GuiaDocumento & { id?: string })[]
   /** "Es una guía según requisitos públicos…": va junto a los financistas. null = el servidor no lo mandó. */
   aviso: string | null
+  /** De cada duda abierta, el documento que la respalda ante un banco (lo que se paga: orientación sobre la documentación). */
+  porConseguir: PorConseguir[]
+  /** Dudas abiertas que se aclaran solo conversando, sin documento: van al agente, que es gratis. */
+  soloConversando: number
   /** Deuda con Tesorería sin convenio, según el informe. null = no se sabe. */
   deudaTesoreria: number | null
   /** El servidor todavía no tiene la orientación (o no respondió): el pago se simula aquí y no hay financistas. */
@@ -562,7 +574,14 @@ interface OrientacionServidor {
   pagado: boolean
   precio: number
   cobro: Cobro | null
-  contenido: { segmento?: string; financistas: Financista[]; guiaDocumentos?: (GuiaDocumento & { id?: string })[]; aviso?: string } | null
+  contenido: {
+    segmento?: string
+    financistas: Financista[]
+    guiaDocumentos?: (GuiaDocumento & { id?: string })[]
+    aviso?: string
+    porConseguir?: PorConseguir[]
+    soloConversando?: number
+  } | null
 }
 
 async function deudaTesoreria(id: string): Promise<number | null> {
@@ -582,6 +601,8 @@ function orientacionLocal(): Orientacion {
     financistas: [],
     guiaDocumentos: [],
     aviso: null,
+    porConseguir: [],
+    soloConversando: 0,
     deudaTesoreria: null,
     enLaInterfaz: true,
   }
@@ -608,6 +629,8 @@ export function leerOrientacion(pd: Pedido): Promise<Orientacion> {
           financistas: o.contenido?.financistas ?? [],
           guiaDocumentos: o.contenido?.guiaDocumentos ?? [],
           aviso: o.contenido?.aviso ?? null,
+          porConseguir: o.contenido?.porConseguir ?? [],
+          soloConversando: o.contenido?.soloConversando ?? 0,
           deudaTesoreria: await deudaTesoreria(id),
           enLaInterfaz: false,
         }

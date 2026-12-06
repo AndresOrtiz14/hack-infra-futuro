@@ -21,6 +21,7 @@ import {
   type FichaFinancista,
   type Financista,
   type GuiaDocumento,
+  type Orientacion,
   type Perfil,
   type Pyme,
 } from '../datos'
@@ -87,7 +88,8 @@ interface Punto {
 
 function enRegla(perfil: Perfil, pyme: Pyme, estado: EstadoDemo, deuda: number | null): Punto[] {
   const p: Punto[] = []
-  if (estado.conectadas.length) p.push({ titulo: `Conectaste ${estado.conectadas.length} fuentes`, detalle: estado.conectadas.map((f) => NOMBRE_FUENTE[f]).join(', ') + '.' })
+  const n = estado.conectadas.length
+  if (n) p.push({ titulo: n === 1 ? 'Conectaste 1 fuente' : `Conectaste ${n} fuentes`, detalle: estado.conectadas.map((f) => NOMBRE_FUENTE[f]).join(', ') + '.' })
   for (const d of perfil.dudas.filter((d) => d.estado !== 'abierta'))
     p.push({ titulo: d.titulo, detalle: d.respuesta ? frase(d.respuesta) : 'Aclarado con el agente.', estado: d.estado === 'explicada' ? 'explicada' : 'validada' })
   if (pyme.socios.length && pyme.socios.every((s) => !s.alerta)) p.push({ titulo: 'Tus socios no tienen alertas', detalle: 'Sin sanciones de la CMF.' })
@@ -97,20 +99,36 @@ function enRegla(perfil: Perfil, pyme: Pyme, estado: EstadoDemo, deuda: number |
   return p
 }
 
-function porOrdenar(perfil: Perfil, pyme: Pyme, deuda: number | null): Punto[] {
-  const p: Punto[] = []
-  for (const d of perfil.dudas.filter((d) => d.estado === 'abierta'))
-    p.push({ titulo: d.titulo, detalle: `${d.evidencia}.`, accion: { a: '/pyme/revision', texto: 'Aclararlo gratis con el agente' } })
+/**
+ * Lo que se paga es orientación sobre la documentación, no la revisión otra vez: de cada duda abierta, el papel que
+ * la respalda ante un banco, y lo que conviene ordenar antes de pedir. Lo que se aclara solo conversando va en una
+ * línea hacia el agente, que es gratis (Danilo, 06-12: "muestra la misma pantalla de la consulta gratuita").
+ */
+function porOrdenar(o: Orientacion, perfil: Perfil, pyme: Pyme, deuda: number | null): Punto[] {
+  const p: Punto[] = o.porConseguir.map((x) => ({
+    titulo: x.titulo,
+    detalle: `${x.paraQue.replace(/\.?\s*$/, '.')} Responde a: ${x.duda.charAt(0).toLowerCase()}${x.duda.slice(1)}.`,
+  }))
   // La sanción de un socio ya viene como duda (fuente CR): no se repite.
   const sancionEnDudas = perfil.dudas.some((d) => d.fuente.codigo === 'CR')
   for (const s of pyme.socios.filter((s) => s.alerta && !sancionEnDudas))
     p.push({ titulo: `Un socio (${s.porcentaje}%) tiene una sanción de la CMF`, detalle: 'Lleva por escrito qué pasó y cómo se resolvió: el banco te lo va a pedir.' })
-  if (deuda && deuda > 0) p.push({ titulo: `Debes ${millones(deuda)} a Tesorería sin convenio`, detalle: 'Haz un convenio de pago antes de pedir: con deuda sin convenio es difícil que te presten.' })
-  const bajas: Area[] = [...perfil.areas].filter((a) => a.puntaje < 60 || a.falta).sort((a, b) => a.puntaje - b.puntaje)
-  for (const a of bajas)
+  if (deuda && deuda > 0 && !o.porConseguir.some((x) => /tesorer/i.test(x.titulo)))
+    p.push({ titulo: `Debes ${millones(deuda)} a Tesorería sin convenio`, detalle: 'Haz un convenio de pago antes de pedir: con deuda sin convenio es difícil que te presten.' })
+  const bajas: Area[] = [...perfil.areas].filter((a) => !a.falta && a.puntaje < 60).sort((a, b) => a.puntaje - b.puntaje)
+  for (const a of bajas) p.push({ titulo: `${a.nombre}: ${a.puntaje} de 100`, detalle: CONSEJO_AREA[a.id] ?? 'Es tu área más baja: conviene mejorarla primero.' })
+  const sinPuntaje = perfil.areas.filter((a) => a.falta)
+  if (sinPuntaje.length)
     p.push({
-      titulo: a.falta ? `${a.nombre}: sin puntaje todavía` : `${a.nombre}: ${a.puntaje} de 100`,
-      detalle: a.falta ?? CONSEJO_AREA[a.id] ?? 'Es tu área más baja: conviene mejorarla primero.',
+      titulo: sinPuntaje.length === perfil.areas.length ? 'Tus áreas todavía no tienen puntaje' : `${sinPuntaje.length} áreas sin puntaje todavía`,
+      detalle: 'Con más fuentes conectadas (tu sistema de ventas o tu banco), el banco ve tu negocio completo.',
+      accion: { a: '/pyme', texto: 'Conectar otra fuente' },
+    })
+  if (o.soloConversando > 0)
+    p.push({
+      titulo: o.soloConversando === 1 ? 'Una cosa se aclara conversando' : `${o.soloConversando} cosas se aclaran conversando`,
+      detalle: 'No necesitan un papel: cuéntale al agente qué pasó y queda en tu perfil.',
+      accion: { a: '/pyme/revision', texto: 'Aclararlo gratis con el agente' },
     })
   return p
 }
@@ -556,7 +574,7 @@ export function PymeOrientacion() {
 
   const deuda = o.deudaTesoreria
   const bien = enRegla(perfil, pyme, estado, deuda)
-  const falta = porOrdenar(perfil, pyme, deuda)
+  const falta = porOrdenar(o, perfil, pyme, deuda)
   // Parte mostrando el primero: así la ficha completa se ve sin buscarla.
   const ficha = o.financistas.find((f) => f.id === elegido) ?? o.financistas[0]
 
@@ -632,7 +650,10 @@ export function PymeOrientacion() {
               <p style={{ margin: '4px 0 0' }}>
                 <b>{ESTADO_GLOBAL[perfil.semaforo]}</b>
               </p>
-              {perfil.areas.map((a, i) => (
+              {perfil.areas.every((a) => a.falta) && (
+                <p className="nota" style={{ margin: '8px 0 0' }}>Todavía no hay puntaje por área: abajo te decimos cómo conseguirlo.</p>
+              )}
+              {perfil.areas.some((a) => !a.falta) && perfil.areas.map((a, i) => (
                 <div key={a.id} className="area">
                   <div className="area-top">
                     <span className="area-nombre">{a.nombre}</span>
@@ -653,7 +674,7 @@ export function PymeOrientacion() {
           </div>
 
           <Tarjeta i={3}>
-            <div className="etiqueta">Lo que te falta, en orden</div>
+            <div className="etiqueta">Lo que te falta para pedir, en orden</div>
             <Lista puntos={falta} estado="abierta" vacio="No encontramos nada que ordenar: puedes pedir." />
           </Tarjeta>
 
