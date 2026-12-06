@@ -30,7 +30,7 @@ Contraste: el morado sobre blanco da 4,2:1 y sobre el gris `#e6eaf0` un poco men
 
 ## Para presentaciones (Canva, Slides o PPT)
 Lo mismo que la app, simplificado, porque Canva no hace dos sombras:
-- **Fondo**: `#e6eaf0` con 2 o 3 círculos grandes y muy difuminados (morado `#9d69a3`, amarillo `#f8f32b` al 20–25 %, lila `#dcc8de`; morado y lila al 40 %). O una imagen del fondo de la app.
+- **Fondo**: `#e6eaf0` con 2 o 3 círculos grandes y muy difuminados (morado `#9d69a3`, amarillo `#f8f32b` al 20–25 %, lila `#dcc8de`; morado y lila al 40 %). O directo la imagen `fondo-laminas.png` (1600×900, la misma que usa la presentación de apoyo).
 - **Tarjetas**: rectángulo `#e6eaf0`, esquinas de 22 px, sombra suave hacia abajo a la derecha (gris `#c3c8d0`, desenfoque alto). Sin borde.
 - **Texto**: títulos en Geist 600 color `#000000`; cuerpo en Geist 400 `#2a2f3a`; notas en `#5b6270`. Si no está Geist, usar Inter.
 - **Cifras grandes** en `#000000`, con la fuente debajo en una píldora amarilla `#fcf8a0` con texto negro. Igual que en la app, ninguna cifra sin su fuente.
