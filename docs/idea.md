@@ -42,13 +42,15 @@ Problema, validación con fuentes, competencia y riesgos: `docs/problema-scoring
 ## Piezas (módulos) y dueños
 | Módulo | Qué hace | Dueño | Depende de |
 |---|---|---|---|
-| `identidad` (por crear) | KYC del representante y KYB de la empresa con sus accionistas >10%, recursivo | por asignar | Croma |
-| `senales` (por crear) | Señales de cómo opera la pyme a partir de sus cobros en Payku | por asignar | Payku |
-| `riesgo` (por crear) | Alertas de fraude y puntaje explicado con sus 3 razones | por asignar | `identidad`, `senales` |
-| `carteras` (por crear) | Agrupa pymes verificadas por rubro y riesgo, con tamaño mínimo; calcula riesgo y rentabilidad promedio; recibe ofertas y revela la identidad solo con doble consentimiento | por asignar | `riesgo` |
-| `agente` (por crear, desde `kit/agente-produccion`) | El agente que verifica a la pyme y le explica su puntaje, con guardarraíles y trace visible | por asignar | todos |
-| interfaz del demo | Dos pantallas: la de la pyme (consentimiento, árbol de accionistas, señales, alertas, puntaje y trace) y el panel del financista (carteras anónimas y ofertas) | por asignar | todos |
+| `identidad` (por crear) | KYC del representante y KYB de la empresa con sus accionistas >10%, recursivo | Danilo | Croma |
+| `senales` (por crear) | Señales de cómo opera la pyme a partir de sus cobros en Payku | Danilo | Payku |
+| `riesgo` (por crear) | Modelo estadístico: alertas de fraude, puntaje explicado con sus 3 razones y los números de cada cartera | Marco | `identidad`, `senales` |
+| `carteras` (por crear) | Agrupa pymes verificadas por rubro y riesgo, con tamaño mínimo; calcula riesgo y rentabilidad promedio; recibe ofertas y revela la identidad solo con doble consentimiento (los números los calcula `riesgo`) | Danilo | `riesgo` |
+| `agente` (por crear, desde `kit/agente-produccion`) | El agente que verifica a la pyme y le explica su puntaje, con guardarraíles y trace visible | Danilo | todos |
+| interfaz del demo | Dos pantallas: la de la pyme (consentimiento, árbol de accionistas, señales, alertas, puntaje y trace) y el panel del financista (carteras anónimas y ofertas) | Danilo | todos |
 | `gestion`, `fidelizacion` | HiGestio y LoyalGrowth reciclados (D-009). Ya no son el héroe; la gestión puede ser una fuente más de ventas en el pitch | Danilo | — |
+
+Comercial (validación, modelo de negocio, pitch): Martín, con Andrés de apoyo. Roles completos en `CLAUDE.md`.
 
 ## Fuera de alcance
 - Verificación facial real: en la demo va simulada (dato biométrico).

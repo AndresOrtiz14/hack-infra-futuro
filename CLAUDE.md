@@ -1,15 +1,34 @@
 # Hack Infra Futuro 2026 · equipo de 4
 
-Hackathon presencial en la UDD. Hacking del sábado 5 a las 17:30 al domingo 6 a las 13:00 (hora de Santiago).
+Hackathon presencial en la UDD. Equipo: Martín, Andrés, Marco y Danilo (roles abajo). Hacking del sábado 5 a las 17:30 al domingo 6 a las 13:00 (hora de Santiago).
 Objetivo: **un demo que funcione con un sistema real**, mostrado al jurado en la mesa (13:45) y, si quedamos, en el escenario (16:15).
 Velocidad antes que elegancia. Todo lo que no sale en el guion del demo es fuera de alcance.
 
 Los cuatro programamos con Claude Code sobre este mismo repo. Este archivo es el contexto común: si algo de aquí está desactualizado, se corrige aquí primero.
 
-## Quién soy
-Cada persona crea en su copia un `CLAUDE.local.md` (no se sube al repo) con una línea:
-`Soy P2 (Nombre), núcleo del agente. Mis módulos: modules/agente.`
-Así Claude Code sabe en qué módulo puede trabajar sin preguntar.
+## Quién soy: roles y dueños
+Cada persona crea en su copia un `CLAUDE.local.md` (no se sube al repo) con **su línea** de la tabla de abajo, por ejemplo:
+`Soy Marco, modelo de riesgo. Mis carpetas: modules/riesgo, demo/fixtures/pymes.`
+Así cada sesión de Claude Code sabe qué puede tocar sin preguntar. Si `CLAUDE.local.md` no existe, pregunta quién es la persona antes de cambiar archivos.
+
+| Persona | Rol | Es dueño de (puede cambiar sin preguntar) | No toca (pide al dueño) |
+|---|---|---|---|
+| **Martín** | Comercial: validación del problema, modelo de negocio, pitch | `docs/idea.md`, `docs/problema-scoring.md`, `docs/demo-guion.md`, `docs/evento.md`, `docs/negocio/`, `docs/pitch/`, `README.md` (texto para el jurado) | `modules/`, `kit/`, `shared/` |
+| **Andrés** | Apoyo comercial ahora; comodín para lo que falte | `docs/validacion/` (entrevistas y evidencia), `docs/pitch/` junto con Martín, video de respaldo y publicación en redes | código, salvo una tarea que el dueño del módulo le asigne en `TODO.md` con su nombre |
+| **Marco** | Matemática: modelo estadístico del puntaje de riesgo, fraude y números de las carteras | `modules/riesgo/`, `demo/fixtures/pymes/` (las pymes ficticias del demo) | la interfaz, las integraciones y el agente |
+| **Danilo** | Full stack: frontend, backend, integraciones, agente y despliegue | `modules/identidad/`, `modules/senales/`, `modules/carteras/`, `modules/agente/`, `modules/web/`, `modules/gestion/`, `modules/fidelizacion/`, `kit/`, el resto de `demo/fixtures/`, Dokploy | `modules/riesgo/` por dentro |
+
+Archivos de todos (se cambian avisando en el grupo y con una línea en el commit):
+- `DECISIONS.md`: cualquiera anota; una decisión que cambia la idea o el stack la confirma el equipo.
+- `TODO.md`: cada uno mueve sus propias líneas.
+- `shared/CONTRATOS.md`: lo cambian juntos los dos dueños de cada lado del contrato.
+- `demo/casos.md`: Martín decide qué casos hay (sale del guion); Danilo y Marco ajustan cómo se prueban.
+- `CLAUDE.md`: Martín mantiene esta sección de roles; los cambios técnicos los propone Danilo.
+
+Puntos de contacto (dónde se cruzan los trabajos):
+- **Marco ↔ Danilo**: el puntaje. Marco expone `evaluarPyme` y `resumirCartera` desde `modules/riesgo/index.*`; Danilo las llama y no reimplementa ninguna cuenta. La forma exacta está en `shared/CONTRATOS.md`. Mientras Marco no termina, `modules/riesgo` devuelve un puntaje fijo con la misma forma, para que Danilo no se bloquee.
+- **Martín ↔ Danilo y Marco**: el guion y los casos. Si el producto no puede hacer algo del guion, se avisa a Martín y él ajusta el guion; nadie construye fuera del guion.
+- **Andrés**: antes de ayudar en código, el dueño del módulo escribe la tarea en `TODO.md` con el nombre de Andrés.
 
 ## Leer antes de trabajar (en este orden)
 1. `docs/evento.md`: tracks, horario, sponsors, premios y dónde corre lo nuestro.
@@ -74,7 +93,7 @@ Detalle en la skill `agentes-a-produccion`. Esto aplica en cualquier stack:
 - Cada falla real se convierte en un caso (`demo/casos.md` o las evals) antes de arreglarla.
 
 ## Reglas para Claude Code
-1. **Trabaja solo dentro del módulo de tu humano.** Si necesitas cambiar otro módulo o `shared/`, detente y pregunta: eso se coordina entre personas.
+1. **Trabaja solo en las carpetas de tu humano** (tabla de roles). Si necesitas cambiar otra carpeta o `shared/`, detente y pregunta: eso se coordina entre personas.
 2. Cambios chicos y verificables. Nada de refactorizar lo que funciona.
 3. No agregues dependencias ni cambies el stack sin una línea nueva en `DECISIONS.md`, aprobada por el humano.
 4. Nunca escribas keys ni secretos en el código. Usa variables de entorno y agrégalas a `.env.example` sin valor. No leas `.env`.

@@ -1,7 +1,7 @@
 # TODO
 
 Una línea por tarea, con dueño y módulo. Se mueve al terminar. Sincronización de 5 minutos cada 2 a 3 horas.
-Roles: **P1** producto y pitch · **P2** núcleo del agente · **P3** sistemas reales · **P4** interfaz y demo.
+Roles (detalle en `CLAUDE.md`): **Martín** comercial y pitch · **Andrés** apoyo comercial y comodín · **Marco** modelo de riesgo · **Danilo** full stack.
 
 ## Esta noche
 - [ ] [todos] clonar, crear `CLAUDE.local.md` y abrir Claude Code en el repo (se sincroniza solo)
@@ -19,18 +19,23 @@ Roles: **P1** producto y pitch · **P2** núcleo del agente · **P3** sistemas r
 
 ## Pendiente
 Idea nueva (D-011). Lo del fiado (`plata`, cobranza, sobres) queda sin efecto.
-- [ ] [equipo] asignar dueños de `identidad`, `senales`, `riesgo`, `carteras`, `agente` e interfaz, y decidir D-001 para lo nuevo
-- [ ] [? · identidad] probar Croma con un RUT real de empresa (empresas, sanciones CMF, causas) y grabar respuestas en `demo/fixtures/`
-- [ ] [? · identidad] armar los datos ficticios del demo: Panadería Los Aromos SpA y su árbol de accionistas, con Inversiones Del Sur (12%) sancionada
-- [ ] [? · senales] leer transacciones, anulaciones, suscripciones y clientes de Payku sandbox y sacar las señales; grabar fixtures
-- [ ] [? · riesgo] puntaje 0-1.000 con 3 razones y qué hacer para subirlo
-- [ ] [? · carteras] 24 pymes ficticias verificadas en "Alimentos · riesgo medio"; panel con rubro, riesgo, rentabilidad promedio y tamaño (mínimo 10); ofertas a la cartera y revelado solo con doble consentimiento
-- [ ] [? · agente] partir desde `kit/agente-produccion` con las herramientas de los tres módulos; la decisión de prestar es siempre humana
-- [ ] [? · interfaz] pantalla de la pyme (consentimiento, accionistas, señales, alertas, puntaje, trace) y panel del financista (carteras y ofertas, sin RUT ni nombres)
-- [ ] [? · docs] rehacer `docs/arquitectura/` para la idea nueva
-- [ ] [P1] anotar en `docs/evento.md` la rúbrica, la URL y los modelos de Velum, y el hotspot de respaldo
+- [ ] [Martín] modelo de negocio en `docs/negocio/`: quién paga (financista por cartera o suscripción; pyme gratis) y cuánto
+- [ ] [Martín + Andrés] esqueleto del pitch en `docs/pitch/` con las cifras de `docs/problema-scoring.md`
+- [ ] [Andrés] 3 a 5 entrevistas a pymes y 1 a 2 a financistas en el evento (`docs/validacion/`); publicar la evidencia en redes (requisito de entrega)
+- [ ] [Marco + Danilo] confirmar el contrato de `riesgo` en `shared/CONTRATOS.md` y decidir D-001 para lo nuevo
+- [ ] [Danilo · identidad] probar Croma con un RUT real de empresa (empresas, sanciones CMF, causas) y grabar respuestas en `demo/fixtures/`
+- [ ] [Danilo · identidad] armar los datos ficticios del demo: Panadería Los Aromos SpA y su árbol de accionistas, con Inversiones Del Sur (12%) sancionada
+- [ ] [Danilo · senales] leer transacciones, anulaciones, suscripciones y clientes de Payku sandbox y sacar las señales; grabar fixtures
+- [ ] [Marco · riesgo] puntaje 0-1.000 con 3 razones y qué hacer para subirlo
+- [ ] [Marco · fixtures] 24 pymes ficticias verificadas en "Alimentos · riesgo medio" (`demo/fixtures/pymes/`) y `resumirCartera` con riesgo y rentabilidad promedio
+- [ ] [Danilo · carteras] panel con rubro, riesgo, rentabilidad promedio y tamaño (mínimo 10); ofertas a la cartera y revelado solo con doble consentimiento
+- [ ] [Danilo · agente] partir desde `kit/agente-produccion` con las herramientas de los tres módulos; la decisión de prestar es siempre humana
+- [ ] [Danilo · interfaz] pantalla de la pyme (consentimiento, accionistas, señales, alertas, puntaje, trace) y panel del financista (carteras y ofertas, sin RUT ni nombres)
+- [ ] [Danilo · docs] rehacer `docs/arquitectura/` para la idea nueva
+- [ ] [Martín] anotar en `docs/evento.md` la rúbrica, la URL y los modelos de Velum, y el hotspot de respaldo
 
 ## Hecho
+- [x] [Martín · docs] roles y dueños por carpeta en `CLAUDE.md`; borrador del contrato de `riesgo` en `shared/CONTRATOS.md`
 - [x] [Kuro · docs] guion y casos ajustados a carteras anónimas para el financista (D-012)
 - [x] [Kuro · docs] idea, guion y casos rehechos para KYC/KYB y puntaje (D-011 aceptada)
 - [x] [Kuro · docs] problema, validación con cifras y notas de la mentoría de Payku en `docs/problema-scoring.md`
