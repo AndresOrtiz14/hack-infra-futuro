@@ -61,7 +61,7 @@ const fin = await cerrarEntrevista(r, [{ id: 'T10', estado: 'explicada', resumen
 
 ## La panadería al 06-12
 
-Con el modelo 0.4.0 de `main`, 63,3 de 100, amarillo. Con el 0.5.1, que todavía no tiene commit, 62,9. La cifra cambia con cada versión del modelo: `npm run analizar` da la de hoy. **La auditoría cuadra en los 7 controles.** Por ejemplo, en 12 meses:
+Con el modelo 0.5.1 (b3b57b8), 62,9 de 100, tramo medio, amarillo. Con el 0.4.0 daba 63,3. La cifra cambia con cada versión del modelo: `npm run analizar` da la de hoy. **La auditoría cuadra en los 7 controles.** Por ejemplo, en 12 meses:
 - el sistema de ventas y el SII dan 94,7 M;
 - la tarjeta y Payku, 66,0 M;
 - el efectivo es 28,8 M y los depósitos en el banco, 28,7 M;
@@ -77,5 +77,5 @@ Hacen ruido cuatro cosas:
 | Cotización | Regla | Pide 15 M para una inversión sin cotización | La cotización |
 
 - **Lo que ya no pregunta:** la duda de ventas del guion (declara 8 M y Payku dice 5,5 M). El SII, HiGestio y el banco la explican entre sí.
-- **Después de la entrevista:** con T10 y T5 explicadas, la sanción validada y la cotización abierta, sale 65,0, verde (65,6 con el 0.5.1). La auditoría final dice "todavía no está listo": queda una duda abierta y falta subir un documento.
+- **Después de la entrevista:** con T10 y T5 explicadas, la sanción validada y la cotización abierta, sale 65,6, tramo medio, amarillo. Con el 0.4.0 daba 65,0, verde. La auditoría final dice "todavía no está listo": queda una duda abierta y falta subir un documento.
 - **El filtro de Marco pasa igual,** porque la cotización es regla nuestra y su modelo no la mira.
