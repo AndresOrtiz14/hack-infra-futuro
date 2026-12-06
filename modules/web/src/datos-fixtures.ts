@@ -555,7 +555,7 @@ export const NOMBRE_FUENTE: Record<string, string> = {
   PK: 'Pasarela de pago',
   BANCO: 'Banco (Fintoc)',
   VENTAS: 'Sistema de ventas',
-  ERP: 'ERP',
+  ERP: 'HiGestio',
   CR: 'CMF (Croma)',
   KYC: 'Representantes del SII',
   DEC: 'Declarado por la pyme',

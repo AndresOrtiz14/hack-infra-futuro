@@ -58,12 +58,16 @@ const mesLargo = (m: string) => `${mesNombre(m)} de ${m.slice(0, 4)}`;
 /** Para la pyme, la duda se nombra por su título: el id (T10, R-COTIZACION) es para el banco y el trace. */
 const cierraLa = (duda: Pick<Duda, 'titulo'>) => `Cierra la duda «${duda.titulo.charAt(0).toLowerCase()}${duda.titulo.slice(1)}».`;
 
+/** "Cotización de capital de trabajo"; si la pyme no dijo para qué es la plata (caso-real.ts deja 'su negocio'), se le habla de tú. */
+const tituloCotizacion = (caso: CasoPyme) =>
+  !caso.pedido.para || caso.pedido.para === 'su negocio' ? 'Cotización de lo que vas a comprar' : `Cotización de ${caso.pedido.para}`;
+
 /** Lo que pide subir una duda del analista: el documento lo decide su código (`cierraCon`), aquí solo se nombra. */
 function documentoDelGuion(duda: Duda, tipo: TipoDocumento, caso: CasoPyme): Pick<Pendiente, 'tipo' | 'titulo' | 'paraQue'> {
   const cierra = cierraLa(duda);
   switch (tipo) {
     case 'cotizacion':
-      return { tipo, titulo: `Cotización de ${caso.pedido.para}`, paraQue: `Muestra en qué vas a usar la plata. ${cierra}` };
+      return { tipo, titulo: tituloCotizacion(caso), paraQue: `Muestra en qué vas a usar la plata. ${cierra}` };
     case 'convenio_tesoreria':
       return { tipo, titulo: 'Convenio de pago con la Tesorería', paraQue: `Muestra que la deuda con la Tesorería está en un convenio de pago. ${cierra}` };
     case 'escritura_sociedad':
@@ -91,7 +95,7 @@ export function documentoParaDuda(duda: Duda, caso: CasoPyme): Pick<Pendiente, '
     case 'modelo':
       return null;
     case 'uso_de_la_plata':
-      return { tipo: 'cotizacion', titulo: `Cotización de ${caso.pedido.para}`, paraQue: `Muestra en qué vas a usar la plata. ${cierraLa(duda)}` };
+      return { tipo: 'cotizacion', titulo: tituloCotizacion(caso), paraQue: `Muestra en qué vas a usar la plata. ${cierraLa(duda)}` };
     case 'deuda_tesoreria':
       return {
         tipo: 'convenio_tesoreria',
