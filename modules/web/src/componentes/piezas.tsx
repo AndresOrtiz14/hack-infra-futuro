@@ -109,27 +109,6 @@ export function Trace({ eventos, hasta = Infinity, titulo = 'Trace del agente' }
   )
 }
 
-/** Panel lateral con el trace, para cualquier pantalla. */
-export function PanelTrace({ eventos, abierto, cerrar }: { eventos: EventoTrace[]; abierto: boolean; cerrar: () => void }) {
-  useEffect(() => {
-    const k = (e: KeyboardEvent) => e.key === 'Escape' && cerrar()
-    window.addEventListener('keydown', k)
-    return () => window.removeEventListener('keydown', k)
-  }, [cerrar])
-  if (!abierto) return null
-  return (
-    <>
-      <div className="velo" onClick={cerrar} />
-      <aside className="panel-lateral" role="dialog" aria-label="Trace del agente">
-        <div style={{ display: 'flex', justifyContent: 'flex-end', marginBottom: 8 }}>
-          <button className="btn btn-oscuro" onClick={cerrar}>Cerrar</button>
-        </div>
-        <Trace eventos={eventos} />
-      </aside>
-    </>
-  )
-}
-
 export function Tarjeta({ children, i = 0, className = '', style }: { children: ReactNode; i?: number; className?: string; style?: React.CSSProperties }) {
   return (
     <div className={`tarjeta aparecer ${className}`} style={{ ['--i' as string]: i, ...style }}>

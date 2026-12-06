@@ -1,10 +1,10 @@
 // PLANTILLA: pendiente de validación de Danilo.
 // 2. Revisión: cruce de fuentes, socios con sus alertas y, si algo no calza, la entrevista
-// grabada con el agente (transcripción + trace). Botón primario: "Aclarar con el agente"
+// grabada con el agente (audio + transcripción; sin trace: la pyme no ve datos técnicos). Botón primario: "Aclarar con el agente"
 // mientras no termina; después, "Ver mi perfil".
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { Cargando, Chip, Contador, Fuente, Pasos, Tarjeta, Trace } from '../componentes/piezas'
+import { Cargando, Chip, Contador, Fuente, Pasos, Tarjeta } from '../componentes/piezas'
 import { config } from '../config'
 import { estadoDuda, leerCruce, leerEntrevista, leerPerfil, leerPyme, type Duda, type Entrevista } from '../datos'
 import { useDemo } from '../estado'
@@ -153,7 +153,7 @@ function SeccionAgente({ entrevista, dudas, alTerminar }: { entrevista: Entrevis
     return m
   }, [entrevista.trace, t])
 
-  const barras = useMemo(() => Array.from({ length: 64 }, (_, i) => 25 + Math.round(70 * Math.abs(Math.sin(i * 1.7) * Math.cos(i * 0.6)))), [])
+  const barras = useMemo(() => Array.from({ length: 96 }, (_, i) => 25 + Math.round(70 * Math.abs(Math.sin(i * 1.7) * Math.cos(i * 0.6)))), [])
   const mmss = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`
 
   const play = () => {
@@ -187,8 +187,7 @@ function SeccionAgente({ entrevista, dudas, alTerminar }: { entrevista: Entrevis
         ))}
       </Tarjeta>
 
-      <div style={{ display: 'grid', gap: 16, gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))' }}>
-        <Tarjeta i={5}>
+      <Tarjeta i={5}>
           {entrevista.audio && <audio ref={audio} src={entrevista.audio} preload="auto" />}
           <div className="audio">
             <button
@@ -224,11 +223,7 @@ function SeccionAgente({ entrevista, dudas, alTerminar }: { entrevista: Entrevis
               Saltar al final
             </button>
           )}
-        </Tarjeta>
-        <div className="aparecer" style={{ ['--i' as string]: 6 }}>
-          <Trace eventos={entrevista.trace} hasta={empezo || estado.entrevistaVista ? t : -1} />
-        </div>
-      </div>
+      </Tarjeta>
 
       {terminado && (
         <div className="aviso aviso-validado aparecer">

@@ -87,7 +87,7 @@
   .audio { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid var(--color-linea);
            border-radius: var(--radius-md); margin-bottom: 14px; }
   .onda { flex: 1; height: 28px; display: flex; align-items: center; gap: 3px; overflow: hidden; }
-  .onda span { flex: 1; min-width: 2px; max-width: 4px; border-radius: 2px; background: var(--color-linea); height: 30%; }
+  .onda span { flex: 1; min-width: 2px; border-radius: 2px; background: var(--color-linea); height: 30%; }
   .onda span.sonado { background: var(--color-azul); }
 
   /* Trace */
@@ -125,10 +125,6 @@
            border: 1px solid var(--color-negro); border-radius: var(--radius-lg); background: #fff; }
   .aviso-validado { border-color: var(--color-validada-linea); background: var(--color-validada-bg); }
 
-  /* Panel lateral del trace */
-  .panel-lateral { position: fixed; top: 0; right: 0; bottom: 0; width: min(460px, 100%); background: var(--color-trace-bg);
-                   z-index: 30; padding: 20px; overflow: auto; }
-  .velo { position: fixed; inset: 0; background: rgb(10 10 10 / .35); z-index: 25; }
 }
 
 /* ---------------- Animaciones (personalidad, sin adornos) ---------------- */
@@ -140,7 +136,6 @@
 @keyframes puntos { 0%, 80%, 100% { opacity: .2; } 40% { opacity: 1; } }
 @keyframes cursor { 50% { opacity: 0; } }
 @keyframes onda { 0%, 100% { transform: scaleY(.5); } 50% { transform: scaleY(1.4); } }
-@keyframes deslizar { from { transform: translateX(100%); } to { transform: none; } }
 @keyframes resaltar { 0% { background: var(--color-explicada-bg); } 100% { background: transparent; } }
 
 .aparecer { animation: aparecer .5s cubic-bezier(.2, .7, .2, 1) both; animation-delay: calc(var(--i, 0) * 90ms); }
@@ -157,7 +152,6 @@
 .trace-cursor::after { content: "▍"; color: var(--color-trace-tool); animation: cursor 1s steps(1) infinite; }
 .onda.sonando span.sonado:nth-child(3n) { animation: onda .7s ease-in-out infinite; }
 .onda.sonando span.sonado:nth-child(3n+1) { animation: onda .9s .1s ease-in-out infinite; }
-.panel-lateral { animation: deslizar .3s cubic-bezier(.2, .7, .2, 1) both; }
 .resaltar { animation: resaltar 1.6s ease-out both; }
 
 @media (prefers-reduced-motion: reduce) {
