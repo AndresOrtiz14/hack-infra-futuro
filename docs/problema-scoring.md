@@ -38,6 +38,8 @@ Causa de fondo según Dipres: los bancos "carecen de información transparente y
 Disposición a pagar: Payku ya paga ~USD 3.500 al mes a un solo proveedor (dicho en la mentoría, sin verificar).
 
 ## Competencia
+Análisis completo por competidor (modelo de negocio, precios, matriz y lámina): `docs/pitch/competencia.md`.
+
 | Quién | Qué hace | Lo que no hace |
 |---|---|---|
 | quienes.cl | Información simplificada de personas y empresas | No mide cómo opera el negocio |
