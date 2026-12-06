@@ -80,11 +80,15 @@
 .lp-visto { color: var(--color-azul); flex: none; }
 /* Las dos ventas van juntas, unidas por una llave: es el par que Apta compara. */
 .lp-cruce-par { margin: 16px 0 4px; background: var(--color-rosa-vivo); border: 1px solid var(--color-rosa-linea); border-radius: var(--radius-lg); padding: 14px 16px; }
-.lp-cruce-par-filas { display: grid; gap: 8px; padding-left: 14px; border-left: 2px solid var(--color-negro); font-weight: 600; font-size: var(--text-sm); }
+.lp-cruce-par-titulo { font-size: var(--text-xs); font-weight: 500; margin-bottom: 10px; }
+.lp-venta { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; align-items: baseline; font-size: var(--text-sm); }
+.lp-venta + .lp-venta { margin-top: 12px; }
+.lp-venta b { font: 600 var(--text-xl)/1 var(--font-titulo); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.lp-venta-barra { grid-column: 1 / -1; height: 10px; border-radius: 999px; background: rgba(0, 0, 0, .12); overflow: hidden; }
+.lp-venta-barra i { display: block; height: 100%; border-radius: 999px; background: var(--color-negro); transform-origin: left; }
 .lp-cruce-aviso { margin-top: 12px; font-size: var(--text-xs); color: var(--color-negro); }
 
 /* ---------- Problema ---------- */
-.lp-problema { border-top: 1px solid var(--color-linea); }
 .lp-problema-grilla { display: grid; gap: 24px; }
 .lp-problema-texto { display: grid; gap: 16px; font-size: var(--text-lg); color: var(--color-tinta-suave); max-width: 52ch; }
 @media (min-width: 960px) {
@@ -146,20 +150,46 @@
 .lp-doc-boton-suave { background: transparent; color: #fafafa; border: 1px solid #525252; }
 .lp-doc-boton-suave:hover { background: transparent; border-color: #fafafa; }
 
-/* ---------- Qué te llevas ---------- */
-.lp-llevas-grilla { display: grid; gap: 32px; }
-.lp-llevas-cabeza p { margin-top: 12px; font-size: var(--text-lg); }
-.lp-llevas > div { display: grid; gap: 6px; padding: 20px 0; border-top: 1px solid var(--color-linea); }
-.lp-llevas > div:last-child { border-bottom: 1px solid var(--color-linea); }
-.lp-llevas dt { font: 600 var(--text-xl)/1.3 var(--font-titulo); letter-spacing: -0.02em; }
-.lp-llevas dd { color: var(--color-tinta-suave); max-width: 56ch; }
-.lp-archivos { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-.lp-archivos li { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--color-negro); border-radius: var(--radius-sm); padding: 6px 12px; font-size: var(--text-sm); font-weight: 500; color: var(--color-negro); }
-.lp-archivos li::before { content: ""; width: 10px; height: 13px; border: 1.5px solid currentColor; border-radius: 2px; border-top-right-radius: 5px; }
-@media (min-width: 960px) {
-  .lp-llevas-grilla { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 64px; }
-  .lp-llevas-cabeza { position: sticky; top: 104px; align-self: start; }
-  .lp-llevas > div { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 24px; padding: 28px 0; }
+/* ---------- Qué te llevas: cuatro paneles, cada uno con su maqueta ---------- */
+.lp-llevas-bajada { margin-top: 12px; font-size: var(--text-lg); }
+.lp-llevas { display: grid; gap: 16px; margin-top: 36px; }
+.lp-panel { display: flex; flex-direction: column; border: 1px solid var(--color-linea); border-radius: 16px; padding: 24px; }
+.lp-panel > p { margin: 8px 0 24px; color: var(--color-tinta-suave); max-width: 48ch; }
+.lp-mini { margin-top: auto; }
+.lp-panel-d { background: var(--color-negro); border-color: var(--color-negro); color: #fafafa; }
+.lp-panel-d h3 { color: #fff; }
+.lp-panel-d > p { color: var(--lp-texto-oscuro); }
+
+.lp-regla { display: grid; gap: 0; }
+.lp-regla li { display: flex; align-items: center; gap: 10px; padding: 11px 0; border-top: 1px solid var(--color-linea); font-weight: 500; }
+
+.lp-falta { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 16px; border: 1.5px dashed var(--color-negro); border-radius: var(--radius-lg); }
+.lp-falta > div { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.lp-falta > div span { font-size: var(--text-xs); font-weight: 600; background: var(--color-rosa-vivo); border: 1px solid var(--color-rosa-linea); border-radius: 999px; padding: 1px 10px; }
+.lp-falta-subir { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border-radius: var(--radius-md); background: var(--color-negro); color: #fff; font-weight: 600; font-size: var(--text-sm); }
+
+.lp-ranking { display: grid; }
+.lp-ranking li { display: flex; align-items: center; gap: 16px; padding: 14px 0; border-top: 1px solid var(--color-linea); }
+.lp-ranking-num { flex: none; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; border: 1.5px solid var(--color-negro); font: 600 var(--text-lg)/1 var(--font-titulo); font-variant-numeric: tabular-nums; }
+.lp-ranking li:first-child .lp-ranking-num { background: var(--color-negro); color: #fff; }
+.lp-ranking b { display: block; font-weight: 600; }
+.lp-ranking small { display: block; font-size: var(--text-xs); color: var(--color-tinta-suave); }
+
+.lp-zip-nombre { display: inline-block; font-weight: 600; color: #000; background: var(--color-rosa-vivo); border-radius: var(--radius-sm); padding: 4px 12px; }
+.lp-zip ul { margin: 4px 0 0 14px; padding-left: 18px; border-left: 1px solid #525252; }
+.lp-zip li { position: relative; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; padding: 12px 0 0; }
+.lp-zip li::before { content: ""; position: absolute; left: -18px; top: calc(12px + .75em); width: 12px; border-top: 1px solid #525252; }
+.lp-zip b { font-weight: 600; color: #fff; }
+.lp-zip li span { font-size: var(--text-xs); color: var(--lp-texto-oscuro); }
+
+.lp-llevas-pie { margin-top: 16px; font-size: var(--text-xs); color: var(--color-tinta-ligera); }
+@media (min-width: 860px) {
+  .lp-llevas { grid-template-columns: repeat(12, 1fr); gap: 20px; }
+  .lp-panel { padding: 32px; }
+  .lp-panel-a { grid-column: span 5; }
+  .lp-panel-b { grid-column: span 7; }
+  .lp-panel-c { grid-column: span 7; }
+  .lp-panel-d { grid-column: span 5; }
 }
 
 /* ---------- Precio ---------- */
@@ -217,9 +247,14 @@
   html:has(.lp) { scroll-behavior: smooth; }
   .lp-cruce-fila, .lp-cruce-par { animation: lp-entrar .5s cubic-bezier(.2, .7, .2, 1) both; animation-delay: calc(var(--i, 0) * 110ms + 200ms); }
   .lp-cruce-par { animation-name: lp-marcar; animation-duration: .7s; animation-delay: 750ms; }
+  .lp-venta-barra i { animation: lp-crecer .8s cubic-bezier(.2, .7, .2, 1) 900ms both; }
 }
 @media (prefers-reduced-motion: reduce) {
   .lp-luces i, .lp-area-barra i, .lp-doc, .lp-doc-boton, .lp-preguntas summary svg { transition: none; }
+}
+@keyframes lp-crecer {
+  from { transform: scaleX(0); }
+  to { transform: none; }
 }
 @keyframes lp-entrar {
   from { opacity: 0; transform: translateY(6px); }

@@ -10,11 +10,17 @@ import './landing.css'
 
 const FUENTES_SOLAS = ['Carpeta tributaria', 'Deuda con Tesorería', 'Socios y representantes', 'Sanciones de la CMF']
 
+/** Montos de ejemplo para la maqueta del hero (la tarjeta dice "Ejemplo"). El ancho es el monto sobre el mayor. */
+const VENTAS_EJEMPLO = [
+  { fuente: 'Declaradas al SII', monto: '$5,5 M', ancho: 100 },
+  { fuente: 'En tu sistema de ventas', monto: '$4,6 M', ancho: 84 },
+]
+
 const AREAS = [
-  { nombre: 'Flujo de caja', antes: 90, despues: 90 },
+  { nombre: 'Flujo de caja', antes: 70, despues: 90 },
   { nombre: 'Uso de la plata y capacidad de pago', antes: 84, despues: 84 },
   { nombre: 'Industria y negocio', antes: 88, despues: 88 },
-  { nombre: 'Gestión y orden', antes: 62, despues: 86 },
+  { nombre: 'Gestión y orden', antes: 86, despues: 86 },
   { nombre: 'Identidad y socios', antes: 94, despues: 94 },
 ]
 
@@ -36,26 +42,13 @@ const PASOS = [
   },
 ]
 
-const TE_LLEVAS = [
-  {
-    titulo: 'Qué tienes en regla',
-    texto: 'Lo que ya cuadra entre tus fuentes. Eso no lo tienes que volver a revisar.',
-  },
-  {
-    titulo: 'Lo que te falta para pedir en orden',
-    texto:
-      'Cada punto pendiente trae un espacio para subir el documento. Si el documento calza, la duda se cierra y tu nota sube en la misma pantalla.',
-  },
-  {
-    titulo: 'Dónde tienes más chance',
-    texto:
-      'Los 3 créditos que más calzan contigo, como créditos con garantía FOGAPE o de BancoEstado. Con todo lo que pide cada uno y cómo conseguir cada documento.',
-  },
-  {
-    titulo: 'Tu carpeta',
-    texto: 'Todo junto en un zip, para descargar o recibir en tu correo.',
-    archivos: ['Informe en PDF', 'Planilla Excel mes a mes', 'Los documentos que subiste'],
-  },
+/** Maquetas de "Qué te llevas". Nombres genéricos, sin logos ni instituciones como socios. */
+const EN_REGLA = ['Carpeta tributaria', 'Deuda con Tesorería', 'Socios y representantes']
+const CREDITOS_EJEMPLO = ['Crédito con garantía FOGAPE', 'Crédito para microempresa', 'Crédito para capital de trabajo']
+const CARPETA = [
+  { nombre: 'informe.pdf', detalle: 'Tu informe' },
+  { nombre: 'datos.xlsx', detalle: 'Tu planilla mes a mes' },
+  { nombre: 'documentos/', detalle: 'Lo que subiste' },
 ]
 
 const HONESTIDAD = [
@@ -127,12 +120,18 @@ function MaquetaCruce() {
       </figcaption>
       <ul className="lp-cruce-lista">
         <li className="lp-cruce-par" style={{ ['--i' as string]: 0 }}>
-          <div className="lp-cruce-par-filas">
-            <span>Ventas declaradas al SII</span>
-            <span>Ventas de tu sistema</span>
-          </div>
+          <p className="lp-cruce-par-titulo">Tus ventas de un mes</p>
+          {VENTAS_EJEMPLO.map((v) => (
+            <div key={v.fuente} className="lp-venta">
+              <span>{v.fuente}</span>
+              <b>{v.monto}</b>
+              <span className="lp-venta-barra" aria-hidden="true">
+                <i style={{ width: `${v.ancho}%` }} />
+              </span>
+            </div>
+          ))}
           <p className="lp-cruce-aviso">
-            <b>No cuadran entre sí.</b> El agente de voz te pregunta solo por esto.
+            <b>No cuadran: hay $0,9 M de diferencia.</b> El agente de voz te pregunta solo por esto.
           </p>
         </li>
         {FUENTES_SOLAS.map((f, i) => (
@@ -149,7 +148,7 @@ function MaquetaCruce() {
   )
 }
 
-/** Maqueta de la nota: al subir el documento, la duda se cierra y la nota pasa de 92,2 amarillo a 94,4 verde. */
+/** Maqueta de la nota: la duda es un mes atípico (diciembre). Al subir el documento, la duda se cierra y la nota pasa de 92,2 amarillo a 94,4 verde. */
 function MaquetaNota() {
   const [subido, setSubido] = useState(false)
   const [valor, setValor] = useState(NOTA_ANTES)
@@ -210,9 +209,9 @@ function MaquetaNota() {
 
       <div className="lp-doc">
         <div>
-          <p className="lp-doc-titulo">{subido ? 'Documento subido' : 'Te falta un documento'}</p>
+          <p className="lp-doc-titulo">{subido ? 'Diciembre quedó respaldado' : 'Diciembre vendiste más de lo normal'}</p>
           <p className="lp-doc-estado">
-            {subido ? 'El documento calza. La duda quedó cerrada.' : 'Hay una duda abierta en gestión y orden.'}
+            {subido ? 'El documento calza. La duda quedó cerrada.' : 'Sube tu libro de ventas o cartola de ese mes.'}
           </p>
         </div>
         {subido ? (
@@ -277,7 +276,7 @@ export function Landing() {
           </div>
         </section>
 
-        <section className="lp-seccion lp-problema" aria-labelledby="lp-problema-titulo">
+        <section className="lp-seccion lp-problema lp-gris" aria-labelledby="lp-problema-titulo">
           <div className="lp-ancho lp-problema-grilla">
             <h2 id="lp-problema-titulo">Hoy llegas al banco sin saber cómo te van a ver.</h2>
             <div className="lp-problema-texto">
@@ -339,28 +338,76 @@ export function Landing() {
         </section>
 
         <section className="lp-seccion" aria-labelledby="lp-llevas-titulo">
-          <div className="lp-ancho lp-llevas-grilla">
-            <div className="lp-llevas-cabeza">
-              <h2 id="lp-llevas-titulo">Qué te llevas con la orientación</h2>
-              <p className="lp-texto-suave">Cuatro cosas concretas para pedir en orden.</p>
-            </div>
-            <dl className="lp-llevas">
-              {TE_LLEVAS.map((t) => (
-                <div key={t.titulo}>
-                  <dt>{t.titulo}</dt>
-                  <dd>
-                    {t.texto}
-                    {t.archivos && (
-                      <ul className="lp-archivos">
-                        {t.archivos.map((a) => (
-                          <li key={a}>{a}</li>
-                        ))}
-                      </ul>
-                    )}
-                  </dd>
+          <div className="lp-ancho">
+            <h2 id="lp-llevas-titulo">Qué te llevas con la orientación</h2>
+            <p className="lp-texto-suave lp-llevas-bajada">Cuatro cosas concretas para pedir en orden.</p>
+            <div className="lp-llevas">
+              <article className="lp-panel lp-panel-a">
+                <h3>Qué tienes en regla</h3>
+                <p>Lo que ya cuadra entre tus fuentes. Eso no lo tienes que volver a revisar.</p>
+                <ul className="lp-mini lp-regla">
+                  {EN_REGLA.map((r) => (
+                    <li key={r}>
+                      <Visto />
+                      {r}
+                    </li>
+                  ))}
+                </ul>
+              </article>
+
+              <article className="lp-panel lp-panel-b">
+                <h3>Lo que te falta para pedir en orden</h3>
+                <p>
+                  Cada punto pendiente trae un espacio para subir el documento. Si calza, la duda se cierra y tu nota
+                  sube en la misma pantalla.
+                </p>
+                <div className="lp-mini lp-falta">
+                  <div>
+                    <b>Libro de ventas o cartola de diciembre</b>
+                    <span>Duda abierta</span>
+                  </div>
+                  <span className="lp-falta-subir">Subir documento</span>
                 </div>
-              ))}
-            </dl>
+              </article>
+
+              <article className="lp-panel lp-panel-c">
+                <h3>Dónde tienes más chance</h3>
+                <p>
+                  Los 3 créditos que más calzan contigo, como créditos con garantía FOGAPE o de BancoEstado. Con todo
+                  lo que pide cada uno y cómo conseguir cada documento.
+                </p>
+                <ol className="lp-mini lp-ranking">
+                  {CREDITOS_EJEMPLO.map((c, i) => (
+                    <li key={c}>
+                      <span className="lp-ranking-num" aria-hidden="true">
+                        {i + 1}
+                      </span>
+                      <span>
+                        <b>{c}</b>
+                        <small>Qué pide y cómo conseguir cada documento</small>
+                      </span>
+                    </li>
+                  ))}
+                </ol>
+              </article>
+
+              <article className="lp-panel lp-panel-d">
+                <h3>Tu carpeta</h3>
+                <p>Todo junto en un zip, para descargar o recibir en tu correo.</p>
+                <div className="lp-mini lp-zip">
+                  <p className="lp-zip-nombre">carpeta.zip</p>
+                  <ul>
+                    {CARPETA.map((c) => (
+                      <li key={c.nombre}>
+                        <b>{c.nombre}</b>
+                        <span>{c.detalle}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </article>
+            </div>
+            <p className="lp-llevas-pie">Las maquetas son ejemplos. Los nombres de los créditos son genéricos.</p>
           </div>
         </section>
 
