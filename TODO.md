@@ -15,6 +15,8 @@ Roles (detalle en `CLAUDE.md`): **Martín** comercial y pitch · **Andrés** apo
 - [ ] [P1] en la apertura: ¿se puede traer plantilla (`kit/`)? ¿Flyra tiene track? Anotarlo en `docs/evento.md`
 
 ## En curso
+- [ ] [Danilo] **NUEVO (dom 02:10, de Andrés): base de datos de requisitos de crédito pyme en `demo/fixtures/requisitos-credito/`** (24 financistas, checklist "¿estoy lista?" con reglas, 15 preguntas para la entrevista de voz, cómo conseguir cada documento; `seed.sql` para el Postgres 5434 y `tipos.ts`). Leer el `README.md` de la carpeta; investigación en `docs/financiamiento/requisitos-credito-pyme.md`
+- [ ] [Marco] **NUEVO: áreas del puntaje alineadas a la CMF (B-1) con pesos sugeridos en `demo/fixtures/requisitos-credito/areas.json`**; suma "comportamiento de pago" como área de más peso
 - [ ] [Danilo · gestion, fidelizacion] subir los dos módulos reciclados al proyecto `hackaton` de Dokploy
 
 ## Pendiente

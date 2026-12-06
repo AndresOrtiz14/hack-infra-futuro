@@ -1,0 +1,100 @@
+[
+  {
+    "id": "comportamiento_pago",
+    "nombre": "Comportamiento de pago",
+    "factor_cmf": "Comportamiento de pago (en el banco y en el sistema, incluidas infracciones laborales, previsionales o tributarias)",
+    "peso_sugerido": 25,
+    "peso_es_hipotesis": true,
+    "por_que": "Motivo de rechazo n.º 1: antecedentes crediticios negativos del propietario, 28% (ELE-3, datos 2013).",
+    "senales": [
+      {"nombre": "DICOM o protestos de la empresa y del dueño", "calculo": "n.º de protestos/morosidades vigentes (empresa + dueño)", "fuente_dato": ["informe_cmf", "duena"]},
+      {"nombre": "Mora en el sistema financiero", "calculo": "deuda morosa o vencida en el Informe de Deudas CMF (empresa y dueño)", "fuente_dato": ["informe_cmf"]},
+      {"nombre": "Cotizaciones previsionales", "calculo": "meses con cotizaciones impagas", "fuente_dato": ["previred"]},
+      {"nombre": "Deuda fiscal", "calculo": "deuda TGR sin convenio en CLP", "fuente_dato": ["tgr"]},
+      {"nombre": "Garantías estatales", "calculo": "FOGAPE impago o garantía CORFO pagada en los últimos 36 meses (sí/no)", "fuente_dato": ["duena", "informe_cmf"]},
+      {"nombre": "Puntualidad con proveedores", "calculo": "días promedio de pago de facturas de compra vs vencimiento", "fuente_dato": ["erp"]},
+      {"nombre": "Relación bancaria", "calculo": "meses con cuenta corriente activa", "fuente_dato": ["banco"]}
+    ],
+    "fuentes": ["https://sbif.cl/sbifweb/internet/archivos/norma_8304_3.pdf", "https://www.economia.gob.cl/wp-content/uploads/2015/07/Informe-de-resultados-análisis-de-financiamiento-en-las-empresas.pdf"]
+  },
+  {
+    "id": "capacidad_pago",
+    "nombre": "Situación financiera y capacidad de pago",
+    "factor_cmf": "Situación financiera y capacidad de pago (liquidez, rentabilidad, apalancamiento, flujos de caja con escenarios)",
+    "peso_sugerido": 25,
+    "peso_es_hipotesis": true,
+    "por_que": "Motivo de rechazo n.º 2: insuficiente capacidad de pago, 21% (ELE-3, datos 2013).",
+    "senales": [
+      {"nombre": "Cobertura de deuda (DSCR)", "calculo": "flujo operacional mensual / suma de cuotas mensuales (capital + intereses). 1,2–1,3x es práctica internacional, no verificado para Chile", "fuente_dato": ["payku", "banco", "informe_cmf"]},
+      {"nombre": "Deuda / ventas", "calculo": "deuda total CMF / ventas anuales F29", "fuente_dato": ["informe_cmf", "sii_carpeta"]},
+      {"nombre": "Liquidez y apalancamiento", "calculo": "activo circulante / pasivo circulante; pasivo / patrimonio", "fuente_dato": ["erp"]},
+      {"nombre": "Margen", "calculo": "resultado operacional / ventas", "fuente_dato": ["erp", "sii_carpeta"]},
+      {"nombre": "Flujo 12 meses vs cuota pedida", "calculo": "flujo mensual promedio 12m / cuota estimada del crédito pedido", "fuente_dato": ["payku", "banco"]},
+      {"nombre": "Estrés de ventas", "calculo": "DSCR con ventas 20% menores (inferencia, escenarios del B-1)", "fuente_dato": ["payku", "sii_carpeta"]}
+    ],
+    "fuentes": ["https://sbif.cl/sbifweb/internet/archivos/norma_8304_3.pdf", "https://contable.app/blog/como-ordenar-tus-numeros-antes-de-pedir-un-credito-para-tu-empresa"]
+  },
+  {
+    "id": "negocio",
+    "nombre": "Situación del negocio",
+    "factor_cmf": "Situación del negocio (posición de mercado, diversificación, márgenes, flexibilidad operacional)",
+    "peso_sugerido": 15,
+    "peso_es_hipotesis": true,
+    "por_que": "Factor B-1; el analista busca ventas constantes en el F29.",
+    "senales": [
+      {"nombre": "Tendencia de ventas", "calculo": "pendiente de ventas mensuales 12–24m", "fuente_dato": ["sii_carpeta", "payku"]},
+      {"nombre": "Volatilidad de ventas", "calculo": "coeficiente de variación mensual; n.º de caídas abruptas", "fuente_dato": ["sii_carpeta", "payku"]},
+      {"nombre": "Concentración de clientes", "calculo": "% de ventas del top 1 y top 5", "fuente_dato": ["payku", "erp"]},
+      {"nombre": "Plazos de cobro y pago", "calculo": "DSO (días de cobro) y días de pago", "fuente_dato": ["payku", "erp"]},
+      {"nombre": "Antigüedad", "calculo": "meses desde inicio de actividades", "fuente_dato": ["sii_carpeta"]},
+      {"nombre": "Diversificación", "calculo": "n.º de productos o líneas con > 10% de ventas", "fuente_dato": ["erp", "payku"]}
+    ],
+    "fuentes": ["https://sbif.cl/sbifweb/internet/archivos/norma_8304_3.pdf", "https://contable.app/blog/financiamiento-para-pymes-que-evaluan-los-bancos-antes-de-otorgar-un-credito"]
+  },
+  {
+    "id": "industria",
+    "nombre": "Industria o sector",
+    "factor_cmf": "Industria o sector (competencia, sensibilidad al ciclo económico)",
+    "peso_sugerido": 10,
+    "peso_es_hipotesis": true,
+    "por_que": "Factor B-1.",
+    "senales": [
+      {"nombre": "Giro SII", "calculo": "código de actividad de la carpeta tributaria", "fuente_dato": ["sii_carpeta"]},
+      {"nombre": "Ciclicidad del rubro", "calculo": "tabla propia por giro (inferencia, sin fuente oficial)", "fuente_dato": ["sii_carpeta"]},
+      {"nombre": "Estacionalidad", "calculo": "ratio mes peak / mes valle en 12m", "fuente_dato": ["payku", "sii_carpeta"]}
+    ],
+    "fuentes": ["https://sbif.cl/sbifweb/internet/archivos/norma_8304_3.pdf"]
+  },
+  {
+    "id": "socios_administracion",
+    "nombre": "Socios y administración",
+    "factor_cmf": "Socios y administración (experiencia, antigüedad, honorabilidad, endeudamiento, compromiso patrimonial)",
+    "peso_sugerido": 10,
+    "peso_es_hipotesis": true,
+    "por_que": "Factor B-1; en micro el historial del dueño es el de la empresa (56,6% con crédito a nombre de persona natural, ELE-5).",
+    "senales": [
+      {"nombre": "Experiencia en el rubro", "calculo": "años del dueño en el rubro", "fuente_dato": ["duena"]},
+      {"nombre": "Endeudamiento personal", "calculo": "deuda del dueño en Informe CMF / ingreso", "fuente_dato": ["informe_cmf"]},
+      {"nombre": "Separación de finanzas", "calculo": "cuentas distintas empresa/persona (sí/no)", "fuente_dato": ["banco", "duena"]},
+      {"nombre": "Contabilidad al día y coherente", "calculo": "diferencia % entre ventas F29, cobros Payku y abonos bancarios", "fuente_dato": ["sii_carpeta", "payku", "banco", "erp"]},
+      {"nombre": "Documentos legales vigentes", "calculo": "escritura, vigencia y poderes al día (sí/no)", "fuente_dato": ["duena"]},
+      {"nombre": "Socios validados", "calculo": "KYC/KYB de accionistas > 10% sin sanciones ni causas (módulo identidad)", "fuente_dato": ["duena"]}
+    ],
+    "fuentes": ["https://sbif.cl/sbifweb/internet/archivos/norma_8304_3.pdf", "https://www.economia.gob.cl/wp-content/uploads/2019/03/Informe-de-resultados-ELE-5-Financiamiento.pdf"]
+  },
+  {
+    "id": "garantias_destino",
+    "nombre": "Garantías y destino",
+    "factor_cmf": null,
+    "peso_sugerido": 15,
+    "peso_es_hipotesis": true,
+    "por_que": "No es factor B-1, pero ~70% de los créditos exige garantía (ELE-5, 2017) y la falta de garantías es la principal razón de rechazo en la ELE-7 (solo resumen CMF, no verificado). Destino genérico baja la probabilidad.",
+    "senales": [
+      {"nombre": "Bienes raíces", "calculo": "n.º de roles y avalúo total en la carpeta tributaria", "fuente_dato": ["sii_carpeta"]},
+      {"nombre": "Aval", "calculo": "tiene aval con patrimonio (sí/no)", "fuente_dato": ["duena"]},
+      {"nombre": "Elegibilidad garantía estatal", "calculo": "ventas ≤ UF 100.000 y sin FOGAPE impago → FOGAPE; tramo ≤ UF 25.000 → cobertura mayor", "fuente_dato": ["sii_carpeta", "duena"]},
+      {"nombre": "Destino documentado", "calculo": "uso específico + monto + cotizaciones u órdenes de compra (sí/no)", "fuente_dato": ["duena"]}
+    ],
+    "fuentes": ["https://www.economia.gob.cl/wp-content/uploads/2019/03/Informe-de-resultados-ELE-5-Financiamiento.pdf", "https://www.cmfchile.cl/portal/prensa/615/articles-100512_doc_pdf.pdf"]
+  }
+]
