@@ -21,6 +21,7 @@ Roles (detalle en `CLAUDE.md`): **Martín** comercial y pitch · **Andrés** apo
 - [ ] [Danilo · gestion, fidelizacion] subir los dos módulos reciclados al proyecto `hackaton` de Dokploy
 
 ## Pendiente
+- [ ] [todos] auditar el flujo de inicio a fin (`docs/financiamiento/flujo-de-inicio-a-fin.md`) y cerrar sus 7 preguntas: entrevista para todas o solo con dudas, agente pagado, qué ve el banco, dónde viven los clientes de las fuentes, qué entrega el sistema de ventas, qué fuentes entran al guion y el filtro
 - [ ] [Danilo + Marco] confirmar D-013 (entrevista de voz + informe por áreas) y decir qué cambia en lo que ya construyeron
 - [ ] [Danilo · entrevista] agente de voz de ElevenLabs con las preguntas de un analista de crédito (panadería) que lee el flujo de caja y repregunta; grabar una entrevista buena de respaldo
 - [ ] [Danilo · carteras] pasar el panel del banco a búsqueda de pymes que aceptaron compartir + ficha analizada (D-014)
