@@ -9,6 +9,8 @@ import * as payku from './payku.ts';
 import * as fintoc from './fintoc.ts';
 import * as croma from './croma.ts';
 import * as higestio from './higestio.ts';
+import { negocioPorRut } from './negocios-de-prueba.ts';
+import { bancoDePrueba, cobrosDePrueba } from './cobros-de-prueba.ts';
 
 type Estado = 'conectada' | 'vacia' | 'fallida';
 
@@ -131,7 +133,7 @@ export async function armarExpediente(rutEmpresa: string, o: OpcionesExpediente)
   const cuantos = (xs: unknown[]) => ({ filas: xs.length });
   const mock = (...rs: Resultado<unknown>[]) => rs.every((r) => r.source === 'mock');
 
-  const [socios, reps, carpeta, ventas, tgr, cat, cobros, banco, erp, empresas] = await Promise.all([
+  let [socios, reps, carpeta, ventas, tgr, cat, cobros, banco, erp, empresas] = await Promise.all([
     conTraza(traza, 'fapro_socios', { rut }, () => fapro.socios(rut), cuantos),
     conTraza(traza, 'fapro_representantes', { rut }, () => fapro.representantes(rut), cuantos),
     conTraza(traza, 'fapro_carpeta_tributaria', { rut }, () => fapro.carpetaTributaria(rut), () => ({})),
@@ -146,6 +148,13 @@ export async function armarExpediente(rutEmpresa: string, o: OpcionesExpediente)
     // El nombre con que la empresa está en el SII. Sin él (modo grabado), se usa el que dio la pyme.
     fapro.listarEmpresas(),
   ]);
+  // Un negocio de prueba (negocios-de-prueba.ts) no tiene Payku ni banco: se arman desde lo que registró HiGestio.
+  if (negocioPorRut(rut) && erp?.ok && erp.data) {
+    const v = erp.data;
+    cobros = { ok: true, data: cobrosDePrueba(v, meses), source: 'mock', ms: 0 };
+    banco = { ok: true, data: bancoDePrueba(v, meses), source: 'mock', ms: 0 };
+    traza.push({ t: new Date().toISOString(), kind: 'tool_result', name: 'cobros_de_prueba', detail: { payku: cobros.data!.length, banco: banco.data!.length, nota: 'negocio de prueba: Payku y banco armados desde HiGestio' } });
+  }
   const enSii = empresas.ok ? empresas.data?.find((e) => normalizarRut(e.identifier) === normalizarRut(rut))?.business_name?.trim() : undefined;
   const razonSocial = enSii || o.razonSocial;
 

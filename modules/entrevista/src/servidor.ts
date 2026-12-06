@@ -38,7 +38,7 @@ import { aperturaGenerica } from './config-elevenlabs.ts';
 import { HERRAMIENTAS, ejecutar } from './herramientas.ts';
 import { casoReal, demoActiva } from './caso-real.ts';
 import { ErrorConexion, conectarFapro, conectarHigestio, revisarFapro } from './conexiones.ts';
-import { documentoParaDuda } from './pendientes.ts';
+import { documentoParaDuda, marcarPendienteDeDuda } from './pendientes.ts';
 import { TERMINOS_SII } from './terminos.ts';
 import { armarCarpeta, enviarCarpeta } from './carpeta.ts';
 import { armarPaquete } from './paquete.ts';
@@ -151,12 +151,22 @@ async function orientacionDe(s: Sesion) {
   // Lo que se paga es orientación sobre la documentación: de cada duda abierta, el papel que la respalda ante un
   // banco. Las que se cierran solo conversando quedan para el agente (gratis). Sin las de conexión (T12): son
   // fuentes que la pyme decidió no conectar, no algo que le falte (Danilo, 06-12).
-  const porConseguir: { titulo: string; paraQue: string; duda: string }[] = [];
+  type Subida = { id: string; estado: string; revision: string | null; archivo: string | null };
+  const porConseguir: { titulo: string; paraQue: string; duda: string; pendiente: Subida | null }[] = [];
   let soloConversando = 0;
   for (const x of s.dudas.filter((x) => x.estado === 'abierta' && !/^T12(\b|-)/.test(x.id))) {
     const doc = documentoParaDuda(x, s.caso);
     if (!doc) soloConversando++;
-    else if (!porConseguir.some((p) => p.titulo === doc.titulo)) porConseguir.push({ titulo: doc.titulo, paraQue: doc.paraQue.replace(/\s*Cierra la duda «[^»]*»\.$/, ''), duda: x.titulo });
+    else if (!porConseguir.some((p) => p.titulo === doc.titulo)) {
+      // El espacio para subirlo (marcado al salir el análisis; si no estaba, se marca ahora).
+      const pend = s.pendientes.find((p) => p.duda === x.id && p.pedidoPor === 'sistema') ?? marcarPendienteDeDuda(s.pendientes, x, s.caso);
+      porConseguir.push({
+        titulo: doc.titulo,
+        paraQue: doc.paraQue.replace(/\s*Cierra la duda «[^»]*»\.$/, ''),
+        duda: x.titulo,
+        pendiente: pend ? { id: pend.id, estado: pend.estado, revision: pend.revision, archivo: pend.documento?.nombre ?? null } : null,
+      });
+    }
   }
   return {
     segmento,

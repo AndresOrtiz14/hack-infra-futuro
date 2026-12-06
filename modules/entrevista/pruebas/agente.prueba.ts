@@ -531,7 +531,10 @@ describe('documentos: lo que falta subir, leerlo y el informe', () => {
     assert.match(r.texto, /Te lo dejé marcado en tu cuenta para subirlo: Contrato con el casino de la municipalidad\./);
     await tool('pedir_documento', { sesion_id: 'demo', que: 'Contrato con el casino de la municipalidad.', para_que: 'otra vez' });
     const v = await getJson('/api/sesion/demo');
-    assert.deepEqual(v.body.pendientes.map((p: any) => [p.tipo, p.pedidoPor, p.obligatorio]), [['otro', 'agente', false]]);
+    assert.deepEqual(v.body.pendientes.filter((p: any) => p.pedidoPor === 'agente').map((p: any) => [p.tipo, p.pedidoPor, p.obligatorio]), [['otro', 'agente', false]]);
+    // Danilo, 06-12: lo que cierra cada duda abierta ya tiene su espacio para subirlo, sin esperar a la entrevista.
+    const delSistema = v.body.pendientes.filter((p: any) => p.pedidoPor === 'sistema');
+    assert.ok(delSistema.length > 0 && delSistema.every((p: any) => p.obligatorio && p.estado === 'por_subir'), JSON.stringify(delSistema));
   });
 
   test('reglas: el código decide si el documento calza, no el modelo', () => {

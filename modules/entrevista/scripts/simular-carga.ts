@@ -109,8 +109,9 @@ function ventasHiGestio(sub: string) {
     total: m.boleta.total + m.factura.total,
     neto: Math.round((m.boleta.total + m.factura.total) / 1.19),
     devuelto: m.devuelto.total,
-    porDocumento: {},
-    porMedio: { efectivo: Math.round(m.boleta.total * n.medios.efectivo), debito: Math.round(m.boleta.total * n.medios.debito) },
+    // Como la ruta de HiGestio: el total por tipo de documento y por medio de pago (con IVA).
+    porDocumento: { boleta: { ventas: m.boleta.ventas, total: m.boleta.total }, factura: { ventas: m.factura.ventas, total: m.factura.total } },
+    porMedio: Object.fromEntries(Object.entries(n.medios).map(([medio, parte]) => [medio, Math.round((m.boleta.total + m.factura.total) * parte)])),
     aCredito: 0,
     anuladas: m.anuladas,
   });
@@ -178,6 +179,8 @@ interface Medicion {
   guion?: string;
   bytesCarpeta?: number;
   sinNota?: { frase: string; fuentes: unknown; alRecargar?: number | null };
+  detalle?: unknown;
+  pendientes?: string[];
 }
 
 async function pedir(ruta: string, cuerpo?: unknown) {
@@ -207,7 +210,12 @@ async function unaPyme(i: number): Promise<Medicion> {
       pedir('/api/sesion', {
         monto: 8_000_000,
         plazoMeses: 24,
-        declarado: { nombre: 'Persona Inventada', empresaRut: n.rut, empresaNombre: n.razonSocial, correo: `pyme${i}@example.com`, rubro: n.rubro, ventasMes: 10_000_000 },
+        declarado: {
+          nombre: 'Persona Inventada', empresaRut: n.rut, empresaNombre: n.razonSocial, correo: `pyme${i}@example.com`, rubro: n.rubro,
+          // Declara lo que vende de verdad (el promedio de sus últimos 12 meses), como haría una pyme ordenada.
+          ventasMes: Math.round(n.meses.slice(-12).reduce((a, m) => a + m.boleta.total + m.factura.total - m.devuelto.total, 0) / 12),
+          ...(process.env.PARA_QUE ? { paraQue: process.env.PARA_QUE } : {}),
+        },
       }),
     );
     const id = s.body.id ?? s.body.sesion?.id;
@@ -226,6 +234,7 @@ async function unaPyme(i: number): Promise<Medicion> {
     const inf = await paso('informe (la nota)', () => pedir(`/api/sesion/${id}/informe`));
     med.nota = inf.body?.calificacion?.inicial?.global ?? null;
     med.guion = inf.body?.calificacion?.guion;
+    med.detalle = { filtro: inf.body?.calificacion?.filtro, areas: inf.body?.calificacion?.areas, semaforo: inf.body?.calificacion?.inicial?.semaforo };
     if (typeof med.nota !== 'number') {
       // Sin nota: ¿por qué?, y ¿vuelve a salir si la pyme recarga cuando Fapro ya se recuperó?
       med.sinNota = { frase: JSON.stringify({ cal: inf.body?.calificacion, frase: inf.body?.frase }).slice(0, 700), fuentes: inf.body?.fuentes ?? inf.body?.auditoria?.fuentes ?? null };
@@ -233,6 +242,9 @@ async function unaPyme(i: number): Promise<Medicion> {
       const otra = await pedir(`/api/sesion/${id}/informe`);
       med.sinNota.alRecargar = otra.body?.calificacion?.inicial?.global ?? null;
     }
+    const vista = (await pedir(`/api/sesion/${id}`)).body;
+    med.pendientes = (vista?.pendientes ?? []).map((p: { titulo: string }) => p.titulo);
+    if (process.env.VER_DUDAS) for (const d of vista?.dudas ?? []) console.log(`    [${n.subdominio}] ${d.id}: ${d.titulo} | ${String(d.queNoCalza ?? '').slice(0, 220)}`);
     await paso('crear el cobro', () => pedir(`/api/sesion/${id}/orientacion`, {}));
     const o = await paso('leer la orientación', () => pedir(`/api/sesion/${id}/orientacion`), (r) => r.status === 200 && r.body?.pagado === true && Boolean(r.body?.contenido));
     void o;
@@ -302,6 +314,7 @@ async function tanda(cuantas: number, desde: number) {
     sinNota: ok.filter((m) => typeof m.nota !== 'number').length,
     reintentos: r.reduce((a, m) => a + m.reintentos, 0),
     sinNotaRecupera: ok.filter((m) => typeof m.sinNota?.alRecargar === 'number').length,
+    detalles: ok.map((m) => ({ pyme: inventadas[m.pyme].subdominio, nota: m.nota, ...(m.detalle as object), pendientes: m.pendientes })),
     ejemplosSinNota: ok.filter((m) => m.sinNota).slice(0, 3).map((m) => m.sinNota!.frase),
     guiones: Object.fromEntries([...new Set(ok.map((m) => m.guion ?? '?'))].map((g) => [g, ok.filter((m) => m.guion === g).length])),
     notas: ok.map((m) => m.nota).filter((x): x is number => typeof x === 'number'),

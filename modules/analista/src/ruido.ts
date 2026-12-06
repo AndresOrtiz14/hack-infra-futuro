@@ -89,7 +89,9 @@ export function detectarRuido(e: EvaluacionRiesgo, x: ExpedienteRiesgo, declarad
       queNoCalza: [ev.valor, ev.referencia].filter(Boolean).join('. '),
       fuente: ev.fuente ?? '',
       objetivo: f.pregunta_objetivo ?? '',
-      cierraCon: { documento: DOCUMENTO_POR_DISPARADOR[disparador] ?? 'otro', fuente: null },
+      // T11, T12 y T13 no se cierran con un documento (null): antes el `?? 'otro'` les abría un espacio para subir
+      // "un respaldo sobre fuente no conectada".
+      cierraCon: { documento: disparador in DOCUMENTO_POR_DISPARADOR ? DOCUMENTO_POR_DISPARADOR[disparador] : 'otro', fuente: null },
     });
   }
 

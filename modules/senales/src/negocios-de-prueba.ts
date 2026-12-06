@@ -272,7 +272,8 @@ const RECETAS: Receta[] = [
     parteBoleta: 0.96,
     devolucion: 0.002,
     compras: 0.52,
-    ruidoMeses: { '2026-08': 1.26, '2026-09': 1.21 },
+    // Sin ruido desde el 06-12 (Danilo: "que este análisis financiero salga super bien"): la panadería es el caso
+    // ordenado de la demo. Lo único que se pregunta es septiembre, que sube por las Fiestas Patrias.
     base: {
       subdominio: 'panaderiaelmolino',
       nombre: 'Panadería El Molino',
@@ -312,7 +313,7 @@ const RECETAS: Receta[] = [
         { nombre: 'Queque', precio: 4_500, costo: 2_000, unidad: 'un' },
         { nombre: 'Galletas surtidas (kg)', precio: 6_990, costo: 3_300, unidad: 'kg' },
       ],
-      ruido: 'En agosto y septiembre de 2026 declaró al SII entre un 20 y un 25 % más de lo que registró en HiGestio: el POS estuvo malo y vendió con talonario.',
+      ruido: null,
     },
   },
 ];

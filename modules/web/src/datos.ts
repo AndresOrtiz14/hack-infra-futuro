@@ -544,6 +544,31 @@ export interface PorConseguir {
   paraQue: string
   /** La duda que respalda. */
   duda: string
+  /** Dónde subirlo: el pendiente de la cuenta. null = el servidor no lo manda (anterior al 06-12). */
+  pendiente?: SubidaPendiente | null
+}
+
+export interface SubidaPendiente {
+  id: string
+  /** por_subir, analizando, revisado, no_calza o por_revisar. */
+  estado: string
+  /** Por qué calza o no, en una frase. */
+  revision: string | null
+  archivo: string | null
+}
+
+/** Sube un documento (PDF o foto) al espacio que quedó marcado en la cuenta. Devuelve cómo quedó. */
+export async function subirDocumento(pendienteId: string, archivo: File): Promise<SubidaPendiente> {
+  const id = await sesionParaAccion()
+  const r = await fetch(`/api/sesion/${encodeURIComponent(id)}/pendientes/${encodeURIComponent(pendienteId)}/documento`, {
+    method: 'POST',
+    headers: { 'content-type': archivo.type || 'application/octet-stream', 'x-nombre-archivo': encodeURIComponent(archivo.name) },
+    body: archivo,
+  })
+  const j = (await r.json().catch(() => ({}))) as { error?: string; pendiente?: { id: string; estado: string; revision: string | null; documento?: { nombre: string } | null } }
+  if (!r.ok || !j.pendiente) throw new Error(j.error ?? 'No pudimos subir el documento. Vuelve a intentar en un rato.')
+  informes.clear()
+  return { id: j.pendiente.id, estado: j.pendiente.estado, revision: j.pendiente.revision, archivo: j.pendiente.documento?.nombre ?? archivo.name }
 }
 
 export interface Orientacion {

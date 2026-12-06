@@ -11,6 +11,7 @@ import { demoActiva, modosReales } from './caso-real.ts';
 import type { CasoPyme } from './caso-demo.ts';
 import { dudasDelGuion, dudasIniciales, ponerTextoDelGuion } from './dudas.ts';
 import type { Duda } from './dudas.ts';
+import { marcarPendienteDeDuda } from './pendientes.ts';
 import type { Pendiente } from './pendientes.ts';
 
 export interface Cobro {
@@ -109,6 +110,9 @@ export function datosDe(s: Sesion): Promise<DatosJuntados> {
       // reemplaza el de la plantilla (analisisDe), así la pantalla no lo espera.
       const r = (await calificacionDe(s)) && (s.analisis ?? null);
       if (!s.dudas.length) s.dudas = r ? dudasDelGuion(r.analisis.guion?.dudas ?? [], r.analisis.auditoria) : dudasIniciales(d, s.caso);
+      // Cada duda que se cierra con un documento deja su espacio para subirlo desde ya, sin esperar a la entrevista
+      // (Danilo, 06-12: quien paga directo no veía dónde subir lo que falta). El agente después solo lo ajusta.
+      for (const duda of s.dudas) marcarPendienteDeDuda(s.pendientes, duda, s.caso);
       return d;
     });
     // Si falla, se puede reintentar.

@@ -17,6 +17,7 @@ import {
   leerPyme,
   NOMBRE_FUENTE,
   pagarOrientacion,
+  subirDocumento,
   type Area,
   type FichaFinancista,
   type Financista,
@@ -24,6 +25,7 @@ import {
   type Orientacion,
   type Perfil,
   type Pyme,
+  type SubidaPendiente,
 } from '../datos'
 import { useDemo, type EstadoDemo } from '../estado'
 import { entero, millones, nota } from '../formato'
@@ -84,6 +86,8 @@ interface Punto {
   estado?: 'validada' | 'explicada' | 'abierta'
   detalle?: string
   accion?: { a: string; texto: string }
+  /** El espacio para subir el documento (orientación pagada). */
+  subir?: SubidaPendiente
 }
 
 function enRegla(perfil: Perfil, pyme: Pyme, estado: EstadoDemo, deuda: number | null): Punto[] {
@@ -108,6 +112,7 @@ function porOrdenar(o: Orientacion, perfil: Perfil, pyme: Pyme, deuda: number | 
   const p: Punto[] = o.porConseguir.map((x) => ({
     titulo: x.titulo,
     detalle: `${x.paraQue.replace(/\.?\s*$/, '.')} Responde a: ${x.duda.charAt(0).toLowerCase()}${x.duda.slice(1)}.`,
+    ...(x.pendiente ? { subir: x.pendiente } : {}),
   }))
   // La sanción de un socio ya viene como duda (fuente CR): no se repite.
   const sancionEnDudas = perfil.dudas.some((d) => d.fuente.codigo === 'CR')
@@ -135,7 +140,46 @@ function porOrdenar(o: Orientacion, perfil: Perfil, pyme: Pyme, deuda: number | 
 
 const CHIP: Record<NonNullable<Punto['estado']>, string> = { validada: 'En regla', explicada: 'Explicado', abierta: 'Por ordenar' }
 
-function Lista({ puntos, estado, vacio }: { puntos: Punto[]; estado: 'validada' | 'abierta'; vacio: string }) {
+const ESTADO_SUBIDA: Record<string, string> = {
+  por_subir: '',
+  analizando: 'Lo estamos revisando…',
+  revisado: 'Revisado: calza.',
+  no_calza: 'No calza con lo que se pidió.',
+  por_revisar: 'Lo recibimos: lo revisa una persona.',
+}
+
+/** Subir el documento al espacio que quedó marcado en la cuenta (PDF o foto). */
+function Subir({ inicial, alSubir }: { inicial: SubidaPendiente; alSubir?: () => void }) {
+  const [p, setP] = useState(inicial)
+  const [subiendo, setSubiendo] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+  const elegir = async (archivo: File | undefined) => {
+    if (!archivo) return
+    setSubiendo(true)
+    setError(null)
+    try {
+      setP(await subirDocumento(p.id, archivo))
+      alSubir?.()
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'No pudimos subir el documento.')
+    } finally {
+      setSubiendo(false)
+    }
+  }
+  const estado = p.estado === 'por_subir' ? null : `${p.archivo ? `${p.archivo}: ` : ''}${p.revision ?? ESTADO_SUBIDA[p.estado] ?? ''}`
+  return (
+    <div style={{ marginTop: 6 }}>
+      {estado && <p className="nota">{estado}</p>}
+      <label className="btn btn-fantasma" style={{ paddingLeft: 0, cursor: subiendo ? 'wait' : 'pointer' }}>
+        {subiendo ? 'Subiendo…' : p.estado === 'por_subir' ? 'Subir el documento (PDF o foto) →' : 'Subir otro →'}
+        <input type="file" accept="application/pdf,image/*" hidden disabled={subiendo} onChange={(e) => void elegir(e.target.files?.[0])} />
+      </label>
+      {error && <p className="conexion-error" role="alert">{error}</p>}
+    </div>
+  )
+}
+
+function Lista({ puntos, estado, vacio, alSubir }: { puntos: Punto[]; estado: 'validada' | 'abierta'; vacio: string; alSubir?: () => void }) {
   if (!puntos.length) return <p className="nota">{vacio}</p>
   return (
     <div>
@@ -149,6 +193,7 @@ function Lista({ puntos, estado, vacio }: { puntos: Punto[]; estado: 'validada' 
                 {x.accion.texto} →
               </Link>
             )}
+            {x.subir && <Subir inicial={x.subir} alSubir={alSubir} />}
           </div>
           <Chip estado={x.estado ?? estado} texto={CHIP[x.estado ?? estado]} />
         </div>
@@ -678,7 +723,7 @@ export function PymeOrientacion() {
 
           <Tarjeta i={3}>
             <div className="etiqueta">Lo que te falta para pedir, en orden</div>
-            <Lista puntos={falta} estado="abierta" vacio="No encontramos nada que ordenar: puedes pedir." />
+            <Lista puntos={falta} estado="abierta" vacio="No encontramos nada que ordenar: puedes pedir." alSubir={() => setVuelta((v) => v + 1)} />
           </Tarjeta>
 
           <section style={{ display: 'grid', gap: 12 }}>

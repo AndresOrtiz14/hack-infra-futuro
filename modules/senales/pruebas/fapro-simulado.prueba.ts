@@ -98,7 +98,7 @@ describe('Fapro simulado con el adaptador de verdad', () => {
     assert.match(ajena.error ?? '', /HTTP 404/);
   });
 
-  test('las ventas del SII cuadran con HiGestio, salvo el ruido puesto a propósito', async () => {
+  test('las ventas del SII cuadran con HiGestio, mes a mes (la panadería ya no trae ruido, 06-12)', async () => {
     for (const neg of NEGOCIOS_DE_PRUEBA) {
       const v = await real(() => fapro.ventasPorMes(neg.rut));
       assert.equal(v.ok, true, v.error);
@@ -107,9 +107,7 @@ describe('Fapro simulado con el adaptador de verdad', () => {
       for (const s of sii) {
         const m = neg.meses.find((x) => x.mes === s.mes)!;
         const erp = m.boleta.total + m.factura.total - m.devuelto.total;
-        const ruido = neg.subdominio === 'panaderiaelmolino' && (s.mes === '2026-08' || s.mes === '2026-09');
-        if (ruido) assert.ok(s.bruto > erp * 1.15, `${neg.subdominio} ${s.mes}: el SII tiene que ser mayor`);
-        else assert.ok(Math.abs(s.bruto - erp) <= 1, `${neg.subdominio} ${s.mes}: ${s.bruto} contra ${erp}`);
+        assert.ok(Math.abs(s.bruto - erp) <= 1, `${neg.subdominio} ${s.mes}: ${s.bruto} contra ${erp}`);
       }
     }
   });
