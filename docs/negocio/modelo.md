@@ -20,7 +20,7 @@ Gratis, la pyme junta su información y sabe si está lista para pedir crédito.
 - **Lo que no se copia.** Cada pyme que se prepara y reporta si le aprobaron el crédito mejora la recomendación de "dónde tienes más chance". Un competidor nuevo parte sin ese historial.
 
 ## Precios (hipótesis para validar)
-- **Pyme**: **~$50 mil (UF 1,25) por preparación**, pago único: informe de puntaje por áreas, práctica de entrevista por voz (ElevenLabs) y 3 meses de actualización semanal. Hipótesis: paga el 20 % de las pymes que usan lo gratis. Detalle abajo.
+- **Pyme** (confirmado por Martín, 6-dic 09:18): **$10 mil por preparación + 1 % del crédito adjudicado**, con tope: informe de puntaje por áreas, práctica de entrevista por voz (ElevenLabs) y 3 meses de actualización semanal. Ojo: la proyección de ingresos de más abajo todavía usa ~$50 mil por pyme; está por recalcular.
 - **Banco**: **UF 0,5 por ficha de pyme que el banco abre** + **0,5 % del crédito otorgado, con tope de UF 5 por crédito**. La suscripción mensual por ejecutivo (como Apollo) se puede ofrecer como paquete de fichas al mes. Piloto: los primeros 3 meses solo se cobra el 0,5 % por crédito otorgado, sin cobro por ficha, para que el banco no arriesgue nada. Propuesto por Martín el 6-dic; detalle abajo.
 - Referencias del mercado: Nav (EE. UU.) cobra US$40–75 al mes a pymes; verificar una empresa cuesta US$2–5 en Middesk. Detalle en la investigación de Andrés.
 
