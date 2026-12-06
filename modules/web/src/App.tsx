@@ -13,6 +13,7 @@ import { hayModelo } from './datos'
 import { BancoEntrar, PymeEntrar } from './pantallas/Entrar'
 import { PymeDatos } from './pantallas/PymeDatos'
 import { Estilos } from './pantallas/Estilos'
+import { Landing } from './pantallas/Landing'
 import { Mockups } from './pantallas/Mockups'
 import { Portada } from './pantallas/Portada'
 import { PymeConectar } from './pantallas/PymeConectar'
@@ -33,6 +34,8 @@ export function App() {
     <Routes>
       <Route path="pyme/entrar" element={<PymeEntrar />} />
       <Route path="pyme/datos" element={<PymeDatos />} />
+      {/* Landing nueva, fuera del Marco. No reemplaza la portada (/): Danilo decide después. */}
+      <Route path="landing" element={<Landing />} />
       {config.ladoBanco && <Route path="banco/entrar" element={<BancoEntrar />} />}
       <Route element={<Marco />}>
         <Route index element={<Portada />} />
