@@ -1,0 +1,33 @@
+{
+  "as_of": "2026-12-05",
+  "results": [
+    {
+      "id": "demo-cmf-0001",
+      "resolution_number": "0000 (ficticia)",
+      "issued_at": "2025-08-14",
+      "year": 2025,
+      "subject": "Multa por no enviar información financiera a tiempo (dato ficticio de la demo)",
+      "kind": "sanction",
+      "party": "INVERSIONES DEL SUR LTDA.",
+      "document_url": "https://example.com/cmf/resolucion-ficticia-0000.pdf",
+      "source_document_url": "https://example.com/cmf/resolucion-ficticia-0000.pdf"
+    },
+    {
+      "id": "demo-cmf-0002",
+      "resolution_number": "0001 (ficticia)",
+      "issued_at": "2024-03-02",
+      "year": 2024,
+      "subject": "Parecido de nombre: no es la misma empresa (dato ficticio de la demo)",
+      "kind": "sanction",
+      "party": "INVERSIONES DEL SUR PONIENTE S.A.",
+      "document_url": null,
+      "source_document_url": null
+    }
+  ],
+  "count": 2,
+  "page": 1,
+  "per_page": 20,
+  "total": 2,
+  "total_is_exact": true,
+  "total_pages": 1
+}

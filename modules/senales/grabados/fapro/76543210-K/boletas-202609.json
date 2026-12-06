@@ -1,0 +1,17 @@
+[
+  {
+    "operacion": "VENTA",
+    "estado": "REGISTRO",
+    "dcv_codigo": 9000202609,
+    "periodo": 202609,
+    "tipo_documento": 39,
+    "nombre_tipo_documento": "Total Oper. del mes Boleta Electr.",
+    "total_documentos": 1484,
+    "monto_exento": 0,
+    "monto_neto": 4862689,
+    "iva_recuperable": 923911,
+    "iva_uso_comun": 0,
+    "iva_no_recuperable": 0,
+    "monto_total": 5786600
+  }
+]

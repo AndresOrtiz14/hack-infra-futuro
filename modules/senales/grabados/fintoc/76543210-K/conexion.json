@@ -1,0 +1,13 @@
+{
+  "linkToken": "link_demo_grabado",
+  "banco": "Banco Ficticio",
+  "cuentas": [
+    {
+      "id": "acc_demo_1",
+      "tipo": "checking_account",
+      "numero": "****4821",
+      "moneda": "CLP",
+      "titular": "PANADERIA LOS AROMOS SPA"
+    }
+  ]
+}

@@ -1,0 +1,253 @@
+{
+  "Datos del Contribuyente": {
+    "Actividades Económicas": {
+      "107100": "ELABORACION DE PRODUCTOS DE PANADERIA Y PASTELERIA",
+      "Giro": "PANADERIA Y PASTELERIA"
+    },
+    "Categoría tributaria": "Primera Categoría",
+    "Domicilio": "AV. FICTICIA 1234, ÑUÑOA, SANTIAGO",
+    "Fecha de Inicio de Actividades": "02/03/2020",
+    "Observaciones tributarias": "No tiene observaciones.",
+    "Sucursales": [],
+    "Últimos documentos timbrados": [
+      {
+        "14/11/2026": "Factura Electronica"
+      }
+    ]
+  },
+  "Información proporcionada por el contribuyente para fines tributarios": {
+    "Conformación de la sociedad": [
+      {
+        "fechaIncorporacion": "02/03/2020",
+        "nombre": "CARLA MUÑOZ REYES",
+        "participacionCapital": "55",
+        "participacionUtilidades": "55",
+        "razonSocial": "CARLA MUÑOZ REYES",
+        "rut": "11111111-1",
+        "tipo": "1"
+      },
+      {
+        "fechaIncorporacion": "02/03/2020",
+        "nombre": "PEDRO ROJAS VERA",
+        "participacionCapital": "33",
+        "participacionUtilidades": "33",
+        "razonSocial": "PEDRO ROJAS VERA",
+        "rut": "22222222-2",
+        "tipo": "1"
+      },
+      {
+        "fechaIncorporacion": "15/06/2023",
+        "nombre": "INVERSIONES DEL SUR LTDA.",
+        "participacionCapital": "12",
+        "participacionUtilidades": "12",
+        "razonSocial": "INVERSIONES DEL SUR LTDA.",
+        "rut": "77777777-7",
+        "tipo": "2"
+      }
+    ],
+    "Participación en sociedades vigentes": [],
+    "Representante(s) Legal(es)": [
+      {
+        "Fecha de Incorporación": "02/03/2020",
+        "Nombre o Razón Social": "CARLA MUÑOZ REYES",
+        "RUT": "11.111.111-1"
+      }
+    ]
+  },
+  "F29": [
+    {
+      "REGISTRO": {
+        "91": "714097",
+        "502": "578175",
+        "563": "6517647",
+        "EXTRAS": {
+          "Banco": "BANCO FICTICIO",
+          "CorrigeFolio": "",
+          "FOLIO": "3319451789",
+          "FechaPresentacion": "12/11/2026",
+          "MedioPago": "PEL",
+          "PERIODO": "202610 OCTUBRE",
+          "TipoDeclaracion": "Primitiva"
+        }
+      }
+    },
+    {
+      "REGISTRO": {
+        "91": "860287",
+        "502": "568627",
+        "563": "7855462",
+        "EXTRAS": {
+          "Banco": "BANCO FICTICIO",
+          "CorrigeFolio": "",
+          "FOLIO": "6154078270",
+          "FechaPresentacion": "15/10/2026",
+          "MedioPago": "PEL",
+          "PERIODO": "202609 SEPTIEMBRE",
+          "TipoDeclaracion": "Primitiva"
+        }
+      }
+    },
+    {
+      "REGISTRO": {
+        "91": "767029",
+        "502": "567813",
+        "563": "6452101",
+        "EXTRAS": {
+          "Banco": "BANCO FICTICIO",
+          "CorrigeFolio": "",
+          "FOLIO": "4075218687",
+          "FechaPresentacion": "15/09/2026",
+          "MedioPago": "PEL",
+          "PERIODO": "202608 AGOSTO",
+          "TipoDeclaracion": "Primitiva"
+        }
+      }
+    },
+    {
+      "REGISTRO": {
+        "91": "714737",
+        "502": "579628",
+        "563": "6255462",
+        "EXTRAS": {
+          "Banco": "BANCO FICTICIO",
+          "CorrigeFolio": "",
+          "FOLIO": "7010455494",
+          "FechaPresentacion": "17/08/2026",
+          "MedioPago": "PEL",
+          "PERIODO": "202607 JULIO",
+          "TipoDeclaracion": "Primitiva"
+        }
+      }
+    },
+    {
+      "REGISTRO": {
+        "91": "737690",
+        "502": "575173",
+        "563": "6200000",
+        "EXTRAS": {
+          "Banco": "BANCO FICTICIO",
+          "CorrigeFolio": "",
+          "FOLIO": "2745667729",
+          "FechaPresentacion": "14/07/2026",
+          "MedioPago": "PEL",
+          "PERIODO": "202606 JUNIO",
+          "TipoDeclaracion": "Primitiva"
+        }
+      }
+    },
+    {
+      "REGISTRO": {
+        "91": "706370",
+        "502": "570144",
+        "563": "6385714",
+        "EXTRAS": {
+          "Banco": "BANCO FICTICIO",
+          "CorrigeFolio": "",
+          "FOLIO": "9073115908",
+          "FechaPresentacion": "12/06/2026",
+          "MedioPago": "PEL",
+          "PERIODO": "202605 MAYO",
+          "TipoDeclaracion": "Primitiva"
+        }
+      }
+    },
+    {
+      "REGISTRO": {
+        "91": "686804",
+        "502": "562001",
+        "563": "6215966",
+        "EXTRAS": {
+          "Banco": "BANCO FICTICIO",
+          "CorrigeFolio": "",
+          "FOLIO": "2300843676",
+          "FechaPresentacion": "19/05/2026",
+          "MedioPago": "PEL",
+          "PERIODO": "202604 ABRIL",
+          "TipoDeclaracion": "Primitiva"
+        }
+      }
+    },
+    {
+      "REGISTRO": {
+        "91": "752943",
+        "502": "554720",
+        "563": "6305882",
+        "EXTRAS": {
+          "Banco": "BANCO FICTICIO",
+          "CorrigeFolio": "",
+          "FOLIO": "2565941078",
+          "FechaPresentacion": "16/04/2026",
+          "MedioPago": "PEL",
+          "PERIODO": "202603 MARZO",
+          "TipoDeclaracion": "Primitiva"
+        }
+      }
+    },
+    {
+      "REGISTRO": {
+        "91": "703972",
+        "502": "520903",
+        "563": "5891597",
+        "EXTRAS": {
+          "Banco": "BANCO FICTICIO",
+          "CorrigeFolio": "",
+          "FOLIO": "7102055381",
+          "FechaPresentacion": "14/03/2026",
+          "MedioPago": "PEL",
+          "PERIODO": "202602 FEBRERO",
+          "TipoDeclaracion": "Primitiva"
+        }
+      }
+    },
+    {
+      "REGISTRO": {
+        "91": "720852",
+        "502": "510334",
+        "563": "6248739",
+        "EXTRAS": {
+          "Banco": "BANCO FICTICIO",
+          "CorrigeFolio": "",
+          "FOLIO": "9286018295",
+          "FechaPresentacion": "12/02/2026",
+          "MedioPago": "PEL",
+          "PERIODO": "202601 ENERO",
+          "TipoDeclaracion": "Primitiva"
+        }
+      }
+    },
+    {
+      "REGISTRO": {
+        "91": "1029186",
+        "502": "573768",
+        "563": "8573950",
+        "EXTRAS": {
+          "Banco": "BANCO FICTICIO",
+          "CorrigeFolio": "",
+          "FOLIO": "1249160007",
+          "FechaPresentacion": "14/01/2026",
+          "MedioPago": "PEL",
+          "PERIODO": "202512 DICIEMBRE",
+          "TipoDeclaracion": "Primitiva"
+        }
+      }
+    },
+    {
+      "REGISTRO": {
+        "91": "756304",
+        "502": "541580",
+        "563": "6330252",
+        "EXTRAS": {
+          "Banco": "BANCO FICTICIO",
+          "CorrigeFolio": "",
+          "FOLIO": "6311217790",
+          "FechaPresentacion": "16/12/2025",
+          "MedioPago": "PEL",
+          "PERIODO": "202511 NOVIEMBRE",
+          "TipoDeclaracion": "Primitiva"
+        }
+      }
+    }
+  ],
+  "Propiedades y Bienes Raíces": [],
+  "Boletas de Honorarios Electrónicas": []
+}

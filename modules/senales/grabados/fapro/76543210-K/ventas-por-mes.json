@@ -1,0 +1,506 @@
+[
+  {
+    "rut": "76543210-K",
+    "company_id": "9001",
+    "operacion": "VENTA",
+    "periodo": "202611",
+    "monto_neto": "6709244",
+    "monto_exento": "0",
+    "total_neto": "6709244"
+  },
+  {
+    "rut": "76543210-K",
+    "company_id": "9001",
+    "operacion": "COMPRA",
+    "periodo": "202611",
+    "monto_neto": "2915000",
+    "monto_exento": "51000",
+    "total_neto": "2966000"
+  },
+  {
+    "rut": "76543210-K",
+    "company_id": "9001",
+    "operacion": "VENTA",
+    "periodo": "202610",
+    "monto_neto": "6517647",
+    "monto_exento": "0",
+    "total_neto": "6517647"
+  },
+  {
+    "rut": "76543210-K",
+    "company_id": "9001",
+    "operacion": "COMPRA",
+    "periodo": "202610",
+    "monto_neto": "2845000",
+    "monto_exento": "53000",
+    "total_neto": "2898000"
+  },
+  {
+    "rut": "76543210-K",
+    "company_id": "9001",
+    "operacion": "VENTA",
+    "periodo": "202609",
+    "monto_neto": "7855462",
+    "monto_exento": "0",
+    "total_neto": "7855462"
+  },
+  {
+    "rut": "76543210-K",
+    "company_id": "9001",
+    "operacion": "COMPRA",
+    "periodo": "202609",
+    "monto_neto": "3431000",
+    "monto_exento": "8000",
+    "total_neto": "3439000"
+  },
+  {
+    "rut": "76543210-K",
+    "company_id": "9001",
+    "operacion": "VENTA",
+    "periodo": "202608",
+    "monto_neto": "6452101",
+    "monto_exento": "0",
+    "total_neto": "6452101"
+  },
+  {
+    "rut": "76543210-K",
+    "company_id": "9001",
+    "operacion": "COMPRA",
+    "periodo": "202608",
+    "monto_neto": "2500000",
+    "monto_exento": "13000",
+    "total_neto": "2513000"
+  },
+  {
+    "rut": "76543210-K",
+    "company_id": "9001",
+    "operacion": "VENTA",
+    "periodo": "202607",
+    "monto_neto": "6255462",
+    "monto_exento": "0",
+    "total_neto": "6255462"
+  },
+  {
+    "rut": "76543210-K",
+    "company_id": "9001",
+    "operacion": "COMPRA",
+    "periodo": "202607",
+    "monto_neto": "2576000",
+    "monto_exento": "16000",
+    "total_neto": "2592000"
+  },
+  {
+    "rut": "76543210-K",
+    "company_id": "9001",
+    "operacion": "VENTA",
+    "periodo": "202606",
+    "monto_neto": "6200000",
+    "monto_exento": "0",
+    "total_neto": "6200000"
+  },
+  {
+    "rut": "76543210-K",
+    "company_id": "9001",
+    "operacion": "COMPRA",
+    "periodo": "202606",
+    "monto_neto": "2399000",
+    "monto_exento": "66000",
+    "total_neto": "2465000"
+  },
+  {
+    "rut": "76543210-K",
+    "company_id": "9001",
+    "operacion": "VENTA",
+    "periodo": "202605",
+    "monto_neto": "6385714",
+    "monto_exento": "0",
+    "total_neto": "6385714"
+  },
+  {
+    "rut": "76543210-K",
+    "company_id": "9001",
+    "operacion": "COMPRA",
+    "periodo": "202605",
+    "monto_neto": "2752000",
+    "monto_exento": "37000",
+    "total_neto": "2789000"
+  },
+  {
+    "rut": "76543210-K",
+    "company_id": "9001",
+    "operacion": "VENTA",
+    "periodo": "202604",
+    "monto_neto": "6215966",
+    "monto_exento": "0",
+    "total_neto": "6215966"
+  },
+  {
+    "rut": "76543210-K",
+    "company_id": "9001",
+    "operacion": "COMPRA",
+    "periodo": "202604",
+    "monto_neto": "2683000",
+    "monto_exento": "22000",
+    "total_neto": "2705000"
+  },
+  {
+    "rut": "76543210-K",
+    "company_id": "9001",
+    "operacion": "VENTA",
+    "periodo": "202603",
+    "monto_neto": "6305882",
+    "monto_exento": "0",
+    "total_neto": "6305882"
+  },
+  {
+    "rut": "76543210-K",
+    "company_id": "9001",
+    "operacion": "COMPRA",
+    "periodo": "202603",
+    "monto_neto": "2426000",
+    "monto_exento": "52000",
+    "total_neto": "2478000"
+  },
+  {
+    "rut": "76543210-K",
+    "company_id": "9001",
+    "operacion": "VENTA",
+    "periodo": "202602",
+    "monto_neto": "5891597",
+    "monto_exento": "0",
+    "total_neto": "5891597"
+  },
+  {
+    "rut": "76543210-K",
+    "company_id": "9001",
+    "operacion": "COMPRA",
+    "periodo": "202602",
+    "monto_neto": "2264000",
+    "monto_exento": "72000",
+    "total_neto": "2336000"
+  },
+  {
+    "rut": "76543210-K",
+    "company_id": "9001",
+    "operacion": "VENTA",
+    "periodo": "202601",
+    "monto_neto": "6248739",
+    "monto_exento": "0",
+    "total_neto": "6248739"
+  },
+  {
+    "rut": "76543210-K",
+    "company_id": "9001",
+    "operacion": "COMPRA",
+    "periodo": "202601",
+    "monto_neto": "2537000",
+    "monto_exento": "68000",
+    "total_neto": "2605000"
+  },
+  {
+    "rut": "76543210-K",
+    "company_id": "9001",
+    "operacion": "VENTA",
+    "periodo": "202512",
+    "monto_neto": "8573950",
+    "monto_exento": "0",
+    "total_neto": "8573950"
+  },
+  {
+    "rut": "76543210-K",
+    "company_id": "9001",
+    "operacion": "COMPRA",
+    "periodo": "202512",
+    "monto_neto": "3270000",
+    "monto_exento": "15000",
+    "total_neto": "3285000"
+  },
+  {
+    "rut": "76543210-K",
+    "company_id": "9001",
+    "operacion": "VENTA",
+    "periodo": "202511",
+    "monto_neto": "6330252",
+    "monto_exento": "0",
+    "total_neto": "6330252"
+  },
+  {
+    "rut": "76543210-K",
+    "company_id": "9001",
+    "operacion": "COMPRA",
+    "periodo": "202511",
+    "monto_neto": "2433000",
+    "monto_exento": "29000",
+    "total_neto": "2462000"
+  },
+  {
+    "rut": "76543210-K",
+    "company_id": "9001",
+    "operacion": "VENTA",
+    "periodo": "202510",
+    "monto_neto": "6237815",
+    "monto_exento": "0",
+    "total_neto": "6237815"
+  },
+  {
+    "rut": "76543210-K",
+    "company_id": "9001",
+    "operacion": "COMPRA",
+    "periodo": "202510",
+    "monto_neto": "2442000",
+    "monto_exento": "17000",
+    "total_neto": "2459000"
+  },
+  {
+    "rut": "76543210-K",
+    "company_id": "9001",
+    "operacion": "VENTA",
+    "periodo": "202509",
+    "monto_neto": "7666387",
+    "monto_exento": "0",
+    "total_neto": "7666387"
+  },
+  {
+    "rut": "76543210-K",
+    "company_id": "9001",
+    "operacion": "COMPRA",
+    "periodo": "202509",
+    "monto_neto": "3365000",
+    "monto_exento": "0",
+    "total_neto": "3365000"
+  },
+  {
+    "rut": "76543210-K",
+    "company_id": "9001",
+    "operacion": "VENTA",
+    "periodo": "202508",
+    "monto_neto": "6124370",
+    "monto_exento": "0",
+    "total_neto": "6124370"
+  },
+  {
+    "rut": "76543210-K",
+    "company_id": "9001",
+    "operacion": "COMPRA",
+    "periodo": "202508",
+    "monto_neto": "2525000",
+    "monto_exento": "51000",
+    "total_neto": "2576000"
+  },
+  {
+    "rut": "76543210-K",
+    "company_id": "9001",
+    "operacion": "VENTA",
+    "periodo": "202507",
+    "monto_neto": "6000000",
+    "monto_exento": "0",
+    "total_neto": "6000000"
+  },
+  {
+    "rut": "76543210-K",
+    "company_id": "9001",
+    "operacion": "COMPRA",
+    "periodo": "202507",
+    "monto_neto": "2560000",
+    "monto_exento": "10000",
+    "total_neto": "2570000"
+  },
+  {
+    "rut": "76543210-K",
+    "company_id": "9001",
+    "operacion": "VENTA",
+    "periodo": "202506",
+    "monto_neto": "6000840",
+    "monto_exento": "0",
+    "total_neto": "6000840"
+  },
+  {
+    "rut": "76543210-K",
+    "company_id": "9001",
+    "operacion": "COMPRA",
+    "periodo": "202506",
+    "monto_neto": "2376000",
+    "monto_exento": "53000",
+    "total_neto": "2429000"
+  },
+  {
+    "rut": "76543210-K",
+    "company_id": "9001",
+    "operacion": "VENTA",
+    "periodo": "202505",
+    "monto_neto": "6104202",
+    "monto_exento": "0",
+    "total_neto": "6104202"
+  },
+  {
+    "rut": "76543210-K",
+    "company_id": "9001",
+    "operacion": "COMPRA",
+    "periodo": "202505",
+    "monto_neto": "2473000",
+    "monto_exento": "57000",
+    "total_neto": "2530000"
+  },
+  {
+    "rut": "76543210-K",
+    "company_id": "9001",
+    "operacion": "VENTA",
+    "periodo": "202504",
+    "monto_neto": "5932773",
+    "monto_exento": "0",
+    "total_neto": "5932773"
+  },
+  {
+    "rut": "76543210-K",
+    "company_id": "9001",
+    "operacion": "COMPRA",
+    "periodo": "202504",
+    "monto_neto": "2427000",
+    "monto_exento": "18000",
+    "total_neto": "2445000"
+  },
+  {
+    "rut": "76543210-K",
+    "company_id": "9001",
+    "operacion": "VENTA",
+    "periodo": "202503",
+    "monto_neto": "6032773",
+    "monto_exento": "0",
+    "total_neto": "6032773"
+  },
+  {
+    "rut": "76543210-K",
+    "company_id": "9001",
+    "operacion": "COMPRA",
+    "periodo": "202503",
+    "monto_neto": "2369000",
+    "monto_exento": "34000",
+    "total_neto": "2403000"
+  },
+  {
+    "rut": "76543210-K",
+    "company_id": "9001",
+    "operacion": "VENTA",
+    "periodo": "202502",
+    "monto_neto": "5603361",
+    "monto_exento": "0",
+    "total_neto": "5603361"
+  },
+  {
+    "rut": "76543210-K",
+    "company_id": "9001",
+    "operacion": "COMPRA",
+    "periodo": "202502",
+    "monto_neto": "2410000",
+    "monto_exento": "46000",
+    "total_neto": "2456000"
+  },
+  {
+    "rut": "76543210-K",
+    "company_id": "9001",
+    "operacion": "VENTA",
+    "periodo": "202501",
+    "monto_neto": "5976471",
+    "monto_exento": "0",
+    "total_neto": "5976471"
+  },
+  {
+    "rut": "76543210-K",
+    "company_id": "9001",
+    "operacion": "COMPRA",
+    "periodo": "202501",
+    "monto_neto": "2438000",
+    "monto_exento": "76000",
+    "total_neto": "2514000"
+  },
+  {
+    "rut": "76543210-K",
+    "company_id": "9001",
+    "operacion": "VENTA",
+    "periodo": "202412",
+    "monto_neto": "8112605",
+    "monto_exento": "0",
+    "total_neto": "8112605"
+  },
+  {
+    "rut": "76543210-K",
+    "company_id": "9001",
+    "operacion": "COMPRA",
+    "periodo": "202412",
+    "monto_neto": "3335000",
+    "monto_exento": "1000",
+    "total_neto": "3336000"
+  },
+  {
+    "rut": "76543210-K",
+    "company_id": "9001",
+    "operacion": "VENTA",
+    "periodo": "202411",
+    "monto_neto": "6181513",
+    "monto_exento": "0",
+    "total_neto": "6181513"
+  },
+  {
+    "rut": "76543210-K",
+    "company_id": "9001",
+    "operacion": "COMPRA",
+    "periodo": "202411",
+    "monto_neto": "2570000",
+    "monto_exento": "43000",
+    "total_neto": "2613000"
+  },
+  {
+    "rut": "76543210-K",
+    "company_id": "9001",
+    "operacion": "VENTA",
+    "periodo": "202410",
+    "monto_neto": "6152941",
+    "monto_exento": "0",
+    "total_neto": "6152941"
+  },
+  {
+    "rut": "76543210-K",
+    "company_id": "9001",
+    "operacion": "COMPRA",
+    "periodo": "202410",
+    "monto_neto": "2464000",
+    "monto_exento": "21000",
+    "total_neto": "2485000"
+  },
+  {
+    "rut": "76543210-K",
+    "company_id": "9001",
+    "operacion": "VENTA",
+    "periodo": "202409",
+    "monto_neto": "7484874",
+    "monto_exento": "0",
+    "total_neto": "7484874"
+  },
+  {
+    "rut": "76543210-K",
+    "company_id": "9001",
+    "operacion": "COMPRA",
+    "periodo": "202409",
+    "monto_neto": "3178000",
+    "monto_exento": "58000",
+    "total_neto": "3236000"
+  },
+  {
+    "rut": "76543210-K",
+    "company_id": "9001",
+    "operacion": "VENTA",
+    "periodo": "202408",
+    "monto_neto": "6115966",
+    "monto_exento": "0",
+    "total_neto": "6115966"
+  },
+  {
+    "rut": "76543210-K",
+    "company_id": "9001",
+    "operacion": "COMPRA",
+    "periodo": "202408",
+    "monto_neto": "2455000",
+    "monto_exento": "37000",
+    "total_neto": "2492000"
+  }
+]

@@ -1,0 +1,397 @@
+{
+  "negocio": {
+    "nombre": "Panadería Los Aromos SpA",
+    "rubro": "panaderia",
+    "rut": "76543210-K"
+  },
+  "desde": "2025-12",
+  "hasta": "2026-11",
+  "meses": [
+    {
+      "mes": "2025-12",
+      "ventas": 1727,
+      "total": 10203000,
+      "neto": 8573950,
+      "devuelto": 0,
+      "porDocumento": {
+        "boleta": {
+          "ventas": 1695,
+          "total": 6609400
+        },
+        "factura": {
+          "ventas": 32,
+          "total": 3593600
+        },
+        "ticket": {
+          "ventas": 0,
+          "total": 0
+        }
+      },
+      "porMedio": {
+        "efectivo": 2403000,
+        "debito": 5311900,
+        "credito": 2488100
+      },
+      "aCredito": 0,
+      "anuladas": {
+        "ventas": 2,
+        "total": 9900
+      }
+    },
+    {
+      "mes": "2026-01",
+      "ventas": 1118,
+      "total": 7445500,
+      "neto": 6256722,
+      "devuelto": 9500,
+      "porDocumento": {
+        "boleta": {
+          "ventas": 1090,
+          "total": 4249200
+        },
+        "factura": {
+          "ventas": 28,
+          "total": 3196300
+        },
+        "ticket": {
+          "ventas": 0,
+          "total": 0
+        }
+      },
+      "porMedio": {
+        "efectivo": 2445500,
+        "debito": 3761400,
+        "credito": 1238600
+      },
+      "aCredito": 0,
+      "anuladas": {
+        "ventas": 1,
+        "total": 8300
+      }
+    },
+    {
+      "mes": "2026-02",
+      "ventas": 989,
+      "total": 7011000,
+      "neto": 5891597,
+      "devuelto": 0,
+      "porDocumento": {
+        "boleta": {
+          "ventas": 961,
+          "total": 3748500
+        },
+        "factura": {
+          "ventas": 28,
+          "total": 3262500
+        },
+        "ticket": {
+          "ventas": 0,
+          "total": 0
+        }
+      },
+      "porMedio": {
+        "efectivo": 2411000,
+        "debito": 3311700,
+        "credito": 1288300
+      },
+      "aCredito": 0,
+      "anuladas": {
+        "ventas": 1,
+        "total": 9800
+      }
+    },
+    {
+      "mes": "2026-03",
+      "ventas": 1065,
+      "total": 7504000,
+      "neto": 6305882,
+      "devuelto": 0,
+      "porDocumento": {
+        "boleta": {
+          "ventas": 1033,
+          "total": 4029700
+        },
+        "factura": {
+          "ventas": 32,
+          "total": 3474300
+        },
+        "ticket": {
+          "ventas": 0,
+          "total": 0
+        }
+      },
+      "porMedio": {
+        "efectivo": 2404000,
+        "debito": 3298100,
+        "credito": 1801900
+      },
+      "aCredito": 0,
+      "anuladas": {
+        "ventas": 1,
+        "total": 3200
+      }
+    },
+    {
+      "mes": "2026-04",
+      "ventas": 1028,
+      "total": 7403400,
+      "neto": 6221344,
+      "devuelto": 6400,
+      "porDocumento": {
+        "boleta": {
+          "ventas": 996,
+          "total": 3883500
+        },
+        "factura": {
+          "ventas": 32,
+          "total": 3519900
+        },
+        "ticket": {
+          "ventas": 0,
+          "total": 0
+        }
+      },
+      "porMedio": {
+        "efectivo": 2403400,
+        "debito": 3645800,
+        "credito": 1354200
+      },
+      "aCredito": 0,
+      "anuladas": {
+        "ventas": 1,
+        "total": 4400
+      }
+    },
+    {
+      "mes": "2026-05",
+      "ventas": 1065,
+      "total": 7599000,
+      "neto": 6385714,
+      "devuelto": 0,
+      "porDocumento": {
+        "boleta": {
+          "ventas": 1033,
+          "total": 4028100
+        },
+        "factura": {
+          "ventas": 32,
+          "total": 3570900
+        },
+        "ticket": {
+          "ventas": 0,
+          "total": 0
+        }
+      },
+      "porMedio": {
+        "efectivo": 2399000,
+        "debito": 4012300,
+        "credito": 1187700
+      },
+      "aCredito": 0,
+      "anuladas": {
+        "ventas": 2,
+        "total": 9800
+      }
+    },
+    {
+      "mes": "2026-06",
+      "ventas": 1000,
+      "total": 7378000,
+      "neto": 6200000,
+      "devuelto": 0,
+      "porDocumento": {
+        "boleta": {
+          "ventas": 968,
+          "total": 3775600
+        },
+        "factura": {
+          "ventas": 32,
+          "total": 3602400
+        },
+        "ticket": {
+          "ventas": 0,
+          "total": 0
+        }
+      },
+      "porMedio": {
+        "efectivo": 2378000,
+        "debito": 3795100,
+        "credito": 1204900
+      },
+      "aCredito": 0,
+      "anuladas": {
+        "ventas": 2,
+        "total": 5700
+      }
+    },
+    {
+      "mes": "2026-07",
+      "ventas": 1013,
+      "total": 7454500,
+      "neto": 6264286,
+      "devuelto": 10500,
+      "porDocumento": {
+        "boleta": {
+          "ventas": 981,
+          "total": 3824200
+        },
+        "factura": {
+          "ventas": 32,
+          "total": 3630300
+        },
+        "ticket": {
+          "ventas": 0,
+          "total": 0
+        }
+      },
+      "porMedio": {
+        "efectivo": 2354500,
+        "debito": 2672500,
+        "credito": 2427500
+      },
+      "aCredito": 0,
+      "anuladas": {
+        "ventas": 1,
+        "total": 9000
+      }
+    },
+    {
+      "mes": "2026-08",
+      "ventas": 1089,
+      "total": 7678000,
+      "neto": 6452101,
+      "devuelto": 0,
+      "porDocumento": {
+        "boleta": {
+          "ventas": 1057,
+          "total": 4121700
+        },
+        "factura": {
+          "ventas": 32,
+          "total": 3556300
+        },
+        "ticket": {
+          "ventas": 0,
+          "total": 0
+        }
+      },
+      "porMedio": {
+        "efectivo": 2378000,
+        "debito": 3103200,
+        "credito": 2196800
+      },
+      "aCredito": 0,
+      "anuladas": {
+        "ventas": 2,
+        "total": 4400
+      }
+    },
+    {
+      "mes": "2026-09",
+      "ventas": 1516,
+      "total": 9348000,
+      "neto": 7855462,
+      "devuelto": 0,
+      "porDocumento": {
+        "boleta": {
+          "ventas": 1484,
+          "total": 5786600
+        },
+        "factura": {
+          "ventas": 32,
+          "total": 3561400
+        },
+        "ticket": {
+          "ventas": 0,
+          "total": 0
+        }
+      },
+      "porMedio": {
+        "efectivo": 2348000,
+        "debito": 5084800,
+        "credito": 1915200
+      },
+      "aCredito": 0,
+      "anuladas": {
+        "ventas": 3,
+        "total": 7900
+      }
+    },
+    {
+      "mes": "2026-10",
+      "ventas": 1094,
+      "total": 7761600,
+      "neto": 6522353,
+      "devuelto": 5600,
+      "porDocumento": {
+        "boleta": {
+          "ventas": 1062,
+          "total": 4140400
+        },
+        "factura": {
+          "ventas": 32,
+          "total": 3621200
+        },
+        "ticket": {
+          "ventas": 0,
+          "total": 0
+        }
+      },
+      "porMedio": {
+        "efectivo": 2461600,
+        "debito": 3765100,
+        "credito": 1534900
+      },
+      "aCredito": 0,
+      "anuladas": {
+        "ventas": 1,
+        "total": 11800
+      }
+    },
+    {
+      "mes": "2026-11",
+      "ventas": 1156,
+      "total": 7984000,
+      "neto": 6709244,
+      "devuelto": 0,
+      "porDocumento": {
+        "boleta": {
+          "ventas": 1124,
+          "total": 4384600
+        },
+        "factura": {
+          "ventas": 32,
+          "total": 3599400
+        },
+        "ticket": {
+          "ventas": 0,
+          "total": 0
+        }
+      },
+      "porMedio": {
+        "efectivo": 2384000,
+        "debito": 3907500,
+        "credito": 1692500
+      },
+      "aCredito": 0,
+      "anuladas": {
+        "ventas": 1,
+        "total": 8500
+      }
+    }
+  ],
+  "promedio": {
+    "ventas": 1155,
+    "total": 7897500,
+    "neto": 6636555,
+    "devuelto": 2667,
+    "aCredito": 0,
+    "porMedio": {
+      "credito": 1694217,
+      "debito": 3805783,
+      "efectivo": 2397500
+    }
+  },
+  "concentracionTop1": 0.0878,
+  "generadoEl": "2026-12-01T12:00:00.000Z"
+}

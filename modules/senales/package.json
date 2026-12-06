@@ -1,0 +1,12 @@
+{
+  "name": "adaptadores-antesala",
+  "private": true,
+  "type": "module",
+  "description": "Adaptadores de Fapro, Payku, Fintoc, Croma, ElevenLabs y HiGestio con respaldo grabado, y el puente al modelo de riesgo. Sin dependencias: Node 22.6 o más y Python 3.9 o más.",
+  "scripts": {
+    "grabados": "node --experimental-strip-types scripts/generar-grabados.ts",
+    "probar": "node --experimental-strip-types --test pruebas/adaptadores.prueba.ts",
+    "conexiones": "node --experimental-strip-types --env-file-if-exists=.env scripts/probar-conexiones.ts",
+    "evaluar": "node --experimental-strip-types --env-file-if-exists=.env scripts/evaluar.ts"
+  }
+}
