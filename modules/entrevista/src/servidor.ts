@@ -43,6 +43,7 @@ import { armarCarpeta, enviarCarpeta } from './carpeta.ts';
 import { armarPaquete } from './paquete.ts';
 import { cargarFinancistas, cargarGuiaDocumentos, fichaDe, ordenarFinancistas, perfilFinancistas } from './financistas.ts';
 import { armarInforme } from './informe.ts';
+import { manejarBanco } from './banco.ts';
 import { ID_VALIDO, anotar, buscarSesion, crearSesion, datosDe, enSesion, recalcular, vistaSesion } from './sesiones.ts';
 import type { Sesion } from './sesiones.ts';
 
@@ -177,6 +178,7 @@ export function crearServidor(): Server {
     const url = new URL(req.url ?? '/', 'http://x');
     const ruta = url.pathname;
     try {
+      if (await manejarBanco(req, res, url)) return; // compartir con bancos y el lado del banco (banco.ts)
       // Fapro simulado (FAPRO_SIMULADO=1): los negocios de prueba, para probar el flujo real sin datos reales.
       if (faproSimuladoActivo() && (await atenderFaproSimulado(req, res, url))) return;
 
