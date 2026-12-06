@@ -2,6 +2,8 @@
 // Mapa: / → /pyme → /pyme/revision → /pyme/perfil ;  /banco → /banco/:id
 import { Route, Routes } from 'react-router-dom'
 import { Marco } from './componentes/Marco'
+import { BancoBuscar } from './pantallas/BancoBuscar'
+import { BancoFicha } from './pantallas/BancoFicha'
 import { hayModelo } from './datos'
 import { Portada } from './pantallas/Portada'
 import { PymePerfil } from './pantallas/PymePerfil'
@@ -22,6 +24,8 @@ export function App() {
         <Route index element={<Portada />} />
         <Route path="pyme/revision" element={<PymeRevision />} />
         <Route path="pyme/perfil" element={<PymePerfil />} />
+        <Route path="banco" element={<BancoBuscar />} />
+        <Route path="banco/:id" element={<BancoFicha />} />
       </Route>
     </Routes>
   )

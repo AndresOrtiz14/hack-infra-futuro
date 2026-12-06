@@ -419,7 +419,10 @@ export async function leerFicha(id: string): Promise<Ficha | null> {
     semaforo: f.calificacion.semaforo,
     rubro: p.rubro,
     region: p.region,
-    datos: [...datosClave(primera, p), { etiqueta: 'Pide', valor: p.pide.monto, formato: 'millones', fuente: p.pide.fuente }],
+    datos: [
+      ...datosClave(primera, p).map((d) => (d.formato === 'veces' ? { ...d, etiqueta: 'Cobertura de la cuota (DSCR)' } : d)),
+      { etiqueta: 'Pide', valor: p.pide.monto, formato: 'millones', fuente: p.pide.fuente },
+    ],
     areas: areas({ ...segunda, areas: f.areas }, segunda.salidas?.pyme.que_pulir ?? []),
     dudas: dudas({ ...segunda, faltantes: f.dudas.map((d) => ({ ...d, tipo: 'duda' })) as FaltanteModelo[] }),
     socios: p.socios.map((s) => ({ tipo: s.tipo === 'empresa' ? 'Empresa' : 'Persona', porcentaje: s.porcentaje, alerta: s.alerta ? 'Sanción CMF' : null })),
