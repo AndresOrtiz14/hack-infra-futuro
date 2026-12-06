@@ -368,6 +368,25 @@ def croma(f: Dict[str, Any]) -> Dict[str, Any]:
 
 # ---------- expediente completo ----------
 
+def recortar_historia(meses: List[str], *fuentes: Optional[Dict[str, Any]]) -> List[str]:
+    """Los meses desde el primero con ventas, cobros o movimientos en alguna fuente. Antes de ese mes la pyme no
+    tiene historia: esos meses no son ventas en 0 (0.5.0). Recorta en el lugar las series de las fuentes."""
+    def hay(m):
+        for f in fuentes:
+            for k in ("cobrado_mes", "ventas_mes", "flujo_mes"):
+                if f and (f.get(k) or {}).get(m):
+                    return True
+        return False
+    inicio = next((i for i, m in enumerate(meses) if hay(m)), 0)
+    activos = meses[inicio:]
+    if inicio:
+        for f in fuentes:
+            for k, v in list((f or {}).items()):
+                if isinstance(v, dict) and set(v) == set(meses):
+                    f[k] = {m: v[m] for m in activos}
+    return activos
+
+
 def normalizar(expediente: Dict[str, Any]) -> Dict[str, Any]:
     fuentes = expediente["fuentes"]
     meses = meses_del_periodo(expediente["periodo"]["hasta"])
@@ -379,6 +398,7 @@ def normalizar(expediente: Dict[str, Any]) -> Dict[str, Any]:
     pk = payku(fuentes["PK"], meses) if estados.get("PK") == CONECTADA else None
     fa = fapro(fuentes["FA"], meses, fa_partes) if estados.get("FA") != FALLIDA else None
     er = erp(fuentes["ERP"], meses, corte) if estados.get("ERP") == CONECTADA else None
+    meses = recortar_historia(meses, pk, fa, er)
     return {
         "corte": corte.isoformat(),
         "meses_con_datos": max((pk or {}).get("meses_con_cobros") or 0, (fa or {}).get("meses_con_ventas") or 0,

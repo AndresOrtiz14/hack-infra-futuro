@@ -12,7 +12,7 @@ from . import calificacion, compuertas, disparadores, estandar, estocastico, nor
 from .comun import ESTADOS, FUENTES, ExpedienteInvalido, SinConsentimiento
 from .faltantes import DATO_FALTANTE, MEDIA, castigo_base, fila, ordenar
 
-VERSION_MODELO = "0.4.0"
+VERSION_MODELO = "0.5.0"
 SCORECARDS = scorecard.cargar_config()
 
 
@@ -62,6 +62,18 @@ def extras(vs_por_codigo: Dict[str, Dict[str, Any]], cfg: Dict[str, Any]) -> Dic
     return {"indicadores_estandar": inds, "cinco_c": estandar.cinco_c(inds, cfg), "estres": estres(vs_por_codigo, cfg)}
 
 
+def ajustar_historia(areas, meses: int, cfg: Dict[str, Any]):
+    """Con menos de `meses_plenos` meses de historia, la confianza de las áreas de flujo baja en proporción."""
+    h = cfg.get("historia") or {}
+    factor = min(1.0, meses / h["meses_plenos"]) if h.get("meses_plenos") else 1.0
+    out = []
+    for a in areas:
+        if a["area"] in (h.get("areas") or []) and factor < 1:
+            a = dict(a, confianza=round(a["confianza"] * factor, 3), factor_historia=round(factor, 3))
+        out.append(a)
+    return out
+
+
 def evaluar_pyme(expediente: Dict[str, Any], scorecards: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
     """`scorecards`: tramos, pesos, umbrales y castigos; por defecto, scorecards.json (cargado al importar).
     Las secciones que no trae se toman de scorecards.json."""
@@ -86,7 +98,7 @@ def evaluar_pyme(expediente: Dict[str, Any], scorecards: Optional[Dict[str, Any]
                     requiere_entrevista=bool(faltantes), **extras({}, cfg))
     vs = variables.calcular(n, cfg.get("estres"), cfg.get("estocastico"))
     por_codigo = {v["codigo"]: v for v in vs}
-    areas = scorecard.puntuar(vs, cfg)
+    areas = ajustar_historia(scorecard.puntuar(vs, cfg), len(n["meses"]), cfg)
     for a in areas:
         if a["sin_dato"]:
             faltantes.append(fila(f"area-{a['area']}", area=a["area"], tipo=DATO_FALTANTE, disparador="cobertura",
@@ -101,6 +113,7 @@ def evaluar_pyme(expediente: Dict[str, Any], scorecards: Optional[Dict[str, Any]
     faltantes.extend(filas_t)
     areas = calificacion.ajustar_areas(areas, faltantes)
     faltantes = ordenar(faltantes, areas)
-    cal = calificacion.con_referencias(calificacion.primera(areas, faltantes, True, cfg), por_codigo, cfg)
+    tps = calificacion.topes(por_codigo, [d["id"] for d in lista if d.get("activo")], cfg)
+    cal = calificacion.con_referencias(calificacion.primera(areas, faltantes, True, cfg, tps), por_codigo, cfg)
     return dict(base, estado="calificable", variables=vs, areas=areas, disparadores=lista, calificacion=cal,
                 informe=informe, faltantes=faltantes, requiere_entrevista=bool(faltantes), **extras(por_codigo, cfg))

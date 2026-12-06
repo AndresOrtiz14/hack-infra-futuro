@@ -245,8 +245,8 @@ class TestSalidas(unittest.TestCase):
         cls.ev = riesgo.evaluar_pyme(cls.exp)
 
     def test_version_y_config(self):
-        self.assertEqual(riesgo.VERSION_MODELO, "0.4.0")
-        self.assertEqual(self.ev["version_scorecards"], "0.4.0")
+        self.assertEqual(riesgo.VERSION_MODELO, "0.5.0")
+        self.assertEqual(self.ev["version_scorecards"], "0.5.0")
         self.assertEqual(SCORECARDS["disparadores"]["T10"]["cobertura_min"], 1.25)
         areas = SCORECARDS["areas"]
         for area, codigo in (("flujo_de_caja", "margen_ebitda"), ("uso_de_fondos_y_capacidad_de_pago", "dpo"),

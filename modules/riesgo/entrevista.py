@@ -316,8 +316,10 @@ def aplicar_respuestas(evaluacion: Dict[str, Any], respuestas: List[Dict[str, An
     areas = calificacion.ajustar_areas(ev["areas"], filas)
     filas = ordenar(filas, areas)
     abiertas = [f for f in filas if f["estado"] in ABIERTOS]
-    cal = calificacion.primera(areas, abiertas, all(g["pasa"] for g in ev["compuertas"].values()), cfg)
-    cal = calificacion.con_referencias(cal, {v["codigo"]: v for v in ev.get("variables") or []}, cfg)
+    por_codigo = {v["codigo"]: v for v in ev.get("variables") or []}
+    tps = calificacion.topes(por_codigo, [d["id"] for d in ev.get("disparadores") or [] if d.get("activo")], cfg)
+    cal = calificacion.primera(areas, abiertas, all(g["pasa"] for g in ev["compuertas"].values()), cfg, tps)
+    cal = calificacion.con_referencias(cal, por_codigo, cfg)
     res = dict(base, estado="segunda_calificacion", justificacion=[], faltantes=filas, areas=areas, calificacion=cal)
     res["filtro"] = filtro(res, cfg)
     res["salidas"] = {

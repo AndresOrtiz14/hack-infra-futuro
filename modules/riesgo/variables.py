@@ -275,7 +275,7 @@ def calcular(n: Dict[str, Any], estres: Optional[Dict[str, float]] = None,
     V.append(var("concentracion_prov_top1", A3, prov[0] if prov else None, "fraccion", ["FA"], "sin_compras"))
 
     # ---- A4 gestión y visión ----
-    V.append(var("uso_erp", A4, (erp["meses_con_documentos"] / 12) if erp else None, "fraccion", ["ERP"],
+    V.append(var("uso_erp", A4, (erp["meses_con_documentos"] / len(n["meses"])) if erp else None, "fraccion", ["ERP"],
                  "erp_no_conectado"))
     x_erp_sii = _cociente(_suma(erp.get("ventas_mes")), _suma(fa.get("ventas_mes")))
     partes = [x for x in (erp.get("saldos_conciliados"),

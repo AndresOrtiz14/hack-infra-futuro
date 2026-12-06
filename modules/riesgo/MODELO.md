@@ -131,7 +131,7 @@ Un **expediente** por pyme con una sección por fuente: ERP (conector genérico)
 
 - Montos de texto (Fapro, SUCY) a enteros en CLP.
 - Porcentajes de texto (`"12.000"`) a fracciones (0,12).
-- Todas las series mensuales a los mismos 12 meses cerrados.
+- Todas las series mensuales a los mismos 12 meses cerrados, **desde el primer mes con datos** en alguna fuente (0.5.0): los meses antes de que la pyme tenga historia no son ventas en 0.
 - Casillas del F29 (`REGISTRO`) a conceptos: débito, crédito, PPM y total a pagar. **El mapeo está por verificar contra el formulario del SII.**
 - Datos de terceros (clientes y proveedores de la pyme): solo agregados (participación, cantidad, recurrencia). Ningún RUT ni correo de un tercero pasa al modelo.
 
@@ -157,6 +157,7 @@ Las de [`VARIABLES.md`](VARIABLES.md) §3 (por área), §4 (cruces) y §5 (calid
 - **Cinco scorecards aditivos**, uno por área. Cada variable se corta en tramos y cada tramo da puntos. Los puntos los fijamos con criterio experto, porque no hay historia de incumplimientos.
 - Cada área va de 0 a 100 y lleva su **confianza** de 0 a 1. La confianza baja cuando faltan fuentes o el dato es dudoso: saldos manuales, documentos sin costo o pocos meses.
 - Un área sin ningún dato queda **"sin dato"**: no cuenta como 0, y se anota en la base de faltantes.
+- Con menos de 12 meses de historia, la confianza de flujo de caja y de capacidad de pago se multiplica por meses / 12 (`scorecards.json` → `historia`).
 
 | Área | Peso inicial | Variables principales |
 |---|---|---|
@@ -176,7 +177,12 @@ Los disparadores T1 a T13 (§3 de este documento) revisan las variables y los cr
 ### 6. Primera calificación
 > En código: `calificacion.primera` (verde = tramo bajo o medio y la base sin filas).
 
-- **Global** = Σ (peso × puntaje del área × confianza) / Σ (peso × confianza), solo sobre las áreas con dato.
+- **Global** = Σ (peso × puntaje del área × confianza) / Σ (peso × confianza). Un área sin dato entra con un puntaje conservador (25) y la mitad de su peso (`calificacion.sin_dato`): no cuenta como 0, pero esconder una fuente nunca sube la nota.
+- **Topes** (`calificacion.topes`, 0.5.0): reglas de analista que el promedio no puede compensar. Miran datos, no dudas: explicar en la entrevista no los quita (explica, no borra).
+  - `no_cubre_cuota`: si P(DSCR < 1) > 50 % (o DSCR puntual < 1 sin distribución), el global queda en 49,9 como máximo: tramo alto y semáforo rojo.
+  - `capacidad_sin_verificar`: sin flujo de caja (sin ERP), igual que si no cubriera.
+  - `ventas_en_caida`: con T4 activo, no llega al tramo bajo (74,9 como máximo).
+  - La calificación trae `global_sin_tope` y la lista de `topes` activos, para explicar a la pyme qué la frena (por ejemplo, pedir menos monto o a más plazo).
 - **PD**: logística sobre el global. El centro del tramo medio queda anclado en **4,91 %**, la PD estándar de la CMF para cartera comercial grupal al día y sin garantía (Compendio de Normas Contables, cap. B-1). Los otros tramos quedan por debajo y por encima, respetando el orden.
 - **Tramo**: bajo, medio o alto.
 - **Referencias de la CMF** (`calificacion.cmf`, no cambian la PD): la PI estándar de genéricas según la columna (sin garantía, PTVG ≤ 100 % o > 100 %), la sensibilidad a la mora (1–29, 30–59 y 60–89 días) y a una garantía real, y la **categoría equivalente** de la cartera individual (A1…B4, la de menor PI que cubre la PD). Tablas literales en `scorecards.json` → `cmf_b1`.
@@ -184,7 +190,7 @@ Los disparadores T1 a T13 (§3 de este documento) revisan las variables y los cr
 - **Semáforo "¿lista para pedir crédito?"**:
   - verde: tramo bajo o medio y ninguna duda de severidad alta;
   - amarillo: tiene dudas o faltantes que se pueden resolver;
-  - rojo: falla una compuerta o es tramo alto.
+  - rojo: falla una compuerta o es tramo alto (incluye los topes de capacidad de pago).
 
 ### 7. Base de faltantes y entrevista
 > En código: `faltantes.py` (`prioridad`, `ordenar`); `evaluar_pyme` devuelve la base ordenada y `requiere_entrevista`.

@@ -32,8 +32,11 @@ def es_alta(f: Dict[str, Any]) -> bool:
 
 
 def castigo_base(f: Dict[str, Any], cfg: Dict[str, Any]) -> Optional[float]:
-    """Puntos que la fila resta a su área. Solo dudas y confirmaciones de un área con puntaje castigan:
-    un dato faltante ya baja la confianza del área y no se cobra dos veces."""
+    """Puntos que la fila resta a su área. Dudas y confirmaciones castigan por severidad; un dato faltante ya baja
+    la confianza del área y no se cobra dos veces. Excepción (0.5.0): una fuente esperada que no se conecta (T12)
+    castiga `fuente_faltante` a su área, para que no mostrar una fuente no sea mejor que mostrarla con dudas."""
+    if f["disparador"] == "T12" and f["area"] != AREA_VARIAS and "fuente_faltante" in cfg["castigos"]:
+        return float(cfg["castigos"]["fuente_faltante"])
     if f["tipo"] == DATO_FALTANTE or f["area"] == AREA_VARIAS:
         return None
     return float(cfg["castigos"][ALTA if f["severidad"] == SIEMPRE else f["severidad"]])

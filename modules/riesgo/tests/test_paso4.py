@@ -135,7 +135,8 @@ class TestCalificacion(unittest.TestCase):
                  {"area": "b", "peso_global": 1, "puntaje_ajustado": 0, "confianza": 0.25},
                  {"area": "c", "peso_global": 1, "puntaje_ajustado": None, "confianza": 0.0}]
         c = calificacion.primera(areas, [], True, self.cfg)
-        self.assertEqual(c["global"], 80.0)
+        # c no tiene dato: entra con 25 y la mitad de su peso (no cuenta como 0, pero tampoco desaparece)
+        self.assertEqual(c["global"], round((100 * 1 + 0 * 0.25 + 25 * 0.5) / (1 + 0.25 + 0.5), 1))
         self.assertEqual(c["semaforo"], "verde")
 
     def test_semaforo_rojo_con_compuerta_caida(self):
@@ -146,11 +147,13 @@ class TestCalificacion(unittest.TestCase):
         self.assertEqual(ev["calificacion"]["semaforo"], "rojo")
         self.assertIsNone(ev["calificacion"]["global"])
 
-    def test_panaderia_amarilla(self):
+    def test_panaderia_no_cubre_la_cuota_queda_en_rojo(self):
         ev = riesgo.evaluar_pyme(expediente_demo())
         c = ev["calificacion"]
-        self.assertEqual(c["tramo"], "medio")
-        self.assertEqual(c["semaforo"], "amarillo")
+        self.assertEqual([t["id"] for t in c["topes"]], ["no_cubre_cuota"])
+        self.assertEqual(c["global"], 49.9)
+        self.assertGreater(c["global_sin_tope"], 50)  # sin el tope quedaría en tramo medio
+        self.assertEqual((c["tramo"], c["semaforo"]), ("alto", "rojo"))
         area = next(a for a in ev["areas"] if a["area"] == "flujo_de_caja")
         self.assertEqual(area["puntaje_ajustado"], round(area["puntaje"] - 10, 1))
 
@@ -182,8 +185,10 @@ class TestEntrevista(unittest.TestCase):
     def test_segunda_calificacion_sube_con_explicaciones(self):
         r = riesgo.aplicar_respuestas(self.ev, leer("respuestas-buenas.json"), expediente=self.exp)
         self.assertEqual(r["estado"], "segunda_calificacion")
-        self.assertGreater(r["calificacion"]["global"], self.ev["calificacion"]["global"])
-        self.assertLess(r["calificacion"]["pd"], self.ev["calificacion"]["pd"])
+        # explicar sube el global sin tope, pero no quita el tope de capacidad de pago (explica, no borra)
+        self.assertGreater(r["calificacion"]["global_sin_tope"], self.ev["calificacion"]["global_sin_tope"])
+        self.assertEqual(r["calificacion"]["global"], self.ev["calificacion"]["global"])
+        self.assertEqual(r["calificacion"]["semaforo"], "rojo")
         t1 = next(f for f in r["faltantes"] if f["disparador"] == "T1")
         self.assertEqual(t1["impacto_puntos"], -5.0)  # recupera el 50 % y la alerta sigue visible
         self.assertEqual(t1["estado"], "explicada")
