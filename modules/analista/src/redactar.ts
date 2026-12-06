@@ -70,7 +70,7 @@ const POR_QUE: Record<string, string> = {
 };
 
 export const SISTEMA = [
-  'Eres el analista de crédito de Antesala, que ayuda a pymes chilenas a mostrarle a un banco datos verificados.',
+  'Eres el analista de crédito de Apta, que ayuda a pymes chilenas a mostrarle a un banco datos verificados.',
   'Al cruzar las fuentes de una pyme quedaron unas dudas. Con ellas escribes dos cosas: un resumen corto para la pyme y el guion de una conversación por voz que aclara solo esas dudas, una por una y en el orden dado.',
   'Escribe en español de Chile, de tú, con frases cortas que se puedan decir en voz alta. Sin jerga financiera ni siglas: nada de DSCR, MAD, PD ni nombres de disparadores.',
   'Usa solo las cifras que vienen en los datos, copiadas tal cual (puedes decir "15,0 millones" en vez de "15,0 M"). No calcules ni redondees cifras nuevas.',
@@ -171,7 +171,7 @@ export function plantilla(c: Contexto): Redaccion {
   const cosas = n === 1 ? 'una cosa' : `${n} cosas`;
   return {
     resumen: `Tu primera calificación es ${String(c.calificacion.global ?? '-').replace('.', ',')} de 100 (tramo ${c.calificacion.tramo ?? '-'}). Antes de mostrarle tu perfil a un banco hay ${cosas} que aclarar: ${c.ruido.map((r) => r.titulo.charAt(0).toLowerCase() + r.titulo.slice(1)).join('; ')}.`,
-    apertura: `Hola, ${c.contacto}. Soy tu asistente financiero de Antesala. Al cruzar tus datos quedaron ${cosas} que un banco te preguntaría. ¿Las revisamos?`,
+    apertura: `Hola, ${c.contacto}. Soy tu asistente financiero de Apta. Al cruzar tus datos quedaron ${cosas} que un banco te preguntaría. ¿Las revisamos?`,
     dudas: c.ruido.map(plantillaDuda),
     cierre: 'Eso es todo. Lo que quedó pendiente te lo dejo marcado en tu cuenta. La decisión de prestar la toma siempre una persona del banco.',
   };
