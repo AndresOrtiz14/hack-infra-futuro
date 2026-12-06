@@ -36,7 +36,7 @@ Lo mismo que la app, simplificado, porque Canva no hace dos sombras:
 - **Cifras grandes** en `#000000`, con la fuente debajo en una píldora amarilla `#fcf8a0` con texto negro. Igual que en la app, ninguna cifra sin su fuente.
 - **Acentos**: morado `#9d69a3` para lo validado y lo que avanza; amarillo `#fcf8a0` (de fondo, como resaltador) para diferencias y lo explicado. Nunca de adorno, y nunca texto amarillo.
 - **Botón o llamado**: píldora negra con texto blanco.
-- Logo: "apta." en negro con el punto morado y el ✓ amarillo en un cuadrado negro.
+- Logo: "apta." en negro con el punto morado y, a la izquierda, el cuadrado negro con la «a» amarilla que termina en ✓ (`logo.svg`, `logo.png`).
 
 ## Cómo usarlo en el front
 1. Copia `apta.css` a `modules/web/src/apta.css`.
@@ -57,7 +57,7 @@ Lo mismo que la app, simplificado, porque Canva no hace dos sombras:
 - **Blanco y negro.** Fondo blanco, texto y botón primario negros, portada negra. Bordes de 1 px, sin sombras, radios chicos.
 - **Detalles en morado (`#9d69a3`) y amarillo (`#fcf8a0`)**, siempre con significado: morado = validada, Payku y foco; amarillo = explicada y diferencias, de fondo con texto negro. Nunca de adorno.
 - Letras: **Geist** en todo (títulos en 600 con letra apretada) y **JetBrains Mono** en el trace y los ID anónimos.
-- Logo: "apta." en minúscula, con el punto en morado y un ✓ amarillo en un cuadrado negro (también el favicon). Está en SVG dentro de `vista-previa.html`.
+- Logo: "apta." en minúscula, con el punto en morado y, en un cuadrado negro, una «a» amarilla cuyo trazo derecho baja y sube en ✓ (elegido el 06-12 entre 4 opciones; también es el favicon). Archivos: `logo.svg` y `logo.png` (512 px). Está en SVG dentro de `vista-previa.html`.
 - Tono: de tú, frases cortas, sin jerga bancaria. "Te falta la cotización del horno", no "documentación pendiente".
 
 ## Componentes (en orden del flujo)
