@@ -47,6 +47,8 @@ const LO_QUE_TRAE = [
   { titulo: 'Tu carpeta', texto: 'Lo que pide el banco que elijas y cómo conseguir cada documento, para descargar o recibir en tu correo.' },
 ]
 
+const SEMAFORO: Record<Perfil['semaforo'], string> = { verde: 'verde', amarillo: 'amarillo', rojo: 'rojo' }
+
 const ESTADO_GLOBAL: Record<Perfil['semaforo'], string> = {
   verde: 'Vas bien para pedir.',
   amarillo: 'Te falta poco: ordena lo de abajo antes de pedir.',
@@ -587,7 +589,10 @@ export function PymeOrientacion() {
   const [error, setError] = useState<string | null>(null)
   const [elegido, setElegido] = useState<string | null>(null)
   const o = useCargar(() => leerOrientacion(pd), [clave, vuelta])
-  const perfil = useCargar(() => leerPerfil(estado.entrevistaVista ? 'segunda' : 'primera', pd), [clave, estado.entrevistaVista])
+  // La nota de hoy: sube cuando un documento que subiste calza y cierra una duda (se vuelve a pedir en cada vuelta).
+  const perfil = useCargar(() => leerPerfil('segunda', pd), [clave, vuelta])
+  // La nota con la que partiste, para mostrar cuánto subió con lo que subiste o aclaraste.
+  const antes = useCargar(() => leerPerfil('primera', pd), [clave])
   const pyme = useCargar(leerPyme)
 
   // Con Payku de verdad el pago se hace en otra pestaña: se pregunta cada 3 segundos hasta que esté pagado.
@@ -698,6 +703,15 @@ export function PymeOrientacion() {
               <p style={{ margin: '4px 0 0' }}>
                 <b>{ESTADO_GLOBAL[perfil.semaforo]}</b>
               </p>
+              {antes?.global != null && perfil.global != null && perfil.global > antes.global && (
+                <p className="nota" style={{ margin: '4px 0 0' }}>
+                  Subió de {nota(antes.global)} a {nota(perfil.global)} con lo que subiste
+                  {antes.semaforo !== perfil.semaforo ? `: pasaste de ${SEMAFORO[antes.semaforo]} a ${SEMAFORO[perfil.semaforo]}` : ''}.
+                </p>
+              )}
+              {perfil.global != null && antes?.global != null && perfil.global === antes.global && falta.some((x) => x.subir) && (
+                <p className="nota" style={{ margin: '4px 0 0' }}>Sube los documentos de abajo: si calzan, tu nota sube aquí mismo.</p>
+              )}
               {perfil.areas.every((a) => a.falta) && (
                 <p className="nota" style={{ margin: '8px 0 0' }}>Todavía no hay puntaje por área: abajo te decimos cómo conseguirlo.</p>
               )}
