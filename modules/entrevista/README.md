@@ -209,6 +209,7 @@ Ninguna llave va en el código. `npm run servidor` y `npm run elevenlabs` leen p
 | `HIGESTIO_FINANCIAMIENTO_LLAVE` | Dokploy | La llave para leer las ventas de HiGestio (la del módulo financiamiento). `HIGESTIO_API_URL` cambia la dirección (por defecto, https://api.higestio.com/api). |
 | `FAPRO_EMAIL`, `FAPRO_PASSWORD` | Dokploy | La cuenta de Apta en Fapro: con ella se vinculan las empresas que dan su Clave SII y se leen sus datos. |
 | `RESEND_API_KEY`, `CORREO_REMITENTE` | Dokploy | Para mandar la carpeta. El remitente tiene que ser de un dominio verificado en Resend. |
+| `VALOR_UF` | Dokploy | La UF en pesos, para pasar el monto y las ventas a UF (tamaño de la empresa y montos de los financistas). Para una empresa real, por defecto 41.481 (06-12-2026); la panadería sigue con 39.500. |
 | `VOZ_CON_DATOS_REALES` | Dokploy | `1` deja hablar por voz a una empresa real. Apagado mientras Danilo no lo decida. |
 
 Los ejemplos de todas las variables están en `.env.example`.

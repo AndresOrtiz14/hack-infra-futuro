@@ -103,7 +103,8 @@ export function casoReal(b: Record<string, unknown>): { caso: CasoPyme } | { err
         cotizacion: false,
       },
       hoy: hoyEnChile(),
-      valorUf: Number(process.env.VALOR_UF) || 39_500,
+      // UF del 06-12-2026: $41.481,24 (mindicador.cl). Se ajusta con VALOR_UF en Dokploy.
+      valorUf: Number(process.env.VALOR_UF) || 41_481,
       // El slug no tiene guion grabado: el analista usa la plantilla.
       analista: { slug: 'empresa-real', rubro: declarado.rubro ?? 'otros' },
       real: { declarado, fapro: false, faproVinculando: null, faproResumen: null, terminosSii: null, higestio: null },
