@@ -93,12 +93,15 @@ export async function conectarHigestio(s: Sesion, b: Record<string, unknown>) {
     return new ErrorConexion(403, 'Ese código no calza con ese negocio. Revisa que sea el último que generaste en HiGestio, en Configuración → Negocio → Conectar con Apta.');
   };
   const codigos = mapa('HIGESTIO_CODIGOS', (k) => k.toLowerCase());
-  if (codigos.has(sub)) {
+  if (codigos.has(sub) && codigoCalza(codigos.get(sub), codigo)) {
     // Lo de antes: el código lo puso Danilo en el entorno.
-    if (!codigoCalza(codigos.get(sub), codigo)) throw noCalza('HIGESTIO_CODIGOS');
   } else {
-    // El dueño generó el código en HiGestio: HiGestio dice si calza.
-    if (!process.env.HIGESTIO_FINANCIAMIENTO_LLAVE) throw new ErrorConexion(503, 'La conexión con HiGestio todavía no está configurada en el servidor.');
+    // El dueño generó el código en HiGestio: HiGestio dice si calza. Vale también para un negocio que sigue en
+    // HIGESTIO_CODIGOS (don Claudio, 06-12): si no, el código que el dueño acaba de generar no le serviría.
+    if (!process.env.HIGESTIO_FINANCIAMIENTO_LLAVE) {
+      if (codigos.has(sub)) throw noCalza('HIGESTIO_CODIGOS');
+      throw new ErrorConexion(503, 'La conexión con HiGestio todavía no está configurada en el servidor.');
+    }
     let v: Awaited<ReturnType<typeof higestio.verificarCodigo>>;
     try {
       v = await higestio.verificarCodigo(sub, codigo);

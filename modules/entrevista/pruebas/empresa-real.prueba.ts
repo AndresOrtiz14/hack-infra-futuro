@@ -202,10 +202,12 @@ describe('empresa real: conectar HiGestio y Fapro', () => {
     const mal = await pedir(`/api/sesion/${id}/conexion/higestio`, { subdominio: SUB, codigo: 'otro-codigo' });
     assert.equal(mal.status, 403);
     assert.match(mal.body.error, /código no calza/);
-    assert.equal(llamadasAfuera.length, 0, 'con un código malo no se llama a HiGestio');
+    assert.deepEqual(llamadasAfuera.map((x) => x.url), ['https://api.higestio.com/api/financiamiento/conexiones/verificar'], 'con un código malo HiGestio lo verifica, pero no se leen las ventas');
+    llamadasAfuera.length = 0;
     const ok = await pedir(`/api/sesion/${id}/conexion/higestio`, { subdominio: `${SUB}.higestio.com`, codigo: CODIGO });
     assert.equal(ok.status, 200, JSON.stringify(ok.body));
     assert.deepEqual({ ...ok.body, desde: undefined, hasta: undefined }, { ok: true, negocio: 'Almacén La Esquina', meses: 12, ventasMes: 5_000_000, desde: undefined, hasta: undefined });
+    assert.ok(!llamadasAfuera.some((x) => x.url.endsWith('/verificar')), 'el código del entorno no se le pregunta a HiGestio');
     const enviada = llamadasAfuera.find((x) => x.url.includes('/financiamiento/'));
     assert.equal((enviada?.init?.headers as Record<string, string>)['x-llave-de-financiamiento'], LLAVE, 'la llave va a HiGestio');
     const v = await pedir(`/api/sesion/${id}`);
@@ -234,6 +236,16 @@ describe('empresa real: conectar HiGestio y Fapro', () => {
     const v = await pedir(`/api/sesion/${id}`);
     assert.deepEqual(v.body.conexiones.higestio, { subdominio: SUB, negocio: 'Almacén La Esquina' });
     assert.ok(!JSON.stringify(v.body).includes('7KQ2') && !JSON.stringify(v.body).includes('7kq2'), 'el código no vuelve a la pantalla');
+  });
+
+  test('HiGestio: un negocio que sigue en HIGESTIO_CODIGOS también entra con el código que el dueño generó en HiGestio', async () => {
+    // Don Claudio, 06-12: está en HIGESTIO_CODIGOS y generó su código en HiGestio; Apta lo rechazaba sin preguntar.
+    entorno(conHiGestio);
+    const id = await crearReal();
+    const ok = await pedir(`/api/sesion/${id}/conexion/higestio`, { subdominio: SUB, codigo: CODIGO_DEL_DUENO });
+    assert.equal(ok.status, 200, JSON.stringify(ok.body));
+    assert.equal(ok.body.negocio, 'Almacén La Esquina');
+    assert.deepEqual(llamadasAfuera.map((x) => x.url.replace('https://api.higestio.com/api', '')), ['/financiamiento/conexiones/verificar', `/financiamiento/negocios/${SUB}/ventas`]);
   });
 
   test('HiGestio: si HiGestio cerró el negocio por códigos malos, 429; sin la llave, 503 sin llamar a nadie', async () => {
