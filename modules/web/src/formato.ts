@@ -12,6 +12,11 @@ export function pct(fraccion: number, d = 0): string {
   return `${dec(fraccion * 100, d)}%`
 }
 
+/** La nota del modelo con un decimal y coma, como la da el servidor: 62,9 (plan-front-back, cambio 3). */
+export function nota(n: number): string {
+  return (Math.round(n * 10) / 10).toFixed(1).replace('.', ',')
+}
+
 export function veces(n: number): string {
   return `${dec(n, 2)} veces`
 }

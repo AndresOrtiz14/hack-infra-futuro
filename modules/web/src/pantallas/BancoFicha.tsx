@@ -6,7 +6,7 @@ import { Cargando, Chip, Tarjeta } from '../componentes/piezas'
 import { ErrorBanco, leerFicha, NoEncontrado, pedirAvanzar, SesionBancoVencida, type FichaBanco } from '../banco'
 import { useDemo } from '../estado'
 import { NOMBRE_AREA } from '../datos'
-import { millones } from '../formato'
+import { millones, nota } from '../formato'
 import { InsigniaSolicitud } from './BancoBuscar'
 
 const NOMBRE_FUENTE: Record<string, string> = { FA: 'SII (Fapro)', VENTAS: 'Sistema de ventas (HiGestio)', CR: 'Croma' }
@@ -150,7 +150,7 @@ export function BancoFicha() {
           <div className="etiqueta">Calificación</div>
           {ficha.calificacion ? (
             <>
-              <div className="dato-valor">{Math.round(ficha.calificacion.global)} / 100</div>
+              <div className="dato-valor">{nota(ficha.calificacion.global)} / 100</div>
               <p className="nota">{ficha.calificacion.tramo ? `Tramo ${ficha.calificacion.tramo} · ` : ''}semáforo {ficha.calificacion.semaforo}</p>
             </>
           ) : (
