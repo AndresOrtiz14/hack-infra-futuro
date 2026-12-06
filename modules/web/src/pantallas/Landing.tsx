@@ -28,7 +28,7 @@ const PASOS = [
   {
     titulo: 'Conecta tus datos',
     texto:
-      'Entras al SII con tu Clave Tributaria y conectas tu sistema de ventas HiGestio con un código de conexión. No llenas planillas ni subes fotos de boletas.',
+      'Conecta tu ERP con nosotros para obtener la lectura de tus ventas, y con tu Clave Tributaria las contrastas con el SII en un parpadeo. No llenas planillas ni subes fotos de boletas.',
   },
   {
     titulo: 'Mira tu revisión gratis',
@@ -74,7 +74,7 @@ const PREGUNTAS = [
   },
   {
     p: '¿Qué necesito para empezar?',
-    r: 'Tu Clave Tributaria del SII y el código de conexión de tu sistema de ventas HiGestio. La conexión con el SII se hace a través de Fapro.',
+    r: 'Tu Clave Tributaria del SII y conectar tu ERP con nosotros (hoy funciona con HiGestio, con un código de conexión). La conexión con el SII se hace a través de Fapro.',
   },
   {
     p: '¿Qué es gratis y qué se paga?',
@@ -270,7 +270,7 @@ export function Landing() {
                   Mira cómo funciona
                 </a>
               </div>
-              <p className="lp-hero-nota">Necesitas tu Clave Tributaria del SII y tu código de conexión de HiGestio.</p>
+              <p className="lp-hero-nota">Conecta tu ERP y tu Clave Tributaria: contrastas tus ventas en un parpadeo.</p>
             </div>
             <MaquetaCruce />
           </div>
