@@ -8,7 +8,7 @@
  *
  * Reglas de fondo (detalle en docs/diseno/README.md):
  *   - Nada bajo 14 px: la usan dueñas de pyme de 50, 60 y 70 años.
- *   - Blanco y negro. Azul y rosado solo como detalle con significado, nunca decoración.
+ *   - Blanco y negro. Morado (#9d69a3) y amarillo (#f8f32b) solo como detalle con significado, nunca decoración.
  *   - Cada dato muestra su fuente. Los números van en tabular-nums.
  */
 
@@ -28,16 +28,16 @@
 }
 
 @theme {
-  /* Minimalista: blanco y negro. Azul y rosado solo como detalle con significado. */
+  /* Minimalista: blanco y negro. Morado (#9d69a3) y amarillo (#f8f32b) solo como detalle con significado. */
   --color-negro:      #0a0a0a;  /* texto, botón primario, portada */
   --color-blanco:     #ffffff;
-  --color-azul:       #2b50f0;  /* validada, Payku, foco, links */
-  --color-azul-suave: #eef1ff;
-  --color-azul-linea: #c9d3ff;
-  --color-rosa:       #db2777;  /* explicada, diferencias (texto: 4,9:1 sobre blanco) */
-  --color-rosa-vivo:  #ff4fa3;  /* detalles: punto del logo, fuente de las cifras */
-  --color-rosa-suave: #fdf2f8;
-  --color-rosa-linea: #fbcfe8;
+  --color-azul:       #9d69a3;  /* morado (06-12, antes azul #2b50f0): validada, Payku, foco, links */
+  --color-azul-suave: #f3ecf4;
+  --color-azul-linea: #dcc8de;
+  --color-rosa:       #000000;  /* (06-12) el amarillo no se lee como texto: explicada y diferencias van en negro SOBRE amarillo */
+  --color-rosa-vivo:  #f8f32b;  /* amarillo (06-12, antes rosado #ff4fa3): resaltado, fondo de lo explicado y de las diferencias */
+  --color-rosa-suave: #f8f32b;
+  --color-rosa-linea: #e6e11f;
 
   /* Alias de rol (los usan los componentes) */
   --color-marca-700: #0a0a0a;   /* primario */
@@ -51,20 +51,20 @@
   --color-superficie:   #ffffff;
 
   /* Estados de una duda */
-  --color-validada:        #2b50f0;  --color-validada-bg:  #eef1ff;  --color-validada-linea:  #c9d3ff;
-  --color-explicada:       #db2777;  --color-explicada-bg: #fdf2f8;  --color-explicada-linea: #fbcfe8;
+  --color-validada:        #9d69a3;  --color-validada-bg:  #f3ecf4;  --color-validada-linea:  #dcc8de;
+  --color-explicada:       #000000;  --color-explicada-bg: #f8f32b;  --color-explicada-linea: #e6e11f;
   --color-abierta:         #0a0a0a;  --color-abierta-bg:   #ffffff;  --color-abierta-linea:   #0a0a0a; /* borde punteado */
 
   /* Fuentes en el cruce: negro, grises, azul y rosado */
   --color-fuente-declarado: #0a0a0a;
   --color-fuente-sii:       #a3a3a3;
-  --color-fuente-payku:     #2b50f0;
-  --color-fuente-banco:     #ff4fa3;
+  --color-fuente-payku:     #9d69a3;
+  --color-fuente-banco:     #f8f32b;
   --color-fuente-ventas:    #d4d4d4;
 
   --color-trace-bg:    #0a0a0a;
   --color-trace-tinta: #e5e5e5;
-  --color-trace-tool:  #8ea4ff;
+  --color-trace-tool:  #f8f32b;
 
   /* Letra */
   --font-titulo: "Geist", system-ui, sans-serif;
