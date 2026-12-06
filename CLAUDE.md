@@ -16,7 +16,7 @@ Así cada sesión de Claude Code sabe qué puede tocar sin preguntar. Si `CLAUDE
 | **Martín** | Comercial: validación del problema, modelo de negocio, pitch | `docs/idea.md`, `docs/problema-scoring.md`, `docs/demo-guion.md`, `docs/evento.md`, `docs/negocio/`, `docs/pitch/`, `README.md` (texto para el jurado) | `modules/`, `kit/`, `shared/` |
 | **Andrés** | Apoyo comercial ahora; comodín para lo que falte | `docs/validacion/` (entrevistas y evidencia), `docs/pitch/` junto con Martín, video de respaldo y publicación en redes | código, salvo una tarea que el dueño del módulo le asigne en `TODO.md` con su nombre |
 | **Marco** | Matemática: modelo estadístico del puntaje de riesgo, fraude y números de las carteras | `modules/riesgo/`, `demo/fixtures/pymes/` (las pymes ficticias del demo) | la interfaz, las integraciones y el agente |
-| **Danilo** | Full stack: frontend, backend, integraciones, agente y despliegue | `modules/identidad/`, `modules/senales/`, `modules/carteras/`, `modules/agente/`, `modules/web/`, `modules/gestion/`, `modules/fidelizacion/`, `kit/`, el resto de `demo/fixtures/`, Dokploy | `modules/riesgo/` por dentro |
+| **Danilo** | Full stack: frontend, backend, integraciones, agente y despliegue | `modules/identidad/`, `modules/senales/`, `modules/entrevista/`, `modules/carteras/`, `modules/agente/`, `modules/web/`, `modules/gestion/`, `modules/fidelizacion/`, `kit/`, el resto de `demo/fixtures/`, Dokploy | `modules/riesgo/` por dentro |
 
 Archivos de todos (se cambian avisando en el grupo y con una línea en el commit):
 - `DECISIONS.md`: cualquiera anota; una decisión que cambia la idea o el stack la confirma el equipo.
@@ -32,7 +32,7 @@ Puntos de contacto (dónde se cruzan los trabajos):
 
 ## Leer antes de trabajar (en este orden)
 1. `docs/evento.md`: tracks, horario, sponsors, premios y dónde corre lo nuestro.
-2. `docs/idea.md`: qué construimos, para quién y el momento "wow" (D-011 y D-012: la pyme se verifica con KYC/KYB y recibe su puntaje; el financista solo ve carteras anónimas). Problema, validación y riesgos en `docs/problema-scoring.md`.
+2. `docs/idea.md`: qué construimos, para quién y el momento "wow" (D-013 en propuesta: preparamos a la pyme para pedir crédito con su flujo de caja, una entrevista de voz y un informe por áreas; el banco recibe informes sin datos personales). Problema, validación y riesgos en `docs/problema-scoring.md`.
 3. `docs/demo-guion.md`: los 90 segundos que ve el jurado. Si no está en el guion, no se construye.
 4. `DECISIONS.md`: decisiones tomadas. **No las contradigas**; si crees que hay que cambiar una, pregunta al humano.
 5. `TODO.md`: quién hace qué ahora.
@@ -45,7 +45,7 @@ Lo reciclado ya trae el suyo (D-009); D-001 sigue abierta solo para lo que se es
 - `modules/gestion`: NestJS 11 + TypeScript + Postgres 16 (`api/`) y React + Vite (`web/`). Es HiGestio.
 - `modules/fidelizacion`: Express + TypeScript (tsx) + Postgres. Es LoyalGrowth.
 - Base: un solo Postgres para todo, `hack-postgres` en el puerto 5434, con las bases `gestio` y `fidelizacion` (D-010).
-- Lo nuevo (`identidad`, `senales`, `riesgo`, `carteras`, `agente`): por decidir (D-001). Lo que ya existe en TypeScript es `kit/agente-produccion`, con el SDK de Anthropic.
+- Lo nuevo (`identidad`, `senales`, `entrevista`, `riesgo`, `carteras`, `agente`): por decidir (D-001). Lo que ya existe en TypeScript es `kit/agente-produccion`, con el SDK de Anthropic.
 - Dónde se despliega: Dokploy de Danilo, proyecto `hackaton` (ver `docs/evento.md`).
 - Modelo y SDK del agente: Claude con el SDK de Anthropic. Velum da tokens; su URL y sus modelos están por confirmar.
 - Comandos:

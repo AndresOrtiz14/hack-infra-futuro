@@ -1,68 +1,77 @@
 # La idea
 
-Elegida el sábado 5 a las 20:20, tras la mentoría con Payku (D-011, reemplaza a D-008). Ajustada a las 20:45: el financista solo ve carteras anónimas (D-012). No se reabre salvo lo que diga "Si algo cambia" en el plan.
-Problema, validación con fuentes, competencia y riesgos: `docs/problema-scoring.md`.
+> **D-013 en propuesta (sáb 23:40).** Tras la entrevista con el gerente de riesgo de Itaú, el cliente principal pasa a ser la pyme: la preparamos para pedir crédito. **Danilo y Marco confirman** qué cambia en lo que ya construyen; mientras tanto, lo que se reutiliza está marcado abajo. La versión anterior (D-011 + D-012) está en el commit `43e5d1a`.
 
 ## Cómo se llegó
-- 17:30–18:40: la primera idea fue un sistema para el almacén que cobra el fiado por WhatsApp con Payku (D-008).
-- ~20:00: en la mentoría, Payku dijo que lo que de verdad le cuesta es **conocer a la pyme antes de financiarla**: quién es (KYC), qué empresa es y quiénes son sus dueños (KYB, todo accionista con más de 10%), cómo opera y si hay riesgo de fraude. Hoy lo compra a varios proveedores caros (Sumsub, ~USD 3.500 al mes) y nada lo centraliza.
-- El equipo confirmó el cambio a las 20:20.
-- 20:45: por protección de datos y regulación, **el financista no consulta pymes una por una**. Solo ve carteras anónimas por rubro, riesgo y rentabilidad promedio (D-012). Es la idea de las carteras que le gustó a Payku, ahora al centro de la demo.
+- 17:30–18:40: fiado por WhatsApp con Payku (D-008, reemplazada).
+- ~20:00: mentoría Payku → conocer a la pyme antes de financiarla: KYC, KYB con accionistas >10%, cómo opera, puntaje (D-011).
+- 20:45: el financista solo ve carteras anónimas, con doble consentimiento (D-012).
+- ~23:30: entrevista con el gerente de riesgo de Itaú (antes en Scotiabank). Lo que dijo, en resumen:
+  - "Vamos 2-3 años tarde con la idea original. El cliente final debieran ser las pymes."
+  - Las pymes son buenas en lo suyo, pero cuando necesitan escalar no tienen la información ordenada para pedir crédito: **alrededor del 50% se rechaza por eso**.
+  - El flujo de hoy: el cliente llega al ejecutivo, el ejecutivo junta lo básico y lo manda a crédito, crédito devuelve un correo con preguntas, y ahí la pyme se demora en juntar más información.
+  - Lo más básico es el **flujo de caja**: uso de los fondos, cómo va a pagar. Después, información de la industria y del negocio en particular (en una salmonera: infraestructura, niveles de producción). El último nivel: conocer al gerente general.
+  - "Quizás haya un nicho en estandarizar entrevistas con IA para ahorrar tiempo y plata en viajes."
 
 ## Elegida
-- **En una frase** (que el jurado entienda sin contexto): la pyme conecta sus datos y un agente la verifica a fondo (quién es, quiénes son sus dueños, cómo cobra y si hay fraude) y le da su puntaje explicado. Después entra, anónima, a una cartera por rubro y riesgo, y los financistas compiten por prestarle a la cartera sin ver nunca su RUT ni su nombre.
+- **En una frase** (que el jurado entienda sin contexto): un agente de voz entrevista al dueño de la pyme como lo haría un analista de crédito, ordena su flujo de caja con sus cobros reales y le entrega un informe con puntaje por áreas, para que llegue al banco con todo listo y no lo devuelvan por falta de información.
 - **Para quién**:
-  - La pyme: consigue ofertas de financiamiento con datos que hoy nadie mira y sabe por qué tiene su puntaje.
-  - Quien financia (Payku, fintechs, factorings, fondos): recibe carteras ya verificadas con KYC y KYB, sin pagar por cada consulta ni cargar con datos personales.
+  - **La pyme** (cliente principal): llega preparada, sabe qué le van a preguntar y en qué está débil.
+  - **El banco o financista**: recibe pymes ya preparadas, con informe por áreas y sin datos personales, y se ahorra las vueltas de preguntas y los viajes.
 - **Qué le duele hoy y cuánto**:
-  - Payku paga ~USD 3.500 al mes a un solo proveedor y paga más por conocer más (mentoría).
-  - A una mipyme le rechazan el crédito 5 veces más que a una grande (15% vs 3%) y el 77,6% no tiene ningún crédito formal (Min. Economía, Dipres).
-  - La causa, según Dipres: falta información confiable y barata sobre la pyme.
-- **Qué hace el agente** (lado pyme), por módulos que se encienden por separado:
+  - ~50% de las pymes que piden crédito se rechaza por no tener la información ordenada (gerente de riesgo de Itaú, entrevista del 5-dic).
+  - A una mipyme la rechazan 5 veces más que a una grande (15% vs 3%) y el 53,7% de los microemprendedores que necesita crédito ni lo pide (Min. Economía, EME-8 vía Dipres).
+  - El ciclo ejecutivo → crédito → correo con preguntas → la pyme junta papeles se repite y se alarga.
+- **Qué hace el producto**, por áreas (cada una es un módulo):
   1. **Consentimiento**: la pyme autoriza qué datos se usan. Sin eso no corre nada.
-  2. **KYC**: verifica al representante legal (verificación facial simulada en la demo).
-  3. **KYB**: trae la empresa y sus accionistas, y valida a todo el que tenga más de 10%. Si un accionista es otra empresa, la abre también.
-  4. **Cómo opera**: lee los cobros en Payku (ventas por mes, anulaciones, clientes recurrentes, concentración).
-  5. **Fraude**: busca sanciones, causas y señales raras, y explica cada alerta.
-  6. **Puntaje**: de 0 a 1.000, con sus 3 razones principales. Lo ve solo la pyme.
-- **Qué hace la plataforma** (lado financista):
-  - Agrupa a las pymes verificadas en **carteras anónimas** por rubro y tramo de riesgo, con un tamaño mínimo para que nadie pueda ser reconocido.
-  - El financista ve por cartera: rubro, riesgo, rentabilidad promedio esperada y cuántas pymes tiene. Nunca ve RUT, nombre ni datos de una pyme.
-  - El financista hace una oferta a la cartera. Cada pyme decide si la acepta.
-  - **Doble consentimiento**: la identidad de una pyme se revela a un financista solo si esa pyme acepta su oferta.
-  - Prestar es siempre decisión de una persona: el agente no aprueba ni desembolsa.
+  2. **Identidad y socios** (se reutiliza de D-011): KYC del representante y KYB con todo accionista de más de 10%. Si aparece algo, el informe le avisa a la pyme que el banco lo va a preguntar.
+  3. **Flujo de caja**: se arma solo con los cobros reales de Payku (12 meses de ingresos, estacionalidad, anulaciones). Se reutiliza `senales`.
+  4. **Entrevista de voz** (ElevenLabs, nuevo): el agente entrevista al dueño como un analista de crédito: para qué quiere la plata, cómo la va a pagar, preguntas propias de su industria y su visión del negocio. Si lo que dice no calza con sus cobros, lo repregunta.
+  5. **Informe de preparación**: puntaje por área (flujo de caja, uso de fondos y capacidad de pago, industria y negocio, gestión y visión, identidad y socios), qué le falta y las respuestas listas para las preguntas que hará el banco.
+- **Qué recibe el banco**:
+  - Un panel con pymes preparadas, agrupadas por rubro, cada una con su informe por áreas y **sin datos personales** (D-012 se mantiene).
+  - **Doble consentimiento**: la pyme decide compartir su informe para una evaluación más rápida, y el banco firma que no procesará datos personales y que solo recibe el informe con puntajes. La identidad se revela solo si la pyme acepta avanzar con ese banco.
+  - Prestar es siempre decisión del banco: nosotros no aprobamos ni prestamos.
 - **Con qué sistema real se conecta**:
-  - Payku en sandbox: transacciones, anulaciones, suscripciones y clientes del comercio.
-  - Croma (perk del evento): empresas, sanciones CMF y causas judiciales de Chile.
+  - ElevenLabs (agente de voz, plan Creator del evento): la entrevista.
+  - Payku en sandbox: cobros para el flujo de caja.
+  - Croma (perk del evento): empresas, sanciones CMF y causas de Chile.
   - Claude con los tokens de Velum.
-  - Con `USE_MOCKS=1`, todo con respuestas grabadas en `demo/fixtures/`.
-- **Track(s) y premios a los que apunta**: Fintech y Dinero (Payku).
-- **El momento "wow"**: el agente descubre que una de las dueñas con más de 10% es otra empresa, la abre sola y encuentra una sanción. El puntaje de la pyme baja y explica por qué. Al cambiar de pantalla, esa misma pyme aparece en el panel del financista solo como parte de una cartera: sin nombre ni RUT, pero moviendo el riesgo y la rentabilidad de la cartera.
+  - Con `USE_MOCKS=1`, respuestas grabadas en `demo/fixtures/`, incluida una entrevista grabada.
+- **Track(s) y premios a los que apunta**: Fintech y Dinero (Payku) y el premio aparte a **mejor uso de ElevenLabs**.
+- **Creatividad**: la lámina del track pone en 0 a quien copie sus ejemplos (cobranza, fraude, entender tu plata, etc.). Esto no es ninguno: es estandarizar la entrevista de crédito con IA de voz y preparar a la pyme antes del banco.
+- **El momento "wow"**: en vivo, la dueña de la panadería conversa con el agente de voz. Dice que vende $8 millones al mes; el agente, que ya leyó sus cobros en Payku, le responde con calma que ve $5,5 millones y le pregunta de dónde sale la diferencia. Al cortar, el informe por áreas aparece armado en pantalla.
 
 ## Piezas (módulos) y dueños
-| Módulo | Qué hace | Dueño | Depende de |
+| Módulo | Qué hace | Dueño | Cambio con D-013 |
 |---|---|---|---|
-| `identidad` (por crear) | KYC del representante y KYB de la empresa con sus accionistas >10%, recursivo | Danilo | Croma |
-| `senales` (por crear) | Señales de cómo opera la pyme a partir de sus cobros en Payku | Danilo | Payku |
-| `riesgo` (por crear) | Modelo estadístico: alertas de fraude, puntaje explicado con sus 3 razones y los números de cada cartera | Marco | `identidad`, `senales` |
-| `carteras` (por crear) | Agrupa pymes verificadas por rubro y riesgo, con tamaño mínimo; calcula riesgo y rentabilidad promedio; recibe ofertas y revela la identidad solo con doble consentimiento (los números los calcula `riesgo`) | Danilo | `riesgo` |
-| `agente` (por crear, desde `kit/agente-produccion`) | El agente que verifica a la pyme y le explica su puntaje, con guardarraíles y trace visible | Danilo | todos |
-| interfaz del demo | Dos pantallas: la de la pyme (consentimiento, árbol de accionistas, señales, alertas, puntaje y trace) y el panel del financista (carteras anónimas y ofertas) | Danilo | todos |
-| `gestion`, `fidelizacion` | HiGestio y LoyalGrowth reciclados (D-009). Ya no son el héroe; la gestión puede ser una fuente más de ventas en el pitch | Danilo | — |
+| `identidad` | KYC del representante y KYB con accionistas >10%, recursivo | Danilo | igual |
+| `senales` | Flujo de caja de 12 meses y señales a partir de los cobros en Payku | Danilo | ahora el foco es el flujo de caja |
+| `entrevista` (nuevo) | Agente de voz de ElevenLabs con las preguntas de un analista de crédito, por industria; guarda la transcripción y las respuestas estructuradas | Danilo | nuevo |
+| `riesgo` | Puntaje por área (0 a 100 cada una), qué falta y las preguntas que hará el banco; números de cada cartera | Marco | de un puntaje único a puntaje por áreas |
+| `carteras` | Panel del banco: pymes preparadas por rubro, informes sin datos personales, doble consentimiento | Danilo | se muestra el informe por áreas (anónimo) en vez de solo promedios |
+| `agente` | Orquesta todo, con guardarraíles y trace visible | Danilo | igual |
+| interfaz del demo | Pantalla de la pyme (consentimiento, entrevista, informe) y panel del banco | Danilo | se suma la entrevista |
 
 Comercial (validación, modelo de negocio, pitch): Martín, con Andrés de apoyo. Roles completos en `CLAUDE.md`.
 
+## Pendiente legal (lo investiga otra sesión)
+- [ ] ¿Es legal entregar al banco el informe con puntajes con el doble consentimiento descrito? ¿Cuenta como "asesoría crediticia" (Ley Fintec 21.521) y exige registro en la CMF?
+- [ ] ¿Qué debe decir el consentimiento de la pyme (Ley 19.628) y qué firma el banco?
+- [ ] ¿La grabación de voz de la entrevista es un dato sensible? ¿Cuánto tiempo se guarda?
+
+Cuando haya respuesta, se resume aquí y en `docs/problema-scoring.md`.
+
 ## Fuera de alcance
 - Verificación facial real: en la demo va simulada (dato biométrico).
-- Vender carteras a inversionistas como instrumento (tipo bono hipotecario o securitización): en la demo solo hay ofertas de crédito a la cartera; lo otro va al pitch y al roadmap.
-- Que el financista consulte una pyme individual: no existe en el producto.
+- Vender carteras como instrumento de inversión (tipo bono hipotecario): va al pitch y al roadmap.
 - Otorgar o desembolsar créditos.
+- Visitas en terreno o medir infraestructura real (el ejemplo de la salmonera): en la demo solo una industria, panadería.
 - Open finance: parte en julio de 2027.
 - Login, multiusuario y panel de admin nuevos.
 
 ## Datos para el pitch
-Todos con fuente en `docs/problema-scoring.md`:
-- Rechazo 15% vs 3%; 77,6% sin crédito formal; 19,3% del crédito comercial va a pymes contra 48,5% de mediana OCDE.
-- Payku paga ~USD 3.500 al mes a Sumsub (dicho en la mentoría).
-- Ley Fintec 21.521: entregar evaluaciones de capacidad de pago a terceros es "asesoría crediticia" y exige registro en la CMF. Aunque la cartera sea anónima, es prudente decir que nos inscribiríamos. Decirlo antes de que lo pregunten.
-- Protección de datos (Ley 19.628): el financista nunca recibe datos personales sin el consentimiento de la pyme.
+Con fuente en `docs/problema-scoring.md`, más la entrevista de Itaú:
+- ~50% rechazados por información desordenada (gerente de riesgo de Itaú, entrevista; citar como "nos dijo el gerente de riesgo de un banco grande").
+- Rechazo 15% vs 3%; 77,6% de las mipymes sin crédito formal; 19,3% del crédito comercial va a pymes contra 48,5% de mediana OCDE.
+- Ley Fintec: decir antes de que lo pregunten cómo tratamos el informe y el consentimiento.
