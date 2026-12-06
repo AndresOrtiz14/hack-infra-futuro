@@ -12,6 +12,7 @@ import { buscarSesion, olvidarSesiones } from '../src/sesiones.ts';
 import { unzipSync, strFromU8 } from 'fflate';
 import { olvidarIntentos } from '../src/conexiones.ts';
 import { olvidarEnvios } from '../src/carpeta.ts';
+import { armarPaquete } from '../src/paquete.ts';
 import { cargarFinancistas, cargarGuiaDocumentos, fichaDe } from '../src/financistas.ts';
 import { hoyEnChile } from '../src/caso-real.ts';
 import { fapro, mesAnterior, ultimosMeses } from '../../senales/src/index.ts';
@@ -417,7 +418,7 @@ describe('empresa real: informe, voz y carpeta', () => {
     assert.deepEqual(Buffer.from(zip['documentos/1-cotizacion-de-la-vitrina.pdf']), cotizacion, 'el documento va tal cual');
     const xlsx = unzipSync(zip['datos.xlsx']);
     const libro = strFromU8(xlsx['xl/workbook.xml']);
-    for (const hoja of ['Resumen', 'Ventas por mes', 'SII ventas y compras', 'HiGestio', 'Documentos']) assert.ok(libro.includes(`name="${hoja}"`), `hoja ${hoja}`);
+    for (const hoja of ['Contribuyente', 'Solicitud', 'Ventas mensuales', 'Registro compras y ventas', 'Sistema de ventas', 'Documentos', 'Fuentes']) assert.ok(libro.includes(`name="${hoja}"`), `hoja ${hoja}`);
     // Fapro simulado no entrega carpeta tributaria ni deuda: la hoja no se inventa vacía.
     assert.ok(!libro.includes('name="Situación tributaria"'));
     // Los datos mismos, no dónde conseguirlos: el total de HiGestio de cada mes y lo que declaró al SII.
@@ -427,6 +428,24 @@ describe('empresa real: informe, voz y carpeta', () => {
     assert.ok(!todo.includes('cómo conseguir') && !todo.includes('Lo emite'), 'sin la guía de dónde conseguirlos');
     assert.ok(todo.includes('Sistema de ventas (HiGestio)') && !todo.includes('higestio_ventas'), 'las fuentes con su nombre, no el interno');
     assert.ok(!todo.includes('Fuente no conectada'), 'sin las dudas de conexión del modelo');
+    // Formato de documento formal: el PDF y la planilla llevan el mismo folio y el mismo código de control.
+    const pdf = await armarPaquete(sesion, f);
+    assert.match(pdf.emision.folio, /^\d{8}-[0-9A-F]{6}$/);
+    assert.match(pdf.emision.control, /^[0-9A-F]{4}(-[0-9A-F]{4}){3}$/);
+    assert.equal(pdf.emision.rut, '76.111.222-8');
+    assert.ok(todo.includes(pdf.emision.control), 'el código de control también en la planilla');
+    assert.ok(todo.includes('INFORME DE ANTECEDENTES FINANCIEROS'));
+    assert.equal(pdf.emision.demostracion, false, 'la empresa real trae solo datos reales');
+    // Payku y el banco están apagados para una empresa real: no se consultan, así que no aparecen como si fallaran.
+    assert.ok(!todo.includes('Payku</') && !todo.includes('vía Fintoc'), 'sin las fuentes que no se consultan');
+    assert.ok(!todo.includes('DEMOSTRACIÓN'));
+    // La sesión de ejemplo usa respuestas grabadas: su carpeta lo dice en grande, no se hace pasar por real.
+    const demo = await pedir('/api/sesion', {});
+    const ejemplo = await armarPaquete(buscarSesion(demo.body.id)!, f);
+    assert.equal(ejemplo.emision.demostracion, true);
+    const libroEjemplo = Object.entries(unzipSync(ejemplo.xlsx)).filter(([k]) => k.startsWith('xl/')).map(([, v]) => strFromU8(v)).join('\n');
+    assert.ok(libroEjemplo.includes('DATOS DE DEMOSTRACIÓN'));
+    assert.ok(libroEjemplo.includes('Grabado (demostración)'));
 
     const sinCorreo = await pedir(`/api/sesion/${id}/carpeta/enviar`, { financista: 'bancoestado-credito-comercio-micro', correo: 'ejecutivo@example.com' });
     assert.equal(sinCorreo.status, 503, 'sin Resend configurado no se finge que salió');
