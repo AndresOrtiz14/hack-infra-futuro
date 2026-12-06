@@ -9,6 +9,13 @@ from .faltantes import ALTA, DATO_FALTANTE, fila
 
 MESES_MINIMOS = 6
 ID = "identidad_y_socios"
+# En Chile los RUT de personas naturales van bajo 50 millones; los de empresas, sobre.
+PERSONA_NATURAL_HASTA = 50_000_000
+
+
+def es_persona_natural(rut: Any) -> bool:
+    base = rut_base(rut)
+    return base.isdigit() and int(base) < PERSONA_NATURAL_HASTA
 
 
 def g1_identidad(n: Dict[str, Any]) -> Tuple[bool, List[Dict[str, Any]], Dict[str, Any]]:
@@ -20,8 +27,13 @@ def g1_identidad(n: Dict[str, Any]) -> Tuple[bool, List[Dict[str, Any]], Dict[st
                          fuente="KYC", valor=n["estados"].get("KYC")))
     reps = (n.get("fa") or {}).get("representantes")
     rut_kyc = rut_base(n["kyc"].get("representante_rut"))
+    rut_pyme = rut_base((n.get("pyme") or {}).get("rut"))
     vigente = None
-    if reps is None:
+    # Persona natural con giro (06-12, don Claudio): se representa a sí misma, así que el SII no le lista
+    # representantes. Si entra con su propio RUT, ella es la representante vigente.
+    if rut_kyc and rut_kyc == rut_pyme and es_persona_natural(rut_pyme):
+        vigente = True
+    elif reps is None:
         falt.append(fila("G1-representante", area=ID, tipo=DATO_FALTANTE, disparador="G1",
                          variable="representante_vigente", severidad=ALTA,
                          pregunta_objetivo="conectar Fapro con la Clave SII para leer los representantes legales",
