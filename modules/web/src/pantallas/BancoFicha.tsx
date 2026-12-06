@@ -2,6 +2,7 @@
 // con su fuente; sin nombre ni RUT hasta que la pyme acepta. "Pedir avanzar" se refresca cada 3 s mientras espera.
 import { useCallback, useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
+import { NavBanco } from '../componentes/NavBanco'
 import { Cargando, Chip, Tarjeta } from '../componentes/piezas'
 import { ErrorBanco, leerFicha, NoEncontrado, pedirAvanzar, SesionBancoVencida, type FichaBanco } from '../banco'
 import { useDemo } from '../estado'
@@ -80,6 +81,7 @@ export function BancoFicha() {
 
   return (
     <div style={{ display: 'grid', gap: 24 }}>
+      <NavBanco />
       <div>
         <Link to="/banco" className="btn btn-fantasma" style={{ paddingLeft: 0 }}>← Volver a la búsqueda</Link>
       </div>

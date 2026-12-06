@@ -82,3 +82,30 @@ export const leerFicha = (id: string) => pedir<FichaBanco>(`/api/banco/pymes/${e
 
 export const pedirAvanzar = (id: string) =>
   pedir<{ solicitud: SolicitudBanco }>(`/api/banco/pymes/${encodeURIComponent(id)}/avanzar`, { method: 'POST' })
+
+// ---- Cartera del banco simulado (contrato del 06-12) ----
+export interface CarteraBanco {
+  banco: string
+  mesCargado: string
+  siguiente: string | null
+  resumen: { mes: string; ingresos: number; egresos: number; neto: number; clientes: number; enAlerta: number }
+  serie: { mes: string; ingresos: number; egresos: number }[]
+  clientes: {
+    id: string; nombre: string; rubro: string; region: string
+    ingresos: number; egresos: number; neto: number; variacionIngresos: number | null; alerta: string | null
+  }[]
+}
+
+export interface ClienteCartera {
+  id: string; nombre: string; razonSocial: string; rut: string; rubro: string; region: string; clienteDesde: string; mesCargado: string
+  meses: { mes: string; ingresos: number; egresos: number; neto: number; ventasSistema: number | null; declaradoSii: number; efectivoDepositado: number }[]
+  categorias: { mes: string; ingresos: { categoria: string; monto: number }[]; egresos: { categoria: string; monto: number }[] }
+  movimientos: { fecha: string; descripcion: string; monto: number; categoria: string }[]
+  carpeta: { ventasSistemaPromedio: number; declaradoSiiPromedio: number; ingresosBancoPromedio: number; egresosBancoPromedio: number; cuadra: boolean; nota: string }
+  alertas: string[]
+}
+
+export const leerCartera = () => pedir<CarteraBanco>('/api/banco/cartera')
+export const leerCliente = (id: string) => pedir<ClienteCartera>(`/api/banco/cartera/${encodeURIComponent(id)}`)
+export const cargarMes = () => pedir<{ mesCargado: string; siguiente: string | null }>('/api/banco/cartera/cargar', { method: 'POST' })
+export const reiniciarCartera = () => pedir<{ mesCargado: string; siguiente: string | null }>('/api/banco/cartera/reiniciar', { method: 'POST' })

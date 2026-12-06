@@ -5,6 +5,8 @@
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { Marco } from './componentes/Marco'
 import { config } from './config'
+import { BancoCartera } from './pantallas/BancoCartera'
+import { BancoCliente } from './pantallas/BancoCliente'
 import { BancoBuscar } from './pantallas/BancoBuscar'
 import { BancoFicha } from './pantallas/BancoFicha'
 import { hayModelo } from './datos'
@@ -39,6 +41,8 @@ export function App() {
         <Route path="pyme/perfil" element={<PymePerfil />} />
         <Route path="pyme/orientacion" element={<PymeOrientacion />} />
         {config.ladoBanco && <Route path="banco" element={<BancoBuscar />} />}
+        {config.ladoBanco && <Route path="banco/cartera" element={<BancoCartera />} />}
+        {config.ladoBanco && <Route path="banco/cartera/:id" element={<BancoCliente />} />}
         {config.ladoBanco && <Route path="banco/:id" element={<BancoFicha />} />}
         <Route path="mockups" element={<Mockups />} />
         <Route path="estilos" element={<Estilos />} />

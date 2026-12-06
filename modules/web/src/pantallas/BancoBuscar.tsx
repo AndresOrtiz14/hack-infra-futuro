@@ -2,6 +2,7 @@
 // (contrato del lado del banco, 06-12): se busca al entrar y se refresca cada 3 s. Sin filas de ejemplo.
 import { useCallback, useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
+import { NavBanco } from '../componentes/NavBanco'
 import { Cargando, Chip, Tarjeta } from '../componentes/piezas'
 import { buscarPymes, ErrorBanco, salirBanco, SesionBancoVencida, type FilaBanco, type SolicitudBanco } from '../banco'
 import { useDemo } from '../estado'
@@ -58,6 +59,7 @@ export function BancoBuscar() {
 
   return (
     <div style={{ display: 'grid', gap: 24 }}>
+      <NavBanco />
       <div className="aparecer">
         <h1 style={{ fontSize: 'var(--text-3xl)' }}>Pymes que buscan crédito</h1>
         <p className="nota">Solo aparecen las que aceptaron compartir su perfil. Sin nombre ni RUT hasta que la pyme acepte avanzar contigo.</p>

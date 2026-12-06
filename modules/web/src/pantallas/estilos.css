@@ -132,3 +132,26 @@
 @media (prefers-reduced-motion: reduce) {
   .es *, .es *::before, .es *::after { animation: none !important; transition: none !important; }
 }
+
+/* Panel del banco simulado: cartera y cliente */
+.nav-banco { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; padding-bottom: 12px; margin-bottom: 20px; border-bottom: 1px solid var(--color-linea); }
+.nav-banco .chip-sim { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: var(--color-rosa-suave); border: 1px solid var(--color-rosa-linea); }
+.nav-banco-tabs { display: flex; gap: 6px; margin-left: auto; flex-wrap: wrap; }
+.nav-banco-tabs a { padding: 6px 12px; border-radius: 8px; text-decoration: none; color: var(--color-tinta-suave); border: 1px solid transparent; }
+.nav-banco-tabs a.activa { color: var(--color-tinta); border-color: var(--color-tinta); font-weight: 600; }
+.banco-resumen { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.banco-resumen .dato { display: grid; gap: 2px; }
+.banco-resumen .dato b { font-size: var(--text-xl, 22px); }
+.banco-grafico { display: flex; align-items: flex-end; gap: 6px; height: 160px; padding-top: 8px; overflow-x: auto; }
+.banco-grafico .mes { flex: 1 0 34px; display: grid; gap: 4px; justify-items: center; }
+.banco-grafico .barras { display: flex; align-items: flex-end; gap: 2px; height: 130px; }
+.banco-grafico .barras i { display: block; width: 12px; min-height: 2px; border-radius: 3px 3px 0 0; }
+.banco-grafico .ing { background: var(--color-azul); }
+.banco-grafico .egr { background: var(--color-tinta); }
+.banco-grafico small { font-size: 11px; color: var(--color-tinta-ligera); }
+.banco-leyenda { display: flex; gap: 16px; font-size: 13px; margin-top: 8px; }
+.banco-leyenda i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; }
+.banco-neg { color: #b42318; }
+.banco-pos { color: #067647; }
+.banco-aviso { background: var(--color-rosa-suave); border: 1px solid var(--color-rosa-linea); border-radius: 8px; padding: 8px 12px; }
+.banco-dos { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }

@@ -107,7 +107,7 @@ export function BancoEntrar() {
   const [entrando, setEntrando] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
-  if (estado.bancoEntro) return <Navigate to="/banco" replace />
+  if (estado.bancoEntro) return <Navigate to="/banco/cartera" replace />
 
   const entrar = async (e: FormEvent) => {
     e.preventDefault()
@@ -121,7 +121,7 @@ export function BancoEntrar() {
     try {
       await entrarBanco(correo.trim(), codigo)
       cambiar({ bancoEntro: true })
-      navegar('/banco')
+      navegar('/banco/cartera')
     } catch (err) {
       setError(err instanceof Error ? err.message : 'No pudimos entrar. Intenta de nuevo.')
       setEntrando(false)
