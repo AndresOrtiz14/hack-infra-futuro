@@ -1,305 +1,313 @@
-// Onboarding de la pyme, después de entrar con su correo: cuatro pasos cortos (tú, tu empresa,
-// tus ventas, tu pedido). Es lo que la pyme declara: después se cruza con el SII, la pasarela de
-// pago, el banco y el sistema de ventas, y el agente pregunta solo por lo que no calce.
-// Parte con los datos de la panadería de la demo para no tipear frente al jurado.
-// Hoy el servidor usa monto y plazo (POST /api/sesion); lo demás queda en el navegador (estado.datos).
-import { useState, type ReactNode } from 'react'
+// Onboarding de la pyme, después de entrar con su correo: una pregunta a la vez (Danilo, 06-12:
+// "pregunta a pregunta y no todas las preguntas de golpe"). Son cosas generales de la empresa: lo que
+// la pyme declara. Después se cruza con el SII y su sistema de ventas, y el agente pregunta solo por lo
+// que no cuadre. Parte vacío: la panadería de ejemplo salió de la demo (Danilo, 06-12).
+// `?p=<id>` abre una pregunta (Conectar usa ?p=monto para cambiar lo que pide).
+import { useState, type FormEvent } from 'react'
 import { Navigate, useNavigate, useSearchParams } from 'react-router-dom'
-import { Cargando } from '../componentes/piezas'
 import { config } from '../config'
-import { leerPyme } from '../datos'
 import { useDemo, type DatosPyme } from '../estado'
 import { millones } from '../formato'
-import { useCargar } from '../hooks'
 import { Entrada } from './Entrar'
 
-const PASOS = ['Tú', 'Tu empresa', 'Tus ventas', 'Tu pedido']
-const RUBROS = ['Panadería', 'Pastelería', 'Cafetería', 'Almacén o minimarket', 'Restaurante', 'Otro']
-const REGIONES = ['Metropolitana', 'Valparaíso', 'Biobío', 'Otra']
 const CARGOS: { id: DatosPyme['cargo']; texto: string }[] = [
   { id: 'representante', texto: 'Represento a la empresa' },
   { id: 'socio', texto: 'Soy socio, pero no la represento' },
   { id: 'trabajo', texto: 'Trabajo ahí' },
 ]
+const RUBROS = ['Almacén o minimarket', 'Panadería o pastelería', 'Restaurante o cafetería', 'Comercio', 'Servicios', 'Otro']
+const REGIONES = [
+  'Arica y Parinacota', 'Tarapacá', 'Antofagasta', 'Atacama', 'Coquimbo', 'Valparaíso', 'Metropolitana', "O'Higgins", 'Maule', 'Ñuble',
+  'Biobío', 'La Araucanía', 'Los Ríos', 'Los Lagos', 'Aysén', 'Magallanes',
+]
 const MEDIOS = ['Efectivo', 'Tarjeta o link de pago', 'Transferencia']
 const REGISTROS = ['En un sistema de ventas, como HiGestio', 'En Excel o un cuaderno', 'No las anoto']
-/** Lo que declara la panadería del guion (caso-demo de modules/entrevista): vende $8 M al mes y lleva 7 años. */
-const VENTAS_DEMO = 8_000_000
-const DESDE_DEMO = 2019
+const PARA_QUE = ['Capital de trabajo', 'Comprar una máquina o equipo', 'Ampliar o arreglar el local', 'Ordenar deudas']
+
+const VACIO: DatosPyme = {
+  nombre: '', rut: '', cargo: 'representante', empresaRut: '', empresaNombre: '', rubro: '', region: '', desde: 0,
+  ventasMes: 0, medios: [], registro: '', paraQue: '',
+}
+
+type Id = keyof DatosPyme | 'monto' | 'plazo'
+interface Pregunta {
+  id: Id
+  titulo: string
+  ayuda?: string
+}
+
+const PREGUNTAS: Pregunta[] = [
+  { id: 'nombre', titulo: '¿Cómo te llamas?' },
+  { id: 'rut', titulo: '¿Cuál es tu RUT?', ayuda: 'El tuyo, como persona.' },
+  { id: 'cargo', titulo: '¿Qué eres en la empresa?', ayuda: 'Para pedir crédito a nombre de la empresa tiene que hacerlo quien la representa ante el SII.' },
+  { id: 'empresaRut', titulo: '¿Cuál es el RUT de la empresa?', ayuda: 'Con él buscamos tu empresa en el SII cuando la conectes.' },
+  { id: 'empresaNombre', titulo: '¿Cómo se llama la empresa?', ayuda: 'El nombre con que está en el SII.' },
+  { id: 'rubro', titulo: '¿A qué se dedica?' },
+  { id: 'region', titulo: '¿En qué región está?' },
+  { id: 'desde', titulo: '¿Desde qué año vende?' },
+  { id: 'ventasMes', titulo: '¿Cuánto vende al mes, más o menos?', ayuda: 'Más o menos está bien. Después lo comparamos con lo que informas al SII.' },
+  { id: 'medios', titulo: '¿Cómo le pagan sus clientes?', ayuda: 'Marca todas las que uses.' },
+  { id: 'registro', titulo: '¿Dónde anota sus ventas?' },
+  { id: 'monto', titulo: '¿Cuánto necesitas?' },
+  { id: 'plazo', titulo: '¿En cuántos meses lo pagarías?' },
+  { id: 'paraQue', titulo: '¿Para qué es la plata?', ayuda: 'Elige una o escríbelo con tus palabras.' },
+]
 
 const pesos = (n: number) => (n > 0 ? `$${n.toLocaleString('es-CL')}` : '')
+const soloNumero = (t: string) => Number(t.replace(/\D/g, '')) || 0
 
-function Campo({ etiqueta, children }: { etiqueta: string; children: ReactNode }) {
-  return (
-    <label>
-      <span className="etiqueta">{etiqueta}</span>
-      {children}
-    </label>
-  )
+/** RUT chileno con su dígito verificador (módulo 11). Acepta puntos y guion. */
+export function rutValido(rut: string): boolean {
+  const limpio = rut.replace(/[.\s-]/g, '').toUpperCase()
+  if (!/^\d{7,8}[\dK]$/.test(limpio)) return false
+  const cuerpo = limpio.slice(0, -1)
+  let suma = 0
+  let factor = 2
+  for (let i = cuerpo.length - 1; i >= 0; i--) {
+    suma += Number(cuerpo[i]) * factor
+    factor = factor === 7 ? 2 : factor + 1
+  }
+  const dv = 11 - (suma % 11)
+  return limpio.slice(-1) === (dv === 11 ? '0' : dv === 10 ? 'K' : String(dv))
 }
 
 export function PymeDatos() {
   const { estado, cambiar } = useDemo()
   const navegar = useNavigate()
   const [params, setParams] = useSearchParams()
-  const pyme = useCargar(leerPyme)
-  const [borrador, setBorrador] = useState<DatosPyme | null>(estado.datos)
-  const montoM = Math.round(estado.monto / 1_000_000)
-  const [otro, setOtro] = useState(!config.montosM.includes(montoM))
-  const [textoOtro, setTextoOtro] = useState(String(montoM))
+  const [d, setD] = useState<DatosPyme>({ ...VACIO, ...estado.datos })
+  const [textoMonto, setTextoMonto] = useState(pesos(estado.monto))
 
   if (!estado.entro) return <Navigate to="/pyme/entrar" replace />
-  if (!pyme) {
-    return (
-      <Entrada titulo="Cuéntanos de tu pyme." puntos={[]} otroLado={{ a: '/', texto: 'Volver al inicio' }}>
-        <Cargando />
-      </Entrada>
-    )
-  }
 
-  const d: DatosPyme = borrador ?? {
-    nombre: pyme.representante.nombre,
-    rut: pyme.representante.rut,
-    cargo: 'representante',
-    empresaRut: pyme.rut,
-    empresaNombre: pyme.razonSocial,
-    rubro: pyme.rubro,
-    region: pyme.region,
-    desde: DESDE_DEMO,
-    ventasMes: VENTAS_DEMO,
-    medios: ['Efectivo', 'Tarjeta o link de pago'],
-    registro: REGISTROS[0],
-    paraQue: pyme.pide.paraQue,
-  }
-  const poner = (parcial: Partial<DatosPyme>) => setBorrador({ ...d, ...parcial })
-  const paso = Math.min(3, Math.max(0, Number(params.get('paso') ?? 0) || 0))
-  const ir = (n: number) => setParams(n ? { paso: String(n) } : {}, { replace: true })
+  const i = Math.max(0, PREGUNTAS.findIndex((p) => p.id === params.get('p')))
+  const p = PREGUNTAS[i]
+  const ir = (n: number) => setParams(n > 0 ? { p: PREGUNTAS[n].id } : {}, { replace: true })
+  const poner = (parcial: Partial<DatosPyme>) => setD((x) => ({ ...x, ...parcial }))
+  const hoy = new Date().getFullYear()
 
-  const elegirMonto = (m: number) => {
-    setOtro(false)
-    setTextoOtro(String(m))
-    cambiar({ monto: m * 1_000_000 })
+  const valido: Record<Id, boolean> = {
+    nombre: d.nombre.trim().length > 1,
+    rut: rutValido(d.rut),
+    cargo: d.cargo === 'representante',
+    empresaRut: rutValido(d.empresaRut),
+    empresaNombre: d.empresaNombre.trim().length > 1,
+    rubro: Boolean(d.rubro),
+    region: Boolean(d.region),
+    desde: d.desde >= 1950 && d.desde <= hoy,
+    ventasMes: d.ventasMes > 0,
+    medios: d.medios.length > 0,
+    registro: Boolean(d.registro),
+    monto: estado.monto >= 500_000,
+    plazo: estado.plazoMeses > 0,
+    paraQue: d.paraQue.trim().length > 2,
   }
-  // "Otro": solo millones enteros dentro del rango; hay un escenario del modelo para cada uno.
-  const escribirMonto = (texto: string) => {
-    setTextoOtro(texto)
-    const m = Math.round(Number(texto))
-    if (Number.isFinite(m) && m >= config.montoOtroM.min && m <= config.montoOtroM.max) cambiar({ monto: m * 1_000_000 })
-  }
-
-  const noRepresenta = d.cargo !== 'representante'
-  const listo = [
-    Boolean(d.nombre.trim() && d.rut.trim()) && !noRepresenta,
-    Boolean(d.empresaRut.trim() && d.empresaNombre.trim() && d.desde > 1900),
-    d.ventasMes > 0 && d.medios.length > 0,
-    Boolean(d.paraQue.trim()),
-  ][paso]
-
-  const seguir = () => {
-    if (!listo) return
-    if (paso < 3) return ir(paso + 1)
+  const ultimo = i === PREGUNTAS.length - 1
+  const seguir = (e?: FormEvent) => {
+    e?.preventDefault()
+    if (!valido[p.id]) return
+    if (!ultimo) return ir(i + 1)
     cambiar({ datos: d })
     navegar('/pyme')
   }
+  /** Las preguntas de una sola opción avanzan solas al elegir. */
+  const elegirYSeguir = (parcial: Partial<DatosPyme>, avanza = true) => {
+    poner(parcial)
+    if (avanza) window.setTimeout(() => ir(i + 1), 180)
+  }
 
-  const hoy = new Date().getFullYear()
+  const rutMalo = (rut: string) => rut.replace(/[.\s-]/g, '').length >= 8 && !rutValido(rut)
 
   return (
     <Entrada
       titulo="Cuéntanos de tu pyme."
-      puntos={['Lo cruzamos con el SII, tus cobros, tu banco y tu sistema de ventas.', 'Si algo no calza, el agente te pregunta solo por eso.', 'Tus datos no salen de aquí sin tu permiso.']}
+      puntos={['Una pregunta a la vez: son cosas generales de tu empresa.', 'Después conectas tu SII y tu sistema de ventas, y lo cruzamos.', 'Tus datos no salen de aquí sin tu permiso.']}
       otroLado={config.ladoBanco ? { a: '/banco/entrar', texto: '¿Eres un banco? Entra aquí' } : undefined}
     >
-      <form
-        className="entrar-caja"
-        onSubmit={(e) => {
-          e.preventDefault()
-          seguir()
-        }}
-      >
-        <nav className="entrar-pasos" aria-label="Pasos">
-          {PASOS.map((nombre, i) => (
-            <button key={nombre} type="button" className={i === paso ? 'actual' : i < paso ? 'hecho' : ''} disabled={i > paso} onClick={() => ir(i)} aria-current={i === paso ? 'step' : undefined}>
-              <b className="num">{i + 1}</b> {nombre}
-            </button>
-          ))}
-        </nav>
+      <form className="entrar-caja pregunta" onSubmit={seguir}>
+        <div className="pregunta-avance" aria-label={`Pregunta ${i + 1} de ${PREGUNTAS.length}`}>
+          <span className="num">
+            {i + 1} de {PREGUNTAS.length}
+          </span>
+          <span className="pregunta-barra">
+            <span style={{ width: `${((i + 1) / PREGUNTAS.length) * 100}%` }} />
+          </span>
+        </div>
 
-        {paso === 0 && (
-          <>
-            <div className="aparecer">
-              <h2>Primero, tú</h2>
-              <p className="nota">Para pedir crédito a nombre de la empresa tiene que hacerlo quien la representa ante el SII.</p>
-            </div>
-            <Campo etiqueta="Tu nombre">
-              <input className="campo" value={d.nombre} onChange={(e) => poner({ nombre: e.target.value })} autoComplete="name" />
-            </Campo>
-            <Campo etiqueta="Tu RUT">
-              <input className="campo num" value={d.rut} onChange={(e) => poner({ rut: e.target.value })} placeholder="12.345.678-9" autoComplete="off" spellCheck={false} />
-            </Campo>
-            <fieldset className="entrar-opciones">
-              <legend className="etiqueta">¿Qué eres en la empresa?</legend>
-              {CARGOS.map((c) => (
-                <label key={c.id} className="fuente-conectar" style={{ cursor: 'pointer' }}>
-                  <span>{c.texto}</span>
-                  <input type="radio" className="casilla" name="cargo" checked={d.cargo === c.id} onChange={() => poner({ cargo: c.id })} />
-                </label>
-              ))}
-            </fieldset>
-            {noRepresenta && (
-              <div className="diferencia aparecer" role="alert" style={{ marginTop: 0 }}>
-                <b>Esto lo tiene que hacer quien representa a la empresa.</b> Pídele que cree su cuenta con su correo. Al conectar el SII revisamos quién la representa.
-              </div>
-            )}
-          </>
-        )}
+        <div key={p.id} className="aparecer">
+          <h2 className="pregunta-titulo">{p.titulo}</h2>
+          {p.ayuda && <p className="nota">{p.ayuda}</p>}
+        </div>
 
-        {paso === 1 && (
-          <>
-            <div className="aparecer">
-              <h2>Tu empresa</h2>
-              <p className="nota">Con el RUT buscamos tu empresa en el SII cuando la conectes.</p>
-            </div>
-            <Campo etiqueta="RUT de la empresa">
-              <input className="campo num" value={d.empresaRut} onChange={(e) => poner({ empresaRut: e.target.value })} placeholder="76.543.210-K" autoComplete="off" spellCheck={false} />
-            </Campo>
-            <Campo etiqueta="Nombre de la empresa">
-              <input className="campo" value={d.empresaNombre} onChange={(e) => poner({ empresaNombre: e.target.value })} autoComplete="organization" />
-            </Campo>
-            <div className="entrar-dos">
-              <Campo etiqueta="Rubro">
-                <select className="campo" value={d.rubro} onChange={(e) => poner({ rubro: e.target.value })}>
-                  {RUBROS.map((r) => (
-                    <option key={r}>{r}</option>
-                  ))}
-                </select>
-              </Campo>
-              <Campo etiqueta="Región">
-                <select className="campo" value={d.region} onChange={(e) => poner({ region: e.target.value })}>
-                  {REGIONES.map((r) => (
-                    <option key={r}>{r}</option>
-                  ))}
-                </select>
-              </Campo>
-            </div>
-            <Campo etiqueta="¿Desde qué año vende?">
-              <input className="campo num" type="number" inputMode="numeric" min={1950} max={hoy} value={d.desde || ''} onChange={(e) => poner({ desde: Number(e.target.value) })} />
-            </Campo>
-          </>
-        )}
+        <div key={`${p.id}-campo`} className="aparecer" style={{ ['--i' as string]: 1, display: 'grid', gap: 12 }}>
+          {p.id === 'nombre' && <input className="campo" autoFocus value={d.nombre} onChange={(e) => poner({ nombre: e.target.value })} autoComplete="name" placeholder="Tu nombre y apellido" />}
 
-        {paso === 2 && (
-          <>
-            <div className="aparecer">
-              <h2>Tus ventas</h2>
-              <p className="nota">Más o menos está bien. Después lo comparamos con lo que informas al SII.</p>
-            </div>
-            <Campo etiqueta="¿Cuánto vendes al mes, más o menos?">
+          {(p.id === 'rut' || p.id === 'empresaRut') && (
+            <>
               <input
                 className="campo num"
+                autoFocus
+                value={d[p.id]}
+                onChange={(e) => (p.id === 'rut' ? poner({ rut: e.target.value.toUpperCase() }) : poner({ empresaRut: e.target.value.toUpperCase() }))}
+                placeholder={p.id === 'rut' ? '12.345.678-9' : '76.543.210-K'}
+                autoComplete="off"
+                spellCheck={false}
+              />
+              {rutMalo(d[p.id]) && <p className="nota" role="alert" style={{ margin: 0 }}>Revisa el RUT: el dígito verificador no calza.</p>}
+            </>
+          )}
+
+          {p.id === 'cargo' && (
+            <>
+              <div className="pregunta-opciones">
+                {CARGOS.map((c) => (
+                  <button key={c.id} type="button" className="opcion" aria-pressed={d.cargo === c.id} onClick={() => elegirYSeguir({ cargo: c.id }, c.id === 'representante')}>
+                    {c.texto}
+                  </button>
+                ))}
+              </div>
+              {d.cargo !== 'representante' && (
+                <div className="diferencia aparecer" role="alert" style={{ marginTop: 0 }}>
+                  <b>Esto lo tiene que hacer quien representa a la empresa.</b> Pídele que cree su cuenta con su correo. Al conectar el SII revisamos quién la representa.
+                </div>
+              )}
+            </>
+          )}
+
+          {p.id === 'empresaNombre' && <input className="campo" autoFocus value={d.empresaNombre} onChange={(e) => poner({ empresaNombre: e.target.value })} autoComplete="organization" placeholder="Como aparece en el SII" />}
+
+          {p.id === 'rubro' && (
+            <div className="pregunta-opciones">
+              {RUBROS.map((r) => (
+                <button key={r} type="button" className="opcion" aria-pressed={d.rubro === r} onClick={() => elegirYSeguir({ rubro: r })}>
+                  {r}
+                </button>
+              ))}
+            </div>
+          )}
+
+          {p.id === 'region' && (
+            <select className="campo" autoFocus value={d.region} onChange={(e) => poner({ region: e.target.value })}>
+              <option value="" disabled>
+                Elige la región
+              </option>
+              {REGIONES.map((r) => (
+                <option key={r}>{r}</option>
+              ))}
+            </select>
+          )}
+
+          {p.id === 'desde' && (
+            <input className="campo num" autoFocus type="number" inputMode="numeric" min={1950} max={hoy} value={d.desde || ''} onChange={(e) => poner({ desde: Number(e.target.value) })} placeholder={String(hoy - 5)} />
+          )}
+
+          {p.id === 'ventasMes' && (
+            <input className="campo num" autoFocus inputMode="numeric" value={pesos(d.ventasMes)} onChange={(e) => poner({ ventasMes: soloNumero(e.target.value) })} placeholder="$0" />
+          )}
+
+          {p.id === 'medios' && (
+            <div className="pregunta-opciones">
+              {MEDIOS.map((m) => (
+                <button
+                  key={m}
+                  type="button"
+                  className="opcion"
+                  aria-pressed={d.medios.includes(m)}
+                  onClick={() => poner({ medios: d.medios.includes(m) ? d.medios.filter((x) => x !== m) : [...d.medios, m] })}
+                >
+                  {d.medios.includes(m) ? '✓ ' : ''}
+                  {m}
+                </button>
+              ))}
+            </div>
+          )}
+
+          {p.id === 'registro' && (
+            <div className="pregunta-opciones">
+              {REGISTROS.map((r) => (
+                <button key={r} type="button" className="opcion" aria-pressed={d.registro === r} onClick={() => elegirYSeguir({ registro: r })}>
+                  {r}
+                </button>
+              ))}
+            </div>
+          )}
+
+          {p.id === 'monto' && (
+            <>
+              <input
+                className="campo num"
+                autoFocus
                 inputMode="numeric"
-                value={pesos(d.ventasMes)}
-                onChange={(e) => poner({ ventasMes: Number(e.target.value.replace(/\D/g, '')) || 0 })}
+                value={textoMonto}
+                onChange={(e) => {
+                  const n = soloNumero(e.target.value)
+                  setTextoMonto(pesos(n))
+                  if (n > 0) cambiar({ monto: n })
+                }}
                 placeholder="$0"
               />
-            </Campo>
-            <fieldset className="entrar-opciones">
-              <legend className="etiqueta">¿Cómo te pagan? Marca todas las que uses</legend>
-              {MEDIOS.map((m) => (
-                <label key={m} className="fuente-conectar" style={{ cursor: 'pointer' }}>
-                  <span>{m}</span>
-                  <input
-                    type="checkbox"
-                    className="casilla"
-                    checked={d.medios.includes(m)}
-                    onChange={() => poner({ medios: d.medios.includes(m) ? d.medios.filter((x) => x !== m) : [...d.medios, m] })}
-                  />
-                </label>
-              ))}
-            </fieldset>
-            <fieldset className="entrar-opciones">
-              <legend className="etiqueta">¿Dónde anotas tus ventas?</legend>
-              {REGISTROS.map((r) => (
-                <label key={r} className="fuente-conectar" style={{ cursor: 'pointer' }}>
-                  <span>{r}</span>
-                  <input type="radio" className="casilla" name="registro" checked={d.registro === r} onChange={() => poner({ registro: r })} />
-                </label>
-              ))}
-            </fieldset>
-          </>
-        )}
-
-        {paso === 3 && (
-          <>
-            <div className="aparecer">
-              <h2>Tu pedido</h2>
-              <p className="nota">Cuánto necesitas, en cuánto tiempo lo pagas y para qué.</p>
-            </div>
-            <div>
-              <div className="etiqueta">¿Cuánto necesitas?</div>
-              <div className="dato-valor">
-                {millones(estado.monto, 0)} · {estado.plazoMeses} meses
-              </div>
-              <div className="opciones" role="group" aria-label="Monto">
+              <div className="pregunta-opciones fila">
                 {config.montosM.map((m) => (
-                  <button key={m} type="button" className="opcion" aria-pressed={!otro && estado.monto === m * 1_000_000} onClick={() => elegirMonto(m)}>
-                    ${m} M
+                  <button
+                    key={m}
+                    type="button"
+                    className="opcion"
+                    aria-pressed={estado.monto === m * 1_000_000}
+                    onClick={() => {
+                      setTextoMonto(pesos(m * 1_000_000))
+                      cambiar({ monto: m * 1_000_000 })
+                    }}
+                  >
+                    {millones(m * 1_000_000, 0)}
                   </button>
                 ))}
-                <button type="button" className="opcion" aria-pressed={otro} onClick={() => setOtro(true)}>
-                  Otro
+              </div>
+            </>
+          )}
+
+          {p.id === 'plazo' && (
+            <div className="pregunta-opciones fila">
+              {config.plazos.map((m) => (
+                <button
+                  key={m}
+                  type="button"
+                  className="opcion"
+                  aria-pressed={estado.plazoMeses === m}
+                  onClick={() => {
+                    cambiar({ plazoMeses: m })
+                    window.setTimeout(() => ir(i + 1), 180)
+                  }}
+                >
+                  {m} meses
                 </button>
-              </div>
-              {otro && (
-                <>
-                  <label className="otro-monto aparecer">
-                    <span>$</span>
-                    <input
-                      className="campo num"
-                      type="number"
-                      inputMode="numeric"
-                      min={config.montoOtroM.min}
-                      max={config.montoOtroM.max}
-                      step={1}
-                      autoFocus
-                      value={textoOtro}
-                      onChange={(e) => escribirMonto(e.target.value)}
-                      aria-label="Monto en millones"
-                    />
-                    <span>millones</span>
-                  </label>
-                  <p className="nota" style={{ marginTop: 6 }}>
-                    Entre ${config.montoOtroM.min} M y ${config.montoOtroM.max} M, en millones enteros.
-                  </p>
-                </>
-              )}
+              ))}
             </div>
-            <div>
-              <div className="etiqueta">¿En cuántos meses lo pagas?</div>
-              <div className="opciones" role="group" aria-label="Plazo" style={{ marginTop: 4 }}>
-                {config.plazos.map((p) => (
-                  <button key={p} type="button" className="opcion" aria-pressed={estado.plazoMeses === p} onClick={() => cambiar({ plazoMeses: p })}>
-                    {p} meses
+          )}
+
+          {p.id === 'paraQue' && (
+            <>
+              <div className="pregunta-opciones fila">
+                {PARA_QUE.map((t) => (
+                  <button key={t} type="button" className="opcion" aria-pressed={d.paraQue === t} onClick={() => poner({ paraQue: t })}>
+                    {t}
                   </button>
                 ))}
               </div>
-            </div>
-            <Campo etiqueta="¿Para qué?">
-              <input className="campo" value={d.paraQue} onChange={(e) => poner({ paraQue: e.target.value })} />
-            </Campo>
-          </>
-        )}
+              <input className="campo" value={d.paraQue} onChange={(e) => poner({ paraQue: e.target.value })} placeholder="Por ejemplo: un segundo horno" />
+            </>
+          )}
+        </div>
 
         <div className="navegacion" style={{ marginTop: 4 }}>
-          {paso > 0 ? (
-            <button type="button" className="btn btn-fantasma" style={{ paddingLeft: 0 }} onClick={() => ir(paso - 1)}>
+          {i > 0 ? (
+            <button type="button" className="btn btn-fantasma" style={{ paddingLeft: 0 }} onClick={() => ir(i - 1)}>
               ← Atrás
             </button>
           ) : (
             <span />
           )}
-          <button type="submit" className="btn btn-primario" style={{ width: 'auto' }} disabled={!listo}>
-            {paso < 3 ? 'Seguir →' : 'Conectar mis datos →'}
+          <button type="submit" className="btn btn-primario" style={{ width: 'auto' }} disabled={!valido[p.id]}>
+            {ultimo ? 'Conectar mis datos →' : 'Seguir →'}
           </button>
         </div>
       </form>

@@ -255,6 +255,18 @@
     .entrar-dos { grid-template-columns: 1fr; }
   }
 
+  /* Onboarding pregunta a pregunta (/pyme/datos) */
+  .pregunta { gap: 20px; }
+  .pregunta-avance { display: flex; align-items: center; gap: 12px; font-size: var(--text-sm); color: var(--color-tinta-suave); }
+  .pregunta-barra { flex: 1; height: 6px; border-radius: 999px; background: #f0f0f0; overflow: hidden; }
+  .pregunta-barra span { display: block; height: 100%; background: var(--color-negro); border-radius: 999px; transition: width .3s ease; }
+  .pregunta-titulo { font-size: 30px; line-height: 1.15; letter-spacing: -.03em; margin: 0; }
+  .pregunta .campo { font-size: var(--text-lg); min-height: 52px; }
+  .pregunta-opciones { display: grid; gap: 8px; }
+  .pregunta-opciones .opcion { text-align: left; min-height: 52px; font-size: var(--text-base); }
+  .pregunta-opciones.fila { display: flex; flex-wrap: wrap; }
+  .pregunta-opciones.fila .opcion { text-align: center; min-height: 44px; }
+
   /* Orientación pagada (/pyme/orientacion) */
   .orientacion-oferta { display: grid; grid-template-columns: 1fr minmax(240px, 300px); gap: 32px; align-items: start; }
   .orientacion-trae { list-style: none; padding: 0; margin: 16px 0 20px; display: grid; gap: 14px; }
@@ -271,5 +283,46 @@
   @media (max-width: 760px) {
     .orientacion-oferta { grid-template-columns: 1fr; }
     .orientacion-docs { columns: 1; }
+  }
+}
+
+/* Conectar de verdad (06-12): cada fuente con su "Cargar información". */
+@layer components {
+  .conexion-real { align-items: flex-start; }
+  .conexion-form { display: grid; gap: 12px; margin-top: 12px; }
+  .conexion-form .campo { width: 100%; }
+  .conexion-error { margin: 0; color: var(--color-rosa); font-size: var(--text-sm); font-weight: 600; }
+  .campo-sufijo { display: flex; align-items: stretch; }
+  .campo-sufijo .campo { border-top-right-radius: 0; border-bottom-right-radius: 0; min-width: 0; }
+  .campo-sufijo > span { display: grid; place-items: center; padding: 0 10px; border: 1px solid var(--color-linea); border-left: 0;
+                         border-radius: 0 var(--radius-md) var(--radius-md) 0; background: #f5f5f5; color: #525252;
+                         font-size: var(--text-sm); white-space: nowrap; }
+}
+
+/* Ficha completa de cada financista y la carpeta (06-12). */
+@layer components {
+  .financista-elegido { border-color: var(--color-negro); box-shadow: 0 0 0 1px var(--color-negro); }
+  .ficha { display: grid; gap: 20px; }
+  .ficha-cabeza { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+  .ficha-datos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr)); gap: 12px; margin: 0;
+                 padding: 14px 0; border-top: 1px solid var(--color-linea); border-bottom: 1px solid var(--color-linea); }
+  .ficha-datos dd { margin: 4px 0 0; font-weight: 600; }
+  .ficha-bloque h3 { font: 700 var(--text-base) var(--font-titulo); margin: 0 0 8px; }
+  .ficha-confirmar { display: inline-block; padding: 0 6px; border: 1px dashed var(--color-linea); border-radius: 6px;
+                     font-size: var(--text-xs); font-weight: 500; color: var(--color-tinta-suave); white-space: nowrap; }
+  .ficha-docs { margin: 0; padding-left: 22px; display: grid; gap: 12px; list-style: decimal; }
+  .ficha-docs li::marker { font-weight: 700; }
+  .ficha-docs dl { display: grid; grid-template-columns: max-content 1fr; gap: 2px 12px; margin: 6px 0 0; font-size: var(--text-sm); }
+  .ficha-docs dt { color: var(--color-tinta-suave); }
+  .ficha-docs dd { margin: 0; }
+  .ficha-fuentes { margin: 0; padding-left: 18px; font-size: var(--text-sm); display: grid; gap: 4px; }
+  .ficha-carpeta { display: grid; gap: 14px; padding: 18px; border: 1px solid var(--color-negro); border-radius: var(--radius-lg); }
+  .ficha-acciones { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  .ficha-correo { display: flex; gap: 8px; flex: 1; min-width: min(100%, 320px); }
+  .ficha-correo .campo { flex: 1; min-width: 0; }
+  .ficha-ok { margin: 0; color: var(--color-azul); font-size: var(--text-sm); font-weight: 600; }
+  @media (max-width: 640px) {
+    .ficha-correo { flex-direction: column; }
+    .ficha-docs dl { grid-template-columns: 1fr; }
   }
 }

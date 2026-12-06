@@ -231,6 +231,10 @@ function SeccionAgente({ entrevista, dudas, pd, alTerminar }: { entrevista: Entr
       })
       if (!l) {
         setVivo(null)
+        if (!config.respaldoFicticio) {
+          setAviso('El agente en vivo no está disponible ahora. Vuelve a intentar en un rato.')
+          return
+        }
         setAviso('El agente en vivo no está disponible ahora: te mostramos la entrevista grabada.')
         play()
         return
@@ -250,7 +254,7 @@ function SeccionAgente({ entrevista, dudas, pd, alTerminar }: { entrevista: Entr
         <h2 style={{ fontSize: 'var(--text-xl)' }}>
           {dudas.length === 1 ? 'Hay 1 cosa que no cuadra' : `Hay ${dudas.length} cosas que no cuadran`}
         </h2>
-        <p className="nota">Algo de tus documentos no cuadra entre una fuente y otra. El agente de voz pregunta solo por eso y no tiene costo. Habla con él en vivo (te pide el micrófono) o mira una entrevista grabada.</p>
+        <p className="nota">Algo de tus documentos no cuadra entre una fuente y otra. El agente de voz pregunta solo por eso y no tiene costo. Habla con él en vivo: te pide el micrófono.</p>
       </div>
 
       <Tarjeta i={4}>
@@ -288,9 +292,11 @@ function SeccionAgente({ entrevista, dudas, pd, alTerminar }: { entrevista: Entr
               <button className="btn btn-primario" onClick={enVivo}>
                 🎙 Hablar con el agente
               </button>
-              <button className="btn btn-fantasma" onClick={play}>
-                ▶ Ver la entrevista grabada
-              </button>
+              {config.respaldoFicticio && (
+                <button className="btn btn-fantasma" onClick={play}>
+                  ▶ Ver la entrevista grabada
+                </button>
+              )}
             </div>
           ) : (
           <div className="audio">

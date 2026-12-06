@@ -14,8 +14,13 @@ export const config = {
   ladoBanco: false,
   /** P3 · ¿El banco ve la ficha sin nombre ni RUT hasta que la pyme acepta? */
   fichaAnonimaHastaAceptar: true,
-  /** P6 · Fuentes que la pyme conecta, en orden. 'BANCO' (Fintoc) no está en el modelo de Marco: sus datos son de ejemplo. */
-  fuentesDelGuion: ['FA', 'PK', 'BANCO', 'VENTAS', 'ERP'] as CodigoFuente[],
+  /** P6 · Fuentes que la pyme conecta, en orden. Desde el 06-12 se conectan de verdad el SII (Fapro) y el
+   *  sistema de ventas (HiGestio), con "Cargar información". Payku y el banco (Fintoc) quedan opcionales. */
+  fuentesDelGuion: ['FA', 'VENTAS', 'PK', 'BANCO'] as CodigoFuente[],
+  fuentesOpcionales: ['PK', 'BANCO'] as CodigoFuente[],
+  /** Si el servidor no responde, ¿se muestran los datos de prueba (la panadería)? Danilo, 06-12: no, la demo
+   *  corre con don Claudio. Con false también se esconde la entrevista grabada (es de la panadería). */
+  respaldoFicticio: false,
   /** P7 · ¿Puede compartir su perfil con dudas abiertas (se ven como abiertas)? */
   compartirConDudasAbiertas: true,
   /** Montos (en millones) y plazos que la pyme puede elegir. Deben calzar con scripts/generar_fixtures.py. */

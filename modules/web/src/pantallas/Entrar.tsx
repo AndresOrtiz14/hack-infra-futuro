@@ -35,7 +35,7 @@ export function Entrada(p: { etiqueta?: string; titulo: string; puntos: string[]
         {p.extra}
         <div className="entrar-pie">
           {p.otroLado ? <Link to={p.otroLado.a}>{p.otroLado.texto}</Link> : <span />}
-          <span className="entrar-ficticio">Datos ficticios · demo Hack Infra Futuro 2026</span>
+          <span className="entrar-ficticio">Demo Hack Infra Futuro 2026</span>
         </div>
       </aside>
       <main className="entrar-form">
@@ -49,7 +49,7 @@ export function PymeEntrar() {
   const { estado, cambiar } = useDemo()
   const navegar = useNavigate()
   const [crear, setCrear] = useState(false)
-  const [correo, setCorreo] = useState(estado.correo ?? 'carla@losaromos.example')
+  const [correo, setCorreo] = useState(estado.correo ?? '')
   const [clave, setClave] = useState('apta-demo-2026')
   const [entrando, setEntrando] = useState(false)
 
@@ -78,7 +78,7 @@ export function PymeEntrar() {
         </div>
         <label>
           <span className="etiqueta">Tu correo</span>
-          <input className="campo" type="email" required value={correo} onChange={(e) => setCorreo(e.target.value)} autoComplete="email" spellCheck={false} />
+          <input className="campo" type="email" required value={correo} onChange={(e) => setCorreo(e.target.value)} autoComplete="email" spellCheck={false} placeholder="tu@empresa.cl" />
         </label>
         <label>
           <span className="etiqueta">{crear ? 'Crea una contraseña' : 'Contraseña'}</span>

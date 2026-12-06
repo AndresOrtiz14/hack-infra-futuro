@@ -1,12 +1,28 @@
 // PLANTILLA: pendiente de validación de Danilo.
 // 4. Orientación: lo único que se paga (Danilo, 06-12; aclarar dudas con el agente es gratis).
 // Antes de pagar: qué trae y cuánto cuesta. Después: cómo te ve un banco, qué tienes en regla, qué te
-// falta, dónde tienes más chance (los 3 financistas que más calzan, del servidor) y qué documentos llevar.
+// falta y dónde tienes más chance (los 3 financistas que más calzan, del servidor). Desde el 06-12 cada
+// financista trae su ficha completa (requisitos, documentos con cómo conseguirlos, montos, plazos, fuentes:
+// demo/fixtures/requisitos-credito de Andrés) y la pyme se lleva su carpeta: la descarga o le llega al correo.
 // El pago va por Payku; en la demo es simulado y queda pagado al tiro.
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { Cargando, Chip, Contador, Navegacion, Pasos, Tarjeta } from '../componentes/piezas'
-import { leerOrientacion, leerPerfil, leerPyme, NOMBRE_FUENTE, pagarOrientacion, type Area, type Financista, type Perfil, type Pyme } from '../datos'
+import {
+  descargarCarpeta,
+  enviarCarpeta,
+  leerOrientacion,
+  leerPerfil,
+  leerPyme,
+  NOMBRE_FUENTE,
+  pagarOrientacion,
+  type Area,
+  type FichaFinancista,
+  type Financista,
+  type GuiaDocumento,
+  type Perfil,
+  type Pyme,
+} from '../datos'
 import { useDemo, type EstadoDemo } from '../estado'
 import { entero, millones } from '../formato'
 import { useCargar } from '../hooks'
@@ -23,7 +39,8 @@ const LO_QUE_TRAE = [
   { titulo: 'Qué tienes en regla', texto: 'Lo que ya cuadra entre el SII, tus cobros, tu banco y tus ventas.' },
   { titulo: 'Qué te falta', texto: 'Lo que un banco te va a pedir y todavía no tienes, y cómo conseguirlo.' },
   { titulo: 'Cómo te ve un banco', texto: 'Tu puntaje por área y cuál conviene mejorar primero.' },
-  { titulo: 'Dónde tienes más chance', texto: 'Los 3 créditos que más calzan contigo y los documentos que piden.' },
+  { titulo: 'Dónde tienes más chance', texto: 'Los 3 créditos que más calzan contigo y todo lo que pide cada uno.' },
+  { titulo: 'Tu carpeta', texto: 'Lo que pide el banco que elijas y cómo conseguir cada documento, para descargar o recibir en tu correo.' },
 ]
 
 const ESTADO_GLOBAL: Record<Perfil['semaforo'], string> = {
@@ -121,16 +138,299 @@ function Lista({ puntos, estado, vacio }: { puntos: Punto[]; estado: 'validada' 
   )
 }
 
-function TarjetaFinancista({ f, n }: { f: Financista; n: number }) {
+// ---------- La ficha de cada financista ----------
+
+/** Lo que viene de la investigación y no es para la pyme: notas de cómo se encontró cada dato. */
+const NOTA_INTERNA = /snippet|no verificad|no le[ií]d[oa]|conflicto|tasas\.cl/i
+const JERGA: [RegExp, string][] = [
+  [/\bEl IFNB\b/g, 'La financiera'],
+  [/\bal IFNB\b/g, 'a la financiera'],
+  [/\bIFNB\b/g, 'financiera no bancaria'],
+]
+
+/** "Carpeta tributaria al día (secundaria)" → "Carpeta tributaria al día". */
+function limpiar(t: string): string {
+  let x = t
+    .replace(/\s*\([^)]*(secundaria|snippet|conflicto|no verificad)[^)]*\)/gi, '')
+    .replace(/^secundaria:\s*/i, '')
+    .trim()
+  for (const [re, por] of JERGA) x = x.replace(re, por)
+  return x.charAt(0).toUpperCase() + x.slice(1)
+}
+
+const comoTiempo = (m: number) => (m % 12 === 0 ? `${m / 12} ${m === 12 ? 'año' : 'años'}` : `${m} meses`)
+const uf = (n: number) => `UF ${entero(n)}`
+
+interface Linea {
+  texto: string
+  porConfirmar?: boolean
+}
+
+function requisitos(fi: FichaFinancista): Linea[] {
+  const r = fi.requisitos ?? {}
+  const dudoso = (campo: string) => fi.campos_no_verificados?.includes(campo) ?? false
+  const l: Linea[] = []
+  if (r.inicio_actividades) l.push({ texto: 'Tener inicio de actividades en el SII' })
+  if (r.antiguedad_meses_min) l.push({ texto: `Al menos ${comoTiempo(r.antiguedad_meses_min)} funcionando`, porConfirmar: dudoso('antiguedad_meses_min') })
+  if (r.antiguedad_rubro_meses_min) l.push({ texto: `Al menos ${comoTiempo(r.antiguedad_rubro_meses_min)} en el rubro`, porConfirmar: dudoso('antiguedad_rubro_meses_min') })
+  // Si una nota de "otros" ya dice el tope de ventas con más detalle, no se repite.
+  const yaDicho = (n: number) => (r.otros ?? []).some((o) => o.includes(`UF ${entero(n)}`))
+  if (r.ventas_uf_min && r.ventas_uf_max) l.push({ texto: `Vender entre ${uf(r.ventas_uf_min)} y ${uf(r.ventas_uf_max)} al año` })
+  else if (r.ventas_uf_max && !yaDicho(r.ventas_uf_max)) l.push({ texto: `Vender hasta ${uf(r.ventas_uf_max)} al año` })
+  else if (r.ventas_uf_min) l.push({ texto: `Vender al menos ${uf(r.ventas_uf_min)} al año` })
+  if (r.ventas_clp_mes_min) l.push({ texto: `Vender al menos ${plata(r.ventas_clp_mes_min)} al mes` })
+  if (r.ser_cliente === true) l.push({ texto: 'Ser cliente del banco' })
+  if (r.ser_cliente === false) l.push({ texto: 'No necesitas ser cliente' })
+  if (r.sin_morosidad) l.push({ texto: limpiar(r.sin_morosidad), porConfirmar: dudoso('sin_morosidad') })
+  if (r.edad_min_socios) l.push({ texto: `Tener al menos ${r.edad_min_socios} años` })
+  for (const o of r.otros ?? []) if (!NOTA_INTERNA.test(o)) l.push({ texto: limpiar(o) })
+  return l
+}
+
+interface Documento {
+  nombre: string
+  como: GuiaDocumento | null
+}
+
+function documentosDe(f: Financista): Documento[] | null {
+  const lista = f.ficha?.documentos ?? (f.documentos.length ? f.documentos : null)
+  if (!lista) return null
+  return lista.map((d) => (typeof d === 'string' ? { nombre: limpiar(d), como: null } : { nombre: limpiar(d.nombre), como: d.como }))
+}
+
+const TIPO_FUENTE = (tipo?: string) => (tipo?.startsWith('oficial') ? 'Sitio oficial' : tipo === 'comparador' ? 'Comparador' : 'Artículo')
+const sitio = (url: string) => {
+  try {
+    return new URL(url).hostname.replace(/^www\./, '')
+  } catch {
+    return url
+  }
+}
+
+function PorConfirmar() {
+  return <span className="ficha-confirmar">por confirmar</span>
+}
+
+function Carpeta({ f, correoInicial }: { f: Financista; correoInicial: string }) {
+  const [correo, setCorreo] = useState(correoInicial)
+  const [bajando, setBajando] = useState(false)
+  const [enviando, setEnviando] = useState(false)
+  const [aviso, setAviso] = useState<{ ok: boolean; texto: string } | null>(null)
+
+  const bajar = async () => {
+    setBajando(true)
+    setAviso(null)
+    try {
+      const nombre = await descargarCarpeta(f.id)
+      setAviso({ ok: true, texto: `Listo: quedó en tus descargas como ${nombre}.` })
+    } catch (e) {
+      setAviso({ ok: false, texto: e instanceof Error ? e.message : String(e) })
+    } finally {
+      setBajando(false)
+    }
+  }
+  const enviar = async (e: FormEvent) => {
+    e.preventDefault()
+    setEnviando(true)
+    setAviso(null)
+    try {
+      const r = await enviarCarpeta(f.id, correo.trim())
+      setAviso({ ok: true, texto: `Te la mandamos a ${r.a}. Si no la ves, revisa la carpeta de spam.` })
+    } catch (e) {
+      setAviso({ ok: false, texto: e instanceof Error ? e.message : String(e) })
+    } finally {
+      setEnviando(false)
+    }
+  }
+
   return (
-    <Tarjeta i={n + 4} style={{ display: 'grid', gap: 8, alignContent: 'start' }}>
+    <div className="ficha-carpeta">
+      <div>
+        <b>Llévate tu carpeta para {f.nombre}</b>
+        <p className="nota" style={{ margin: '4px 0 0' }}>
+          Todo lo de arriba y lo que ya juntamos de tus fuentes, en un solo archivo para llevarlo al banco.
+        </p>
+      </div>
+      <div className="ficha-acciones">
+        <button className="btn btn-primario" onClick={bajar} disabled={bajando || enviando}>
+          {bajando ? 'Armando tu carpeta…' : 'Descargar mi carpeta'}
+        </button>
+        <form className="ficha-correo" onSubmit={enviar}>
+          <input
+            className="campo"
+            type="email"
+            required
+            value={correo}
+            onChange={(e) => setCorreo(e.target.value)}
+            placeholder="tu@empresa.cl"
+            aria-label="Tu correo"
+            autoComplete="email"
+            spellCheck={false}
+          />
+          <button type="submit" className="btn btn-secundario" disabled={enviando || bajando || !correo.includes('@')}>
+            {enviando ? 'Enviando…' : 'Enviar a mi correo'}
+          </button>
+        </form>
+      </div>
+      {aviso && (
+        <p className={aviso.ok ? 'ficha-ok' : 'conexion-error'} role={aviso.ok ? 'status' : 'alert'}>
+          {aviso.texto}
+        </p>
+      )}
+    </div>
+  )
+}
+
+function FichaCompleta({ f, correo }: { f: Financista; correo: string }) {
+  const fi = f.ficha ?? {}
+  const dudoso = (campo: string) => fi.campos_no_verificados?.includes(campo) ?? false
+  const req = requisitos(fi)
+  const docs = documentosDe(f)
+  const garantias = (Array.isArray(fi.garantias) ? fi.garantias : fi.garantias ? [fi.garantias] : []).map(limpiar)
+  const canal = fi.canal ?? f.canal
+  const datos: { etiqueta: string; valor: string; campo: string }[] = [
+    fi.monto_uf_max ? { etiqueta: 'Monto máximo', valor: `Hasta ${uf(fi.monto_uf_max)}`, campo: 'monto_uf_max' } : null,
+    fi.plazo_meses_max ? { etiqueta: 'Plazo máximo', valor: `${fi.plazo_meses_max} meses (${comoTiempo(fi.plazo_meses_max)})`, campo: 'plazo_meses_max' } : null,
+    fi.tiempo_aprobacion ? { etiqueta: 'Te responden en', valor: limpiar(fi.tiempo_aprobacion), campo: 'tiempo_aprobacion' } : null,
+    canal ? { etiqueta: 'Cómo se pide', valor: CANAL[canal] ? CANAL[canal].charAt(0).toUpperCase() + CANAL[canal].slice(1) : canal, campo: 'canal' } : null,
+  ].filter((x): x is { etiqueta: string; valor: string; campo: string } => x !== null)
+
+  return (
+    <Tarjeta i={7} className="ficha" key={f.id}>
+      <div className="ficha-cabeza">
+        <div>
+          <div className="etiqueta">{TIPO[f.tipo] ?? f.tipo}</div>
+          <h2 style={{ fontSize: 'var(--text-2xl)', margin: '4px 0 2px' }}>{f.nombre}</h2>
+          <p className="nota" style={{ margin: 0 }}>
+            {limpiar(f.producto)}
+          </p>
+        </div>
+        {fi.verificado !== undefined && (
+          <Chip estado={fi.verificado ? 'validada' : 'abierta'} texto={fi.verificado ? 'Revisado en su sitio oficial' : 'Por confirmar con ellos'} />
+        )}
+      </div>
+
+      {datos.length > 0 && (
+        <dl className="ficha-datos">
+          {datos.map((d) => (
+            <div key={d.etiqueta}>
+              <dt className="etiqueta">{d.etiqueta}</dt>
+              <dd>
+                {d.valor} {dudoso(d.campo) && <PorConfirmar />}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      )}
+
+      <div className="ficha-bloque">
+        <h3>Lo que pide</h3>
+        {req.length ? (
+          <ul className="orientacion-lista">
+            {req.map((x) => (
+              <li key={x.texto}>
+                {x.texto} {x.porConfirmar && <PorConfirmar />}
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="nota">No publica sus requisitos: pregúntalos a tu ejecutivo.</p>
+        )}
+      </div>
+
+      {garantias.length > 0 && (
+        <div className="ficha-bloque">
+          <h3>Garantías</h3>
+          <ul className="orientacion-lista">
+            {garantias.map((g) => (
+              <li key={g}>
+                {g} {dudoso('garantias') && <PorConfirmar />}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      <div className="ficha-bloque">
+        <h3>
+          Documentos que tienes que llevar {docs && dudoso('documentos') && <PorConfirmar />}
+        </h3>
+        {docs ? (
+          <ol className="ficha-docs">
+            {docs.map((d) => (
+              <li key={d.nombre}>
+                <b>{d.nombre}</b>
+                {d.como ? (
+                  <dl>
+                    <dt>Lo da</dt>
+                    <dd>{d.como.quien_lo_emite}</dd>
+                    {d.como.como_obtenerlo && (
+                      <>
+                        <dt>Cómo sacarlo</dt>
+                        <dd>{d.como.como_obtenerlo}</dd>
+                      </>
+                    )}
+                    {d.como.costo && (
+                      <>
+                        <dt>Cuesta</dt>
+                        <dd>{d.como.costo}</dd>
+                      </>
+                    )}
+                    {d.como.vigencia && (
+                      <>
+                        <dt>Vale por</dt>
+                        <dd>{d.como.vigencia}</dd>
+                      </>
+                    )}
+                  </dl>
+                ) : (
+                  <p className="nota" style={{ margin: '2px 0 0' }}>
+                    Lo tienes tú o te lo pide el ejecutivo.
+                  </p>
+                )}
+              </li>
+            ))}
+          </ol>
+        ) : (
+          <p className="nota">No publica la lista de documentos: pídesela a tu ejecutivo antes de ir.</p>
+        )}
+      </div>
+
+      {fi.fuentes && fi.fuentes.length > 0 && (
+        <div className="ficha-bloque">
+          <h3>De dónde sacamos esto</h3>
+          <ul className="ficha-fuentes">
+            {fi.fuentes.map((x, i) => (
+              <li key={i}>
+                {TIPO_FUENTE(x.tipo)}:{' '}
+                {x.url ? (
+                  <a href={x.url} target="_blank" rel="noreferrer">
+                    {sitio(x.url)} ↗
+                  </a>
+                ) : (
+                  'ficha del banco, sin enlace'
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      <Carpeta f={f} correoInicial={correo} />
+    </Tarjeta>
+  )
+}
+
+function TarjetaFinancista({ f, n, elegido, elegir }: { f: Financista; n: number; elegido: boolean; elegir: () => void }) {
+  return (
+    <Tarjeta i={n + 4} className={elegido ? 'financista-elegido' : undefined} style={{ display: 'grid', gap: 8, alignContent: 'start' }}>
       <div className="etiqueta">
         {n + 1} · {TIPO[f.tipo] ?? f.tipo}
       </div>
       <b style={{ fontSize: 'var(--text-lg)' }}>{f.corto}</b>
       <ul className="orientacion-lista">
         {f.porQue.map((t) => (
-          <li key={t}>{t}</li>
+          <li key={t}>{t.charAt(0).toUpperCase() + t.slice(1)}</li>
         ))}
       </ul>
       {f.ojo.length > 0 && (
@@ -141,6 +441,9 @@ function TarjetaFinancista({ f, n }: { f: Financista; n: number }) {
         </ul>
       )}
       {f.canal && <span className="fuente-tinta">Se pide {CANAL[f.canal] ?? f.canal}</span>}
+      <button className={`btn ${elegido ? 'btn-secundario' : 'btn-fantasma'}`} style={elegido ? undefined : { paddingLeft: 0 }} onClick={elegir} aria-pressed={elegido}>
+        {elegido ? 'Viendo todo lo que pide ↓' : 'Ver todo lo que pide →'}
+      </button>
     </Tarjeta>
   )
 }
@@ -153,6 +456,7 @@ export function PymeOrientacion() {
   const [pagando, setPagando] = useState(false)
   const [esperando, setEsperando] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
+  const [elegido, setElegido] = useState<string | null>(null)
   const o = useCargar(() => leerOrientacion(pd), [clave, vuelta])
   const perfil = useCargar(() => leerPerfil(estado.entrevistaVista ? 'segunda' : 'primera', pd), [clave, estado.entrevistaVista])
   const pyme = useCargar(leerPyme)
@@ -187,8 +491,8 @@ export function PymeOrientacion() {
   const deuda = o.deudaTesoreria
   const bien = enRegla(perfil, pyme, estado, deuda)
   const falta = porOrdenar(perfil, pyme, deuda)
-  // Los documentos vienen con notas de la lista de requisitos ("(secundaria)"): en pantalla van limpios.
-  const documentos = [...new Set(o.financistas.flatMap((f) => f.documentos).map((d) => d.replace(/\s*\(secundaria\)/i, '').trim()))].slice(0, 8)
+  // Parte mostrando el primero: así la ficha completa se ve sin buscarla.
+  const ficha = o.financistas.find((f) => f.id === elegido) ?? o.financistas[0]
 
   return (
     <div style={{ display: 'grid', gap: 24 }}>
@@ -292,12 +596,13 @@ export function PymeOrientacion() {
               <h2 style={{ fontSize: 'var(--text-xl)' }}>Dónde tienes más chance</h2>
               <p className="nota" style={{ margin: 0 }}>
                 Es una guía con los requisitos públicos de cada uno: ninguno te aprobó nada todavía, y la lista no depende de quién nos paga.
+                Elige uno para ver todo lo que pide y llevarte tu carpeta.
               </p>
             </div>
             {o.financistas.length ? (
               <div style={{ display: 'grid', gap: 16, gridTemplateColumns: 'repeat(auto-fit, minmax(min(280px, 100%), 1fr))' }}>
                 {o.financistas.map((f, n) => (
-                  <TarjetaFinancista key={f.id} f={f} n={n} />
+                  <TarjetaFinancista key={f.id} f={f} n={n} elegido={f.id === ficha?.id} elegir={() => setElegido(f.id)} />
                 ))}
               </div>
             ) : (
@@ -305,16 +610,7 @@ export function PymeOrientacion() {
             )}
           </section>
 
-          {documentos.length > 0 && (
-            <Tarjeta i={8}>
-              <div className="etiqueta">Qué documentos llevar</div>
-              <ul className="orientacion-lista orientacion-docs">
-                {documentos.map((d) => (
-                  <li key={d}>{d}</li>
-                ))}
-              </ul>
-            </Tarjeta>
-          )}
+          {ficha && <FichaCompleta f={ficha} correo={estado.correo ?? ''} />}
         </>
       )}
 

@@ -1,108 +1,185 @@
-// PLANTILLA: pendiente de validación de Danilo.
-// 1. Conectar: la pyme ya entró con su correo y contó sus datos en /pyme/datos (el Marco la manda ahí
-// si no). Conecta cada fuente (o todas de una). Lo que pide se cambia en el onboarding ("Cambiar").
-// Botón primario: "Revisar mis datos" → /pyme/revision.
-import { useState } from 'react'
+// 1. Conectar: la pyme ya entró con su correo y contó sus datos en /pyme/datos (el Marco la manda ahí si no).
+// Desde el 06-12 las fuentes se conectan de verdad, cada una con su botón "Cargar información" (Danilo):
+//  - SII por Fapro: con el RUT de la empresa. Si todavía no está conectada, se conecta en la página segura de
+//    Fapro (RUT, clave del SII de solo lectura y un permiso firmado). Apta nunca ve la clave.
+//  - Sistema de ventas (HiGestio): subdominio y código de conexión. La llave de Apta la pone el servidor.
+// Payku y el banco (Fintoc) quedan para después. Botón primario: "Revisar mis datos" → /pyme/revision.
+import { useState, type FormEvent, type ReactNode } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { IconoFuente } from '../componentes/Iconos'
-import { Cargando, Chip, Pasos, Tarjeta } from '../componentes/piezas'
+import { Chip, Pasos, Tarjeta } from '../componentes/piezas'
 import { config, type CodigoFuente } from '../config'
-import { leerPyme, NOMBRE_FUENTE } from '../datos'
+import { conectarFapro, conectarHiGestio, NOMBRE_FUENTE, type Conexion } from '../datos'
 import { useDemo } from '../estado'
 import { millones } from '../formato'
-import { useCargar } from '../hooks'
 import { PASOS_PYME, RUTAS_PYME } from './PymeRevision'
 
-const PARA_QUE: Record<string, string> = {
-  FA: 'Ventas, compras y socios.',
+const QUE_TRAE: Partial<Record<CodigoFuente, string>> = {
+  FA: 'Tus ventas y compras por mes, tus socios, quién representa a la empresa y si debes algo a Tesorería.',
+  VENTAS: 'Cuánto vendes al mes, con qué documento y cómo te pagan. Solo totales por mes, nunca una venta suelta.',
   PK: 'Tus cobros con tarjeta y link de pago.',
-  BANCO: 'Tus abonos y depósitos en efectivo, vía Fintoc.',
-  VENTAS: 'Tus ventas por mes y cómo te pagan.',
-  ERP: 'Márgenes, gastos, caja y cuentas por cobrar.',
+  BANCO: 'Tus abonos y depósitos en efectivo.',
+}
+const TITULO: Partial<Record<CodigoFuente, string>> = {
+  FA: 'SII, vía Fapro',
+  VENTAS: 'Tu ERP o sistema de ventas · HiGestio',
 }
 
-const espera = (ms: number) => new Promise((ok) => setTimeout(ok, ms))
+function Fuente({ f, conectada, detalle, children }: { f: CodigoFuente; conectada: boolean; detalle?: string; children?: ReactNode }) {
+  return (
+    <div className="conexion conexion-real">
+      <IconoFuente fuente={f} estilo={conectada ? 'negro' : 'borde'} />
+      <div className="conexion-texto">
+        <b>{TITULO[f] ?? NOMBRE_FUENTE[f]}</b>
+        <div className="nota">{conectada && detalle ? detalle : QUE_TRAE[f]}</div>
+        {children}
+      </div>
+      {conectada && <Chip estado="validada" texto="Conectada" />}
+    </div>
+  )
+}
 
 export function PymeConectar() {
   const { estado, cambiar } = useDemo()
   const navegar = useNavigate()
-  const pyme = useCargar(leerPyme)
-  const [conectando, setConectando] = useState<CodigoFuente[]>([])
+  const datos = estado.datos
+  const [cargando, setCargando] = useState<CodigoFuente | null>(null)
+  const [errores, setErrores] = useState<Partial<Record<CodigoFuente, string>>>({})
+  const [fapro, setFapro] = useState<Conexion | null>(null)
+  const [subdominio, setSubdominio] = useState(estado.subdominio)
+  const [codigo, setCodigo] = useState('')
 
-  if (!pyme) return <Cargando />
+  const listas = (['FA', 'VENTAS'] as CodigoFuente[]).filter((f) => estado.conectadas.includes(f))
+  const hecha = (f: CodigoFuente, detalle: string) =>
+    cambiar((prev) => ({ conectadas: prev.conectadas.includes(f) ? prev.conectadas : [...prev.conectadas, f], conexiones: { ...prev.conexiones, [f]: detalle } }))
 
-  // Conectar = autorizar esa fuente (consentimiento por fuente) y leerla.
-  const conectar = async (fuentes: CodigoFuente[]) => {
-    const nuevas = fuentes.filter((f) => !estado.conectadas.includes(f) && !conectando.includes(f))
-    if (nuevas.length === 0) return
-    setConectando((c) => [...c, ...nuevas])
-    for (const f of nuevas) {
-      await espera(550)
-      cambiar((prev) => ({ conectadas: prev.conectadas.includes(f) ? prev.conectadas : [...prev.conectadas, f] }))
-      setConectando((c) => c.filter((x) => x !== f))
+  const cargar = async (f: CodigoFuente, fn: () => Promise<Conexion>) => {
+    if (cargando) return
+    setCargando(f)
+    setErrores((e) => ({ ...e, [f]: undefined }))
+    try {
+      const r = await fn()
+      if (f === 'FA') setFapro(r)
+      if (r.ok) hecha(f, r.detalle)
+    } catch (e) {
+      setErrores((x) => ({ ...x, [f]: e instanceof Error ? e.message : String(e) }))
+    } finally {
+      setCargando(null)
     }
   }
 
-  const faltan = config.fuentesDelGuion.filter((f) => !estado.conectadas.includes(f))
-  const ocupado = conectando.length > 0
+  const cargarSii = () => cargar('FA', () => conectarFapro(datos?.empresaRut ?? ''))
+  const cargarVentas = (e: FormEvent) => {
+    e.preventDefault()
+    cambiar({ subdominio: subdominio.trim().toLowerCase() })
+    void cargar('VENTAS', () => conectarHiGestio(subdominio, codigo))
+  }
+
+  const AvisoError = ({ f }: { f: CodigoFuente }) =>
+    errores[f] ? (
+      <p className="conexion-error" role="alert">
+        {errores[f]}
+      </p>
+    ) : null
 
   return (
     <div style={{ display: 'grid', gap: 24, maxWidth: 760 }}>
       <Pasos actual={0} nombres={PASOS_PYME} rutas={RUTAS_PYME} />
       <div className="aparecer">
-        <h1 style={{ fontSize: 'var(--text-3xl)' }}>Hola, {(estado.datos?.nombre || pyme.representante.nombre).split(' ')[0]}</h1>
-        <p className="nota">Conecta tus fuentes. Solo las usamos para preparar tu perfil y puedes quitarlas cuando quieras.</p>
+        <h1 style={{ fontSize: 'var(--text-3xl)' }}>Hola, {(datos?.nombre ?? '').split(' ')[0] || 'bienvenida'}</h1>
+        <p className="nota">Conecta tus fuentes. Leemos solo lo necesario para preparar tu perfil y puedes quitarlas cuando quieras.</p>
       </div>
 
       <Tarjeta i={1}>
-        <div className="mk-segmentos" aria-hidden style={{ gridTemplateColumns: `repeat(${config.fuentesDelGuion.length}, 1fr)`, marginBottom: 12 }}>
-          {config.fuentesDelGuion.map((f) => (
+        <div className="mk-segmentos" aria-hidden style={{ gridTemplateColumns: 'repeat(2, 1fr)', marginBottom: 12 }}>
+          {(['FA', 'VENTAS'] as CodigoFuente[]).map((f) => (
             <span key={f}>{estado.conectadas.includes(f) && <i />}</span>
           ))}
         </div>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap', marginBottom: 4 }}>
-          <span className="etiqueta">
-            <span className="num">{estado.conectadas.length}</span> de <span className="num">{config.fuentesDelGuion.length}</span> conectadas
-          </span>
-          <button className="btn btn-secundario" onClick={() => conectar(faltan)} disabled={faltan.length === 0 || ocupado}>
-            {faltan.length === 0 ? '✓ Todas conectadas' : 'Conectar todas'}
-          </button>
-        </div>
-        {config.fuentesDelGuion.map((f) => {
-          const lista = estado.conectadas.includes(f)
-          return (
-            <div key={f} className="conexion">
-              <span className={conectando[0] === f ? 'mk-pulso' : ''} style={{ borderRadius: 'var(--radius-md)', display: 'inline-flex' }}>
-                <IconoFuente fuente={f} estilo={lista ? 'negro' : 'borde'} />
+        <span className="etiqueta">
+          <span className="num">{listas.length}</span> de <span className="num">2</span> conectadas
+        </span>
+
+        <Fuente f="FA" conectada={estado.conectadas.includes('FA')} detalle={estado.conexiones.FA}>
+          {!estado.conectadas.includes('FA') && (
+            <div className="conexion-form">
+              <span className="nota">
+                RUT de la empresa: <b className="num">{datos?.empresaRut || '—'}</b>
               </span>
-              <div className="conexion-texto">
-                <b>{NOMBRE_FUENTE[f]}</b>
-                <div className="nota">{PARA_QUE[f]}</div>
-              </div>
-              {lista ? (
-                <Chip estado="validada" texto="Conectada" />
-              ) : conectando.includes(f) ? (
-                <Cargando texto="Conectando" />
-              ) : (
-                <button className="btn btn-secundario" onClick={() => conectar([f])} aria-label={`Conectar ${NOMBRE_FUENTE[f]}`}>
-                  Conectar
-                </button>
+              {fapro && !fapro.ok && (
+                <div className="diferencia" style={{ marginTop: 0 }}>
+                  <b>Tu empresa todavía no conecta su SII.</b> Hazlo en la página segura de Fapro: escribes tu RUT y tu clave del SII de solo
+                  lectura y firmas el permiso. Apta nunca ve tu clave. Tarda unos 2 minutos.
+                  {fapro.enrolamientoUrl && (
+                    <div style={{ marginTop: 10 }}>
+                      <a className="btn btn-secundario" href={fapro.enrolamientoUrl} target="_blank" rel="noreferrer">
+                        Conectar en Fapro ↗
+                      </a>
+                    </div>
+                  )}
+                </div>
               )}
+              <div>
+                <button className="btn btn-primario" onClick={cargarSii} disabled={Boolean(cargando) || !datos?.empresaRut}>
+                  {cargando === 'FA' ? 'Leyendo tu SII…' : fapro && !fapro.ok ? 'Ya la conecté: cargar información' : 'Cargar información'}
+                </button>
+              </div>
+              <AvisoError f="FA" />
             </div>
-          )
-        })}
+          )}
+        </Fuente>
+
+        <Fuente f="VENTAS" conectada={estado.conectadas.includes('VENTAS')} detalle={estado.conexiones.VENTAS}>
+          {!estado.conectadas.includes('VENTAS') && (
+            <form className="conexion-form" onSubmit={cargarVentas}>
+              <div className="entrar-dos">
+                <label>
+                  <span className="etiqueta">Tu negocio en HiGestio</span>
+                  <span className="campo-sufijo">
+                    <input className="campo" value={subdominio} onChange={(e) => setSubdominio(e.target.value)} placeholder="minegocio" autoComplete="off" spellCheck={false} />
+                    <span>.higestio.com</span>
+                  </span>
+                </label>
+                <label>
+                  <span className="etiqueta">Código de conexión</span>
+                  <input className="campo num" value={codigo} onChange={(e) => setCodigo(e.target.value)} autoComplete="off" spellCheck={false} />
+                </label>
+              </div>
+              <div>
+                <button type="submit" className="btn btn-primario" disabled={Boolean(cargando) || !subdominio.trim() || !codigo.trim()}>
+                  {cargando === 'VENTAS' ? 'Leyendo tus ventas…' : 'Cargar información'}
+                </button>
+              </div>
+              <AvisoError f="VENTAS" />
+            </form>
+          )}
+        </Fuente>
       </Tarjeta>
 
       <Tarjeta i={2}>
+        <div className="etiqueta">Más adelante</div>
+        {config.fuentesOpcionales.map((f) => (
+          <div key={f} className="conexion">
+            <IconoFuente fuente={f} estilo="borde" />
+            <div className="conexion-texto">
+              <b>{NOMBRE_FUENTE[f]}</b>
+              <div className="nota">{QUE_TRAE[f]}</div>
+            </div>
+            <span className="marca-simulado">Pronto</span>
+          </div>
+        ))}
+      </Tarjeta>
+
+      <Tarjeta i={3}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
           <div>
             <div className="etiqueta">Lo que pides</div>
             <div className="dato-valor">
               {millones(estado.monto, 0)} · {estado.plazoMeses} meses
             </div>
-            <p className="nota">Para qué: {(estado.datos?.paraQue ?? pyme.pide.paraQue).toLowerCase()}.</p>
+            {datos?.paraQue && <p className="nota">Para qué: {datos.paraQue.toLowerCase()}.</p>}
           </div>
-          <Link className="btn btn-secundario" to="/pyme/datos?paso=3">
+          <Link className="btn btn-secundario" to="/pyme/datos?p=monto">
             Cambiar
           </Link>
         </div>
@@ -112,7 +189,7 @@ export function PymeConectar() {
         <button className="btn btn-fantasma" style={{ paddingLeft: 0 }} onClick={() => navegar('/')}>
           ← Inicio
         </button>
-        <button className="btn btn-primario" onClick={() => navegar('/pyme/revision')} disabled={estado.conectadas.length === 0 || ocupado}>
+        <button className="btn btn-primario" onClick={() => navegar('/pyme/revision')} disabled={listas.length === 0 || Boolean(cargando)}>
           Revisar mis datos →
         </button>
       </div>

@@ -32,6 +32,10 @@ export interface EstadoDemo {
   /** El banco entró (correo de trabajo + código simulado, /banco/entrar). */
   bancoEntro: boolean
   conectadas: CodigoFuente[]
+  /** Lo que trajo cada fuente al conectarla, en una línea. */
+  conexiones: Partial<Record<CodigoFuente, string>>
+  /** El subdominio de HiGestio que escribió la pyme (el código no se guarda). */
+  subdominio: string
   revisado: boolean
   entrevistaVista: boolean
   compartido: boolean
@@ -50,6 +54,8 @@ const INICIAL: EstadoDemo = {
   datos: null,
   bancoEntro: false,
   conectadas: [],
+  conexiones: {},
+  subdominio: '',
   revisado: false,
   entrevistaVista: false,
   compartido: false,
@@ -95,8 +101,15 @@ export function ProveedorEstado({ children }: { children: ReactNode }) {
   const cambiar = useCallback((parcial: Partial<EstadoDemo> | ((prev: EstadoDemo) => Partial<EstadoDemo>)) => {
     setEstado((prev) => {
       const nuevo = { ...prev, ...(typeof parcial === 'function' ? parcial(prev) : parcial) }
-      // Otro monto o plazo es otra sesión en el servidor: sus dudas parten abiertas y la entrevista, de cero.
-      if (nuevo.monto !== prev.monto || nuevo.plazoMeses !== prev.plazoMeses) nuevo.entrevistaVista = false
+      // Otro monto o plazo es otra sesión en el servidor: sus dudas parten abiertas, la entrevista de cero y
+      // las fuentes hay que conectarlas de nuevo (cada sesión tiene las suyas).
+      if (nuevo.monto !== prev.monto || nuevo.plazoMeses !== prev.plazoMeses) {
+        nuevo.entrevistaVista = false
+        if (prev.conectadas.length) {
+          nuevo.conectadas = []
+          nuevo.conexiones = {}
+        }
+      }
       localStorage.setItem(CLAVE, JSON.stringify(nuevo))
       return nuevo
     })
