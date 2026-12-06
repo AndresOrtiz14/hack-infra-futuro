@@ -1,7 +1,8 @@
 // La carpeta para un banco (orientación pagada, Danilo 06-12): la ficha completa del financista, los documentos
 // que pide y cómo conseguir cada uno (fuentes_documentos.json), y los datos que juntamos de la empresa (ventas
 // por mes por fuente, obligaciones, socios y cómo quedó cada duda). Es una página HTML lista para imprimir o
-// guardar en PDF, y la misma va adjunta cuando se manda por correo con Resend.
+// guardar en PDF. Lo que se descarga y lo que llega por correo es el paquete con los datos (paquete.ts): el
+// informe en PDF, la planilla Excel con todo mes a mes y los documentos que subió la empresa, en un zip.
 import { cargarGuiaDocumentos, fichaDe } from './financistas.ts';
 import type { Financista } from './financistas.ts';
 import { armarInforme } from './informe.ts';
@@ -9,6 +10,8 @@ import type { Informe } from './informe.ts';
 import { anotar } from './sesiones.ts';
 import type { Sesion } from './sesiones.ts';
 import { mesNombre } from './texto.ts';
+import { armarPaquete } from './paquete.ts';
+import type { Paquete } from './paquete.ts';
 
 const esc = (t: unknown) =>
   String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c] as string);
@@ -147,8 +150,12 @@ const envios = new Map<string, number>();
 
 export type Envio = { ok: true; id: string | null } | { ok: false; status: number; error: string };
 
-/** Manda la carpeta por Resend. Si algo falla, lo dice: nunca se finge que salió. La key no sale del servidor. */
-export async function enviarCarpeta(s: Sesion, f: Financista, correo: string, html: string): Promise<Envio> {
+/**
+ * Manda a la empresa su paquete por Resend: el informe en PDF suelto (para abrirlo en el celular) y el zip con
+ * el PDF, la planilla con todos sus datos y los documentos que subió (paquete.ts). Si algo falla, lo dice:
+ * nunca se finge que salió. La key no sale del servidor.
+ */
+export async function enviarCarpeta(s: Sesion, f: Financista, correo: string, armar: () => Promise<Paquete> = () => armarPaquete(s, f)): Promise<Envio> {
   if (!CORREO.test(correo)) return { ok: false, status: 400, error: 'El correo no parece válido.' };
   const key = process.env.RESEND_API_KEY;
   const de = process.env.CORREO_REMITENTE;
@@ -157,8 +164,21 @@ export async function enviarCarpeta(s: Sesion, f: Financista, correo: string, ht
   if (n >= MAX_ENVIOS) return { ok: false, status: 429, error: `Ya se mandaron ${MAX_ENVIOS} correos desde esta sesión.` };
   envios.set(s.id, n + 1);
 
+  const p = await armar();
   const empresa = s.caso.empresa;
-  const cuerpo = `<p>Hola:</p><p>Va adjunta la carpeta de <b>${esc(empresa)}</b> para pedir <b>${esc(f.producto)}</b> en <b>${esc(f.nombre)}</b>: sus requisitos, los documentos y cómo conseguirlos, y las ventas de la empresa según el SII y su sistema de ventas.</p><p>El archivo se abre en el navegador y se puede imprimir o guardar en PDF.</p><p>Apta</p>`;
+  const nombre = s.caso.real?.declarado.nombre?.split(' ')[0] ?? '';
+  const aLaEmpresa = s.caso.correo && correo.toLowerCase() === s.caso.correo.toLowerCase();
+  const cuerpo = [
+    `<p>Hola${nombre ? ` ${esc(nombre)}` : ''}:</p>`,
+    `<p>Te mandamos los datos de <b>${esc(empresa)}</b> para pedir <b>${esc(f.producto)}</b> en <b>${esc(f.nombre)}</b>. Van dos archivos:</p>`,
+    '<ul>',
+    '<li><b>informe.pdf</b>: tus ventas mes a mes según cada fuente, tu situación en el SII y la Tesorería, tus socios y lo que revisamos contigo.</li>',
+    `<li><b>${esc(p.nombre)}.zip</b>: el mismo informe, la planilla <b>datos.xlsx</b> con todos los datos mes a mes (una hoja por fuente)${p.documentos === 1 ? ' y el documento que subiste' : p.documentos > 1 ? ` y los ${p.documentos} documentos que subiste` : ''}.</li>`,
+    '</ul>',
+    p.sinDocumentos ? '<p>Los documentos que subiste pesan demasiado para el correo: descárgalos desde Apta con el botón "Descargar mi carpeta".</p>' : '',
+    '<p>Se lo puedes reenviar tal cual a tu ejecutivo.</p>',
+    '<p>Apta</p>',
+  ].join('');
   let r: Response;
   try {
     r = await fetch('https://api.resend.com/emails', {
@@ -167,12 +187,16 @@ export async function enviarCarpeta(s: Sesion, f: Financista, correo: string, ht
       body: JSON.stringify({
         from: de,
         to: [correo],
-        ...(s.caso.correo && CORREO.test(s.caso.correo) ? { reply_to: s.caso.correo } : {}),
-        subject: `Carpeta de ${empresa} para ${f.nombre}`,
+        // Si se lo mandó a otra persona (su ejecutivo), que la respuesta le llegue a la empresa.
+        ...(!aLaEmpresa && s.caso.correo && CORREO.test(s.caso.correo) ? { reply_to: s.caso.correo } : {}),
+        subject: `Datos de ${empresa} para ${f.nombre}`,
         html: cuerpo,
-        attachments: [{ filename: `carpeta-${f.id}.html`, content: Buffer.from(html, 'utf8').toString('base64') }],
+        attachments: [
+          { filename: 'informe.pdf', content: p.pdf.toString('base64') },
+          { filename: `${p.nombre}.zip`, content: p.zip.toString('base64') },
+        ],
       }),
-      signal: AbortSignal.timeout(15_000),
+      signal: AbortSignal.timeout(30_000),
     });
   } catch (e) {
     const error = `No se pudo enviar el correo: ${e instanceof Error ? e.message : String(e)}`;
@@ -185,7 +209,7 @@ export async function enviarCarpeta(s: Sesion, f: Financista, correo: string, ht
     anotar(s, { kind: 'error', name: 'resend_enviar', detail: { financista: f.id, status: r.status, error } });
     return { ok: false, status: 502, error };
   }
-  anotar(s, { kind: 'tool_result', name: 'resend_enviar', detail: { financista: f.id, id: j?.id ?? null } });
+  anotar(s, { kind: 'tool_result', name: 'resend_enviar', detail: { financista: f.id, id: j?.id ?? null, documentos: p.documentos, bytes: p.zip.length } });
   return { ok: true, id: j?.id ?? null };
 }
 

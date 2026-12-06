@@ -6,8 +6,9 @@
 //   GET  /api/terminos/sii                  los términos que acepta antes de dar su Clave SII (terminos.ts)
 //   POST /api/sesion/:id/conexion/fapro     {rut?, clave, acepta, versionTerminos}: vincula su SII en Fapro
 //   GET  /api/sesion/:id/conexion/fapro     cómo va: sincronizando mientras Fapro baja los datos del SII
-//   GET  /api/sesion/:id/carpeta?financista=ID[&descargar=1]  la carpeta para ese banco (orientación pagada)
-//   POST /api/sesion/:id/carpeta/enviar     {financista, correo}: la misma carpeta por correo (Resend)
+//   GET  /api/sesion/:id/carpeta?financista=ID[&descargar=1]  la carpeta para ese banco (orientación pagada);
+//        con descargar=1, el zip con el informe en PDF, datos.xlsx y los documentos que subió (paquete.ts)
+//   POST /api/sesion/:id/carpeta/enviar     {financista, correo}: el informe en PDF y el mismo zip, por correo (Resend)
 //   GET  /api/sesion/:id    dudas, pendientes, trace y estado del pago, para la pantalla
 //   POST /api/sesion/:id/pendientes/:pid/documento   sube un documento (PDF o foto) para algo marcado en la cuenta
 //   GET  /api/sesion/:id/informe                     el informe financiero en JSON (GET /informe?sesion= lo muestra)
@@ -39,6 +40,7 @@ import { casoReal, demoActiva } from './caso-real.ts';
 import { ErrorConexion, conectarFapro, conectarHigestio, revisarFapro } from './conexiones.ts';
 import { TERMINOS_SII } from './terminos.ts';
 import { armarCarpeta, enviarCarpeta } from './carpeta.ts';
+import { armarPaquete } from './paquete.ts';
 import { cargarFinancistas, cargarGuiaDocumentos, fichaDe, ordenarFinancistas, perfilFinancistas } from './financistas.ts';
 import { armarInforme } from './informe.ts';
 import { ID_VALIDO, anotar, buscarSesion, crearSesion, datosDe, enSesion, recalcular, vistaSesion } from './sesiones.ts';
@@ -358,17 +360,23 @@ export function crearServidor(): Server {
         if (s.cobro && !s.pagado) await revisarPago(s);
         if (!s.pagado) return json(res, 402, { error: 'La carpeta para el banco viene con la orientación pagada.' });
         if (!conectada(s)) return json(res, 409, { error: 'Conecta tu SII (Fapro) o tu sistema de ventas (HiGestio) para armar la carpeta.' });
-        const html = await enSesion(s, () => armarCarpeta(s, f));
-        if (!mCarpeta[2]) {
+        if (!mCarpeta[2] && url.searchParams.get('descargar') === '1') {
+          // Lo que se lleva: el zip con el informe en PDF, la planilla con todos los datos y sus documentos.
+          const p = await enSesion(s, () => armarPaquete(s, f));
           res.writeHead(200, {
-            'Content-Type': 'text/html; charset=utf-8',
+            'Content-Type': 'application/zip',
             'Cache-Control': 'no-store',
-            ...(url.searchParams.get('descargar') === '1' ? { 'Content-Disposition': `attachment; filename="carpeta-${f.id}.html"` } : {}),
-          }).end(html);
+            'Content-Disposition': `attachment; filename="${p.nombre}.zip"`,
+          }).end(p.zip);
+          return;
+        }
+        if (!mCarpeta[2]) {
+          const html = await enSesion(s, () => armarCarpeta(s, f));
+          res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' }).end(html);
           return;
         }
         const correo = String(b.correo ?? '').trim();
-        const r = await enviarCarpeta(s, f, correo, html);
+        const r = await enviarCarpeta(s, f, correo, () => enSesion(s, () => armarPaquete(s, f)));
         return r.ok ? json(res, 200, { enviado: true, a: correo, id: r.id }) : json(res, r.status, { error: r.error });
       }
 

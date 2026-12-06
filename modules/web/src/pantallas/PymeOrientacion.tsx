@@ -260,7 +260,7 @@ function Carpeta({ f, correoInicial }: { f: Financista; correoInicial: string })
       <div>
         <b>Llévate tu carpeta para {f.nombre}</b>
         <p className="nota" style={{ margin: '4px 0 0' }}>
-          Todo lo de arriba y lo que ya juntamos de tus fuentes, en un solo archivo para llevarlo al banco.
+          Tus datos de verdad, listos para el banco: el informe en PDF, una planilla Excel con todo mes a mes y los documentos que subiste, en un zip.
         </p>
       </div>
       <div className="ficha-acciones">
@@ -269,7 +269,7 @@ function Carpeta({ f, correoInicial }: { f: Financista; correoInicial: string })
         </button>
         {url && (
           <a className="btn btn-fantasma" href={url} target="_blank" rel="noreferrer">
-            Abrir para imprimir o guardar en PDF ↗
+            Ver lo que pide el banco ↗
           </a>
         )}
         <form className="ficha-correo" onSubmit={enviar}>

@@ -105,8 +105,13 @@ Danilo, el 06-12: en apta.higestio.com entran empresas reales y la panadería fi
    - **Sin clave.** Solo si ya conectó HiGestio y su negocio trae el mismo RUT (eso ya probó que es suya) y Fapro la tiene conectada. Si no, 400 con `pideClave: true`: saber un RUT no basta.
    - **Errores.** 403 si la clave no es correcta; 404 si el SII no reconoce el RUT; 429 después de 3 claves malas en 15 minutos con el mismo RUT (varios intentos fallidos pueden bloquear la clave en el SII); 502 si Fapro no responde; 503 si falta la cuenta de Fapro en el servidor.
 4. **El informe y las dudas** salen solo de lo que conectó. Sin nada conectado, el informe responde 409.
-5. **La carpeta para el financista** (solo con la orientación pagada): `GET /api/sesion/:id/carpeta?financista=ID` la entrega en HTML para imprimir (`&descargar=1` la baja como archivo). Trae lo que pide la empresa, los requisitos del financista en frases, los documentos y cómo conseguir cada uno, las ventas por fuente, las obligaciones, los socios, lo que revisamos y los documentos que subió.
-6. **Mandarla.** `POST /api/sesion/:id/carpeta/enviar` con `{financista, correo}` la manda por Resend, con la carpeta adjunta y respuesta al correo de la empresa. Responde `{enviado: true, a, id}`. Si Resend falla responde 502: nunca se finge un envío. Hasta 5 envíos por sesión.
+5. **La carpeta para el financista** (solo con la orientación pagada): `GET /api/sesion/:id/carpeta?financista=ID` muestra en HTML lo que pide el financista: requisitos en frases y los documentos con cómo conseguir cada uno. Con `&descargar=1` baja **los datos mismos** en un zip (`<empresa>-<financista>.zip`, lo arma `paquete.ts`):
+   - `informe.pdf`: resumen, ventas por mes según cada fuente, compras y ventas declaradas al SII, el detalle de HiGestio, la situación tributaria y la deuda con la Tesorería, los socios (sin RUT de personas), el banco, lo que revisamos y los documentos;
+   - `datos.xlsx`: las mismas tablas, una hoja cada una, con números de verdad (se pueden sumar) y columnas que no caben en el PDF;
+   - `documentos/`: los archivos que subió la empresa, tal cual. Si pasan de 25 MB en total no van, y el correo lo dice.
+
+   Una tabla sin fuente conectada no sale, ni vacía. Las dudas T12 del modelo («fuente no conectada») tampoco: hablan de la conexión, no de la empresa.
+6. **Mandarla.** `POST /api/sesion/:id/carpeta/enviar` con `{financista, correo}` la manda por Resend, con `informe.pdf` suelto y el zip adjuntos, para que el dueño la reenvíe tal cual a su ejecutivo. Si el correo no es el de la empresa, las respuestas van al de la empresa. Responde `{enviado: true, a, id}`. Si Resend falla responde 502: nunca se finge un envío. Hasta 5 envíos por sesión.
 
 Errores de la conexión con HiGestio: 400 (falta o no sirve un dato), 403 (código que no calza, o el negocio no da permiso en HiGestio), 404 (no hay un negocio con ese subdominio), 409 (la sesión es la de ejemplo), 429 (8 códigos malos en 15 minutos con el mismo negocio), 502 (HiGestio no respondió) y 503 (falta configurar algo en el servidor). Los códigos se comparan en tiempo constante.
 
@@ -252,7 +257,7 @@ Todas responden 200 con el contrato del equipo, `{ok, data, error, source, ms}`,
   - `servidor.ts`: `/api/sesion`, `/api/token` (gratis), la orientación pagada (`/api/sesion/:id/orientacion`), las conexiones y la carpeta de una empresa real, `/api/grabacion`, la subida de documentos, el informe, `/tools/*` y `/salud`;
   - `herramientas.ts`, `dudas.ts` (las del analista y las del cruce), `financistas.ts`, `sesiones.ts` (llama al analista y recalifica), `caso-demo.ts`, `caso-privado.ts` y `texto.ts`;
   - `pendientes.ts` (qué documento cierra cada duda), `analisis.ts` (la lectura con Claude), `documentos.ts` (las reglas) e `informe.ts`;
-  - `caso-real.ts` (la empresa real que entra por el onboarding y sus modos), `conexiones.ts` (HiGestio, y el SII con su Clave SII vía Fapro), `terminos.ts` (lo que acepta antes de dar la clave) y `carpeta.ts` (la carpeta para el financista y el envío por Resend).
+  - `caso-real.ts` (la empresa real que entra por el onboarding y sus modos), `conexiones.ts` (HiGestio, y el SII con su Clave SII vía Fapro), `terminos.ts` (lo que acepta antes de dar la clave) `paquete.ts` (el PDF, el Excel y el zip con los datos de la empresa) y `carpeta.ts` (la vista HTML para el financista y el envío por Resend).
 - `public/index.html`: la pantalla, con pagar y hablar, la conversación, las dudas, lo que falta subir y el trace. Usa `@elevenlabs/client` desde jsDelivr.
 - `public/informe.html`: el informe financiero. `public/demo/`: la cotización ficticia.
 - `pruebas/agente.prueba.ts`: las pruebas de las herramientas, el servidor y la simulación de la entrevista contra el servidor. También revisa que la config y el respaldo estén al día. `pruebas/empresa-real.prueba.ts`: el camino de una empresa real.

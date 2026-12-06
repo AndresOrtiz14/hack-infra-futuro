@@ -757,7 +757,7 @@ export async function descargarCarpeta(financista: string): Promise<string> {
     if (r.status === 404 && (!j.error || /ruta no existe/i.test(j.error))) throw new Error('La descarga todavía no está lista en el servidor.')
     throw new Error(j.error ?? 'No pudimos armar tu carpeta. Vuelve a intentar en un rato.')
   }
-  const nombre = /filename="?([^";]+)"?/i.exec(r.headers.get('content-disposition') ?? '')?.[1] ?? `carpeta-apta-${financista}.html`
+  const nombre = /filename="?([^";]+)"?/i.exec(r.headers.get('content-disposition') ?? '')?.[1] ?? `carpeta-apta-${financista}.zip`
   const url = URL.createObjectURL(await r.blob())
   const a = document.createElement('a')
   a.href = url

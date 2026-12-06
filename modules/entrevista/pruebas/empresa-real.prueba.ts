@@ -8,7 +8,8 @@ import assert from 'node:assert/strict';
 import type { AddressInfo } from 'node:net';
 import type { Server } from 'node:http';
 import { crearServidor } from '../src/servidor.ts';
-import { olvidarSesiones } from '../src/sesiones.ts';
+import { buscarSesion, olvidarSesiones } from '../src/sesiones.ts';
+import { unzipSync, strFromU8 } from 'fflate';
 import { olvidarIntentos } from '../src/conexiones.ts';
 import { olvidarEnvios } from '../src/carpeta.ts';
 import { cargarFinancistas, cargarGuiaDocumentos, fichaDe } from '../src/financistas.ts';
@@ -372,7 +373,7 @@ describe('empresa real: informe, voz y carpeta', () => {
     assert.ok(!llamadasAfuera.some((x) => x.url.includes('elevenlabs')), 'ni siquiera se pide el token');
   });
 
-  test('la carpeta: solo con la orientación pagada; se descarga en HTML y se manda por Resend sin fingir', async () => {
+  test('la carpeta: solo con la orientación pagada; se descarga en un zip con todos los datos y se manda por Resend sin fingir', async () => {
     entorno({ ...conHiGestio, ...conFapro });
     const id = await conectarTodo();
     assert.equal((await pedir(`/api/sesion/${id}/carpeta?financista=bancoestado-fogape`)).status, 402);
@@ -391,8 +392,41 @@ describe('empresa real: informe, voz y carpeta', () => {
       if (doc.como) assert.ok(c.body.includes(`Lo emite: ${escHtml(doc.como.quien_lo_emite)}`), `quién emite ${doc.nombre}`);
     }
     assert.ok(!c.body.includes('<script'), 'sin scripts');
-    const d = await pedir(`/api/sesion/${id}/carpeta?financista=bancoestado-credito-comercio-micro&descargar=1`);
-    assert.match(d.headers.get('content-disposition') ?? '', /attachment; filename="carpeta-bancoestado-credito-comercio-micro.html"/);
+
+    // Un documento que subió la empresa: tiene que ir en el zip, tal cual.
+    const sesion = buscarSesion(id)!;
+    const cotizacion = Buffer.from('%PDF-1.4 cotización de prueba');
+    sesion.pendientes.push({
+      id: 'p_cotizacion', duda: null, tipo: 'cotizacion', titulo: 'Cotización de la vitrina', paraQue: 'saber en qué se usa la plata', obligatorio: false,
+      pedidoPor: 'agente', estado: 'revisado', creado: new Date().toISOString(), actualizado: new Date().toISOString(),
+      documento: { nombre: 'Cotización Vitrina.PDF', tipoMime: 'application/pdf', bytes: cotizacion.length, sha256: 'x', subido: new Date().toISOString() },
+      analisis: null,
+    } as any);
+    sesion.archivos.set('p_cotizacion', cotizacion);
+    // Una duda del modelo que solo dice que una fuente no se conectó (T12): habla de la conexión, no de la empresa.
+    sesion.dudas.push({ id: 'T12-PK', tema: 'modelo', titulo: 'Fuente no conectada', queNoCalza: 'PK: fallida (no está conectada)', estado: 'abierta', conQue: null, loQueDijo: null, actualizada: null });
+
+    // La descarga: un zip con el informe en PDF, la planilla con todos los datos y los documentos. No el HTML.
+    const d = await fetch(`${base}/api/sesion/${id}/carpeta?financista=bancoestado-credito-comercio-micro&descargar=1`);
+    assert.equal(d.status, 200);
+    assert.equal(d.headers.get('content-type'), 'application/zip');
+    assert.match(d.headers.get('content-disposition') ?? '', /attachment; filename="almacen-la-esquina-spa-bancoestado-credito-comercio-micro\.zip"/);
+    const zip = unzipSync(new Uint8Array(await d.arrayBuffer()));
+    assert.deepEqual(Object.keys(zip).sort(), ['datos.xlsx', 'documentos/1-cotizacion-de-la-vitrina.pdf', 'informe.pdf']);
+    assert.equal(strFromU8(zip['informe.pdf'].slice(0, 5)), '%PDF-');
+    assert.deepEqual(Buffer.from(zip['documentos/1-cotizacion-de-la-vitrina.pdf']), cotizacion, 'el documento va tal cual');
+    const xlsx = unzipSync(zip['datos.xlsx']);
+    const libro = strFromU8(xlsx['xl/workbook.xml']);
+    for (const hoja of ['Resumen', 'Ventas por mes', 'SII ventas y compras', 'HiGestio', 'Documentos']) assert.ok(libro.includes(`name="${hoja}"`), `hoja ${hoja}`);
+    // Fapro simulado no entrega carpeta tributaria ni deuda: la hoja no se inventa vacía.
+    assert.ok(!libro.includes('name="Situación tributaria"'));
+    // Los datos mismos, no dónde conseguirlos: el total de HiGestio de cada mes y lo que declaró al SII.
+    const todo = Object.entries(xlsx).filter(([k]) => k.startsWith('xl/')).map(([, v]) => strFromU8(v)).join('\n');
+    assert.ok(todo.includes('<v>5000000</v>'), 'el total de HiGestio de cada mes');
+    assert.ok(todo.includes('<v>4000000</v>'), 'las ventas netas declaradas al SII');
+    assert.ok(!todo.includes('cómo conseguir') && !todo.includes('Lo emite'), 'sin la guía de dónde conseguirlos');
+    assert.ok(todo.includes('Sistema de ventas (HiGestio)') && !todo.includes('higestio_ventas'), 'las fuentes con su nombre, no el interno');
+    assert.ok(!todo.includes('Fuente no conectada'), 'sin las dudas de conexión del modelo');
 
     const sinCorreo = await pedir(`/api/sesion/${id}/carpeta/enviar`, { financista: 'bancoestado-credito-comercio-micro', correo: 'ejecutivo@example.com' });
     assert.equal(sinCorreo.status, 503, 'sin Resend configurado no se finge que salió');
@@ -412,8 +446,18 @@ describe('empresa real: informe, voz y carpeta', () => {
     assert.deepEqual(enviado.to, ['ejecutivo@example.com']);
     assert.equal(enviado.from, 'Apta <apta@example.com>');
     assert.equal(enviado.reply_to, 'rosa@example.com', 'el banco le responde a la empresa');
-    assert.equal(enviado.attachments[0].filename, 'carpeta-bancoestado-credito-comercio-micro.html');
-    assert.match(Buffer.from(enviado.attachments[0].content, 'base64').toString('utf8'), /Carpeta para/);
+    // El informe en PDF suelto, para abrirlo en el celular, y el zip con todo.
+    assert.deepEqual(enviado.attachments.map((a: any) => a.filename), ['informe.pdf', 'almacen-la-esquina-spa-bancoestado-credito-comercio-micro.zip']);
+    assert.equal(Buffer.from(enviado.attachments[0].content, 'base64').subarray(0, 5).toString(), '%PDF-');
+    const adjunto = unzipSync(new Uint8Array(Buffer.from(enviado.attachments[1].content, 'base64')));
+    assert.ok(adjunto['datos.xlsx'] && adjunto['informe.pdf'] && adjunto['documentos/1-cotizacion-de-la-vitrina.pdf'], 'el zip del correo trae todo');
+    assert.match(enviado.html, /datos\.xlsx/);
+    assert.match(enviado.html, /y el documento que subiste/);
+
+    // A su propio correo: la respuesta no se manda a sí misma.
+    const propio = await pedir(`/api/sesion/${id}/carpeta/enviar`, { financista: 'bancoestado-credito-comercio-micro', correo: 'rosa@example.com' });
+    assert.equal(propio.status, 200);
+    assert.equal(enviado.reply_to, undefined);
     assert.ok(!JSON.stringify(ok.body).includes('re_de_prueba'), 'la key no vuelve');
 
     resend = () => respuesta(422, { message: 'dominio sin verificar' });
