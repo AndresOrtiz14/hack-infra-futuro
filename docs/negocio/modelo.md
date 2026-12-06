@@ -21,8 +21,36 @@ Gratis, la pyme junta su información y sabe si está lista para pedir crédito.
 
 ## Precios (hipótesis para validar)
 - **Pyme**: pago único por preparación, o mensualidad mientras busca crédito.
-- **Banco**: suscripción mensual por ejecutivo (como Apollo) y, opcional, una comisión cuando se concreta un crédito.
+- **Banco**: **UF 0,5 por ficha de pyme que el banco abre** + **0,5 % del crédito otorgado, con tope de UF 5 por crédito**. La suscripción mensual por ejecutivo (como Apollo) se puede ofrecer como paquete de fichas al mes. Piloto: los primeros 3 meses solo se cobra el 0,5 % por crédito otorgado, sin cobro por ficha, para que el banco no arriesgue nada. Propuesto por Martín el 6-dic; detalle abajo.
 - Referencias del mercado: Nav (EE. UU.) cobra US$40–75 al mes a pymes; verificar una empresa cuesta US$2–5 en Middesk. Detalle en la investigación de Andrés.
+
+## Cobro a bancos: cuánto ahorra y cuánto paga (estimación)
+Las cifras son estimaciones nuestras con fuentes públicas; detalle y links en [rentabilidad-credito-pyme.md](rentabilidad-credito-pyme.md). Caso tipo: crédito pyme de $20 millones a 12 meses, que le deja al banco ~$485 mil después de costo de fondos y pérdida esperada.
+
+**Cuánto le ahorramos al banco por cada crédito que otorga: ~$117 mil (rango $40–320 mil).**
+
+| De dónde sale el ahorro | Promedio | Rango | Supuesto |
+|---|---|---|---|
+| Horas del ejecutivo en la carpeta aprobada | $28 mil | $9–114 mil | Ahorramos la mitad de 2 a 8 horas por solicitud (Bain) |
+| Carpetas que hoy se caen | $56 mil | $19–150 mil | Si ~50 % se cae (testimonio del gerente de riesgo de Itaú), cada crédito arrastra una evaluación perdida |
+| Menor pérdida por puntaje y seguimiento semanal | $33 mil | $11–55 mil | Pérdida esperada baja 0,3 puntos (cada 0,1 punto = $11 mil) |
+| **Total** | **~$117 mil** | **$40–320 mil** | Casi un 25 % más de ganancia por crédito |
+
+Un banco que otorga 1.000 créditos pyme al año ahorraría ~$117 millones (el 1.000 es un ejemplo).
+
+**Por qué 0,5 % y no 1 %.** Quien refiere una pyme cobra hoy 1 % del crédito (Kredito en Chile; 1–2 % en Brasil, 2 % iwoca en Reino Unido). El 1 % se llevaría el 41 % de lo que gana el banco con el crédito; el 0,5 %, el 21 %. Frase para el pitch: "la mitad de lo que pagan hoy, y solo si cursan".
+
+**Cuentas para el banco** (crédito de $20 millones, 1 de cada 2 fichas abiertas termina en crédito):
+
+| | Monto |
+|---|---|
+| Paga por fichas (UF 0,5 × 2) | −$40 mil |
+| Paga por crédito otorgado (0,5 %) | −$100 mil |
+| Ahorro en evaluación y riesgo | +$117 mil |
+| Ganancia del crédito nuevo | +$485 mil |
+| **Le queda al banco** | **~$460 mil** (con 1 % serían ~$360 mil) |
+
+El ahorro paga casi todo el cobro; el cliente nuevo es ganancia neta. El tope de UF 5 evita que el 0,5 % se dispare en créditos grandes. Ley Fintec (NCG 502): hay que mostrarle a la pyme quién nos paga y cuánto.
 
 ## Cómo partir con la recomendación de bancos
 Al principio no sabemos qué banco aprueba a quién. Se parte con las condiciones públicas de cada banco (montos, antigüedad mínima, rubros, requisitos) y se aprende de lo que cada pyme reporta después. Regla: la recomendación a la pyme no depende de qué banco nos paga, y se dice.
