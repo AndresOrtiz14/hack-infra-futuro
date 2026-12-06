@@ -65,13 +65,14 @@ flowchart TD
     PK["Payku<br/>cobros y conciliación"]:::ext
     FA["Fapro<br/>SII: ventas, compras, F29, socios,<br/>representantes, TGR, cesiones"]:::ext
     CR["Croma<br/>sanciones CMF y sentencias"]:::ext
+    BA["Banco por Fintoc (opcional)<br/>entradas, salidas, abonos de Payku,<br/>sin traspasos propios ni préstamos"]:::ext
     KYC["KYC<br/>representante"]:::ext
   end
 
   CONS{"Consentimiento<br/>de la pyme"}:::guard
 
   subgraph S1["1 · Normalización"]
-    NORM["montos y % de texto a números · series de 12 meses<br/>casillas del F29 a conceptos · terceros solo agregados"]:::marco
+    NORM["montos y % de texto a números · series de 12 meses<br/>desde el primer mes con datos (sin ceros antes)<br/>casillas del F29 a conceptos · terceros solo agregados"]:::marco
   end
 
   subgraph S2["2 · Compuertas duras"]
@@ -82,26 +83,27 @@ flowchart TD
   SINCAL["Sin calificación<br/>con lo que falta"]:::persona
 
   subgraph S3["3 · Variables (VARIABLES.md)"]
-    VAR["por área + cruces + calidad del dato"]:::marco
+    VAR["por área + cruces + calidad del dato<br/>coherencia con el SII: Payku, ERP, compras y banco<br/>falta_castiga: lo que no conectó o no declaró la pyme"]:::marco
     IND["Indicadores estándar y 5 C<br/>DSCR, deuda/EBITDA, márgenes,<br/>DSO, DPO, concentración"]:::marco
   end
 
-  subgraph S4["4 · Puntaje por área, 0 a 100, con su confianza"]
-    A1["Flujo de caja<br/>peso 30"]:::marco
-    A2["Uso de fondos y<br/>capacidad de pago · peso 25"]:::marco
-    A3["Industria y negocio<br/>peso 15"]:::marco
-    A4["Gestión y visión<br/>peso 10"]:::marco
-    A5["Identidad y socios<br/>peso 20"]:::marco
+  subgraph S4["4 · Puntaje por área, 0 a 100, con su confianza (pesos calibrados 0.5.1)"]
+    A1["Flujo de caja<br/>peso 26,12 · confianza × meses / 12"]:::marco
+    A2["Uso de fondos y<br/>capacidad de pago · peso 24,48<br/>confianza × meses / 12"]:::marco
+    A3["Industria y negocio<br/>peso 16,32"]:::marco
+    A4["Gestión y visión<br/>peso 5,22"]:::marco
+    A5["Identidad y socios<br/>peso 27,86"]:::marco
   end
 
   subgraph S5["5 · Cruces y umbrales"]
-    DUD["Dudas<br/>tipo, severidad, fuente"]:::marco
+    DUD["Dudas<br/>castigo alta 20 · media 6,4 · baja 2<br/>fuente sin conectar (T12) −15 a su área"]:::marco
     EST["Estrés EBA<br/>ventas −20 % · tasa +2 pp<br/>DSCR estresado"]:::marco
-    TRIG["Disparadores T1 a T13<br/>T1 Payku sobre SII · T2 ERP frente a SII<br/>T3 deuda oculta · T4 caída de ventas · T5 mes atípico<br/>T6 deuda TGR · T7 atraso a proveedores · T8 factoring<br/>T9 concentración · T10 cobertura de cuota<br/>T11 monto, plazo o destino sin declarar<br/>T12 fuente sin conectar · T13 contradicción interna"]:::guard
+    TRIG["Disparadores T1 a T13<br/>T1 Payku o banco sobre SII · T2 ERP frente a SII<br/>T3 deuda oculta · T4 caída de ventas · T5 mes atípico<br/>T6 deuda TGR · T7 atraso a proveedores · T8 factoring<br/>T9 concentración · T10 cobertura de cuota<br/>T11 monto, plazo o destino sin declarar<br/>T12 fuente sin conectar (Payku y banco como grupo) · T13 contradicción interna"]:::guard
   end
 
   subgraph S6["6 · Primera calificación"]
-    GLOB["Global = Σ peso × puntaje<br/>ajustado por confianza"]:::marco
+    GLOB["Global = Σ peso × puntaje<br/>ajustado por confianza<br/>lo que falta por la pyme lo acerca al piso 60"]:::marco
+    TOPE{"Topes de analista<br/>P(DSCR < 1) > 50 % o sin flujo verificable: ≤ 49,9<br/>ventas en caída (T4): ≤ 74,9"}:::guard
     PD["PD logística<br/>tramo medio anclado a 4,91 % (CMF)"]:::marco
     SEM["Tramo y semáforo<br/>¿lista para pedir crédito?"]:::marco
     CMF["Referencia CMF B-1<br/>PI estándar, categoría A1–B4<br/>EL = PD × LGD × EAD"]:::marco
@@ -123,11 +125,11 @@ flowchart TD
     REC["Recalcular<br/>explicada: recupera hasta 50 % del castigo<br/>contradicha: el castigo sube<br/>sanciones y sentencias no cambian"]:::marco
   end
 
-  FIL{"9 · Filtro de calidad<br/>verificada y completa"}:::guard
+  FIL{"9 · Filtro de calidad<br/>verificada y completa:<br/>SII, Croma y Payku o banco"}:::guard
   OUTP["Pyme<br/>informe por áreas, qué pulir,<br/>sensibilidad CMF, bancos"]:::persona
   OUTB["Banco<br/>ficha: 5 C, indicadores,<br/>PD, categoría y EL"]:::persona
 
-  ERP & PK & FA & CR & KYC --> CONS --> NORM --> G1
+  ERP & PK & FA & CR & KYC & BA --> CONS --> NORM --> G1
   G1 -- sí --> G2
   G2 -- sí --> G3
   G1 -- no --> SINCAL
@@ -139,7 +141,7 @@ flowchart TD
   VAR --> TRIG --> DUD
   VAR --> EST --> TRIG
   VAR --- IND
-  A1 & A2 & A3 & A4 & A5 --> GLOB --> PD --> SEM
+  A1 & A2 & A3 & A4 & A5 --> GLOB --> TOPE --> PD --> SEM
   PD --> CMF
   DUD --> ACT
   SEM --> ACT
