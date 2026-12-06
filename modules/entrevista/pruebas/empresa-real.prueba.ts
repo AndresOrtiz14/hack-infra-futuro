@@ -53,6 +53,9 @@ const fetchOriginal = globalThis.fetch;
 const llamadasAfuera: { url: string; init?: RequestInit }[] = [];
 let resend: (init?: RequestInit) => Response = () => respuesta(200, { id: 'email_de_prueba' });
 let higestioRut: string | null = RUT_EMPRESA;
+// El código que el dueño generó en HiGestio (Configuración → Conectar con Apta). HiGestio lo verifica.
+const CODIGO_DEL_DUENO = 'APTA-7KQ2-X9F4';
+let higestioCerrado = false;
 // Fapro simulado: Almacén La Esquina ya está en la cartera; la otra empresa entra con su Clave SII y queda
 // "sincronizando" hasta que la prueba diga que Fapro ya bajó sus datos.
 const RUT_SIN_FAPRO_NORMAL = '76333444-9';
@@ -64,6 +67,17 @@ globalThis.fetch = (async (url: string | URL | Request, init?: RequestInit) => {
   llamadasAfuera.push({ url: u.origin + u.pathname, init });
   const p = u.pathname;
   if (u.hostname === 'api.higestio.com') {
+    if (p === '/api/financiamiento/conexiones/verificar' && init?.method === 'POST') {
+      const llave = (init?.headers as Record<string, string>)?.['x-llave-de-financiamiento'];
+      if (llave !== LLAVE) return respuesta(401, { code: 'LLAVE_DE_FINANCIAMIENTO_INVALIDA' });
+      if (higestioCerrado) return new Response(JSON.stringify({ code: 'DEMASIADOS_INTENTOS_DE_CODIGO' }), { status: 429, headers: { 'retry-after': '0' } });
+      const b = JSON.parse(String(init?.body ?? '{}'));
+      const limpio = (t: string) => String(t).toUpperCase().replace(/[\s-]/g, '');
+      if (b.subdominio === SUB && limpio(b.codigo) === limpio(CODIGO_DEL_DUENO)) {
+        return respuesta(200, { calza: true, subdominio: SUB, negocio: ventasHiGestio(higestioRut).negocio });
+      }
+      return respuesta(403, { code: 'CODIGO_DE_CONEXION_NO_CALZA', message: 'Ese código no calza con ese negocio.' });
+    }
     if (p === `/api/financiamiento/negocios/${SUB}/ventas`) {
       const llave = (init?.headers as Record<string, string>)?.['x-llave-de-financiamiento'];
       return llave === LLAVE ? respuesta(200, ventasHiGestio(higestioRut)) : respuesta(401, { error: 'llave' });
@@ -110,6 +124,7 @@ beforeEach(() => {
   fapro.olvidarSesion();
   llamadasAfuera.length = 0;
   higestioRut = RUT_EMPRESA;
+  higestioCerrado = false;
   enCartera.clear();
   enCartera.add(RUT_NORMAL);
   vinculadas.length = 0;
@@ -194,6 +209,51 @@ describe('empresa real: conectar HiGestio y Fapro', () => {
     const v = await pedir(`/api/sesion/${id}`);
     assert.deepEqual(v.body.conexiones.higestio, { subdominio: SUB, negocio: 'Almacén La Esquina' });
     assert.ok(!JSON.stringify(v.body).includes(LLAVE) && !JSON.stringify(v.body).includes(CODIGO), 'ni la llave ni el código vuelven a la pantalla');
+  });
+
+  test('HiGestio: el código que generó el dueño en HiGestio lo verifica HiGestio, sin tocar HIGESTIO_CODIGOS', async () => {
+    // HIGESTIO_CODIGOS no trae este negocio (o viene vacía): manda HiGestio.
+    entorno({ HIGESTIO_FINANCIAMIENTO_LLAVE: LLAVE, HIGESTIO_CODIGOS: 'otro:abc' });
+    const id = await crearReal();
+    const mal = await pedir(`/api/sesion/${id}/conexion/higestio`, { subdominio: SUB, codigo: 'APTA-2222-3333' });
+    assert.equal(mal.status, 403);
+    assert.match(mal.body.error, /código no calza/);
+    assert.match(mal.body.error, /Conectar con Apta/, 'le dice dónde se genera');
+    assert.deepEqual(llamadasAfuera.map((x) => x.url), ['https://api.higestio.com/api/financiamiento/conexiones/verificar'], 'con un código malo no se leen las ventas');
+    assert.equal((llamadasAfuera[0].init?.headers as Record<string, string>)['x-llave-de-financiamiento'], LLAVE, 'la llave va a HiGestio');
+
+    llamadasAfuera.length = 0;
+    // Como lo dicta el dueño: en minúsculas y con espacios.
+    const ok = await pedir(`/api/sesion/${id}/conexion/higestio`, { subdominio: SUB, codigo: ' apta 7kq2 x9f4 ' });
+    assert.equal(ok.status, 200, JSON.stringify(ok.body));
+    assert.equal(ok.body.negocio, 'Almacén La Esquina');
+    assert.equal(ok.body.meses, 12);
+    assert.deepEqual(llamadasAfuera.map((x) => x.url.replace('https://api.higestio.com/api', '')), ['/financiamiento/conexiones/verificar', `/financiamiento/negocios/${SUB}/ventas`]);
+    const v = await pedir(`/api/sesion/${id}`);
+    assert.deepEqual(v.body.conexiones.higestio, { subdominio: SUB, negocio: 'Almacén La Esquina' });
+    assert.ok(!JSON.stringify(v.body).includes('7KQ2') && !JSON.stringify(v.body).includes('7kq2'), 'el código no vuelve a la pantalla');
+  });
+
+  test('HiGestio: si HiGestio cerró el negocio por códigos malos, 429; sin la llave, 503 sin llamar a nadie', async () => {
+    entorno({ HIGESTIO_FINANCIAMIENTO_LLAVE: LLAVE });
+    const id = await crearReal();
+    higestioCerrado = true;
+    const r = await pedir(`/api/sesion/${id}/conexion/higestio`, { subdominio: SUB, codigo: CODIGO_DEL_DUENO });
+    assert.equal(r.status, 429);
+    assert.match(r.body.error, /Espera unos minutos/);
+    entorno();
+    llamadasAfuera.length = 0;
+    assert.equal((await pedir(`/api/sesion/${id}/conexion/higestio`, { subdominio: SUB, codigo: CODIGO_DEL_DUENO })).status, 503);
+    assert.equal(llamadasAfuera.length, 0);
+  });
+
+  test('HiGestio: los 8 fallos de Apta también cuentan cuando verifica HiGestio', async () => {
+    entorno({ HIGESTIO_FINANCIAMIENTO_LLAVE: LLAVE });
+    const id = await crearReal();
+    for (let i = 0; i < 8; i++) assert.equal((await pedir(`/api/sesion/${id}/conexion/higestio`, { subdominio: SUB, codigo: `APTA-2222-333${i + 2}` })).status, 403);
+    llamadasAfuera.length = 0;
+    assert.equal((await pedir(`/api/sesion/${id}/conexion/higestio`, { subdominio: SUB, codigo: CODIGO_DEL_DUENO })).status, 429);
+    assert.equal(llamadasAfuera.length, 0, 'bloqueado, ni pregunta');
   });
 
   test('HiGestio: después de 8 códigos malos se bloquea un rato; la sesión de ejemplo no se conecta', async () => {

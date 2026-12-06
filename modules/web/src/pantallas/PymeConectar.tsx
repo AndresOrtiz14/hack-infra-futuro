@@ -86,7 +86,8 @@ function ConectarVentas({ inicial, alConectar }: { inicial: string; alConectar: 
         </label>
         <label>
           <span className="etiqueta">Código de conexión</span>
-          <input className="campo num" value={codigo} onChange={(e) => setCodigo(e.target.value)} autoComplete="off" spellCheck={false} />
+          <input className="campo num" value={codigo} onChange={(e) => setCodigo(e.target.value)} placeholder="APTA-XXXX-XXXX" autoComplete="off" spellCheck={false} />
+          <span className="nota">Lo generas en HiGestio: Configuración, pestaña Negocio, «Conectar con Apta».</span>
         </label>
       </div>
       <div>
