@@ -20,7 +20,7 @@ Gratis, la pyme junta su información y sabe si está lista para pedir crédito.
 - **Lo que no se copia.** Cada pyme que se prepara y reporta si le aprobaron el crédito mejora la recomendación de "dónde tienes más chance". Un competidor nuevo parte sin ese historial.
 
 ## Precios (hipótesis para validar)
-- **Pyme**: pago único por preparación, o mensualidad mientras busca crédito.
+- **Pyme**: **~$50 mil (UF 1,25) por preparación**, pago único: informe de puntaje por áreas, práctica de entrevista por voz (ElevenLabs) y 3 meses de actualización semanal. Hipótesis: paga el 20 % de las pymes que usan lo gratis. Detalle abajo.
 - **Banco**: **UF 0,5 por ficha de pyme que el banco abre** + **0,5 % del crédito otorgado, con tope de UF 5 por crédito**. La suscripción mensual por ejecutivo (como Apollo) se puede ofrecer como paquete de fichas al mes. Piloto: los primeros 3 meses solo se cobra el 0,5 % por crédito otorgado, sin cobro por ficha, para que el banco no arriesgue nada. Propuesto por Martín el 6-dic; detalle abajo.
 - Referencias del mercado: Nav (EE. UU.) cobra US$40–75 al mes a pymes; verificar una empresa cuesta US$2–5 en Middesk. Detalle en la investigación de Andrés.
 
@@ -51,6 +51,47 @@ Un banco que otorga 1.000 créditos pyme al año ahorraría ~$117 millones (el 1
 | **Le queda al banco** | **~$460 mil** (con 1 % serían ~$360 mil) |
 
 El ahorro paga casi todo el cobro; el cliente nuevo es ganancia neta. El tope de UF 5 evita que el 0,5 % se dispare en créditos grandes. Ley Fintec (NCG 502): hay que mostrarle a la pyme quién nos paga y cuánto.
+
+## Cobro a pymes: cuánto pagan y cuánto se ahorran (estimación)
+Supuesto: paga el 20 % de las pymes que usan lo gratis (centralización de datos), a ~$50 mil por preparación. Referencias: Nav cobra US$40–75 al mes en EE. UU.; un informe Equifax de empresa cuesta $27.990.
+
+**Cada pyme que paga se ahorra ~$250 mil (rango $190–350 mil), unas cinco veces el precio.**
+
+| Qué se ahorra | Monto | De dónde sale |
+|---|---|---|
+| Horas del dueño en papeleo | $60–120 mil | ~25 h de papeleo por crédito (Fed, citada por [HBS](https://www.library.hbs.edu/working-knowledge/why-small-business-lending-is-not-recovering)); ahorramos la mitad a $5–10 mil la hora |
+| Contador para armar estados financieros para el banco | $50–150 mil | No viene en la mensualidad del contador ([cuantomecuesta](https://cuantomecuesta.com/cl/contador/)); se estimó como trámite puntual |
+| Revisar su propio informe comercial | ~$28 mil | Precio de lista Equifax |
+| Mejor tasa por llegar preparada (0,5 punto menos) | ~$55 mil al año | Crédito de $20 millones |
+
+Lo más grande no está sumado: conseguir el crédito. Una de cada 4–5 microempresas que pide crédito es rechazada (ELE; BID 2026). La mejora de tasa y las horas ahorradas son supuestos para validar con pymes.
+
+## Tamaño de mercado e ingresos proyectados (estimación)
+| Nivel | Empresas | Fuente |
+|---|---|---|
+| Mipymes con ventas | ~1,2 millones | SII 2024 |
+| Empresas con deuda bancaria | 1.236.896 | CMF, ago-2025 |
+| **Piden crédito cada año** | **~200 mil** (17 %) | ELE-7, Min. Economía (2022) |
+| Solicitudes al año (piden en 1,5–2 lugares) | 300–400 mil | Estimación nuestra |
+| Créditos con garantía FOGAPE | ~200 mil al año | Dipres (153.754 entre ene y sep 2025) |
+| Ya usan financiamiento fintech | 107.688 | FinteChile 2025 |
+
+**Nuestro perfil: ~150 mil pymes**, las micro y pequeñas que piden crédito, donde se concentran el rechazo y las carpetas desordenadas.
+
+**Supuestos por pyme captada al año:** 2 financistas abren su ficha (UF 1, ~$40 mil); la mitad consigue un crédito de ~$20 millones (0,5 % = $100 mil, $50 mil promedio por pyme) → **~$90 mil de bancos por pyme**. Más el 20 % que paga ~$50 mil → **~$10 mil de pymes por pyme**.
+
+| | Pymes (% del mercado) | Financistas clientes | Bancos | Pymes | **Total al año** |
+|---|---|---|---|---|---|
+| Año 1 | 2.000 (1 %) | 3–5 | ~$180 millones | ~$20 millones | **~$200 millones** (~US$210 mil) |
+| Año 2 | 6.000 (3 %) | 5–8 | ~$540 millones | ~$60 millones | **~$600 millones** (~US$630 mil) |
+| Año 3 | 10.000 (5 %) | 8–10 | ~$900 millones | ~$100 millones | **~$1.000 millones** (~US$1,05 millones) |
+
+- Con el piloto (3 meses sin cobro por ficha) el año 1 queda en ~$180 millones.
+- Caso conservador: si al principio solo entran factorings o fintech (montos más chicos), el año 1 baja a ~$110 millones.
+- Año 2 interpolado. Si se usa el 31,6 % del BID en vez del 17 %, el mercado casi se duplica. Ticket de $20 millones ≈ promedio FOGAPE (~550 UF); en micro ~400 UF.
+- Con 1.000 créditos al año por banco, ningún financista cambia su escala: solo FOGAPE cursa ~200 mil al año.
+
+**Frase para el pitch:** "Con el 5 % de las pymes que piden crédito cada año, llegamos a US$1 millón de ingresos al año. El 90 % lo pagan los bancos."
 
 ## Cómo partir con la recomendación de bancos
 Al principio no sabemos qué banco aprueba a quién. Se parte con las condiciones públicas de cada banco (montos, antigüedad mínima, rubros, requisitos) y se aprende de lo que cada pyme reporta después. Regla: la recomendación a la pyme no depende de qué banco nos paga, y se dice.
