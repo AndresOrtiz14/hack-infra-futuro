@@ -77,7 +77,7 @@ Finameri: finameri.com y finameri.cl no tienen tráfico ni ficha. Sigue sin conf
 **Qué cambia para nosotros**
 1. **Trantor y Credex son rivales directos chicos.** Trantor hace casi lo mismo que nuestro puntaje sobre el SII, pero solo con documentos tributarios y para el que vende a crédito. Nosotros sumamos KYC/KYB, ERP, cobros y la llegada a muchos financistas.
 2. **Floid se mueve hacia el scoring.** Hay que decir "Floid trae datos y una evaluación para el banco que lo contrata; nosotros somos el puntaje que la pyme lleva a cualquier financista". Sigue siendo posible proveedor.
-3. **Tamaños para la lámina:** Xepelin tiene unas 20 veces más personas que Floid, Chipax o Duemint. El hueco neutral lo ocupan hoy empresas de 2 a 30 personas: nadie grande lo está atacando.
+3. **Tamaños para la lámina:** Xepelin tiene entre 13 y 20 veces más personas que Duemint, Chipax o Floid. El hueco neutral lo ocupan hoy empresas de 2 a 30 personas: nadie grande lo está atacando.
 4. **El lado del financista paga.** El clic en "factoring" vale ~US$2,7 y Equifax y Chipax compran anuncios. Vender pymes ya puntuadas a financistas ahorra ese costo de adquisición: es un argumento de modelo de negocio.
 
 ## Matriz de posicionamiento
