@@ -1,8 +1,10 @@
 // HiGestio (el sistema de ventas del negocio): cuánto vende al mes, con qué documento y cómo le pagan.
 // Es lo que no aparece en ninguna pasarela: el efectivo del mostrador.
-// La API solo entrega negocios cuyo dueño dio permiso (FINANCIAMIENTO_NEGOCIOS en HiGestio) y solo totales
-// por mes de meses cerrados: ni una venta suelta, ni un cliente con nombre.
-//   GET {HIGESTIO_API_URL}/financiamiento/negocios/:subdominio/ventas?meses=12
+// La API solo entrega negocios cuyo dueño dio permiso y solo totales por mes de meses cerrados: ni una venta
+// suelta, ni un cliente con nombre. El dueño da el permiso generando un código en HiGestio (Configuración →
+// Negocio → Conectar con Apta, desde el 06-12); los de antes siguen en FINANCIAMIENTO_NEGOCIOS de HiGestio.
+//   GET  {HIGESTIO_API_URL}/financiamiento/negocios/:subdominio/ventas?meses=12
+//   POST {HIGESTIO_API_URL}/financiamiento/conexiones/verificar  {subdominio, codigo}
 //   header x-llave-de-financiamiento: HIGESTIO_FINANCIAMIENTO_LLAVE
 import { faltan, llamar } from './base.ts';
 import type { Resultado } from './base.ts';
@@ -73,6 +75,37 @@ export function ventasDelNegocio(subdominio: string, meses = 12): Promise<Result
       }
     },
   });
+}
+
+export type CodigoVerificado =
+  | { resultado: 'calza'; negocio: VentasHiGestio['negocio'] }
+  | { resultado: 'no_calza' }
+  | { resultado: 'bloqueado' };
+
+/**
+ * ¿El código que escribió la persona es el que generó el dueño en HiGestio? Siempre contra la API de verdad
+ * (no hay modo grabado: es lo que prueba que el negocio es suyo). HiGestio cuenta los fallos por negocio y
+ * a los 8 seguidos lo cierra 15 minutos (429). Un negocio que no existe o sin código responde igual que un
+ * código malo. Cualquier otra respuesta (llave mala, lectura apagada, sin red) se lanza como error.
+ */
+export async function verificarCodigo(subdominio: string, codigo: string): Promise<CodigoVerificado> {
+  if (!process.env.HIGESTIO_FINANCIAMIENTO_LLAVE) throw new Error('faltan HIGESTIO_FINANCIAMIENTO_LLAVE');
+  try {
+    const { json } = await pedirJson(`${base()}/financiamiento/conexiones/verificar`, {
+      method: 'POST',
+      headers: { 'x-llave-de-financiamiento': process.env.HIGESTIO_FINANCIAMIENTO_LLAVE },
+      body: { subdominio: subdominio.trim().toLowerCase(), codigo },
+      timeoutMs: 15_000,
+      quien: 'HiGestio',
+    });
+    if (json?.calza !== true || !json?.negocio) throw new Error('HiGestio: la verificación no trae el negocio');
+    return { resultado: 'calza', negocio: json.negocio };
+  } catch (e) {
+    if (e instanceof ErrorHttp && e.status === 403) return { resultado: 'no_calza' };
+    if (e instanceof ErrorHttp && e.status === 429) return { resultado: 'bloqueado' };
+    if (e instanceof ErrorHttp && MOTIVOS[e.status]) throw new ErrorHttp(`HiGestio respondió ${e.status}: ${MOTIVOS[e.status]}`, e.status);
+    throw e;
+  }
 }
 
 export interface MesCruzado {

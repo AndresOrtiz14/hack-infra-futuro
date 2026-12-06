@@ -1,6 +1,8 @@
 // Conectar las fuentes de una empresa real (contrato con el front, 06-12).
-//   HiGestio: "su subdominio y un código" (Danilo). El código se compara con HIGESTIO_CODIGOS ("sub:codigo,…") y
-//     recién ahí se llama a HiGestio con la llave de financiamiento, que nunca sale del servidor.
+//   HiGestio: "su subdominio y un código" (Danilo). El dueño genera el código en HiGestio (Configuración → Negocio →
+//     Conectar con Apta) y HiGestio lo verifica (POST /financiamiento/conexiones/verificar). Los negocios que están en
+//     HIGESTIO_CODIGOS ("sub:codigo,…", lo de antes) se comparan aquí. Solo si calza se leen las ventas, siempre con
+//     la llave de financiamiento, que nunca sale del servidor.
 //   Fapro: la empresa acepta los términos (terminos.ts) y escribe su Clave SII en nuestra pantalla; el servidor la
 //     manda a Fapro ("Vincular con Clave SII"), que la valida contra el SII en el momento (Danilo, 06-12). Eso también
 //     prueba que la empresa es suya. La clave pasa por aquí y sigue: no se guarda, no va al trace ni a los errores.
@@ -85,12 +87,30 @@ export async function conectarHigestio(s: Sesion, b: Record<string, unknown>) {
   if (!codigo) throw new ErrorConexion(400, 'Falta el código de conexión.');
   const clave = `higestio:${sub}`;
   if (bloqueado(clave, MAX_FALLOS_CODIGO)) throw new ErrorConexion(429, 'Demasiados intentos con ese negocio. Espera unos minutos y vuelve a probar.');
-  const codigos = mapa('HIGESTIO_CODIGOS', (k) => k.toLowerCase());
-  if (!codigos.size) throw new ErrorConexion(503, 'La conexión con HiGestio todavía no está configurada en el servidor.');
-  if (!codigoCalza(codigos.get(sub), codigo)) {
+  const noCalza = (por: string) => {
     fallo(clave);
-    anotar(s, { kind: 'error', name: 'conectar_higestio', detail: { subdominio: sub, error: 'código que no calza' } });
-    throw new ErrorConexion(403, 'Ese código no calza con ese negocio.');
+    anotar(s, { kind: 'error', name: 'conectar_higestio', detail: { subdominio: sub, error: 'código que no calza', por } });
+    return new ErrorConexion(403, 'Ese código no calza con ese negocio. Revisa que sea el último que generaste en HiGestio, en Configuración → Negocio → Conectar con Apta.');
+  };
+  const codigos = mapa('HIGESTIO_CODIGOS', (k) => k.toLowerCase());
+  if (codigos.has(sub)) {
+    // Lo de antes: el código lo puso Danilo en el entorno.
+    if (!codigoCalza(codigos.get(sub), codigo)) throw noCalza('HIGESTIO_CODIGOS');
+  } else {
+    // El dueño generó el código en HiGestio: HiGestio dice si calza.
+    if (!process.env.HIGESTIO_FINANCIAMIENTO_LLAVE) throw new ErrorConexion(503, 'La conexión con HiGestio todavía no está configurada en el servidor.');
+    let v: Awaited<ReturnType<typeof higestio.verificarCodigo>>;
+    try {
+      v = await higestio.verificarCodigo(sub, codigo);
+    } catch (e) {
+      const texto = e instanceof Error ? e.message : String(e);
+      anotar(s, { kind: 'error', name: 'conectar_higestio', detail: { subdominio: sub, error: texto } });
+      if (/respondió 503/.test(texto)) throw new ErrorConexion(503, 'HiGestio tiene apagada la lectura para financiamiento.');
+      if (/respondió 401/.test(texto)) throw new ErrorConexion(503, 'La llave de HiGestio del servidor no es la correcta.');
+      throw new ErrorConexion(502, `HiGestio no respondió: ${texto}`);
+    }
+    if (v.resultado === 'bloqueado') throw new ErrorConexion(429, 'Demasiados códigos malos para ese negocio. Espera unos minutos y vuelve a probar.');
+    if (v.resultado !== 'calza') throw noCalza('HiGestio');
   }
 
   const r = await conModos({ modos: { higestio: 'real' }, ...SOLO_REAL }, () => higestio.ventasDelNegocio(sub));
@@ -99,7 +119,7 @@ export async function conectarHigestio(s: Sesion, b: Record<string, unknown>) {
     const e = r.error ?? '';
     if (/^faltan/.test(e)) throw new ErrorConexion(503, 'La llave de HiGestio todavía no está configurada en el servidor.');
     if (/respondió 404/.test(e)) throw new ErrorConexion(404, 'No hay un negocio con ese subdominio en HiGestio.');
-    if (/respondió 403/.test(e)) throw new ErrorConexion(403, 'Ese negocio todavía no da permiso para compartir sus ventas con Apta.');
+    if (/respondió 403/.test(e)) throw new ErrorConexion(403, 'Ese negocio todavía no da permiso para compartir sus ventas con Apta. El dueño lo da en HiGestio, en Configuración → Negocio → Conectar con Apta.');
     if (/respondió 503/.test(e)) throw new ErrorConexion(503, 'HiGestio tiene apagada la lectura para financiamiento.');
     throw new ErrorConexion(502, `HiGestio no respondió: ${e}`);
   }
