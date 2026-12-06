@@ -1,16 +1,17 @@
 // 1. Conectar: la pyme ya entró con su correo y contó sus datos en /pyme/datos (el Marco la manda ahí si no).
 // Desde el 06-12 las fuentes se conectan de verdad, cada una con su botón "Cargar información" (Danilo):
-//  - SII por Fapro: con el RUT de la empresa. Si todavía no está conectada, se conecta en la página segura de
-//    Fapro (RUT, clave del SII de solo lectura y un permiso firmado). Apta nunca ve la clave.
-//  - Sistema de ventas (HiGestio): subdominio y código de conexión. La llave de Apta la pone el servidor.
+//  - Sistema de ventas (HiGestio), primero: subdominio y código de conexión. La llave de Apta la pone el servidor.
+//    Va primero porque, con el mismo RUT, deja conectar el SII sin pedir la clave.
+//  - SII por Fapro: la empresa lee y acepta los términos y escribe su Clave SII aquí. La clave va una sola vez
+//    al servidor y no se guarda en el navegador. Si Fapro está bajando los datos, la pantalla espera sola.
 // Payku y el banco (Fintoc) quedan para después. Botón primario: "Revisar mis datos" → /pyme/revision.
-import { useState, type FormEvent, type ReactNode } from 'react'
+import { useCallback, useEffect, useState, type FormEvent, type ReactNode } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { IconoFuente } from '../componentes/Iconos'
 import { Chip, Pasos, Tarjeta } from '../componentes/piezas'
 import { config, type CodigoFuente } from '../config'
-import { conectarFapro, conectarHiGestio, NOMBRE_FUENTE, type Conexion } from '../datos'
-import { useDemo } from '../estado'
+import { conectarHiGestio, conectarSii, estadoSii, leerTerminosSii, NOMBRE_FUENTE, type TerminosSii } from '../datos'
+import { useDemo, type EstadoDemo } from '../estado'
 import { millones } from '../formato'
 import { PASOS_PYME, RUTAS_PYME } from './PymeRevision'
 
@@ -24,6 +25,11 @@ const TITULO: Partial<Record<CodigoFuente, string>> = {
   FA: 'SII, vía Fapro',
   VENTAS: 'Tu ERP o sistema de ventas · HiGestio',
 }
+const ORDEN: CodigoFuente[] = ['VENTAS', 'FA']
+/** Mientras Fapro baja los datos se pregunta cada 5 s; pasados unos minutos, cada 30 s. */
+const LARGO_MS = 3 * 60_000
+
+const mensaje = (e: unknown) => (e instanceof Error ? e.message : String(e))
 
 function Fuente({ f, conectada, detalle, children }: { f: CodigoFuente; conectada: boolean; detalle?: string; children?: ReactNode }) {
   return (
@@ -39,48 +45,212 @@ function Fuente({ f, conectada, detalle, children }: { f: CodigoFuente; conectad
   )
 }
 
+function AvisoError({ texto }: { texto: string | null }) {
+  return texto ? (
+    <p className="conexion-error" role="alert">
+      {texto}
+    </p>
+  ) : null
+}
+
+/** Sistema de ventas: subdominio de HiGestio y el código que da el dueño. */
+function ConectarVentas({ inicial, alConectar }: { inicial: string; alConectar: (subdominio: string, detalle: string) => void }) {
+  const [subdominio, setSubdominio] = useState(inicial)
+  const [codigo, setCodigo] = useState('')
+  const [cargando, setCargando] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+
+  const enviar = async (e: FormEvent) => {
+    e.preventDefault()
+    setCargando(true)
+    setError(null)
+    try {
+      const r = await conectarHiGestio(subdominio, codigo)
+      alConectar(subdominio.trim().toLowerCase(), r.detalle)
+    } catch (er) {
+      setError(mensaje(er))
+    } finally {
+      setCargando(false)
+    }
+  }
+
+  return (
+    <form className="conexion-form" onSubmit={enviar}>
+      <div className="entrar-dos">
+        <label>
+          <span className="etiqueta">Tu negocio en HiGestio</span>
+          <span className="campo-sufijo">
+            <input className="campo" value={subdominio} onChange={(e) => setSubdominio(e.target.value)} placeholder="minegocio" autoComplete="off" spellCheck={false} />
+            <span>.higestio.com</span>
+          </span>
+        </label>
+        <label>
+          <span className="etiqueta">Código de conexión</span>
+          <input className="campo num" value={codigo} onChange={(e) => setCodigo(e.target.value)} autoComplete="off" spellCheck={false} />
+        </label>
+      </div>
+      <div>
+        <button type="submit" className="btn btn-primario" disabled={cargando || !subdominio.trim() || !codigo.trim()}>
+          {cargando ? 'Leyendo tus ventas…' : 'Cargar información'}
+        </button>
+      </div>
+      <AvisoError texto={error} />
+    </form>
+  )
+}
+
+/** SII por Fapro: términos, "Acepto" y la Clave SII. Si Fapro está bajando los datos, espera sola. */
+function ConectarSii({ rut, conVentas, alConectar }: { rut: string; conVentas: boolean; alConectar: (detalle: string) => void }) {
+  const [terminos, setTerminos] = useState<TerminosSii | null>(null)
+  const [errorTerminos, setErrorTerminos] = useState<string | null>(null)
+  const [acepta, setAcepta] = useState(false)
+  // La clave vive solo en este campo: no va al estado de la demo ni a localStorage, y se borra al mandarla.
+  const [clave, setClave] = useState('')
+  const [enviando, setEnviando] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+  const [desde, setDesde] = useState<number | null>(null)
+  const [vuelta, setVuelta] = useState(0)
+
+  const cargarTerminos = useCallback(() => {
+    setErrorTerminos(null)
+    leerTerminosSii().then(setTerminos, (e) => setErrorTerminos(mensaje(e)))
+  }, [])
+  useEffect(cargarTerminos, [cargarTerminos])
+
+  // Al volver a la pantalla: si Fapro ya estaba bajando los datos (o terminó), se retoma.
+  useEffect(() => {
+    let vivo = true
+    estadoSii().then(
+      (e) => {
+        if (!vivo) return
+        if (e.conectada) alConectar(e.detalle)
+        else if (e.sincronizando) setDesde(Date.now())
+      },
+      () => {},
+    )
+    return () => {
+      vivo = false
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
+  useEffect(() => {
+    if (desde === null) return
+    const t = window.setTimeout(
+      async () => {
+        try {
+          const e = await estadoSii()
+          if (e.conectada) {
+            setDesde(null)
+            alConectar(e.detalle)
+            return
+          }
+        } catch {
+          // se vuelve a preguntar en la próxima vuelta
+        }
+        setVuelta((v) => v + 1)
+      },
+      Date.now() - desde > LARGO_MS ? 30_000 : 5_000,
+    )
+    return () => window.clearTimeout(t)
+  }, [desde, vuelta, alConectar])
+
+  const enviar = async (e: FormEvent) => {
+    e.preventDefault()
+    if (!terminos) return
+    const k = clave
+    setClave('')
+    setEnviando(true)
+    setError(null)
+    try {
+      const r = await conectarSii(k, terminos.version)
+      if (r.pideTerminos) {
+        setAcepta(false)
+        cargarTerminos()
+        setError('Los términos cambiaron. Léelos y acéptalos de nuevo.')
+      } else if (r.conectada) alConectar(r.detalle)
+      else if (r.sincronizando) setDesde(Date.now())
+    } catch (er) {
+      setError(mensaje(er))
+    } finally {
+      setEnviando(false)
+    }
+  }
+
+  if (desde !== null) {
+    const largo = Date.now() - desde > LARGO_MS
+    return (
+      <div className="conexion-form" role="status">
+        <div className="diferencia" style={{ marginTop: 0 }}>
+          <b>Leyendo tu SII…</b> Tu clave sirvió y Fapro está bajando tus datos del SII. Esta pantalla se actualiza sola.
+          {largo && <> Puede tardar un rato: sigue con lo demás y vuelve más tarde.</>}
+        </div>
+      </div>
+    )
+  }
+
+  return (
+    <form className="conexion-form" onSubmit={enviar}>
+      <span className="nota">
+        RUT de la empresa: <b className="num">{rut || '—'}</b>
+      </span>
+      {terminos ? (
+        <div className="terminos">
+          <b>{terminos.titulo}</b>
+          <ul>
+            {terminos.puntos.map((p) => (
+              <li key={p}>{p}</li>
+            ))}
+          </ul>
+        </div>
+      ) : errorTerminos ? (
+        <div>
+          <AvisoError texto={errorTerminos} />
+          <button type="button" className="btn btn-fantasma" style={{ paddingLeft: 0 }} onClick={cargarTerminos}>
+            Volver a intentar
+          </button>
+        </div>
+      ) : (
+        <p className="nota">Trayendo los términos…</p>
+      )}
+      <label className="acepto">
+        <input type="checkbox" checked={acepta} onChange={(e) => setAcepta(e.target.checked)} disabled={!terminos} />
+        <span>Acepto estos términos</span>
+      </label>
+      <label style={{ display: 'grid', gap: 6, maxWidth: 360 }}>
+        <span className="etiqueta">Clave SII</span>
+        <input className="campo" type="password" value={clave} onChange={(e) => setClave(e.target.value)} autoComplete="off" spellCheck={false} />
+        <span className="nota" style={{ margin: 0 }}>
+          {conVentas ? 'Ya conectaste tu sistema de ventas: si es el mismo RUT, puedes dejarla en blanco.' : 'La misma con que entras al sitio del SII.'}
+        </span>
+      </label>
+      <div>
+        <button type="submit" className="btn btn-primario" disabled={!terminos || !acepta || enviando || (!clave && !conVentas)}>
+          {enviando ? 'Conectando tu SII…' : 'Cargar información'}
+        </button>
+      </div>
+      <AvisoError texto={error} />
+    </form>
+  )
+}
+
 export function PymeConectar() {
   const { estado, cambiar } = useDemo()
   const navegar = useNavigate()
   const datos = estado.datos
-  const [cargando, setCargando] = useState<CodigoFuente | null>(null)
-  const [errores, setErrores] = useState<Partial<Record<CodigoFuente, string>>>({})
-  const [fapro, setFapro] = useState<Conexion | null>(null)
-  const [subdominio, setSubdominio] = useState(estado.subdominio)
-  const [codigo, setCodigo] = useState('')
+  const conectada = (f: CodigoFuente) => estado.conectadas.includes(f)
+  const listas = ORDEN.filter(conectada)
 
-  const listas = (['FA', 'VENTAS'] as CodigoFuente[]).filter((f) => estado.conectadas.includes(f))
-  const hecha = (f: CodigoFuente, detalle: string) =>
-    cambiar((prev) => ({ conectadas: prev.conectadas.includes(f) ? prev.conectadas : [...prev.conectadas, f], conexiones: { ...prev.conexiones, [f]: detalle } }))
-
-  const cargar = async (f: CodigoFuente, fn: () => Promise<Conexion>) => {
-    if (cargando) return
-    setCargando(f)
-    setErrores((e) => ({ ...e, [f]: undefined }))
-    try {
-      const r = await fn()
-      if (f === 'FA') setFapro(r)
-      if (r.ok) hecha(f, r.detalle)
-    } catch (e) {
-      setErrores((x) => ({ ...x, [f]: e instanceof Error ? e.message : String(e) }))
-    } finally {
-      setCargando(null)
-    }
-  }
-
-  const cargarSii = () => cargar('FA', () => conectarFapro(datos?.empresaRut ?? ''))
-  const cargarVentas = (e: FormEvent) => {
-    e.preventDefault()
-    cambiar({ subdominio: subdominio.trim().toLowerCase() })
-    void cargar('VENTAS', () => conectarHiGestio(subdominio, codigo))
-  }
-
-  const AvisoError = ({ f }: { f: CodigoFuente }) =>
-    errores[f] ? (
-      <p className="conexion-error" role="alert">
-        {errores[f]}
-      </p>
-    ) : null
+  const hecha = useCallback(
+    (f: CodigoFuente, detalle: string, extra: Partial<EstadoDemo> = {}) =>
+      cambiar((prev) => ({
+        ...extra,
+        conectadas: prev.conectadas.includes(f) ? prev.conectadas : [...prev.conectadas, f],
+        conexiones: { ...prev.conexiones, [f]: detalle },
+      })),
+    [cambiar],
+  )
+  const siiListo = useCallback((detalle: string) => hecha('FA', detalle), [hecha])
 
   return (
     <div style={{ display: 'grid', gap: 24, maxWidth: 760 }}>
@@ -92,67 +262,20 @@ export function PymeConectar() {
 
       <Tarjeta i={1}>
         <div className="mk-segmentos" aria-hidden style={{ gridTemplateColumns: 'repeat(2, 1fr)', marginBottom: 12 }}>
-          {(['FA', 'VENTAS'] as CodigoFuente[]).map((f) => (
-            <span key={f}>{estado.conectadas.includes(f) && <i />}</span>
+          {ORDEN.map((f) => (
+            <span key={f}>{conectada(f) && <i />}</span>
           ))}
         </div>
         <span className="etiqueta">
           <span className="num">{listas.length}</span> de <span className="num">2</span> conectadas
         </span>
 
-        <Fuente f="FA" conectada={estado.conectadas.includes('FA')} detalle={estado.conexiones.FA}>
-          {!estado.conectadas.includes('FA') && (
-            <div className="conexion-form">
-              <span className="nota">
-                RUT de la empresa: <b className="num">{datos?.empresaRut || '—'}</b>
-              </span>
-              {fapro && !fapro.ok && (
-                <div className="diferencia" style={{ marginTop: 0 }}>
-                  <b>Tu empresa todavía no conecta su SII.</b> Hazlo en la página segura de Fapro: escribes tu RUT y tu clave del SII de solo
-                  lectura y firmas el permiso. Apta nunca ve tu clave. Tarda unos 2 minutos.
-                  {fapro.enrolamientoUrl && (
-                    <div style={{ marginTop: 10 }}>
-                      <a className="btn btn-secundario" href={fapro.enrolamientoUrl} target="_blank" rel="noreferrer">
-                        Conectar en Fapro ↗
-                      </a>
-                    </div>
-                  )}
-                </div>
-              )}
-              <div>
-                <button className="btn btn-primario" onClick={cargarSii} disabled={Boolean(cargando) || !datos?.empresaRut}>
-                  {cargando === 'FA' ? 'Leyendo tu SII…' : fapro && !fapro.ok ? 'Ya la conecté: cargar información' : 'Cargar información'}
-                </button>
-              </div>
-              <AvisoError f="FA" />
-            </div>
-          )}
+        <Fuente f="VENTAS" conectada={conectada('VENTAS')} detalle={estado.conexiones.VENTAS}>
+          {!conectada('VENTAS') && <ConectarVentas inicial={estado.subdominio} alConectar={(sub, detalle) => hecha('VENTAS', detalle, { subdominio: sub })} />}
         </Fuente>
 
-        <Fuente f="VENTAS" conectada={estado.conectadas.includes('VENTAS')} detalle={estado.conexiones.VENTAS}>
-          {!estado.conectadas.includes('VENTAS') && (
-            <form className="conexion-form" onSubmit={cargarVentas}>
-              <div className="entrar-dos">
-                <label>
-                  <span className="etiqueta">Tu negocio en HiGestio</span>
-                  <span className="campo-sufijo">
-                    <input className="campo" value={subdominio} onChange={(e) => setSubdominio(e.target.value)} placeholder="minegocio" autoComplete="off" spellCheck={false} />
-                    <span>.higestio.com</span>
-                  </span>
-                </label>
-                <label>
-                  <span className="etiqueta">Código de conexión</span>
-                  <input className="campo num" value={codigo} onChange={(e) => setCodigo(e.target.value)} autoComplete="off" spellCheck={false} />
-                </label>
-              </div>
-              <div>
-                <button type="submit" className="btn btn-primario" disabled={Boolean(cargando) || !subdominio.trim() || !codigo.trim()}>
-                  {cargando === 'VENTAS' ? 'Leyendo tus ventas…' : 'Cargar información'}
-                </button>
-              </div>
-              <AvisoError f="VENTAS" />
-            </form>
-          )}
+        <Fuente f="FA" conectada={conectada('FA')} detalle={estado.conexiones.FA}>
+          {!conectada('FA') && <ConectarSii rut={datos?.empresaRut ?? ''} conVentas={conectada('VENTAS')} alConectar={siiListo} />}
         </Fuente>
       </Tarjeta>
 
@@ -189,7 +312,7 @@ export function PymeConectar() {
         <button className="btn btn-fantasma" style={{ paddingLeft: 0 }} onClick={() => navegar('/')}>
           ← Inicio
         </button>
-        <button className="btn btn-primario" onClick={() => navegar('/pyme/revision')} disabled={listas.length === 0 || Boolean(cargando)}>
+        <button className="btn btn-primario" onClick={() => navegar('/pyme/revision')} disabled={listas.length === 0}>
           Revisar mis datos →
         </button>
       </div>

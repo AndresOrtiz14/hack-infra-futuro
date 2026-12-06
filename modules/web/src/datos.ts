@@ -110,11 +110,25 @@ export function olvidarSesion(): void {
   informes.clear()
 }
 
+/** Un error que el servidor escribió para la pyme ({error} en español simple): se muestra tal cual. */
+export interface ErrorDelServidor extends Error {
+  status: number
+  paraLaPyme: boolean
+}
+
+/** El {error} del servidor, si es para la pyme ("ruta no existe" es de un servidor sin la ruta todavía). */
+const errorSimple = (j: { error?: string }) => (j.error && !/ruta no existe/i.test(j.error) ? j.error : null)
+
 async function api<T>(ruta: string, init?: RequestInit): Promise<T> {
   const r = await fetch(ruta, init)
-  if (!r.ok) throw Object.assign(new Error(`${ruta} respondió ${r.status}`), { status: r.status })
+  if (!r.ok) {
+    const simple = errorSimple((await r.json().catch(() => ({}))) as { error?: string })
+    throw Object.assign(new Error(simple ?? `${ruta} respondió ${r.status}`), { status: r.status, paraLaPyme: Boolean(simple) })
+  }
   return (await r.json()) as T
 }
+
+const paraLaPyme = (e: unknown): e is ErrorDelServidor => Boolean((e as ErrorDelServidor | null)?.paraLaPyme)
 
 let creando: { clave: string; id: Promise<string> } | null = null
 
@@ -170,7 +184,8 @@ async function oRespaldo<T>(que: string, servidor: () => Promise<T>, respaldo: (
   } catch (e) {
     if (!config.respaldoFicticio) {
       console.error(`[datos] ${que}: el servidor no respondió.`, e)
-      throw new Error('No pudimos leer tus datos. Revisa tu conexión y vuelve a intentar.', { cause: e })
+      // Ej.: "Conecta al menos una fuente…" (409). Si no vino nada para la pyme, una frase general.
+      throw new Error(paraLaPyme(e) ? e.message : 'No pudimos leer tus datos. Revisa tu conexión y vuelve a intentar.', { cause: e })
     }
     console.warn(`[datos] ${que}: el servidor no respondió, uso los datos de prueba.`, e)
     return respaldo()
@@ -519,6 +534,8 @@ export interface Orientacion {
   financistas: Financista[]
   /** Cómo conseguir cada documento, si el servidor la manda aparte de la ficha. */
   guiaDocumentos: (GuiaDocumento & { id?: string })[]
+  /** "Es una guía según requisitos públicos…": va junto a los financistas. null = el servidor no lo mandó. */
+  aviso: string | null
   /** Deuda con Tesorería sin convenio, según el informe. null = no se sabe. */
   deudaTesoreria: number | null
   /** El servidor todavía no tiene la orientación (o no respondió): el pago se simula aquí y no hay financistas. */
@@ -533,7 +550,7 @@ interface OrientacionServidor {
   pagado: boolean
   precio: number
   cobro: Cobro | null
-  contenido: { segmento?: string; financistas: Financista[]; guiaDocumentos?: (GuiaDocumento & { id?: string })[] } | null
+  contenido: { segmento?: string; financistas: Financista[]; guiaDocumentos?: (GuiaDocumento & { id?: string })[]; aviso?: string } | null
 }
 
 async function deudaTesoreria(id: string): Promise<number | null> {
@@ -552,6 +569,7 @@ function orientacionLocal(): Orientacion {
     cobro: pagado ? { id: 'demo-local', url: null, monto: PRECIO_RESPALDO, simulado: true, estado: 'success' } : null,
     financistas: [],
     guiaDocumentos: [],
+    aviso: null,
     deudaTesoreria: null,
     enLaInterfaz: true,
   }
@@ -577,6 +595,7 @@ export function leerOrientacion(pd: Pedido): Promise<Orientacion> {
           cobro: o.cobro,
           financistas: o.contenido?.financistas ?? [],
           guiaDocumentos: o.contenido?.guiaDocumentos ?? [],
+          aviso: o.contenido?.aviso ?? null,
           deudaTesoreria: await deudaTesoreria(id),
           enLaInterfaz: false,
         }
@@ -604,19 +623,41 @@ export async function pagarOrientacion(pd: Pedido, enLaInterfaz: boolean): Promi
 export interface Conexion {
   ok: boolean
   detalle: string
-  /** Fapro: la empresa todavía no conectó su SII. Se conecta en la página segura de Fapro. */
-  enrolamientoUrl?: string | null
 }
 
 interface RespuestaConexion {
   ok?: boolean
   conectada?: boolean
+  sincronizando?: boolean
   negocio?: string
   empresa?: string
   meses?: number
   ventasMes?: number
-  enrolamientoUrl?: string | null
+  versionTerminos?: string
+  pideTerminos?: boolean
+  pideClave?: boolean
   error?: string
+}
+
+/** Llama a una ruta de conexión. Si el servidor se reinició y ya no conoce la sesión, abre otra y reintenta. */
+async function llamarConexion(ruta: string, init?: RequestInit): Promise<{ status: number; j: RespuestaConexion; id: string }> {
+  for (let vuelta = 0; ; vuelta++) {
+    const id = await sesionParaAccion()
+    const r = await fetch(`/api/sesion/${id}/conexion/${ruta}`, init)
+    const j = (await r.json().catch(() => ({}))) as RespuestaConexion
+    if (r.status === 404 && /no existe esa sesi/i.test(j.error ?? '') && vuelta === 0) {
+      olvidarSesion()
+      continue
+    }
+    if (r.status === 404 && !errorSimple(j)) throw new Error('Esta conexión todavía no está lista en el servidor.')
+    return { status: r.status, j, id }
+  }
+}
+
+/** "Panadería X · 24 meses · vende $4,1 M al mes según el SII" */
+function detalleDe(j: RespuestaConexion, fuente: string): string {
+  const partes = [j.negocio ?? j.empresa, j.meses ? `${j.meses} meses` : null, j.ventasMes ? `vende ${millones(j.ventasMes)} al mes según ${fuente}` : null].filter(Boolean)
+  return partes.join(' · ') || 'Conectado.'
 }
 
 /** La sesión para una acción de la pantalla: si el servidor no la abre, el error se dice en simple. */
@@ -625,31 +666,70 @@ async function sesionParaAccion(): Promise<string> {
     return await sesion()
   } catch (e) {
     console.error('[datos] no se pudo abrir la sesión', e)
-    throw new Error('No pudimos hablar con el servidor. Vuelve a intentar en un rato.', { cause: e })
+    // Ej.: "El RUT de la empresa no es válido" (400): se dice tal cual.
+    throw new Error(paraLaPyme(e) ? e.message : 'No pudimos hablar con el servidor. Vuelve a intentar en un rato.', { cause: e })
   }
 }
 
-async function conectar(ruta: string, cuerpo: Record<string, string>, fuente: string): Promise<Conexion> {
-  const id = await sesionParaAccion()
-  const r = await fetch(`/api/sesion/${id}/conexion/${ruta}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(cuerpo) })
-  const j = (await r.json().catch(() => ({}))) as RespuestaConexion
-  if (r.status === 404 && (!j.error || /ruta no existe/i.test(j.error))) throw new Error('Esta conexión todavía no está lista en el servidor.')
-  if (!r.ok) throw new Error(j.error ?? `No pudimos conectar ${fuente}.`)
-  informes.delete(id)
-  if (j.conectada === false) return { ok: false, detalle: 'Tu empresa todavía no conecta su SII en Fapro.', enrolamientoUrl: j.enrolamientoUrl ?? null }
-  const quien = j.negocio ?? j.empresa
-  const partes = [quien, j.meses ? `${j.meses} meses` : null, j.ventasMes ? `vende ${millones(j.ventasMes)} al mes según ${fuente}` : null].filter(Boolean)
-  return { ok: true, detalle: partes.join(' · ') || 'Conectado.' }
-}
+const POST_JSON = (cuerpo: unknown): RequestInit => ({ method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(cuerpo) })
 
 /** HiGestio en tiempo real: el subdominio del negocio y su código de conexión. La llave la pone el servidor. */
-export function conectarHiGestio(subdominio: string, codigo: string): Promise<Conexion> {
-  return conectar('higestio', { subdominio: subdominio.trim().toLowerCase(), codigo: codigo.trim() }, 'tu sistema de ventas')
+export async function conectarHiGestio(subdominio: string, codigo: string): Promise<Conexion> {
+  const { status, j, id } = await llamarConexion('higestio', POST_JSON({ subdominio: subdominio.trim().toLowerCase(), codigo: codigo.trim() }))
+  if (status >= 400) throw new Error(errorSimple(j) ?? 'No pudimos conectar tu sistema de ventas. Vuelve a intentar en un rato.')
+  informes.delete(id)
+  return { ok: true, detalle: detalleDe(j, 'tu sistema de ventas') }
 }
 
-/** El SII por Fapro, con el RUT de la empresa. Si no está conectada, trae la página de Fapro para conectarla. */
-export function conectarFapro(rut: string): Promise<Conexion> {
-  return conectar('fapro', { rut: rut.trim() }, 'el SII')
+/** Lo que la empresa acepta antes de dar su Clave SII. Se muestra tal cual; el servidor exige la misma versión. */
+export interface TerminosSii {
+  version: string
+  titulo: string
+  puntos: string[]
+}
+
+export function leerTerminosSii(): Promise<TerminosSii> {
+  return api<TerminosSii>('/api/terminos/sii').catch((e) => {
+    throw new Error(paraLaPyme(e) ? e.message : 'No pudimos traer los términos para conectar el SII. Vuelve a intentar en un rato.', { cause: e })
+  })
+}
+
+/** Cómo va el SII: conectado, o Fapro todavía bajando los datos (puede tardar). */
+export interface EstadoSii {
+  conectada: boolean
+  sincronizando: boolean
+  detalle: string
+  /** El servidor pide aceptar de nuevo (los términos cambiaron de versión). */
+  pideTerminos?: boolean
+}
+
+const estadoSiiDe = (j: RespuestaConexion): EstadoSii => ({
+  conectada: Boolean(j.conectada),
+  sincronizando: Boolean(j.sincronizando),
+  detalle: j.conectada ? detalleDe(j, 'el SII') : '',
+})
+
+/**
+ * Conecta el SII por Fapro con la Clave SII de la empresa, después de aceptar los términos. La clave va una
+ * sola vez en el cuerpo: aquí no se guarda en ningún lado. Sin clave solo sirve si ya conectó HiGestio con el
+ * mismo RUT. 200 = conectada; 202 = la clave sirve y Fapro está bajando los datos (se sigue con estadoSii).
+ */
+export async function conectarSii(clave: string, versionTerminos: string): Promise<EstadoSii> {
+  const cuerpo: Record<string, unknown> = { acepta: true, versionTerminos }
+  if (clave) cuerpo.clave = clave
+  const { status, j, id } = await llamarConexion('fapro', POST_JSON(cuerpo))
+  if (status === 400 && j.pideTerminos) return { conectada: false, sincronizando: false, detalle: '', pideTerminos: true }
+  if (status >= 400) throw new Error(errorSimple(j) ?? 'No pudimos conectar tu SII. Vuelve a intentar en un rato.')
+  informes.delete(id)
+  return estadoSiiDe(j)
+}
+
+/** Pregunta cómo va la conexión del SII (mientras Fapro baja los datos, o al volver a la pantalla). */
+export async function estadoSii(): Promise<EstadoSii> {
+  const { status, j, id } = await llamarConexion('fapro')
+  if (status >= 400) throw new Error(errorSimple(j) ?? 'No pudimos saber cómo va tu SII.')
+  if (j.conectada) informes.delete(id)
+  return estadoSiiDe(j)
 }
 
 /** La carpeta para un banco: requisitos, lo que ya juntamos y cómo conseguir lo que falta. */
@@ -659,7 +739,7 @@ export async function urlCarpeta(financista: string): Promise<string> {
 
 /** Baja la carpeta y la guarda en el computador. Si el servidor no la tiene, lo dice en simple. */
 export async function descargarCarpeta(financista: string): Promise<string> {
-  const r = await fetch(await urlCarpeta(financista))
+  const r = await fetch(`${await urlCarpeta(financista)}&descargar=1`)
   if (!r.ok) {
     const j = (await r.json().catch(() => ({}))) as { error?: string }
     if (r.status === 404 && (!j.error || /ruta no existe/i.test(j.error))) throw new Error('La descarga todavía no está lista en el servidor.')
@@ -711,7 +791,9 @@ export interface AvisosLlamada {
  */
 export async function hablarConElAgente(pd: Pedido, avisos: AvisosLlamada): Promise<Llamada | null> {
   const id = await sesion(pd)
-  const t = await api<{ token: string | null; variables?: Record<string, string | number | boolean> }>(`/api/token?sesion=${id}`)
+  const t = await api<{ token: string | null; variables?: Record<string, string | number | boolean>; vozApagada?: boolean; motivo?: string }>(`/api/token?sesion=${id}`)
+  // Empresa real: la voz queda apagada hasta que Danilo la prenda (VOZ_CON_DATOS_REALES). El motivo es para la pyme.
+  if (!t.token && t.vozApagada) throw Object.assign(new Error(t.motivo ?? 'La entrevista por voz todavía no está disponible.'), { sinVoz: true })
   if (!t.token) return null
   avisos.modo('conectando')
   const url: string = CLIENTE_ELEVENLABS

@@ -242,7 +242,10 @@ function SeccionAgente({ entrevista, dudas, pd, alTerminar }: { entrevista: Entr
       llamada.current = l
     } catch (e) {
       setVivo(null)
-      setAviso(`No se pudo conectar con el agente (${e instanceof Error ? e.message : String(e)}). Puedes ver la entrevista grabada.`)
+      const texto = e instanceof Error ? e.message : String(e)
+      // Empresa real: el servidor dice por qué no hay voz, en simple. Se muestra tal cual.
+      if ((e as { sinVoz?: boolean }).sinVoz) setAviso(texto)
+      else setAviso(`No se pudo conectar con el agente (${texto}).${config.respaldoFicticio ? ' Puedes ver la entrevista grabada.' : ' Vuelve a intentar en un rato.'}`)
     }
   }
   const colgar = () => void llamada.current?.colgar()

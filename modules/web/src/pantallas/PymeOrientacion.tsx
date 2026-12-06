@@ -11,6 +11,7 @@ import { Cargando, Chip, Contador, Navegacion, Pasos, Tarjeta } from '../compone
 import {
   descargarCarpeta,
   enviarCarpeta,
+  urlCarpeta,
   leerOrientacion,
   leerPerfil,
   leerPyme,
@@ -216,6 +217,14 @@ function Carpeta({ f, correoInicial }: { f: Financista; correoInicial: string })
   const [bajando, setBajando] = useState(false)
   const [enviando, setEnviando] = useState(false)
   const [aviso, setAviso] = useState<{ ok: boolean; texto: string } | null>(null)
+  const [url, setUrl] = useState<string | null>(null)
+  useEffect(() => {
+    let vivo = true
+    urlCarpeta(f.id).then((u) => vivo && setUrl(u), () => {})
+    return () => {
+      vivo = false
+    }
+  }, [f.id])
 
   const bajar = async () => {
     setBajando(true)
@@ -255,6 +264,11 @@ function Carpeta({ f, correoInicial }: { f: Financista; correoInicial: string })
         <button className="btn btn-primario" onClick={bajar} disabled={bajando || enviando}>
           {bajando ? 'Armando tu carpeta…' : 'Descargar mi carpeta'}
         </button>
+        {url && (
+          <a className="btn btn-fantasma" href={url} target="_blank" rel="noreferrer">
+            Abrir para imprimir o guardar en PDF ↗
+          </a>
+        )}
         <form className="ficha-correo" onSubmit={enviar}>
           <input
             className="campo"
@@ -595,7 +609,7 @@ export function PymeOrientacion() {
             <div>
               <h2 style={{ fontSize: 'var(--text-xl)' }}>Dónde tienes más chance</h2>
               <p className="nota" style={{ margin: 0 }}>
-                Es una guía con los requisitos públicos de cada uno: ninguno te aprobó nada todavía, y la lista no depende de quién nos paga.
+                {o.aviso ?? 'Es una guía con los requisitos públicos de cada uno: ninguno te aprobó nada todavía, y la lista no depende de quién nos paga.'}{' '}
                 Elige uno para ver todo lo que pide y llevarte tu carpeta.
               </p>
             </div>

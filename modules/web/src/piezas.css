@@ -326,3 +326,12 @@
     .ficha-docs dl { grid-template-columns: 1fr; }
   }
 }
+
+/* Conectar el SII con la Clave SII (06-12): términos, "Acepto" y la clave. */
+@layer components {
+  .terminos { padding: 14px 16px; border: 1px solid var(--color-linea); border-radius: var(--radius-md); background: #fafafa;
+              font-size: var(--text-sm); }
+  .terminos ul { margin: 8px 0 0; padding-left: 18px; display: grid; gap: 6px; list-style: disc; }
+  .acepto { display: flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 600; cursor: pointer; }
+  .acepto input { width: 20px; height: 20px; accent-color: var(--color-negro); }
+}
