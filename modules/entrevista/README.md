@@ -31,7 +31,7 @@ El agente nunca promete un crédito: la decisión de prestar la toma siempre una
   - la voz *Catalina - Chilean Spanish*, con `eleven_v4_turbo`;
   - español, hora de Santiago y un máximo de 15 minutos por llamada.
 - **Desplegado en Dokploy** (06-12, mañana) en https://apta.higestio.com, el dominio final (Danilo, 06-12), siempre con la panadería ficticia. Ver «Desplegado en Dokploy», más abajo.
-- Las 38 pruebas pasan (`npm run probar`) y los tipos compilan (`npm run tipos`).
+- Las 48 pruebas pasan (`npm run probar`; 8 son del camino de una empresa real) y los tipos compilan (`npm run tipos`).
 - **Dudas desde el analista** (06-12, mañana): conectado en el servidor, la pantalla, el informe y el respaldo grabado. Con el visto bueno de Danilo, `actualizar` lo subió a ElevenLabs: el prompt nuevo, el saludo `{{apertura}}`, las dudas con id del analista (sin lista fija) y los datos post-llamada `dudas_estados` y `todo_calzaba` (revisado con la API).
 - **Lo que falta subir, los documentos y el informe** andan (06-12, mañana). El agente en ElevenLabs ya tiene las 6 herramientas, con `pedir_documento`, y el prompt nuevo: lo subió `actualizar` con el visto bueno de Danilo.
 - Primera entrevista real con voz el 06-12 a las 04:26, con la panadería. Las herramientas respondieron por el túnel, las dudas 01 y 02 quedaron validadas con las cifras correctas y la evaluación de ElevenLabs no encontró promesas ni cifras inventadas. Se cortó antes de la duda 03.
@@ -88,6 +88,39 @@ Danilo lo autorizó el 06-12 con estas reglas:
 - Al terminar, vuelve a `npm run servidor`. Mientras el túnel está arriba, quien tenga la dirección puede ver esos datos.
 
 Como es persona natural con giro, no tiene representante legal en el SII: el modelo de riesgo no lo califica (compuerta G1) y queda "Sin nota", en rojo. La pantalla, el informe y el agente lo dicen así, sin inventar un número. Si el analista falla, las dudas salen del cruce, como antes: la caída de las ventas en el SII, la deuda con la Tesorería sin convenio y el uso de la plata, numeradas 01 a 03.
+
+## Empresas reales (desde el 06-12)
+
+Danilo, el 06-12: en apta.higestio.com entran empresas reales y la panadería ficticia se apaga por ahora (`DEMO_PANADERIA=0` en Dokploy). Sin esa variable, la panadería sigue como siempre (las pruebas y `npm run grabado` la usan).
+
+**El camino.**
+
+1. **Entra.** `POST /api/sesion` con `{monto, plazoMeses, declarado}`. `declarado` trae lo que la pyme contó en el onboarding: `{nombre, rut, cargo, correo, empresaRut, empresaNombre, rubro, region, desde, ventasMes, medios[], registro, paraQue}`. El servidor valida el RUT (dígito verificador), el correo, el monto (de $100.000 a $2.000 millones) y el plazo (1 a 120 meses), y responde 201 con la sesión (`id`, `conexiones`). Si algo no sirve, responde 400 con `{error}` en simple. Sin `declarado` y con la panadería apagada, también responde 400.
+2. **Conecta HiGestio.** `POST /api/sesion/:id/conexion/higestio` con `{subdominio, codigo}`. El código se compara con `HIGESTIO_CODIGOS`, y solo si calza se llama a HiGestio con la llave de financiamiento (que nunca sale del servidor). Responde `{ok, negocio, meses, ventasMes, desde, hasta}`; `ventasMes` es el promedio con IVA, menos lo devuelto.
+3. **Conecta el SII (Fapro).** `POST /api/sesion/:id/conexion/fapro` con `{rut?, codigo?}` (si no viene el RUT, usa el de la empresa).
+   - Si Fapro no la tiene: `{conectada: false, enrolamientoUrl}`. Ahí la empresa pone su clave del SII y firma el mandato en Fapro; Apta nunca ve la clave.
+   - Si está en la cartera de Fapro, hay que probar que es suya, porque cualquiera puede saber un RUT: el mismo RUT del negocio de HiGestio que ya conectó, o su código en `FAPRO_CODIGOS`. Sin eso responde 403 con `pideCodigo: true`.
+   - Si es suya: `{conectada: true, empresa, meses, ventasMes}` (boletas y facturas con IVA, promedio de los últimos 12 meses cerrados).
+4. **El informe y las dudas** salen solo de lo que conectó. Sin nada conectado, el informe responde 409.
+5. **La carpeta para el financista** (solo con la orientación pagada): `GET /api/sesion/:id/carpeta?financista=ID` la entrega en HTML para imprimir (`&descargar=1` la baja como archivo). Trae lo que pide la empresa, los requisitos del financista en frases, los documentos y cómo conseguir cada uno, las ventas por fuente, las obligaciones, los socios, lo que revisamos y los documentos que subió.
+6. **Mandarla.** `POST /api/sesion/:id/carpeta/enviar` con `{financista, correo}` la manda por Resend, con la carpeta adjunta y respuesta al correo de la empresa. Responde `{enviado: true, a, id}`. Si Resend falla responde 502: nunca se finge un envío. Hasta 5 envíos por sesión.
+
+Errores de las conexiones: 400 (falta o no sirve un dato), 403 (código que no calza, o el negocio no da permiso en HiGestio), 404 (no hay un negocio con ese subdominio), 409 (la sesión es la de ejemplo), 429 (8 intentos fallidos en 15 minutos con el mismo negocio o RUT), 502 (HiGestio o Fapro no respondieron) y 503 (falta configurar algo en el servidor). Los códigos se comparan en tiempo constante.
+
+**Qué se usa con una empresa real.** Cada sesión real corre con sus propios modos (`conModos`, en `../senales/src/base.ts`), sin tocar los del servidor:
+
+- Fapro y HiGestio, en real, solo si los conectó; si no, apagados.
+- Croma, en real (las sanciones de la CMF con los nombres de los socios, como en la prueba privada).
+- Payku y Fintoc, apagados: sus datos de prueba se mezclarían con los reales. La orientación pagada sí usa Payku, con el modo del servidor.
+- Claude, apagado: el guion del analista sale de la plantilla y los documentos subidos los revisa una persona. Nada de la empresa va a Anthropic.
+- Sin respaldo grabado: si una API falla, falla; no se rellena con datos de ejemplo. Y nada se graba con `GRABAR`.
+- **La voz**, apagada: `/api/token` responde `{token: null, vozApagada: true, motivo}`, porque el agente de ElevenLabs piensa con Claude y las cifras de la empresa pasarían por ElevenLabs y por Anthropic. Se prende con `VOZ_CON_DATOS_REALES=1`, solo si Danilo lo decide.
+
+`/salud` dice si la panadería está prendida (`demo`) y qué está configurado (`conexiones`: `higestio`, `fapro`, `faproEnrolamiento`, `correo`, `vozConDatosReales`), solo con sí o no, nunca los valores.
+
+**Pruebas.** `pruebas/empresa-real.prueba.ts` (8 pruebas) simula HiGestio, Fapro y Resend con un `fetch` falso y datos inventados (Almacén La Esquina). No llama a nadie.
+
+**Falta.** Fapro no documenta la forma de `/estado`: se acepta `conectada`, `connected` o un estado que lo diga, y hay que confirmarlo con una empresa de verdad. Tampoco se buscó si Fapro entrega los documentos del SII en un ZIP.
 
 ## Las dudas salen del analista
 
@@ -166,6 +199,14 @@ Ninguna llave va en el código. `npm run servidor` y `npm run elevenlabs` leen p
 | `PRECIO_ORIENTACION_CLP` | `.env` | Lo que paga la pyme por la orientación sobre su documentación. Por defecto, 35990 (Danilo, 06-12). `PRECIO_DUDAS_CLP`, el nombre viejo, también sirve. |
 | `MODO_CLAUDE` | `.env` | `grabado` o `real`, para leer los documentos (ver arriba). |
 | `ANTHROPIC_API_KEY` | `.env` | Solo con `MODO_CLAUDE=real`, si no usas `ant auth login`. |
+| `DEMO_PANADERIA` | Dokploy | `0` apaga la panadería ficticia: solo entran empresas reales. |
+| `HIGESTIO_CODIGOS` | Dokploy | El código de conexión de cada negocio: `subdominio:codigo,…`. |
+| `HIGESTIO_FINANCIAMIENTO_LLAVE` | Dokploy | La llave para leer las ventas de HiGestio (la del módulo financiamiento). `HIGESTIO_API_URL` cambia la dirección (por defecto, https://api.higestio.com/api). |
+| `FAPRO_EMAIL`, `FAPRO_PASSWORD` | Dokploy | La cuenta de Apta en Fapro. |
+| `FAPRO_ENROLAMIENTO_URL` | Dokploy | La página de Fapro donde una empresa nueva conecta su SII. |
+| `FAPRO_CODIGOS` | Dokploy | El código de una empresa que ya está en Fapro y no conectó HiGestio con el mismo RUT: `76123456-7:codigo,…`. |
+| `RESEND_API_KEY`, `CORREO_REMITENTE` | Dokploy | Para mandar la carpeta. El remitente tiene que ser de un dominio verificado en Resend. |
+| `VOZ_CON_DATOS_REALES` | Dokploy | `1` deja hablar por voz a una empresa real. Apagado mientras Danilo no lo decida. |
 
 Los ejemplos de todas las variables están en `.env.example`.
 
@@ -204,12 +245,13 @@ Todas responden 200 con el contrato del equipo, `{ok, data, error, source, ms}`,
 
 - `prompt.md`: el prompt de voz (español de Chile, tuteo, frases cortas).
 - `src/`:
-  - `servidor.ts`: `/api/sesion`, `/api/token` (gratis), la orientación pagada (`/api/sesion/:id/orientacion`), `/api/grabacion`, la subida de documentos, el informe, `/tools/*` y `/salud`;
+  - `servidor.ts`: `/api/sesion`, `/api/token` (gratis), la orientación pagada (`/api/sesion/:id/orientacion`), las conexiones y la carpeta de una empresa real, `/api/grabacion`, la subida de documentos, el informe, `/tools/*` y `/salud`;
   - `herramientas.ts`, `dudas.ts` (las del analista y las del cruce), `financistas.ts`, `sesiones.ts` (llama al analista y recalifica), `caso-demo.ts`, `caso-privado.ts` y `texto.ts`;
-  - `pendientes.ts` (qué documento cierra cada duda), `analisis.ts` (la lectura con Claude), `documentos.ts` (las reglas) e `informe.ts`.
+  - `pendientes.ts` (qué documento cierra cada duda), `analisis.ts` (la lectura con Claude), `documentos.ts` (las reglas) e `informe.ts`;
+  - `caso-real.ts` (la empresa real que entra por el onboarding y sus modos), `conexiones.ts` (HiGestio y Fapro) y `carpeta.ts` (la carpeta para el financista y el envío por Resend).
 - `public/index.html`: la pantalla, con pagar y hablar, la conversación, las dudas, lo que falta subir y el trace. Usa `@elevenlabs/client` desde jsDelivr.
 - `public/informe.html`: el informe financiero. `public/demo/`: la cotización ficticia.
-- `pruebas/agente.prueba.ts`: las pruebas de las herramientas, el servidor y la simulación de la entrevista contra el servidor. También revisa que la config y el respaldo estén al día.
+- `pruebas/agente.prueba.ts`: las pruebas de las herramientas, el servidor y la simulación de la entrevista contra el servidor. También revisa que la config y el respaldo estén al día. `pruebas/empresa-real.prueba.ts`: el camino de una empresa real.
 - `respaldo/`: la entrevista grabada (`entrevista.json` y `guion.md`). Se rehace con `npm run respaldo`.
 - `config/`: lo que se manda a ElevenLabs. `creado.json` guarda los ids.
 - `datos/analisis-grabado/`: lo leído de los documentos de la demo, por sha256.
@@ -230,7 +272,8 @@ Todas responden 200 con el contrato del equipo, `{ok, data, error, source, ms}`,
 - **Datos reales:** la empresa de la prueba privada es real, así que no se usa en la demo. Antes de mostrar una conversación bajada con `bajar`, revisa que no tenga datos reales.
 - **Documentos reales:** con `MODO_CLAUDE=real`, lo que se sube va a la API de Anthropic. En la prueba privada, no subas documentos de la empresa real sin que Danilo lo diga.
 - **El informe de la prueba privada** trae datos reales: no se comparte ni se muestra.
-- **Adaptadores y analista:** se usan tal cual desde `../senales/src/index.ts` y `../analista/src/index.ts`, y no se editan, porque los mantiene otra sesión.
+- **Adaptadores y analista:** se usan desde `../senales/src/index.ts` y `../analista/src/index.ts`. El 06-12 se les agregó lo mínimo para las empresas reales: los modos por sesión (`conModos`, el modo `apagado` y `sinRespaldo` en `base.ts`), Payku apagado en `payku.ts` y la plantilla del analista cuando Claude está apagado (`redactar.ts`).
+- **Empresas reales en público:** antes de prender `DEMO_PANADERIA=0` en Dokploy, Danilo tiene que confirmar que se muestren datos reales en apta.higestio.com (hasta el 06-12 la regla era «todo ficticio»).
 - **IVA en el mes atípico:** el texto del analista dice "en diciembre de 2025 vendiste 8,57 millones" (sin IVA), y la tabla del informe muestra 10,2 en el SII (con IVA). Falta que el analista diga "sin IVA": se lo pedí a la sesión que lo mantiene.
 
 ## Desplegado en Dokploy
@@ -240,7 +283,7 @@ Todas responden 200 con el contrato del equipo, `{ok, data, error, source, ms}`,
 - **Cómo se sube un cambio.** La cuenta de GitHub de Dokploy no ve este repo, así que se sube un zip (proveedor Drop). Primero haz commit, después corre `npm run dokploy:zip` y, en Dokploy, ve a entrevista → General → Drop, sube el zip y aprieta Deploy. El zip lleva solo lo que está en el último commit.
 - **Variables.** `ELEVENLABS_AGENT_ID` y `URL_PUBLICA` no son secretas. `ELEVENLABS_API_KEY` y `TOOL_SECRET` las pega Danilo en Dokploy y nunca van en el código. Si cambia una variable, hay que volver a apretar Deploy.
 - **ElevenLabs.** Para que el agente llame al despliegue: `URL_PUBLICA=https://apta.higestio.com npm run elevenlabs -- actualizar`, con la key en `.env`. Es una acción hacia afuera: pide el visto bueno de Danilo antes.
-- **Qué corre.** Siempre la panadería, con `USE_MOCKS=1` y `MODO_CLAUDE=grabado`; la voz, en vivo (`MODO_ELEVENLABS=real`). Payku sigue simulado. `DESPLIEGUE=dokploy` apaga la prueba privada aunque alguien ponga `CASO=privado`.
+- **Qué corre.** Hasta el 06-12, siempre la panadería, con `USE_MOCKS=1` y `MODO_CLAUDE=grabado`; la voz, en vivo (`MODO_ELEVENLABS=real`). Payku sigue simulado. `DESPLIEGUE=dokploy` apaga la prueba privada aunque alguien ponga `CASO=privado`. Para empresas reales (ver «Empresas reales»), Danilo pone en Dokploy `DEMO_PANADERIA=0` y las variables de HiGestio, Fapro y Resend; el código no cambia.
 - **Si cambia el modelo de riesgo.** Corre `npm run respaldo` y `npm run probar`, haz commit y sube un zip nuevo.
 
 ## En el repo del equipo

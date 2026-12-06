@@ -1,5 +1,6 @@
 // La pyme de la demo y lo que declaró en la pantalla "Tu pedido". Todo ficticio (regla de Payku).
 // La empresa real de la prueba privada (HiGestio y Fapro) nunca va aquí.
+import type { Declarado } from './caso-real.ts';
 
 export interface Pedido {
   /** Pesos que pide. */
@@ -35,6 +36,16 @@ export interface CasoPyme {
    * ruido y el guion se arma en torno a eso. Sin él (la prueba privada), salen del cruce de dudas.ts.
    */
   analista?: { slug: string; rubro: string };
+  /**
+   * Una empresa real que entró por el onboarding (caso-real.ts): lo que declaró y lo que conectó. Sin esto, es
+   * la panadería ficticia o la prueba privada.
+   */
+  real?: {
+    declarado: Declarado;
+    /** El SII vía Fapro: la empresa está en la cartera y se probó que es suya. */
+    fapro: boolean;
+    higestio: { subdominio: string; negocio: string; rut: string | null } | null;
+  };
 }
 
 export function casoDemo(): CasoPyme {
