@@ -1,0 +1,26 @@
+# Modelo de riesgo (Marco): pruebas propias del módulo + pruebas a ciegas con el dataset sintético.
+name: riesgo
+on:
+  push:
+    branches: [main]
+    paths: ["modules/riesgo/**", "demo/fixtures/pymes/**", "pruebas/riesgo/**", ".github/workflows/riesgo.yml"]
+  pull_request:
+    paths: ["modules/riesgo/**", "demo/fixtures/pymes/**", "pruebas/riesgo/**", ".github/workflows/riesgo.yml"]
+  workflow_dispatch:
+concurrency: { group: "${{ github.workflow }}-${{ github.ref }}", cancel-in-progress: true }
+permissions: { contents: read }
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env: { USE_MOCKS: "1", PYTHONIOENCODING: utf-8 }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Pruebas del módulo
+        run: python -m unittest discover -s modules/riesgo/tests -v
+      - name: Dataset sintético y pruebas a ciegas
+        run: |
+          python pruebas/riesgo/generar_sinteticas.py
+          python -m unittest discover -s pruebas/riesgo -v

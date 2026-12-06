@@ -32,3 +32,6 @@ modules/riesgo/diagramas/modelo-interactivo.html
 modules/riesgo/investigacion/distribuciones-estocasticas.md
 modules/riesgo/resultados/
 demo/fixtures/pymes/*/esperado.json
+
+# Dataset sintético de riesgo: se regenera con python3 pruebas/riesgo/generar_sinteticas.py
+pruebas/riesgo/pymes/
