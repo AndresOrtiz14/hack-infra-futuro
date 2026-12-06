@@ -22,6 +22,7 @@
 //   GET  /                  el front del equipo (modules/web, ya construido en modules/web/dist)
 //   GET  /prueba            pantalla de prueba (public/index.html); es la de / si el front no está construido
 //   GET  /demo/:archivo     documentos ficticios de la demo (public/demo/)
+//   *    /fapro-simulado/…  con FAPRO_SIMULADO=1, un Fapro de mentira con los negocios de prueba (senales/src/fapro-simulado.ts)
 import { createServer } from 'node:http';
 import type { IncomingMessage, Server, ServerResponse } from 'node:http';
 import { existsSync, readFileSync, statSync } from 'node:fs';
@@ -29,6 +30,7 @@ import { extname, join, normalize, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { timingSafeEqual } from 'node:crypto';
 import { elevenlabs, modo, payku } from '../../senales/src/index.ts';
+import { atenderFaproSimulado, faproSimuladoActivo } from '../../senales/src/fapro-simulado.ts';
 import { casoActivo, modoPrivado } from './caso-privado.ts';
 import { ErrorDocumento, MAX_BYTES, recibirDocumento } from './documentos.ts';
 import { aperturaGenerica } from './config-elevenlabs.ts';
@@ -173,6 +175,9 @@ export function crearServidor(): Server {
     const url = new URL(req.url ?? '/', 'http://x');
     const ruta = url.pathname;
     try {
+      // Fapro simulado (FAPRO_SIMULADO=1): los negocios de prueba, para probar el flujo real sin datos reales.
+      if (faproSimuladoActivo() && (await atenderFaproSimulado(req, res, url))) return;
+
       if (req.method === 'GET' && ruta === '/salud') {
         return json(res, 200, {
           ok: true,
@@ -186,6 +191,7 @@ export function crearServidor(): Server {
             fapro: Boolean(process.env.FAPRO_EMAIL && process.env.FAPRO_PASSWORD),
             correo: Boolean(process.env.RESEND_API_KEY && process.env.CORREO_REMITENTE),
             vozConDatosReales: process.env.VOZ_CON_DATOS_REALES === '1',
+            faproSimulado: faproSimuladoActivo(),
           },
           modos: Object.fromEntries((['fapro', 'payku', 'fintoc', 'croma', 'elevenlabs'] as const).map((f) => [f, modo(f)])),
           herramientas: HERRAMIENTAS.map((h) => h.nombre),
