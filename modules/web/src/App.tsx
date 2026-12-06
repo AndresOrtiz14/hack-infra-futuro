@@ -47,6 +47,9 @@ export function App() {
         {/* Pantallas de trabajo del equipo: solo en desarrollo, no en el sitio publicado. */}
         {import.meta.env.DEV && <Route path="mockups" element={<Mockups />} />}
         {import.meta.env.DEV && <Route path="estilos" element={<Estilos />} />}
+        {/* Payku vuelve aquí después de pagar (PAYKU_URL_RETORNO): sin esta ruta caía en la portada y la pyme
+            repetía el formulario y el primer análisis (Danilo, 06-12). La orientación ya muestra lo pagado. */}
+        <Route path="pago-listo" element={<Navigate to="/pyme/orientacion" replace />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
     </Routes>
