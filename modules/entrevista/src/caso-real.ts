@@ -1,7 +1,8 @@
 // Una empresa real que entra por apta.higestio.com (Danilo, 06-12: "elimina la panaderia ficticia por ahora").
 // Sus datos salen solo de lo que conectó: el SII vía Fapro y su sistema de ventas HiGestio. Payku y Fintoc quedan
-// apagados para no mezclar datos de ejemplo con los reales, Claude nunca (ni el guion ni los documentos: sus datos
-// no van a Anthropic mientras Danilo no lo diga) y nada se graba.
+// apagados para no mezclar datos de ejemplo con los reales, y nada se graba. Claude sí lee sus datos (el guion y los
+// documentos) cuando el servidor tiene MODO_CLAUDE=real (Danilo, 06-12: "los datos los tiene que tomar el modelo y lo
+// tiene que tomar claude como ya habiamos acordado").
 import { normalizarRut } from '../../senales/src/base.ts';
 import type { ModosDeSesion } from '../../senales/src/base.ts';
 import type { CasoPyme } from './caso-demo.ts';
@@ -112,7 +113,7 @@ export function casoReal(b: Record<string, unknown>): { caso: CasoPyme } | { err
   };
 }
 
-/** Lo que usa una empresa real: solo lo que conectó, en real y sin respaldo grabado; Claude apagado. */
+/** Lo que usa una empresa real: solo lo que conectó, en real y sin respaldo grabado; Claude como diga MODO_CLAUDE. */
 export function modosReales(c: CasoPyme): ModosDeSesion {
   return {
     modos: {
@@ -122,7 +123,8 @@ export function modosReales(c: CasoPyme): ModosDeSesion {
       croma: 'real',
       payku: 'apagado',
       fintoc: 'apagado',
-      claude: 'apagado',
+      // Sin MODO_CLAUDE=real no hay respaldo grabado que sirva: queda apagado (plantilla y revisión de una persona).
+      claude: process.env.MODO_CLAUDE === 'real' ? 'real' : 'apagado',
     },
     sinRespaldo: true,
   };

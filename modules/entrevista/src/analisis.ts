@@ -80,7 +80,7 @@ export const TIPOS_MIME = ['application/pdf', 'image/png', 'image/jpeg', 'image/
 type MimeImagen = 'image/png' | 'image/jpeg' | 'image/webp';
 
 export function modoAnalisis(): 'real' | 'grabado' | 'apagado' {
-  // Una empresa real: sus documentos no van a Anthropic mientras Danilo no lo diga; los revisa una persona.
+  // Una empresa real: Claude lee sus documentos si el servidor tiene MODO_CLAUDE=real; si no, los revisa una persona.
   const deSesion = modosActuales()?.modos.claude;
   if (deSesion) return deSesion;
   const m = process.env.MODO_CLAUDE;

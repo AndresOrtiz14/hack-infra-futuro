@@ -115,7 +115,7 @@ Errores de la conexión con HiGestio: 400 (falta o no sirve un dato), 403 (códi
 - Fapro y HiGestio, en real, solo si los conectó; si no, apagados.
 - Croma, en real (las sanciones de la CMF con los nombres de los socios, como en la prueba privada).
 - Payku y Fintoc, apagados: sus datos de prueba se mezclarían con los reales. La orientación pagada sí usa Payku, con el modo del servidor.
-- Claude, apagado: el guion del analista sale de la plantilla y los documentos subidos los revisa una persona. Nada de la empresa va a Anthropic.
+- Claude, como diga `MODO_CLAUDE`. Desde el 06-12, con `MODO_CLAUDE=real` (Dokploy), Claude escribe el guion del analista y lee los documentos subidos con los datos de la empresa real. Danilo: "los datos los tiene que tomar el modelo y lo tiene que tomar claude como ya habiamos acordado". Sin `MODO_CLAUDE=real`, el guion sale de la plantilla y los documentos los revisa una persona.
 - Sin respaldo grabado: si una API falla, falla; no se rellena con datos de ejemplo. Y nada se graba con `GRABAR`.
 - **La voz**, apagada: `/api/token` responde `{token: null, vozApagada: true, motivo}`, porque el agente de ElevenLabs piensa con Claude y las cifras de la empresa pasarían por ElevenLabs y por Anthropic. Se prende con `VOZ_CON_DATOS_REALES=1`, solo si Danilo lo decide.
 

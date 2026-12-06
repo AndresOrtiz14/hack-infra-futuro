@@ -224,7 +224,7 @@ export function revisar(c: Contexto, data: unknown, entrada: string): { redaccio
 // ---------- la llamada ----------
 
 function modo(): 'real' | 'grabado' {
-  // Una empresa real (modos de sesión con claude apagado): sus datos no van a Anthropic; sale la plantilla.
+  // Con los modos de sesión de una empresa real, claude va apagado si el servidor no tiene MODO_CLAUDE=real: sale la plantilla.
   const deSesion = modosActuales()?.modos.claude;
   if (deSesion === 'apagado' || deSesion === 'grabado') return 'grabado';
   const m = process.env.MODO_CLAUDE;

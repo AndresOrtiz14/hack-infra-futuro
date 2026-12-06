@@ -338,9 +338,8 @@ describe('empresa real: informe, voz y carpeta', () => {
     return id;
   };
 
-  test('el informe sale solo de lo conectado: sin Payku ni banco de ejemplo, y nada va a Anthropic', async () => {
-    // Aunque el servidor tenga Claude en real, una empresa real no se manda a Anthropic.
-    entorno({ ...conHiGestio, ...conFapro, MODO_CLAUDE: 'real', ANTHROPIC_API_KEY: 'sk-ant-de-prueba' });
+  test('el informe sale solo de lo conectado: sin Payku ni banco de ejemplo; sin MODO_CLAUDE=real, nada va a Anthropic', async () => {
+    entorno({ ...conHiGestio, ...conFapro, MODO_CLAUDE: 'grabado', ANTHROPIC_API_KEY: 'sk-ant-de-prueba' });
     const id = await conectarTodo();
     const inf = await pedir(`/api/sesion/${id}/informe`);
     assert.equal(inf.status, 200, JSON.stringify(inf.body).slice(0, 300));
@@ -351,6 +350,16 @@ describe('empresa real: informe, voz y carpeta', () => {
     assert.ok(!llamadasAfuera.some((x) => x.url.includes('anthropic')), 'nada a Anthropic');
     assert.ok(!llamadasAfuera.some((x) => /payku|fintoc/.test(x.url)), 'ni Payku ni Fintoc');
     if (inf.body.calificacion) assert.notEqual(inf.body.calificacion.guion, 'claude');
+  });
+
+  test('con MODO_CLAUDE=real, Claude toma los datos de la empresa real (Danilo, 06-12)', async () => {
+    // "los datos los tiene que tomar el modelo y lo tiene que tomar claude como ya habiamos acordado".
+    entorno({ ...conHiGestio, ...conFapro, MODO_CLAUDE: 'real', ANTHROPIC_API_KEY: 'sk-ant-de-prueba' });
+    const id = await conectarTodo();
+    const inf = await pedir(`/api/sesion/${id}/informe`);
+    assert.equal(inf.status, 200, JSON.stringify(inf.body).slice(0, 300));
+    assert.ok(llamadasAfuera.some((x) => x.url.includes('anthropic')), 'el analista le pide el guion a Claude');
+    assert.ok(!llamadasAfuera.some((x) => /payku|fintoc/.test(x.url)), 'ni Payku ni Fintoc');
   });
 
   test('la voz queda apagada para una empresa real hasta que Danilo la prenda', async () => {
