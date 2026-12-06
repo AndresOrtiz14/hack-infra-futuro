@@ -609,8 +609,11 @@ export function PymeOrientacion() {
               </p>
             </div>
             <div className="orientacion-precio">
-              <div className="etiqueta">Pago único</div>
+              <div className="etiqueta">La consulta</div>
               <div className="orientacion-monto num">{plata(o.precio)}</div>
+              <p className="nota" style={{ margin: 0 }}>
+                <b>Y 1 % del crédito, solo si te lo adjudican.</b> Si no te lo dan, no pagas nada más.
+              </p>
               <button className="btn btn-primario" onClick={pagar} disabled={pagando || Boolean(esperando)}>
                 {pagando ? 'Abriendo Payku…' : esperando ? 'Esperando tu pago…' : 'Pagar con Payku'}
               </button>

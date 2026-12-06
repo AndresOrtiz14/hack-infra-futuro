@@ -317,10 +317,10 @@ describe('servidor: seguridad, entrevista gratis, orientación pagada y token', 
     const s = await getJson('/api/sesion', { method: 'POST' });
     const antes = await getJson(`/api/sesion/${s.body.id}/orientacion`);
     assert.equal(antes.status, 200);
-    assert.deepEqual(antes.body, { pagado: false, precio: 35_990, cobro: null, contenido: null });
+    assert.deepEqual(antes.body, { pagado: false, precio: 10_000, cobro: null, contenido: null });
     const c = await getJson(`/api/sesion/${s.body.id}/orientacion`, { method: 'POST' });
     assert.equal(c.status, 201);
-    assert.equal(c.body.cobro.monto, 35_990);
+    assert.equal(c.body.cobro.monto, 10_000);
     assert.equal(c.body.cobro.simulado, true);
     assert.equal(c.body.pagado, true, 'Payku grabado: el pago de prueba se aprueba solo');
     const otra = await getJson(`/api/sesion/${s.body.id}/orientacion`, { method: 'POST' });

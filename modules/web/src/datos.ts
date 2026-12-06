@@ -566,8 +566,8 @@ export interface Orientacion {
   enLaInterfaz: boolean
 }
 
-/** Precio de la orientación (Danilo, 06-12: $35.990); el que manda es el del servidor. Este, solo si no responde. */
-const PRECIO_RESPALDO = 35_990
+/** Precio de la consulta con el asesor (Danilo, 06-12: $10.000, más 1 % del crédito solo si se lo adjudican); el que manda es el del servidor. Este, solo si no responde. */
+const PRECIO_RESPALDO = 10_000
 const CLAVE_PAGO_LOCAL = 'apta-orientacion-v1'
 
 interface OrientacionServidor {

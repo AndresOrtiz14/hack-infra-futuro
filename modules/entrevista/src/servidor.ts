@@ -50,7 +50,7 @@ import type { Sesion } from './sesiones.ts';
 
 const aqui = (ruta: string) => fileURLToPath(new URL(ruta, import.meta.url));
 /** Lo que se paga es la orientación sobre la documentación financiera (Danilo, 06-12); la entrevista es gratis. */
-const precio = () => Number(process.env.PRECIO_ORIENTACION_CLP ?? process.env.PRECIO_DUDAS_CLP) || 35_990;
+const precio = () => Number(process.env.PRECIO_ORIENTACION_CLP ?? process.env.PRECIO_DUDAS_CLP) || 10_000; // Danilo, 06-12: $10.000 la consulta, y 1 % del crédito solo si se lo adjudican
 const WEB = aqui('../../web/dist');
 const TIPOS_WEB: Record<string, string> = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',

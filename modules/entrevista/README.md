@@ -20,7 +20,7 @@ Además:
 
 - La entrevista solo aclara lo que no cuadra; no ofrece financistas (Danilo, 06-12). Con qué banco o financista tiene más chance va en la orientación pagada, con los 24 financistas de `datos/financistas.json` y sus requisitos públicos.
 - Con todo eso se arma el **informe financiero**: las dos calificaciones, las ventas por fuente, las dudas, los documentos leídos, y lo que falta, cada cifra con su fuente. Los financistas no van en el informe: van solo en la orientación pagada (Danilo, 06-12).
-- Hablar con el agente es gratis. Lo que se paga es la orientación sobre la documentación financiera (Danilo, 06-12). `POST /api/sesion/:id/orientacion` crea el cobro de Payku, uno por sesión. `GET /api/sesion/:id/orientacion` entrega `{pagado, precio, cobro, contenido}`, y el contenido sale solo si está pagado: `{segmento, financistas, aviso}`, con los tres financistas que más calzan y el aviso de que es una guía. Cada financista trae su `ficha` completa: requisitos (con `otros` y `sin_morosidad`), `documentos` como `[{nombre, como}]` (`como` dice quién lo emite, cómo conseguirlo, costo y vigencia, o es `null` si la guía no lo tiene), monto y plazo máximos, garantías, tiempo de aprobación, canal, fuentes `[{url, tipo}]`, `verificado` y `campos_no_verificados`. Un dato `null` es que no se encontró: no se inventa. Cuesta $35.990 (Danilo, 06-12). En la demo y en la prueba privada el cobro es simulado.
+- Hablar con el agente es gratis. Lo que se paga es la orientación sobre la documentación financiera (Danilo, 06-12). `POST /api/sesion/:id/orientacion` crea el cobro de Payku, uno por sesión. `GET /api/sesion/:id/orientacion` entrega `{pagado, precio, cobro, contenido}`, y el contenido sale solo si está pagado: `{segmento, financistas, aviso}`, con los tres financistas que más calzan y el aviso de que es una guía. Cada financista trae su `ficha` completa: requisitos (con `otros` y `sin_morosidad`), `documentos` como `[{nombre, como}]` (`como` dice quién lo emite, cómo conseguirlo, costo y vigencia, o es `null` si la guía no lo tiene), monto y plazo máximos, garantías, tiempo de aprobación, canal, fuentes `[{url, tipo}]`, `verificado` y `campos_no_verificados`. Un dato `null` es que no se encontró: no se inventa. Cuesta $10.000, y Apta cobra además el 1 % del crédito solo si se lo adjudican a la pyme (Danilo, 06-12). En la demo y en la prueba privada el cobro es simulado.
 
 El agente nunca promete un crédito: la decisión de prestar la toma siempre una persona. Cada cifra que dice sale de una herramienta, y el estado de cada duda lo decide el código, no el modelo.
 
@@ -208,7 +208,7 @@ Ninguna llave va en el código. `npm run servidor` y `npm run elevenlabs` leen p
 | `URL_PUBLICA` | `.env` | La dirección https a la que llama ElevenLabs: https://apta.higestio.com (Dokploy) o la del túnel, si pruebas en el Mac. |
 | `TOOL_SECRET` | `.env` | Lo que ElevenLabs manda en el header `x-tool-secret`. En ElevenLabs vive como secreto del workspace (`antesala_tool_secret`). |
 | `USE_MOCKS`, `MODO_<FUENTE>` | `.env` | Fapro, Payku, Fintoc, Croma y HiGestio van grabados; ElevenLabs va real. |
-| `PRECIO_ORIENTACION_CLP` | `.env` | Lo que paga la pyme por la orientación sobre su documentación. Por defecto, 35990 (Danilo, 06-12). `PRECIO_DUDAS_CLP`, el nombre viejo, también sirve. |
+| `PRECIO_ORIENTACION_CLP` | `.env` | Lo que paga la pyme por la orientación sobre su documentación. Por defecto, 10000 (Danilo, 06-12); el 1 % de éxito se cobra aparte, solo si adjudican el crédito. `PRECIO_DUDAS_CLP`, el nombre viejo, también sirve. |
 | `MODO_CLAUDE` | `.env` | `grabado` o `real`, para leer los documentos (ver arriba). |
 | `ANTHROPIC_API_KEY` | `.env` | Solo con `MODO_CLAUDE=real`, si no usas `ant auth login`. |
 | `DEMO_PANADERIA` | Dokploy | `0` apaga la panadería ficticia: solo entran empresas reales. |
@@ -275,7 +275,7 @@ Todas responden 200 con el contrato del equipo, `{ok, data, error, source, ms}`,
 - **Financistas:** los reales, solo en la orientación pagada y con aviso ("es una guía; cada institución decide; la lista no depende de quién le paga a Apta").
 - **Socio con sanción:** termina *validada*, porque la socia no es representante. El tablero de diseño decía *explicada*: hay que alinear el tablero o el pitch.
 - **Dudas personalizadas:** salen del análisis de cada pyme, ya no las 3 fijas. Si todo calza, no se pregunta ni se pide nada.
-- **Precio:** $35.990 por defecto (Danilo, 06-12).
+- **Precio:** $10.000 por defecto, más 1 % del crédito solo si se lo adjudican (Danilo, 06-12).
 
 ## Ojo
 
