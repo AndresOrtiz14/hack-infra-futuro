@@ -20,7 +20,7 @@ Versión del dom 6-dic ~09:30, lista para que Martín la ensaye. Cambios respect
 
 | Tiempo | Rúbrica | Qué se dice | Qué se muestra |
 |---|---|---|---|
-| 0:00–0:30 | **Impacto** | "Ayer hablamos con el gerente de riesgo de un banco grande. Nos dijo que **cerca de la mitad de las pymes que piden crédito se cae por llegar con la información desordenada**: el ejecutivo arma la carpeta, crédito devuelve un correo con preguntas y la pyme se demora semanas en contestar. Es su experiencia, no una estadística, pero los datos oficiales van en la misma línea: a una pyme la rechazan **cinco veces más** que a una empresa grande, y más de la mitad de los micro que necesitan crédito **ni siquiera lo pide**." | Portada `/` con las cifras y su fuente |
+| 0:00–0:30 | **Impacto** | "Anoche hablamos con el director de crédito de Itaú. Nos dijo algo que ni siquiera imaginábamos: **cerca de la mitad de las pymes que piden crédito se cae antes de ser evaluada.** ¿Por qué? Porque llegan con su información desordenada: repartida entre el SII, su sistema de ventas, el banco y hasta en papel, y nadie les dijo qué mira el banco: su flujo, para qué es la plata y cómo la va a pagar. Y a las que sí llegan, **las rechazan cinco veces más que a una empresa grande.** Son **cerca de 200 mil pymes** pidiendo crédito cada año en Chile." | Portada `/` con las cifras y su fuente |
 | 0:30–0:50 | **Funcionalidad** | "Esto es **Apta**. [DUEÑO] tiene Minimarket Don Claudio, una empresa real que nos dio permiso, y pide $[MONTO] para [DESTINO]. Entra con su clave del SII, conecta sus fuentes y Apta cruza, mes a mes, lo que él declara contra el SII, sus cobros en Payku y su sistema de ventas." | "Soy una pyme" → `/pyme` → Entrar → Conectar todas → monto y plazo → `/pyme/revision` |
 | 0:50–1:35 | **Creatividad** | "Lo nuevo: un **agente de voz que entrevista como un analista de crédito, pero no pregunta lo que los datos ya explican**. Solo lo que ninguna fuente responde. Escuchen." *(~20 s de la grabación real: la primera duda y la respuesta)* "Hoy esa pregunta llega semanas después en un correo de crédito. Xepelin o Mercado Pago evalúan a la pyme para prestarle su propia plata; **Apta la prepara para ir a cualquier banco.**" | "Hablar con el agente" con la grabación real; se ven las dudas cambiando de estado |
 | 1:35–2:00 | **Funcionalidad + Impacto** | "Al cortar, su perfil: **la calificación con su semáforo, el puntaje por área y cada duda con su estado**: validada con una fuente, explicada por él o abierta, con lo que le falta subir. Y con qué financistas tiene más chance, según los requisitos públicos de 24 de ellos. **Llega al banco sabiendo qué le van a preguntar y con la respuesta lista.**" | `/pyme/perfil` |
@@ -55,7 +55,7 @@ Nunca cortar la grabación de la voz ni la frase final.
 ### Cifras que se dicen y su fuente
 | Cifra | Fuente |
 |---|---|
-| ~1 de cada 2 se cae por información desordenada | Testimonio, gerente de riesgo de Itaú (decir "de un banco grande"), `docs/idea.md` |
+| ~1 de cada 2 se cae antes de ser evaluada | Testimonio del director de crédito de Itaú (Kuro confirmó permiso para nombrarlo, 6-dic), `docs/idea.md` |
 | 5× (15 % vs 3 %) | ELE-7, Min. Economía, dic 2024, `docs/problema-scoring.md` |
 | 53,7 % | EME-8 2025, citada por Dipres, `docs/problema-scoring.md` |
 | ~200 mil pymes piden crédito al año | Estimación nuestra con ELE-7 (17% pidió crédito) y SII 2024, `docs/negocio/modelo.md` |
