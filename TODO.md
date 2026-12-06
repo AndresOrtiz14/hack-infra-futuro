@@ -19,6 +19,7 @@ Roles (detalle en `CLAUDE.md`): **Martín** comercial y pitch · **Andrés** apo
 - [ ] [Danilo] **NUEVO (dom 02:10, de Andrés): base de datos de requisitos de crédito pyme en `demo/fixtures/requisitos-credito/`** (24 financistas, checklist "¿estoy lista?" con reglas, 15 preguntas para la entrevista de voz, cómo conseguir cada documento; `seed.sql` para el Postgres 5434 y `tipos.ts`). Leer el `README.md` de la carpeta; investigación en `docs/financiamiento/requisitos-credito-pyme.md`
 - [ ] [Marco] **NUEVO: áreas del puntaje alineadas a la CMF (B-1) con pesos sugeridos en `demo/fixtures/requisitos-credito/areas.json`**; suma "comportamiento de pago" como área de más peso
 - [ ] [Danilo · gestion, fidelizacion] subir los dos módulos reciclados al proyecto `hackaton` de Dokploy
+- [ ] [Andrés · interfaz] plantilla del flujo de botones y navegación de la pyme y del banco (pedido por Danilo), en `modules/web`; pendiente de validación de Danilo
 
 ## Pendiente
 - [ ] [todos] auditar el flujo de inicio a fin (`docs/financiamiento/flujo-de-inicio-a-fin.md`) y cerrar sus 7 preguntas: entrevista para todas o solo con dudas, agente pagado, qué ve el banco, dónde viven los clientes de las fuentes, qué entrega el sistema de ventas, qué fuentes entran al guion y el filtro

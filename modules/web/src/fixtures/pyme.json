@@ -1,0 +1,23 @@
+{
+  "_plantilla": "PLANTILLA: pendiente de validación de Danilo. Escrito a mano desde demo/fixtures/pymes/panaderia-los-aromos/ (fa.json y kyc.json) y del guion. Cuando exista la salida de juntarDatos, este archivo se reemplaza por ella en src/datos.ts.",
+  "id_anonimo": "pyme_017",
+  "razon_social": "Panadería Los Aromos SpA",
+  "rut": "76.543.210-K",
+  "rubro": "Panadería",
+  "region": "Metropolitana",
+  "periodo": { "desde": "dic-2025", "hasta": "nov-2026" },
+  "contacto": { "correo": "contacto@losaromos.example", "telefono": "+56 9 •••• 4821", "_nota": "ficticio" },
+  "representante": {
+    "nombre": "Carolina Muñoz Rojas",
+    "rut": "15.678.432-1",
+    "fuente": "KYC",
+    "fecha": "05-12-2026"
+  },
+  "no_representante_de_prueba": { "nombre": "Pedro Muñoz Rojas", "rut": "16.234.987-5" },
+  "socios": [
+    { "nombre": "Carolina Muñoz Rojas", "tipo": "persona", "porcentaje": 58, "fuente": "FA", "alerta": null },
+    { "nombre": "Pedro Muñoz Rojas", "tipo": "persona", "porcentaje": 30, "fuente": "FA", "alerta": null },
+    { "nombre": "Inversiones Del Sur SpA", "tipo": "empresa", "porcentaje": 12, "fuente": "FA", "alerta": "CR-2025090512345" }
+  ],
+  "pide": { "monto": 15000000, "plazo_meses": 24, "para_que": "Un segundo horno industrial", "fuente": "DEC" }
+}

@@ -1,0 +1,10 @@
+{
+  "_plantilla": "PLANTILLA: pendiente de validación de Danilo. Lista ficticia del banco. pyme_017 es la panadería: sus números salen del modelo de Marco en src/datos.ts. Las demás filas son de ejemplo.",
+  "pymes": [
+    { "id": "pyme_017", "desde_modelo": true },
+    { "id": "pyme_042", "ejemplo": true, "rubro": "Panadería", "region": "Valparaíso", "ventas_mes": 4100000, "pide": 6000000, "plazo_meses": 12, "dudas_abiertas": 0 },
+    { "id": "pyme_108", "ejemplo": true, "rubro": "Pastelería", "region": "Metropolitana", "ventas_mes": 11300000, "pide": 20000000, "plazo_meses": 36, "dudas_abiertas": 2 },
+    { "id": "pyme_064", "ejemplo": true, "rubro": "Panadería", "region": "Metropolitana", "ventas_mes": 6200000, "pide": 9000000, "plazo_meses": 18, "dudas_abiertas": 1 },
+    { "id": "pyme_131", "ejemplo": true, "rubro": "Cafetería", "region": "Biobío", "ventas_mes": 5400000, "pide": 12000000, "plazo_meses": 24, "dudas_abiertas": 0 }
+  ]
+}

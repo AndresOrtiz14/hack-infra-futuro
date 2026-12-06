@@ -1,0 +1,33 @@
+{
+  "_plantilla": "PLANTILLA: pendiente de validación de Danilo. Transcripción escrita a mano a partir de las dudas que levanta el modelo (T1 y T10) y de demo/fixtures/pymes/panaderia-los-aromos/respuestas-buenas.json. Reemplazar por la grabación real de ElevenLabs.",
+  "audio": null,
+  "duracion_s": 74,
+  "agente": "Agente Apta",
+  "pyme": "Carolina",
+  "turnos": [
+    { "t": 0,  "quien": "agente", "texto": "Hola, Carolina. Revisé tus fuentes y hay dos cosas que el banco te va a preguntar. Son dos minutos. ¿Partimos?" },
+    { "t": 7,  "quien": "pyme",   "texto": "Sí, dale." },
+    { "t": 10, "quien": "agente", "texto": "Entre marzo y junio cobraste 34,3 millones por Payku, pero al SII declaraste 26,3. ¿Qué pasó esos meses?", "duda": "T1-2026-03-06" },
+    { "t": 20, "quien": "pyme",   "texto": "Fue un cliente de banquetería que me pagó por adelantado. Las facturas las hice en julio y agosto, cuando entregué." },
+    { "t": 30, "quien": "agente", "texto": "¿Esas facturas de julio y agosto son del mismo cliente? Con eso lo dejo explicado en tu perfil.", "repregunta": true, "duda": "T1-2026-03-06" },
+    { "t": 37, "quien": "pyme",   "texto": "Sí, del mismo. Están todas en el SII." },
+    { "t": 42, "quien": "agente", "texto": "Con la cuota del crédito, unos 790 mil al mes, más los 180 mil del leasing, hoy tu flujo cubre 0,8 veces lo que pagarías. ¿Con qué la vas a pagar?", "duda": "T10" },
+    { "t": 54, "quien": "pyme",   "texto": "El horno nuevo es para la línea de pastelería. Ya firmé contratos con cafeterías y el flujo neto sube a cerca de 1,2 millones al mes." },
+    { "t": 65, "quien": "agente", "texto": "Anotado. Sube esos contratos a tu perfil: es lo primero que el banco va a pedir. Listo, ya tengo lo que necesitaba.", "duda": "T10" }
+  ],
+  "trace": [
+    { "t": 1,  "tipo": "tool", "nombre": "leer_faltantes", "detalle": "expediente 20b991ab… · 2 dudas abiertas" },
+    { "t": 2,  "tipo": "ok",   "detalle": "→ T10 (alta) · T1-2026-03-06 (alta)" },
+    { "t": 9,  "tipo": "tool", "nombre": "leer_cruce", "detalle": "PK vs FA · 2026-03 a 2026-06" },
+    { "t": 10, "tipo": "ojo",  "detalle": "→ Payku 34,3 M / SII 26,3 M · cociente 1,31" },
+    { "t": 29, "tipo": "tool", "nombre": "buscar_facturas", "detalle": "FA · jul–ago 2026 · mismo receptor" },
+    { "t": 30, "tipo": "ok",   "detalle": "→ 2 facturas encontradas" },
+    { "t": 40, "tipo": "tool", "nombre": "marcar_duda", "detalle": "(\"T1-2026-03-06\", estado=\"explicada\")" },
+    { "t": 41, "tipo": "tool", "nombre": "leer_variable", "detalle": "cobertura_cuota" },
+    { "t": 42, "tipo": "ojo",  "detalle": "→ DSCR 0,80 · cuota 0,79 M + vigentes 0,18 M" },
+    { "t": 64, "tipo": "tool", "nombre": "marcar_duda", "detalle": "(\"T10\", estado=\"explicada\")" },
+    { "t": 65, "tipo": "tool", "nombre": "pedir_respaldo", "detalle": "(\"contratos con cafeterías\")" },
+    { "t": 72, "tipo": "tool", "nombre": "aplicar_respuestas", "detalle": "riesgo v0.4.0" },
+    { "t": 73, "tipo": "ok",   "detalle": "→ segunda calificación" }
+  ]
+}

@@ -1,0 +1,51 @@
+# modules/web · interfaz del demo de Apta
+
+> **PLANTILLA: pendiente de validación de Danilo.** Lo armó Andrés con Claude el 06-12, a pedido de Danilo (dueño del front), solo para el flujo de botones y la navegación. Danilo valida y cambia lo que quiera; hasta entonces, nada de esto es definitivo.
+
+React 19 + Vite + TypeScript + Tailwind v4 (igual que `modules/gestion/web`), más `react-router-dom`. Sistema de diseño: `docs/diseno/` (copiado a `src/apta.css`; letras locales en `src/assets/letras/`).
+
+## Levantar
+```
+cd modules/web
+npm install
+npm run dev        # http://localhost:5180 · corre antes `npm run fixtures`
+npm run build      # tsc + vite build (también corre `npm run fixtures`)
+```
+`npm run fixtures` corre el modelo de Marco (`modules/riesgo`, Python 3, solo su punto de entrada) con los datos de prueba de la panadería y deja su salida en `src/fixtures/modelo/`. **No se sube al repo** (el `.gitignore` de la raíz protege las pruebas ciegas de riesgo). Para desplegar, la imagen de build necesita Python 3, o hay que decidir con Marco si estos JSON se pueden subir.
+
+## Pantallas → botones → destino
+6 pantallas. Un botón primario por pantalla. Arriba: logo (→ `/`), "Pyme / Banco" y "Reiniciar demo".
+
+| Pantalla | Botón primario → destino | Otros |
+|---|---|---|
+| Portada `/` | Soy una pyme → `/pyme` | Soy un banco → `/banco` |
+| 1. Conectar `/pyme` | Entrar con ClaveÚnica (simulada) → en la misma pantalla: Conectar y revisar → `/pyme/revision` | Probar con alguien que no es representante (no entra) |
+| 2. Revisión `/pyme/revision` | Aclarar con el agente (reproduce la entrevista grabada) → al terminar: Ver mi perfil → `/pyme/perfil` | Saltar al final; sin dudas va directo al perfil |
+| 3. Mi perfil `/pyme/perfil` | Compartir con bancos (consentimiento por fuente en la misma pantalla). Si un banco pidió avanzar: Aceptar | Ver trace · Rechazar |
+| Banco `/banco` | Buscar | Abrir ficha → `/banco/pyme_017` |
+| Ficha `/banco/:id` | Pedir avanzar | Seguir cada semana · Volver |
+
+El estado de la demo (qué conectó, si compartió, si el banco pidió avanzar, si aceptó) vive en `localStorage` (`src/estado.tsx`): se puede abrir la pyme y el banco en dos ventanas y cada lado ve lo del otro al instante.
+
+## De dónde salen los datos (`src/datos.ts`, el único archivo que lee datos)
+| Dato | Fixture | Formato |
+|---|---|---|
+| Áreas, dudas, calificación, ficha del banco, variables | `fixtures/modelo/evaluacion.json` y `segunda.json` | **Real**: salida de `evaluar_pyme` y `aplicar_respuestas` de `modules/riesgo` (ver su `CLAUDE.md`) |
+| Identidad, socios, lo que pide | `fixtures/pyme.json` | **Inventado** (ver abajo), desde `demo/fixtures/pymes/panaderia-los-aromos/fa.json` y `kyc.json` |
+| Entrevista: transcripción y trace | `fixtures/entrevista.json` | **Inventado** (ver abajo), escrito desde las dudas T1 y T10 del modelo y `respuestas-buenas.json` |
+| Lista del banco | `fixtures/banco-pymes.json` | **Inventado**; `pyme_017` sale del modelo, el resto es ejemplo |
+
+Las pantallas solo usan las funciones async de `datos.ts` (`leerPyme`, `leerCruce`, `leerPerfil`, `leerEntrevista`, `buscarPymes`, `leerFicha`) y sus tipos. Para conectar `juntarDatos` o el agente real, se cambia solo ese archivo.
+
+### Formatos inventados (para que Danilo los revise)
+- **`pyme.json`**: `{id_anonimo, razon_social, rut, rubro, region, periodo: {desde, hasta}, contacto: {correo, telefono}, representante: {nombre, rut, fuente, fecha}, socios: [{nombre, tipo: persona|empresa, porcentaje, fuente, alerta: id del informe del modelo | null}], pide: {monto, plazo_meses, para_que, fuente}}`.
+- **`entrevista.json`**: `{audio: url | null, duracion_s, agente, pyme, turnos: [{t (s), quien: agente|pyme, texto, repregunta?, duda? (id del faltante)}], trace: [{t, tipo: tool|ok|ojo, nombre?, detalle}]}`. Si `audio` trae una URL, el reproductor usa ese audio; si es `null`, avanza con un reloj.
+- **Estados de duda**: el modelo usa `abierta | explicada | contradicha | sin_respuesta | dato_aportado`; la interfaz muestra 3: `dato_aportado` → validada (azul), `explicada` → explicada por la pyme (rosado), el resto → abierta (borde punteado).
+- **Fuentes**: códigos del modelo (`FA` = SII, `PK` = Payku, `ERP` = sistema de ventas, `CR` = CMF vía Croma, `KYC` = ClaveÚnica, `DEC` = declarado por la pyme); combinados con `+`.
+
+## Preguntas abiertas → `src/config.ts`
+Las 7 preguntas de `docs/financiamiento/flujo-de-inicio-a-fin.md` no las decide la interfaz. Lo que depende de ellas está en `config.ts`: entrevista solo con dudas (P1), mostrar que el agente es pagado (P2), ficha anónima hasta que la pyme acepta (P3), fuentes del guion (P6) y compartir con dudas abiertas (P7).
+
+## Para revisar con el equipo
+- Los datos de prueba de Marco **no cuentan la historia del guion**: ventas SII ~$8,8 M (no $7,9 M), Payku sobre el SII de marzo a junio (no $5,5 M con $2,4 M en efectivo), representante Carolina Muñoz Rojas 58% (no Carla Muñoz 55%), y la cuota no alcanza (DSCR 0,80). La interfaz muestra lo que sale del modelo; si manda el guion, se cambian los fixtures de Marco, no la interfaz.
+- El banco (Fintoc) no está en el modelo: el cruce muestra SII, sistema de ventas y Payku.

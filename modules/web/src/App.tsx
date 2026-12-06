@@ -1,0 +1,24 @@
+// PLANTILLA: pendiente de validación de Danilo.
+// Mapa: / → /pyme → /pyme/revision → /pyme/perfil ;  /banco → /banco/:id
+import { Route, Routes } from 'react-router-dom'
+import { Marco } from './componentes/Marco'
+import { hayModelo } from './datos'
+import { Portada } from './pantallas/Portada'
+
+export function App() {
+  if (!hayModelo) {
+    return (
+      <main className="contenedor">
+        <h1>Faltan los datos del modelo</h1>
+        <p className="nota">Corre <code>npm run fixtures</code> en <code>modules/web</code> (necesita Python 3).</p>
+      </main>
+    )
+  }
+  return (
+    <Routes>
+      <Route element={<Marco />}>
+        <Route index element={<Portada />} />
+      </Route>
+    </Routes>
+  )
+}
