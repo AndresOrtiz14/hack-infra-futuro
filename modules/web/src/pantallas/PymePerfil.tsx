@@ -17,7 +17,9 @@ const ETIQUETA_FUENTE: Record<FuenteCompartible, string> = { FA: 'SII (Fapro)', 
 const nombresDe = (f: FuenteCompartible[]) => f.map((x) => ETIQUETA_FUENTE[x] ?? x).join(', ')
 
 /** Compartir con bancos: lo que dice el servidor, no lo que recuerda este navegador. */
-function CompartirConBancos() {
+function CompartirConBancos({ dudasAbiertas }: { dudasAbiertas: number }) {
+  // P7 de config: con la opción apagada, primero se aclaran las dudas abiertas.
+  const bloqueadoPorDudas = !config.compartirConDudasAbiertas && dudasAbiertas > 0
   const [est, setEst] = useState<EstadoCompartir | null>(null)
   const [aviso, setAviso] = useState<string | null>(null)
   const [ocupado, setOcupado] = useState(false)
@@ -100,7 +102,8 @@ function CompartirConBancos() {
               <input type="checkbox" className="casilla" checked={acepta} onChange={(e) => setAcepta(e.target.checked)} />
               <span>Acepto que los bancos inscritos vean mi perfil sin mi nombre ni RUT; mi nombre solo lo ven si acepto a un banco.</span>
             </label>
-            <button className="btn btn-primario" disabled={ocupado || !acepta || fuentes.length === 0} onClick={() => hacer(() => compartirPerfil(fuentes))}>
+            {bloqueadoPorDudas && <p className="nota">Antes de compartir, aclara tus dudas abiertas.</p>}
+            <button className="btn btn-primario" disabled={ocupado || !acepta || fuentes.length === 0 || bloqueadoPorDudas} onClick={() => hacer(() => compartirPerfil(fuentes))}>
               Compartir
             </button>
           </>
@@ -240,7 +243,7 @@ export function PymePerfil() {
         </div>
       </Tarjeta>
 
-      {config.ladoBanco && <CompartirConBancos />}
+      {config.ladoBanco && <CompartirConBancos dudasAbiertas={abiertas} />}
 
       <Navegacion atras={{ a: '/pyme/revision', texto: '2. Revisión' }} adelante={{ a: '/pyme/orientacion', texto: '4. Orientación' }} />
     </div>

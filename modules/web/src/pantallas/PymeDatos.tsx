@@ -15,8 +15,8 @@ const CARGOS: { id: DatosPyme['cargo']; texto: string }[] = [
   { id: 'socio', texto: 'Soy socio, pero no la represento' },
   { id: 'trabajo', texto: 'Trabajo ahí' },
 ]
-const RUBROS = ['Almacén o minimarket', 'Panadería o pastelería', 'Restaurante o cafetería', 'Comercio', 'Servicios', 'Otro']
-const REGIONES = [
+export const RUBROS = ['Almacén o minimarket', 'Panadería o pastelería', 'Restaurante o cafetería', 'Comercio', 'Servicios', 'Otro']
+export const REGIONES = [
   'Arica y Parinacota', 'Tarapacá', 'Antofagasta', 'Atacama', 'Coquimbo', 'Valparaíso', 'Metropolitana', "O'Higgins", 'Maule', 'Ñuble',
   'Biobío', 'La Araucanía', 'Los Ríos', 'Los Lagos', 'Aysén', 'Magallanes',
 ]

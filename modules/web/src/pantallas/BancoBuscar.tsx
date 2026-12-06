@@ -6,13 +6,9 @@ import { Cargando, Chip, Tarjeta } from '../componentes/piezas'
 import { buscarPymes, ErrorBanco, salirBanco, SesionBancoVencida, type FilaBanco, type SolicitudBanco } from '../banco'
 import { useDemo } from '../estado'
 import { millones } from '../formato'
+import { REGIONES, RUBROS } from './PymeDatos'
 
-// Mismas listas que PymeDatos.tsx (el servidor compara el texto tal cual).
-const RUBROS = ['Almacén o minimarket', 'Pan' + 'adería o pastelería', 'Restaurante o cafetería', 'Comercio', 'Servicios', 'Otro']
-const REGIONES = [
-  'Arica y Parinacota', 'Tarapacá', 'Antofagasta', 'Atacama', 'Coquimbo', 'Valparaíso', 'Metropolitana', "O'Higgins", 'Maule', 'Ñuble',
-  'Biobío', 'La Araucanía', 'Los Ríos', 'Los Lagos', 'Aysén', 'Magallanes',
-]
+// Las mismas listas del onboarding de la pyme (el servidor compara el texto tal cual).
 const MONTOS = [
   { valor: 0, texto: 'cualquier monto' },
   { valor: 10_000_000, texto: 'hasta $10 M' },
