@@ -8,18 +8,10 @@
  *
  * Reglas de fondo (detalle en docs/diseno/README.md):
  *   - Nada bajo 14 px: la usan dueñas de pyme de 50, 60 y 70 años.
- *   - El verde de la marca NO es el verde de "validada": los estados son del sistema
- *     (los mismos tres que ya usa HiGestio) y no se mezclan con la marca.
+ *   - Blanco y negro. Azul y rosado solo como detalle con significado, nunca decoración.
  *   - Cada dato muestra su fuente. Los números van en tabular-nums.
  */
 
-@font-face {
-  font-family: 'Plus Jakarta Sans';
-  font-style: normal;
-  font-display: swap;
-  font-weight: 200 800;
-  src: url('./assets/letras/plus-jakarta-sans.woff2') format('woff2-variations');
-}
 @font-face {
   font-family: 'Geist';
   font-style: normal;
@@ -36,48 +28,46 @@
 }
 
 @theme {
-  /* Marca: verde profundo = "apta, lista". Un solo acento. */
-  --color-marca-950: #062a22;
-  --color-marca-900: #0b3b30;
-  --color-marca-700: #0f5c4a;   /* primario: botones, links, logo */
-  --color-marca-600: #13775f;   /* hover */
-  --color-marca-500: #1a9a7a;
-  --color-marca-100: #dbf1e9;
-  --color-marca-50:  #f0f8f5;
+  /* Minimalista: blanco y negro. Azul y rosado solo como detalle con significado. */
+  --color-negro:      #0a0a0a;  /* texto, botón primario, portada */
+  --color-blanco:     #ffffff;
+  --color-azul:       #2b50f0;  /* validada, Payku, foco, links */
+  --color-azul-suave: #eef1ff;
+  --color-azul-linea: #c9d3ff;
+  --color-rosa:       #db2777;  /* explicada, diferencias (texto: 4,9:1 sobre blanco) */
+  --color-rosa-vivo:  #ff4fa3;  /* detalles: punto del logo, fuente de las cifras */
+  --color-rosa-suave: #fdf2f8;
+  --color-rosa-linea: #fbcfe8;
 
-  /* Neutros con una pizca de verde (no grises de navegador) */
-  --color-tinta:        #17211d;  /* texto principal */
-  --color-tinta-suave:  #4b5752;  /* texto de apoyo */
-  --color-tinta-ligera: #6b7671;  /* letra chica, fuentes, fechas (4,6:1 sobre blanco) */
-  --color-linea:        #e2e7e4;
-  --color-fondo:        #f6f8f7;
+  /* Alias de rol (los usan los componentes) */
+  --color-marca-700: #0a0a0a;   /* primario */
+  --color-marca-600: #2a2a2a;   /* hover */
+
+  --color-tinta:        #0a0a0a;
+  --color-tinta-suave:  #525252;
+  --color-tinta-ligera: #737373;  /* 4,7:1 sobre blanco */
+  --color-linea:        #e5e5e5;
+  --color-fondo:        #ffffff;
   --color-superficie:   #ffffff;
 
-  /* Estados de una duda (son del SISTEMA, no de la marca) */
-  --color-validada:        #15803d;
-  --color-validada-bg:     #f0fdf4;
-  --color-validada-linea:  #bbf7d0;
-  --color-explicada:       #b45309;
-  --color-explicada-bg:    #fffbeb;
-  --color-explicada-linea: #fde68a;
-  --color-abierta:         #dc2626;
-  --color-abierta-bg:      #fef2f2;
-  --color-abierta-linea:   #fecaca;
+  /* Estados de una duda */
+  --color-validada:        #2b50f0;  --color-validada-bg:  #eef1ff;  --color-validada-linea:  #c9d3ff;
+  --color-explicada:       #db2777;  --color-explicada-bg: #fdf2f8;  --color-explicada-linea: #fbcfe8;
+  --color-abierta:         #0a0a0a;  --color-abierta-bg:   #ffffff;  --color-abierta-linea:   #0a0a0a; /* borde punteado */
 
-  /* Una tinta por fuente de datos (cruce de fuentes y chips de fuente) */
-  --color-fuente-declarado: #6b7671;  /* lo que dice la pyme */
-  --color-fuente-sii:       #2457d6;
-  --color-fuente-payku:     #7a3fd1;
-  --color-fuente-banco:     #0e7490;
-  --color-fuente-ventas:    #c2410c;  /* sistema de ventas (HiGestio) */
+  /* Fuentes en el cruce: negro, grises, azul y rosado */
+  --color-fuente-declarado: #0a0a0a;
+  --color-fuente-sii:       #a3a3a3;
+  --color-fuente-payku:     #2b50f0;
+  --color-fuente-banco:     #ff4fa3;
+  --color-fuente-ventas:    #d4d4d4;
 
-  /* Trace del agente */
-  --color-trace-bg:    #0f1714;
-  --color-trace-tinta: #d7e3dd;
-  --color-trace-tool:  #6ee7b7;
+  --color-trace-bg:    #0a0a0a;
+  --color-trace-tinta: #e5e5e5;
+  --color-trace-tool:  #8ea4ff;
 
   /* Letra */
-  --font-titulo: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-titulo: "Geist", system-ui, sans-serif;
   --font-sans:   "Geist", system-ui, sans-serif;
   --font-mono:   "JetBrains Mono", ui-monospace, monospace;
 
@@ -92,15 +82,15 @@
   --text-cifra: 4.5rem;   --text-cifra--line-height: 1;   /* 72: cifras de la portada */
 
   /* Forma */
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 16px;
-  --shadow-tarjeta: 0 1px 2px rgb(23 33 29 / 0.06), 0 4px 12px rgb(23 33 29 / 0.05);
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --shadow-tarjeta: none;  /* minimalista: borde de 1 px, sin sombras */
 }
 
 @layer base {
   html { font-family: var(--font-sans); color: var(--color-tinta); background: var(--color-fondo); }
-  h1, h2, h3 { font-family: var(--font-titulo); letter-spacing: -0.015em; }
+  h1, h2, h3 { font-family: var(--font-titulo); font-weight: 600; letter-spacing: -0.03em; }
   .cifra, td, .num { font-variant-numeric: tabular-nums; }
 }
 
@@ -112,9 +102,9 @@
   .btn-primario   { background:var(--color-marca-700); color:#fff; }
   .btn-primario:hover { background:var(--color-marca-600); }
   .btn-secundario { background:var(--color-superficie); color:var(--color-marca-700); border-color:var(--color-linea); }
-  .btn-secundario:hover { border-color:var(--color-marca-500); }
+  .btn-secundario:hover { border-color:var(--color-negro); }
   .btn-fantasma   { background:transparent; color:var(--color-tinta-suave); }
-  .btn:focus-visible { outline:3px solid var(--color-marca-100); outline-offset:2px; }
+  .btn:focus-visible { outline:2px solid var(--color-azul); outline-offset:2px; }
   .btn[disabled]  { opacity:.45; cursor:not-allowed; }
 
   .tarjeta { background:var(--color-superficie); border:1px solid var(--color-linea);
@@ -125,7 +115,7 @@
           border-radius:999px; font-size:var(--text-xs); font-weight:600; border:1px solid; }
   .chip-validada  { color:var(--color-validada);  background:var(--color-validada-bg);  border-color:var(--color-validada-linea); }
   .chip-explicada { color:var(--color-explicada); background:var(--color-explicada-bg); border-color:var(--color-explicada-linea); }
-  .chip-abierta   { color:var(--color-abierta);   background:var(--color-abierta-bg);   border-color:var(--color-abierta-linea); }
+  .chip-abierta   { color:var(--color-abierta);   background:var(--color-abierta-bg);   border-color:var(--color-abierta-linea); border-style:dashed; }
 
   /* Chip de fuente: siempre al lado del dato */
   .fuente { display:inline-flex; align-items:center; gap:.375rem; font-size:var(--text-xs);

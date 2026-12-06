@@ -4,26 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Apta · sistema de diseño (vista previa)</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=JetBrains+Mono:wght@400..700&family=Plus+Jakarta+Sans:wght@500..800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=JetBrains+Mono:wght@400..700&display=swap">
 <style>
 /* Vista previa sin Tailwind: mismos tokens que docs/diseno/apta.css. Abrir el archivo en el navegador. */
 @font-face{font-family:'Plus Jakarta Sans';font-weight:200 800;font-display:swap;src:url('../../modules/gestion/web/src/assets/letras/plus-jakarta-sans.woff2') format('woff2-variations')}
 @font-face{font-family:'Geist';font-weight:100 900;font-display:swap;src:url('../../modules/gestion/web/src/assets/letras/geist.woff2') format('woff2-variations')}
 @font-face{font-family:'JetBrains Mono';font-weight:100 800;font-display:swap;src:url('../../modules/gestion/web/src/assets/letras/jetbrains-mono.woff2') format('woff2-variations')}
 :root{
-  --marca-950:#062a22;--marca-900:#0b3b30;--marca-700:#0f5c4a;--marca-600:#13775f;--marca-500:#1a9a7a;--marca-100:#dbf1e9;--marca-50:#f0f8f5;
-  --tinta:#17211d;--tinta-suave:#4b5752;--tinta-ligera:#6b7671;--linea:#e2e7e4;--fondo:#f6f8f7;--superficie:#fff;
-  --validada:#15803d;--validada-bg:#f0fdf4;--validada-linea:#bbf7d0;
-  --explicada:#b45309;--explicada-bg:#fffbeb;--explicada-linea:#fde68a;
-  --abierta:#dc2626;--abierta-bg:#fef2f2;--abierta-linea:#fecaca;
-  --f-declarado:#6b7671;--f-sii:#2457d6;--f-payku:#7a3fd1;--f-banco:#0e7490;--f-ventas:#c2410c;
-  --trace-bg:#0f1714;--trace-tinta:#d7e3dd;--trace-tool:#6ee7b7;
-  --titulo:"Plus Jakarta Sans",system-ui,sans-serif;--sans:"Geist",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;
-  --r-sm:6px;--r-md:10px;--r-lg:16px;--sombra:0 1px 2px rgb(23 33 29/.06),0 4px 12px rgb(23 33 29/.05);
+  --negro:#0a0a0a;--azul:#2b50f0;--azul-suave:#eef1ff;--azul-linea:#c9d3ff;--rosa:#db2777;--rosa-vivo:#ff4fa3;--rosa-suave:#fdf2f8;--rosa-linea:#fbcfe8;
+  --marca-950:#0a0a0a;--marca-900:#0a0a0a;--marca-700:#0a0a0a;--marca-600:#2a2a2a;--marca-500:var(--azul);--marca-100:#e5e5e5;--marca-50:#fafafa;
+  --tinta:#0a0a0a;--tinta-suave:#525252;--tinta-ligera:#737373;--linea:#e5e5e5;--fondo:#fff;--superficie:#fff;
+  --validada:var(--azul);--validada-bg:var(--azul-suave);--validada-linea:var(--azul-linea);
+  --explicada:var(--rosa);--explicada-bg:var(--rosa-suave);--explicada-linea:var(--rosa-linea);
+  --abierta:#0a0a0a;--abierta-bg:#fff;--abierta-linea:#0a0a0a;
+  --f-declarado:#0a0a0a;--f-sii:#a3a3a3;--f-payku:var(--azul);--f-banco:var(--rosa-vivo);--f-ventas:#d4d4d4;
+  --trace-bg:#0a0a0a;--trace-tinta:#e5e5e5;--trace-tool:#8ea4ff;
+  --titulo:"Geist",system-ui,sans-serif;--sans:"Geist",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;
+  --r-sm:4px;--r-md:8px;--r-lg:12px;--sombra:none;
 }
 *{box-sizing:border-box}
 body{margin:0;font-family:var(--sans);font-size:16px;line-height:1.55;color:var(--tinta);background:var(--fondo)}
-h1,h2,h3{font-family:var(--titulo);letter-spacing:-.015em;margin:0}
+h1,h2,h3{font-family:var(--titulo);letter-spacing:-.03em;font-weight:600;margin:0}
 .num{font-variant-numeric:tabular-nums}
 .contenedor{max-width:1120px;margin:0 auto;padding:40px 24px 80px}
 .seccion{margin-top:56px}
@@ -36,8 +37,8 @@ h1,h2,h3{font-family:var(--titulo);letter-spacing:-.015em;margin:0}
 .etiqueta{font-size:14px;color:var(--tinta-ligera);font-weight:500}
 
 /* Logo */
-.logo{display:inline-flex;align-items:center;gap:10px;font-family:var(--titulo);font-weight:800;font-size:28px;color:var(--marca-900);letter-spacing:-.03em}
-.logo-marca{width:36px;height:36px;border-radius:10px;background:var(--marca-700);display:grid;place-items:center}
+.logo{display:inline-flex;align-items:center;gap:10px;font-family:var(--titulo);font-weight:700;font-size:28px;color:var(--marca-900);letter-spacing:-.03em}
+.logo-marca{width:32px;height:32px;border-radius:8px;background:var(--marca-700);display:grid;place-items:center}
 
 /* Botones */
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:var(--r-md);font:600 16px var(--sans);cursor:pointer;border:1px solid transparent}
@@ -50,19 +51,20 @@ h1,h2,h3{font-family:var(--titulo);letter-spacing:-.015em;margin:0}
 .chip{display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border-radius:999px;font-size:14px;font-weight:600;border:1px solid}
 .chip-validada{color:var(--validada);background:var(--validada-bg);border-color:var(--validada-linea)}
 .chip-explicada{color:var(--explicada);background:var(--explicada-bg);border-color:var(--explicada-linea)}
-.chip-abierta{color:var(--abierta);background:var(--abierta-bg);border-color:var(--abierta-linea)}
+.chip-abierta{color:var(--abierta);background:var(--abierta-bg);border-color:var(--abierta-linea);border-style:dashed}
 .fuente{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--tinta-ligera)}
 .fuente i{width:8px;height:8px;border-radius:2px;display:inline-block}
 
 /* Portada */
-.portada{background:var(--marca-950);color:#eaf5f0;border-radius:24px;padding:48px;position:relative;overflow:hidden}
+.punto{color:var(--rosa-vivo)}
+.portada{background:var(--marca-950);color:#fafafa;border-radius:16px;padding:48px;position:relative;overflow:hidden}
 .portada h1{font-size:44px;line-height:1.1;max-width:720px;color:#fff}
-.portada .bajada{font-size:18px;color:#b9d6cb;max-width:620px;margin:16px 0 36px}
-.cifras{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;border-top:1px solid #1d4a3e;padding-top:28px}
-.cifra{font:800 64px/1 var(--titulo);color:#fff;font-variant-numeric:tabular-nums}
-.cifra-txt{color:#b9d6cb;font-size:15px;margin-top:8px}
-.cifra-fuente{color:#7fa596;font-size:14px;margin-top:6px}
-.portada .logo{color:#fff}.portada .logo-marca{background:var(--marca-500)}
+.portada .bajada{font-size:18px;color:#a3a3a3;max-width:620px;margin:16px 0 36px}
+.cifras{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;border-top:1px solid #262626;padding-top:28px}
+.cifra{font:600 64px/1 var(--titulo);letter-spacing:-.04em;color:#fff;font-variant-numeric:tabular-nums}
+.cifra-txt{color:#a3a3a3;font-size:15px;margin-top:8px}
+.cifra-fuente{color:var(--rosa-vivo);font-size:14px;margin-top:6px}
+.portada .logo{color:#fff}.portada .logo-marca{background:#fff}.portada .logo-marca svg{stroke:#0a0a0a}
 
 /* Pasos */
 .pasos{display:flex;gap:8px;flex-wrap:wrap}
@@ -79,7 +81,7 @@ h1,h2,h3{font-family:var(--titulo);letter-spacing:-.015em;margin:0}
 .cruce-barra{height:14px;border-radius:999px;background:var(--fondo)}
 .cruce-barra span{display:block;height:100%;border-radius:999px}
 .cruce-monto{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
-.diferencia{margin-top:14px;padding:12px 14px;border-radius:var(--r-md);background:var(--explicada-bg);border:1px solid var(--explicada-linea);color:#7c3a06;font-size:15px}
+.diferencia{margin-top:14px;padding:12px 14px;border-radius:var(--r-md);background:var(--explicada-bg);border:1px solid var(--explicada-linea);color:var(--tinta);font-size:15px}
 
 /* Entrevista */
 .conv{display:flex;flex-direction:column;gap:10px}
@@ -93,7 +95,7 @@ h1,h2,h3{font-family:var(--titulo);letter-spacing:-.015em;margin:0}
 
 /* Trace */
 .trace{background:var(--trace-bg);color:var(--trace-tinta);font:14px/1.7 var(--mono);border-radius:var(--r-md);padding:16px;margin:0}
-.trace .t{color:#6f8a80}.trace .tool{color:var(--trace-tool)}.trace .ok{color:#86efac}.trace .ojo{color:#fcd34d}
+.trace .t{color:#737373}.trace .tool{color:var(--trace-tool)}.trace .ok{color:#fff}.trace .ojo{color:var(--rosa-vivo)}
 
 /* Puntaje por área */
 .area{margin:14px 0}
@@ -128,7 +130,7 @@ h1,h2,h3{font-family:var(--titulo);letter-spacing:-.015em;margin:0}
 <div class="contenedor">
 
   <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap">
-    <span class="logo"><span class="logo-marca"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>apta</span>
+    <span class="logo"><span class="logo-marca"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>apta<span class="punto">.</span></span>
     <span class="etiqueta">Sistema de diseño · vista previa · tokens en <code>docs/diseno/apta.css</code></span>
   </div>
 
@@ -136,7 +138,7 @@ h1,h2,h3{font-family:var(--titulo);letter-spacing:-.015em;margin:0}
   <div class="seccion">
     <h2>Portada</h2><p class="nota">La primera pantalla del demo. Es lo que ve el juez y lo que queda en el link público.</p>
     <div class="portada">
-      <span class="logo"><span class="logo-marca"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>apta</span>
+      <span class="logo"><span class="logo-marca"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>apta<span class="punto">.</span></span>
       <h1 style="margin-top:28px">Tu pyme llega al banco lista para pedir crédito.</h1>
       <p class="bajada">Juntamos tus datos reales, aclaramos las dudas con un agente de voz y te decimos qué te falta antes de que el banco te lo pregunte.</p>
       <div class="cifras">
@@ -145,8 +147,8 @@ h1,h2,h3{font-family:var(--titulo);letter-spacing:-.015em;margin:0}
         <div><div class="cifra">53,7%</div><div class="cifra-txt">de los micro que necesitan crédito ni siquiera lo pide</div><div class="cifra-fuente">EME-8 2025, vía Dipres</div></div>
       </div>
       <div style="margin-top:32px;display:flex;gap:12px;flex-wrap:wrap">
-        <button class="btn btn-primario" style="background:var(--marca-500)">Soy una pyme</button>
-        <button class="btn btn-secundario" style="background:transparent;color:#eaf5f0;border-color:#2b5a4d">Soy un banco</button>
+        <button class="btn btn-primario" style="background:#fff;color:#0a0a0a">Soy una pyme</button>
+        <button class="btn btn-secundario" style="background:transparent;color:#fafafa;border-color:#404040">Soy un banco</button>
       </div>
     </div>
   </div>
@@ -261,20 +263,16 @@ h1,h2,h3{font-family:var(--titulo);letter-spacing:-.015em;margin:0}
 
   <!-- PALETA -->
   <div class="seccion">
-    <h2>Paleta</h2><p class="nota">Un solo acento de marca. Los estados son del sistema y nunca se usan como decoración.</p>
+    <h2>Paleta</h2><p class="nota">Blanco y negro. El azul y el rosado son detalles con significado, nunca decoración.</p>
     <div class="paleta">
-      <div class="muestra"><div style="background:var(--marca-700)"></div><small>Marca · primario</small><code>#0f5c4a</code></div>
-      <div class="muestra"><div style="background:var(--marca-950)"></div><small>Marca · portada</small><code>#062a22</code></div>
-      <div class="muestra"><div style="background:var(--marca-100)"></div><small>Marca · suave</small><code>#dbf1e9</code></div>
-      <div class="muestra"><div style="background:var(--tinta)"></div><small>Tinta</small><code>#17211d</code></div>
-      <div class="muestra"><div style="background:var(--fondo)"></div><small>Fondo</small><code>#f6f8f7</code></div>
-      <div class="muestra"><div style="background:var(--validada)"></div><small>Validada</small><code>#15803d</code></div>
-      <div class="muestra"><div style="background:var(--explicada)"></div><small>Explicada</small><code>#b45309</code></div>
-      <div class="muestra"><div style="background:var(--abierta)"></div><small>Abierta</small><code>#dc2626</code></div>
-      <div class="muestra"><div style="background:var(--f-sii)"></div><small>Fuente · SII</small><code>#2457d6</code></div>
-      <div class="muestra"><div style="background:var(--f-payku)"></div><small>Fuente · Payku</small><code>#7a3fd1</code></div>
-      <div class="muestra"><div style="background:var(--f-banco)"></div><small>Fuente · banco</small><code>#0e7490</code></div>
-      <div class="muestra"><div style="background:var(--f-ventas)"></div><small>Fuente · ventas</small><code>#c2410c</code></div>
+      <div class="muestra"><div style="background:#0a0a0a"></div><small>Negro · texto y primario</small><code>#0a0a0a</code></div>
+      <div class="muestra"><div style="background:#fff"></div><small>Blanco · fondo</small><code>#ffffff</code></div>
+      <div class="muestra"><div style="background:#e5e5e5"></div><small>Línea</small><code>#e5e5e5</code></div>
+      <div class="muestra"><div style="background:#737373"></div><small>Gris · letra chica</small><code>#737373</code></div>
+      <div class="muestra"><div style="background:var(--azul)"></div><small>Azul · validada, Payku</small><code>#2b50f0</code></div>
+      <div class="muestra"><div style="background:var(--rosa)"></div><small>Rosado · explicada, diferencias</small><code>#db2777</code></div>
+      <div class="muestra"><div style="background:var(--rosa-vivo)"></div><small>Rosado vivo · detalles</small><code>#ff4fa3</code></div>
+      <div class="muestra"><div style="background:#fff;border:1px dashed #0a0a0a"></div><small>Abierta · borde punteado</small><code>#0a0a0a</code></div>
     </div>
   </div>
 
