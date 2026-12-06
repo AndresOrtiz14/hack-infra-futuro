@@ -204,7 +204,7 @@ describe('modo real: credenciales, errores y respaldo', () => {
     await fapro.deudaTgr('76543210-K');
     tgrCaido = false;
     assert.equal((await fapro.deudaTgr('76543210-K')).source, 'fapro', 'el error no quedó guardado');
-    assert.equal(cuantas('/tgr/'), 2);
+    assert.equal(cuantas('/tgr/'), 4, 'tres intentos con el 500 y uno bueno');
 
     await fapro.estado('76543210-K');
     await fapro.estado('76543210-K');
@@ -213,6 +213,26 @@ describe('modo real: credenciales, errores y respaldo', () => {
     await fapro.vincularConClave('76543210-K', 'clave-de-prueba');
     await fapro.socios('76543210-K');
     assert.equal(cuantas('/company/socios'), 2, 'vincular borra lo guardado');
+  });
+
+  test('Fapro: un 500 suelto se vuelve a preguntar; un 404 no (simulación de carga, 06-12)', async () => {
+    // Con un 500 suelto en el representante, el modelo rechazaba a la pyme sin nota (G1) y la sesión así quedaba.
+    entorno({ USE_MOCKS: '0', FAPRO_EMAIL: 'demo@example.com', FAPRO_PASSWORD: 'x' });
+    let caidas = 1;
+    const llamadas = simularFetch((url) => {
+      if (url.endsWith('/login')) return { body: LOGIN_OK };
+      if (url.includes('/representante')) {
+        if (caidas-- > 0) return { status: 500, body: { message: 'Server Error' } };
+        return { body: { status: 'success', data: { representantes: [{ rut: '1-9', nombre: 'PERSONA INVENTADA' }] } } };
+      }
+      return { status: 404, body: { status: 'error', message: 'Empresa no encontrada en la cartera' } };
+    });
+    const r = await fapro.representantes('76543210-K');
+    assert.equal(r.source, 'fapro', r.error);
+    assert.equal(r.data!.length, 1);
+    assert.equal(llamadas.filter((l) => l.url.includes('/representante')).length, 2, 'el 500 y el bueno');
+    await fapro.socios('76543210-K');
+    assert.equal(llamadas.filter((l) => l.url.includes('/socios')).length, 1, 'un 404 no se repite');
   });
 
   test('Payku: si el cobro real falla, falla (con plata no hay respaldo)', async () => {
