@@ -335,3 +335,12 @@
   .acepto { display: flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 600; cursor: pointer; }
   .acepto input { width: 20px; height: 20px; accent-color: var(--color-negro); }
 }
+
+/* La ficha en simple (06-12, datos de Andrés): qué es, cuánto cuesta, pasos de cada documento y lo que hay que confirmar. */
+@layer components {
+  .ficha-simple { margin: 0; line-height: 1.55; }
+  .ficha-doc-simple { margin: 2px 0 0; font-size: var(--text-sm); color: var(--color-tinta-suave); }
+  .ficha-pasos { margin: 0; padding-left: 18px; display: grid; gap: 2px; list-style: decimal; }
+  .ficha-notas summary { cursor: pointer; font: 700 var(--text-base) var(--font-titulo); padding: 10px 0; }
+  .ficha-notas ul { margin-top: 4px; }
+}

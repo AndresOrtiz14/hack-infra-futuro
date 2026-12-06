@@ -142,7 +142,8 @@ function Lista({ puntos, estado, vacio }: { puntos: Punto[]; estado: 'validada' 
 // ---------- La ficha de cada financista ----------
 
 /** Lo que viene de la investigación y no es para la pyme: notas de cómo se encontró cada dato. */
-const NOTA_INTERNA = /snippet|no verificad|no le[ií]d[oa]|conflicto|tasas\.cl/i
+const NOTA_INTERNA =
+  /snippet|no verificad|no le[ií]d[oa]|conflicto|tasas\.cl|andr[eé]s|se quit[óo]|investigaci[óo]n previa|buscador|fuente secundaria|no se carg[óo]|ficha anterior|\b[a-z]+_[a-z_]+\b/i
 const JERGA: [RegExp, string][] = [
   [/\bEl IFNB\b/g, 'La financiera'],
   [/\bal IFNB\b/g, 'a la financiera'],
@@ -170,6 +171,9 @@ interface Linea {
 function requisitos(fi: FichaFinancista): Linea[] {
   const r = fi.requisitos ?? {}
   const dudoso = (campo: string) => fi.campos_no_verificados?.includes(campo) ?? false
+  const otros = (r.otros ?? []).filter((o) => !NOTA_INTERNA.test(o)).map((o) => ({ texto: limpiar(o) }))
+  // Ficha nueva (06-12, con "en simple"): "otros" ya es la lista completa en simple y los campos sueltos la repetirían.
+  if (fi.en_simple && otros.length) return otros
   const l: Linea[] = []
   if (r.inicio_actividades) l.push({ texto: 'Tener inicio de actividades en el SII' })
   if (r.antiguedad_meses_min) l.push({ texto: `Al menos ${comoTiempo(r.antiguedad_meses_min)} funcionando`, porConfirmar: dudoso('antiguedad_meses_min') })
@@ -184,8 +188,7 @@ function requisitos(fi: FichaFinancista): Linea[] {
   if (r.ser_cliente === false) l.push({ texto: 'No necesitas ser cliente' })
   if (r.sin_morosidad) l.push({ texto: limpiar(r.sin_morosidad), porConfirmar: dudoso('sin_morosidad') })
   if (r.edad_min_socios) l.push({ texto: `Tener al menos ${r.edad_min_socios} años` })
-  for (const o of r.otros ?? []) if (!NOTA_INTERNA.test(o)) l.push({ texto: limpiar(o) })
-  return l
+  return [...l, ...otros]
 }
 
 interface Documento {
@@ -302,6 +305,9 @@ function FichaCompleta({ f, correo }: { f: Financista; correo: string }) {
   const docs = documentosDe(f)
   const garantias = (Array.isArray(fi.garantias) ? fi.garantias : fi.garantias ? [fi.garantias] : []).map(limpiar)
   const canal = fi.canal ?? f.canal
+  const notas = (fi.notas ?? []).filter((n) => !NOTA_INTERNA.test(n)).map(limpiar)
+  const esBanco = f.tipo === 'banco' || f.tipo === 'banco_fogape'
+  const conQuien = esBanco ? 'el banco' : 'ellos'
   const datos: { etiqueta: string; valor: string; campo: string }[] = [
     fi.monto_uf_max ? { etiqueta: 'Monto máximo', valor: `Hasta ${uf(fi.monto_uf_max)}`, campo: 'monto_uf_max' } : null,
     fi.plazo_meses_max ? { etiqueta: 'Plazo máximo', valor: `${fi.plazo_meses_max} meses (${comoTiempo(fi.plazo_meses_max)})`, campo: 'plazo_meses_max' } : null,
@@ -324,6 +330,8 @@ function FichaCompleta({ f, correo }: { f: Financista; correo: string }) {
         )}
       </div>
 
+      {fi.en_simple && <p className="ficha-simple">{limpiar(fi.en_simple)}</p>}
+
       {datos.length > 0 && (
         <dl className="ficha-datos">
           {datos.map((d) => (
@@ -335,6 +343,13 @@ function FichaCompleta({ f, correo }: { f: Financista; correo: string }) {
             </div>
           ))}
         </dl>
+      )}
+
+      {fi.costo !== undefined && (
+        <div className="ficha-bloque">
+          <h3>Cuánto cuesta</h3>
+          <p style={{ margin: 0 }}>{fi.costo ? limpiar(fi.costo) : `No publica la tasa: pregúntale ${esBanco ? 'al banco' : 'a ellos'} cuánto vas a pagar en total, con gastos y seguros.`}</p>
+        </div>
       )}
 
       <div className="ficha-bloque">
@@ -374,14 +389,38 @@ function FichaCompleta({ f, correo }: { f: Financista; correo: string }) {
             {docs.map((d) => (
               <li key={d.nombre}>
                 <b>{d.nombre}</b>
+                {d.como?.en_simple && <p className="ficha-doc-simple">{d.como.en_simple}</p>}
                 {d.como ? (
                   <dl>
-                    <dt>Lo da</dt>
-                    <dd>{d.como.quien_lo_emite}</dd>
-                    {d.como.como_obtenerlo && (
+                    {d.como.quien_lo_emite && (
+                      <>
+                        <dt>Lo da</dt>
+                        <dd>{d.como.quien_lo_emite}</dd>
+                      </>
+                    )}
+                    {d.como.pasos?.length ? (
                       <>
                         <dt>Cómo sacarlo</dt>
-                        <dd>{d.como.como_obtenerlo}</dd>
+                        <dd>
+                          <ol className="ficha-pasos">
+                            {d.como.pasos.map((p) => (
+                              <li key={p}>{p}</li>
+                            ))}
+                          </ol>
+                        </dd>
+                      </>
+                    ) : (
+                      d.como.como_obtenerlo && (
+                        <>
+                          <dt>Cómo sacarlo</dt>
+                          <dd>{d.como.como_obtenerlo}</dd>
+                        </>
+                      )
+                    )}
+                    {d.como.plazo_entrega && (
+                      <>
+                        <dt>Te lo entregan</dt>
+                        <dd>{d.como.plazo_entrega}</dd>
                       </>
                     )}
                     {d.como.costo && (
@@ -409,6 +448,19 @@ function FichaCompleta({ f, correo }: { f: Financista; correo: string }) {
           <p className="nota">No publica la lista de documentos: pídesela a tu ejecutivo antes de ir.</p>
         )}
       </div>
+
+      {notas.length > 0 && (
+        <details className="ficha-bloque ficha-notas">
+          <summary>
+            Para confirmar con {conQuien} ({notas.length})
+          </summary>
+          <ul className="orientacion-lista">
+            {notas.map((n) => (
+              <li key={n}>{n}</li>
+            ))}
+          </ul>
+        </details>
+      )}
 
       {fi.fuentes && fi.fuentes.length > 0 && (
         <div className="ficha-bloque">
