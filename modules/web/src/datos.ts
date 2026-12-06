@@ -899,3 +899,41 @@ export async function leerFicha(id: string, pd: Pedido): Promise<Ficha | null> {
     () => fx.leerFicha(id, pd),
   )
 }
+
+// ---------- Compartir con bancos (el servidor es la fuente de verdad) ----------
+
+export type FuenteCompartible = 'FA' | 'VENTAS' | 'CR'
+
+export interface SolicitudBanco {
+  id: string
+  institucion: string
+  estado: 'pedido' | 'aceptado' | 'rechazado'
+  pedida: string
+}
+
+export interface EstadoCompartir {
+  compartido: boolean
+  fuentes: FuenteCompartible[]
+  fuentesConectadas: FuenteCompartible[]
+  idAnonimo: string | null
+  desde: string | null
+  solicitudes: SolicitudBanco[]
+}
+
+const JSON_H = { 'content-type': 'application/json' }
+
+/** El estado de compartir de esta sesión. Si el servidor no la tiene o no conectó nada, el error trae `status`. */
+export const leerCompartir = (): Promise<EstadoCompartir> => conSesion(undefined, (id) => api<EstadoCompartir>(`/api/sesion/${id}/compartir`))
+
+export const compartirPerfil = (fuentes: FuenteCompartible[]): Promise<EstadoCompartir> =>
+  conSesion(undefined, (id) =>
+    api<EstadoCompartir>(`/api/sesion/${id}/compartir`, { method: 'PUT', headers: JSON_H, body: JSON.stringify({ fuentes, acepta: true }) }),
+  )
+
+export const dejarDeCompartir = (): Promise<EstadoCompartir> =>
+  conSesion(undefined, (id) => api<EstadoCompartir>(`/api/sesion/${id}/compartir`, { method: 'DELETE' }))
+
+export const responderSolicitud = (solicitudId: string, respuesta: 'aceptar' | 'rechazar'): Promise<EstadoCompartir> =>
+  conSesion(undefined, (id) =>
+    api<EstadoCompartir>(`/api/sesion/${id}/solicitudes/${solicitudId}`, { method: 'POST', headers: JSON_H, body: JSON.stringify({ respuesta }) }),
+  )
