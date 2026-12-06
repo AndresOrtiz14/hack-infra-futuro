@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modelo de riesgo por pyme · diagrama interactivo</title>
+<style>
+  :root { --tinta: #1d2430; --suave: #5b6472; --linea: #d9dee5; --fondo: #fff; --foco: #1e88e5; --panel: 500px; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body { font: 15px/1.5 Helvetica, Arial, sans-serif; color: var(--tinta); background: var(--fondo); display: flex; flex-direction: column; }
+  header { padding: 12px 20px; border-bottom: 1px solid var(--linea); display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; background: #fff; z-index: 3; }
+  h1 { font-size: 18px; margin: 0; }
+  .meta { color: var(--suave); font-size: 13px; }
+  .leyenda { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 12px; color: var(--suave); }
+  .leyenda span { display: inline-flex; align-items: center; gap: 5px; }
+  .chip { width: 13px; height: 13px; border-radius: 3px; border: 1.5px solid; display: inline-block; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+  .controles { margin-left: auto; display: flex; gap: 6px; align-items: center; font-size: 13px; }
+  .controles button, .seg button { font: inherit; font-size: 13px; border: 1px solid var(--linea); background: #fff; border-radius: 6px; padding: 4px 10px; cursor: pointer; color: var(--tinta); }
+  .controles button:hover, .seg button:hover { background: #f3f5f8; }
+  .seg { display: inline-flex; }
+  .seg button { border-radius: 0; margin-left: -1px; }
+  .seg button:first-child { border-radius: 6px 0 0 6px; margin-left: 0; }
+  .seg button:last-child { border-radius: 0 6px 6px 0; }
+  .seg button[aria-pressed="true"] { background: var(--tinta); color: #fff; border-color: var(--tinta); }
+  #lienzo { flex: 1; overflow: auto; position: relative; }
+  #lienzo svg { display: block; margin: 16px auto 40px; }
+  body.abierto #lienzo { padding-right: var(--panel); }
+  #lienzo g.node.clic { cursor: pointer; }
+  #lienzo g.node.clic:hover > :is(rect, polygon, path, circle) { filter: drop-shadow(0 2px 6px rgba(20,30,50,.25)); }
+  #lienzo g.node.clic:focus { outline: none; }
+  #lienzo g.node.clic:focus-visible > :is(rect, polygon, path) { stroke: var(--foco) !important; stroke-width: 4px !important; }
+  #lienzo g.node.activo > :is(rect, polygon, path) { stroke: var(--tinta) !important; stroke-width: 4px !important; }
+  .valor-svg rect { fill: #fff; stroke: #1d2430; stroke-width: 1.2; }
+  .valor-svg text { font: 600 13px Helvetica, Arial, sans-serif; fill: #1d2430; }
+  .valor-svg.rojo rect { fill: #ffebee; stroke: #c62828; } .valor-svg.rojo text { fill: #b71c1c; }
+  .valor-svg.verde rect { fill: #e8f5e9; stroke: #2e7d32; } .valor-svg.verde text { fill: #1b5e20; }
+  .valor-svg.amarillo rect { fill: #fff8e1; stroke: #f9a825; } .valor-svg.amarillo text { fill: #6d4c00; }
+  .valor-svg.gris rect { fill: #f4f6f7; stroke: #90a4ae; } .valor-svg.gris text { fill: #546e7a; }
+  #panel { position: fixed; right: 0; top: 0; bottom: 0; width: var(--panel); max-width: 100vw; background: #fff; border-left: 1px solid var(--linea); box-shadow: -8px 0 24px rgba(20,30,50,.08); padding: 18px 22px 40px; overflow: auto; transform: translateX(100%); transition: transform .18s ease-out; z-index: 5; }
+  body.abierto #panel { transform: none; }
+  #cerrar { position: absolute; right: 14px; top: 12px; font: inherit; font-size: 20px; border: 0; background: none; cursor: pointer; color: var(--suave); line-height: 1; padding: 4px 8px; border-radius: 6px; }
+  #cerrar:hover { background: #f3f5f8; }
+  #panel h2 { font-size: 19px; margin: 0 30px 6px 0; }
+  #panel h3 { font-size: 12.5px; margin: 20px 0 6px; text-transform: uppercase; letter-spacing: .05em; color: var(--suave); }
+  #panel p, #panel li { font-size: 14px; }
+  .insignia { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 99px; margin-right: 6px; border: 1px solid; white-space: nowrap; }
+  .insignia.implementado, .insignia.no, .insignia.verde { color: #1b5e20; border-color: #a5d6a7; background: #f1f8f1; }
+  .insignia.diseno, .insignia.gris { color: #455a64; border-color: #b0bec5; background: #f4f6f7; }
+  .insignia.danilo { color: #0d47a1; border-color: #90caf9; background: #eef6fd; }
+  .insignia.si, .insignia.rojo { color: #b71c1c; border-color: #ef9a9a; background: #fdeeee; }
+  .insignia.amarillo { color: #6d4c00; border-color: #ffe082; background: #fff8e1; }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; margin: 6px 0; }
+  th, td { text-align: left; padding: 5px 6px; border-bottom: 1px solid var(--linea); vertical-align: top; }
+  th { font-weight: 600; color: var(--suave); font-size: 12px; }
+  code { font: 12px ui-monospace, SFMono-Regular, Menlo, monospace; background: #f1f3f6; padding: 1px 4px; border-radius: 4px; word-break: break-word; }
+  .nota { font-size: 13px !important; color: var(--suave); }
+  .tramos { display: flex; gap: 3px; flex-wrap: wrap; margin-top: 4px; }
+  .tramo { font-size: 11px; padding: 1px 5px; border-radius: 4px; background: #f1f3f6; color: var(--suave); }
+  .tramo.activo { background: var(--tinta); color: #fff; }
+  .kpis { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0; }
+  .kpi { border: 1px solid var(--linea); border-radius: 8px; padding: 7px 11px; min-width: 96px; }
+  .kpi b { display: block; font-size: 19px; } .kpi span { font-size: 12px; color: var(--suave); }
+  input[type=search] { width: 100%; padding: 7px 10px; border: 1px solid var(--linea); border-radius: 6px; font: inherit; }
+  .vacio { color: var(--suave); font-style: italic; }
+  .escenario { background: #f6f7f9; border: 1px solid var(--linea); border-radius: 8px; padding: 8px 10px; margin: 10px 0; font-size: 13px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .barra { display: inline-block; vertical-align: middle; width: 60px; height: 7px; background: #eef1f4; border-radius: 4px; overflow: hidden; margin-right: 6px; }
+  .barra i { display: block; height: 100%; background: #43a047; }
+  .ecuaciones { border: 1px solid #d6dbe3; border-radius: 8px; background: #fbfcfd; margin: 12px 0 4px; }
+  .ecuaciones summary { cursor: pointer; padding: 8px 12px; font-size: 12.5px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: var(--suave); }
+  .ecuaciones .eq { padding: 8px 12px 10px; border-top: 1px solid #e6e9ee; }
+  .ecuaciones .eq-nombre { font-size: 12.5px; color: var(--suave); margin-bottom: 4px; }
+  .ecuaciones .formula { font: italic 17px/1.7 "Cambria Math", "STIX Two Math", "Times New Roman", serif; color: #111; overflow-x: auto; white-space: nowrap; }
+  .ecuaciones .formula .op { font-style: normal; padding: 0 3px; }
+  .ecuaciones .formula .fn { font-style: normal; }
+  .ecuaciones .frac { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; margin: 0 3px; }
+  .ecuaciones .frac > span:first-child { border-bottom: 1px solid #111; padding: 0 4px; }
+  .ecuaciones .frac > span:last-child { padding: 0 4px; }
+  .ecuaciones .sust { font: 13px ui-monospace, SFMono-Regular, Menlo, monospace; color: #1b5e20; background: #f1f8f1; border-radius: 4px; padding: 3px 6px; margin-top: 4px; display: inline-block; white-space: normal; }
+  .ecuaciones .donde { font-size: 12.5px; color: var(--suave); margin-top: 4px; }
+  @media (max-width: 900px) { body.abierto #lienzo { padding-right: 0; } }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Modelo de evaluación de riesgo por pyme</h1>
+    <div class="meta" id="meta"></div>
+  </div>
+  <div class="leyenda" aria-label="Leyenda">
+    <span><i class="chip" style="background:#eceff1;border-color:#607d8b"></i>Externo</span>
+    <span><i class="chip" style="background:#e3f2fd;border-color:#1e88e5"></i>Danilo</span>
+    <span><i class="chip" style="background:#e8f5e9;border-color:#43a047"></i>Modelo de riesgo</span>
+    <span><i class="chip" style="background:#ffebee;border-color:#e53935"></i>Compuerta o decisión</span>
+    <span><i class="chip" style="background:#fff8e1;border-color:#f9a825"></i>Personas</span>
+    <span><i class="chip" style="background:#f3e5f5;border-color:#8e24aa"></i>Agente</span>
+    <span><i class="chip" style="background:#fffde7;border-color:#fbc02d"></i>Base de datos</span>
+    <span>·</span>
+    <span><i class="dot" style="background:#2e7d32"></i>en código</span>
+    <span><i class="dot" style="background:#9aa4b2"></i>solo diseño</span>
+    <span><i class="dot" style="background:#1e88e5"></i>de Danilo</span>
+  </div>
+  <div class="controles">
+    <span>Respuestas de la entrevista:</span>
+    <span class="seg" role="group" aria-label="Escenario de la entrevista">
+      <button data-esc="buenas" aria-pressed="true">buenas</button><button data-esc="malas" aria-pressed="false">T1 contradicha</button>
+    </span>
+    <span style="width:10px"></span>
+    <button id="menos" aria-label="Alejar">−</button><button id="ajustar">ajustar</button><button id="mas" aria-label="Acercar">+</button>
+  </div>
+</header>
+<div id="lienzo"><!--__SVG__--></div>
+<aside id="panel" aria-live="polite" aria-label="Detalle"><button id="cerrar" aria-label="Cerrar detalle">×</button><div id="contenido"></div></aside>
+<script>
+const DATA = /*__DATA__*/null;
+
+// ---------- utilidades ----------
+const nf = new Intl.NumberFormat("es-CL");
+const clp = v => v == null ? "—" : "$" + nf.format(Math.round(v));
+const pct = (v, d = 1) => v == null ? "—" : (v * 100).toLocaleString("es-CL", { maximumFractionDigits: d }) + " %";
+const num = (v, d = 2) => v == null ? "—" : Number(v).toLocaleString("es-CL", { maximumFractionDigits: d });
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const V = Object.fromEntries(DATA.variables.map(v => [v.codigo, v]));
+const A = Object.fromEntries(DATA.areas.map(a => [a.area, a]));
+const CAL = DATA.calificacion || {};
+const DISP = DATA.disparadores || [];
+const FALT = DATA.faltantes || [];
+const ACTIVOS = DISP.filter(t => t.activo);
+let ESC = "buenas";
+const R = () => (DATA.escenarios || {})[ESC] || {};
+const NOMBRE_AREA = {
+  flujo_de_caja: "Flujo de caja", uso_de_fondos_y_capacidad_de_pago: "Uso de fondos y capacidad de pago",
+  industria_y_negocio: "Industria y negocio", gestion_y_vision: "Gestión y visión", identidad_y_socios: "Identidad y socios",
+  varias: "Varias áreas", cruces: "Cruces entre fuentes", calidad: "Calidad del dato"
+};
+const nomArea = a => NOMBRE_AREA[a] || a || "—";
+function fmtVar(v) {
+  if (!v || v.valor == null) return `<span class="vacio">sin dato${v && v.motivo_sin_dato ? " · " + esc(v.motivo_sin_dato) : ""}</span>`;
+  const u = v.unidad || "", x = v.valor;
+  if (typeof x === "string") return esc(x);
+  if (u.startsWith("CLP")) return clp(x) + (u === "CLP/mes" ? " / mes" : "");
+  if (u.startsWith("fraccion")) return pct(x) + (u === "fraccion/año" ? " / año" : "");
+  if (u === "si_no") return x ? "sí" : "no";
+  return num(x) + " " + esc(u.replace(/_/g, " "));
+}
+const tabla = (cab, filas) => filas.length ? `<table><thead><tr>${cab.map(c => `<th>${c}</th>`).join("")}</tr></thead><tbody>${filas.map(f => `<tr>${f.map(c => `<td>${c ?? ""}</td>`).join("")}</tr>`).join("")}</tbody></table>` : `<p class="vacio">Nada que mostrar.</p>`;
+const ins = (cls, txt) => `<span class="insignia ${cls}">${esc(txt)}</span>`;
+const estadoFuente = e => ins(e === "conectada" ? "no" : "si", e);
+const sev = s => ins(s === "alta" ? "si" : s === "media" ? "amarillo" : "gris", s);
+const semCls = s => ({ verde: "verde", amarillo: "amarillo", rojo: "rojo" }[s] || "gris");
+const ESTADO_TXT = { implementado: "en código", diseno: "solo diseño", danilo: "de Danilo" };
+const archivo = f => `<p class="nota">Dónde está: ${f.map(x => `<code>${x}</code>`).join(" ")}</p>`;
+const evid = e => e ? [e.fuente, e.valor == null ? null : (typeof e.valor === "object" ? JSON.stringify(e.valor) : e.valor), e.referencia].filter(x => x != null && x !== "").map(x => esc(x)).join(" · ") : "";
+const escenarioBox = () => `<div class="escenario">Escenario de la entrevista: <span class="seg">${["buenas", "malas"].map(k => `<button data-esc="${k}" aria-pressed="${ESC === k}">${k === "buenas" ? "buenas" : "T1 contradicha"}</button>`).join("")}</span></div>`;
+
+function grafico(series, meses, resaltar = []) {
+  const nombres = Object.keys(series), colores = ["#1d2430", "#e53935", "#1e88e5"];
+  const max = Math.max(...nombres.flatMap(n => meses.map(m => series[n][m] || 0)));
+  const W = 460, H = 180, pl = 40, pb = 24, pt = 8, ancho = (W - pl - 8) / meses.length;
+  const y = v => pt + (H - pt - pb) * (1 - v / max);
+  let svg = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Ventas por mes según cada fuente">`;
+  meses.forEach((m, i) => { if (resaltar.includes(m)) svg += `<rect x="${pl + i * ancho}" y="${pt}" width="${ancho}" height="${H - pt - pb}" fill="#fdeeee"/>`; });
+  [0, .5, 1].forEach(f => svg += `<line x1="${pl}" x2="${W - 8}" y1="${y(max * f)}" y2="${y(max * f)}" stroke="#e3e7ec"/><text x="${pl - 5}" y="${y(max * f) + 4}" font-size="10" text-anchor="end" fill="#5b6472">${(max * f / 1e6).toFixed(0)} M</text>`);
+  nombres.forEach((n, k) => {
+    const pts = meses.map((m, i) => `${pl + i * ancho + ancho / 2},${y(series[n][m] || 0)}`).join(" ");
+    svg += `<polyline points="${pts}" fill="none" stroke="${colores[k]}" stroke-width="2" ${k === 2 ? 'stroke-dasharray="4 3"' : ""}/>`;
+  });
+  meses.forEach((m, i) => svg += `<text x="${pl + i * ancho + ancho / 2}" y="${H - 7}" font-size="10" text-anchor="middle" fill="#5b6472">${m.slice(5)}</text>`);
+  return svg + `</svg><div class="leyenda">${nombres.map((n, k) => `<span><i class="chip" style="background:${colores[k]};border-color:${colores[k]}"></i>${esc(n)}</span>`).join("")}${resaltar.length ? '<span><i class="chip" style="background:#fdeeee;border-color:#ef9a9a"></i>meses de T1</span>' : ""}</div>`;
+}
+
+function detalleArea(area) {
+  const a = A[area], cfg = DATA.scorecards.areas[area];
+  if (!a) return `<p class="vacio">Sin datos para esta área.</p>`;
+  const r2 = (R().areas || []).find(x => x.area === area);
+  const filas = Object.entries(cfg.variables).map(([c, cv]) => {
+    const v = V[c], ap = (a.aportes || []).find(x => x.codigo === c);
+    const tr = cv.tramos.map((t, i) => `<span class="tramo ${ap && ap.indice_tramo === i ? "activo" : ""}">${"hasta" in t ? "≤ " + num(t.hasta) : "resto"} → ${t.puntos}</span>`).join("");
+    const mejora = ap && ap.mejora_posible ? `${ap.mejora_posible.hacia === "subir" ? "subir sobre" : "bajar a"} ${num(ap.mejora_posible.limite)}` : "";
+    return [`<code>${c}</code><div class="tramos">${tr}</div>`, fmtVar(v), v ? esc(v.calidad) : "—",
+            ap ? `${ap.puntos}/${ap.puntos_max}` : '<span class="vacio">no suma</span>', cv.peso, mejora];
+  });
+  const dudas = FALT.filter(f => f.area === area && f.impacto_puntos);
+  return `
+    <div class="kpis">
+      <div class="kpi"><b>${a.puntaje == null ? "sin dato" : num(a.puntaje, 1)}</b><span>puntaje (0-100)</span></div>
+      <div class="kpi"><b>${a.puntaje_ajustado == null ? "—" : num(a.puntaje_ajustado, 1)}</b><span>con castigos</span></div>
+      <div class="kpi"><b>${num(a.confianza, 2)}</b><span>confianza</span></div>
+      <div class="kpi"><b>${pct(a.cobertura, 0)}</b><span>cobertura</span></div>
+      <div class="kpi"><b>${a.peso_global}</b><span>peso global</span></div>
+    </div>
+    <h3>Cómo se calcula</h3>
+    <p>Cada variable cae en un tramo que da de 0 a 10 puntos, multiplicados por su peso. <b>Puntaje</b> = 100 × puntos obtenidos / puntos máximos, solo con las variables que tienen dato. <b>Confianza</b> = cobertura × calidad (verificado 1,0 · derivado 0,8 · declarado 0,6). Con cobertura bajo ${pct(DATA.scorecards.cobertura_minima, 0)} el área queda "sin dato". Cada duda activa del área resta puntos según su severidad.</p>
+    ${dudas.length ? `<h3>Dudas que la castigan</h3>${tabla(["Fila", "Severidad", "Castigo"], dudas.map(f => [`<code>${esc(f.id)}</code>`, sev(f.severidad), num(f.impacto_puntos, 1)]))}` : ""}
+    ${r2 ? `<h3>Después de la entrevista (${ESC === "buenas" ? "respuestas buenas" : "T1 contradicha"})</h3><p>Puntaje con castigos: <b>${num(r2.puntaje_ajustado, 1)}</b></p>` : ""}
+    <h3>Variables y tramos</h3>
+    ${tabla(["Variable y tramos", "Valor", "Calidad", "Puntos", "Peso", "Qué pulir"], filas)}
+    ${archivo(["modules/riesgo/scorecard.py", "modules/riesgo/scorecards.json"])}`;
+}
+
+const tablaFaltantes = (filas, conEstado) => tabla(
+  ["Fila", "Área", "Tipo", "Sev.", "Prioridad", "Qué averiguar", conEstado ? "Estado" : "Evidencia"],
+  filas.map(f => [`<code>${esc(f.id)}</code>`, esc(nomArea(f.area)), esc(f.tipo), sev(f.severidad), num(f.prioridad, 2),
+    esc(f.pregunta_objetivo), conEstado ? ins(f.estado === "explicada" || f.estado === "dato_aportado" ? "no" : f.estado === "contradicha" ? "si" : "gris", f.estado) : evid(f.evidencia)]));
+
+// ---------- detalle de cada caja (las llaves son los ids del diagrama Mermaid) ----------
+const F = DATA.fuentes, C = DATA.conteos;
+const AREA_DE = { A1: "flujo_de_caja", A2: "uso_de_fondos_y_capacidad_de_pago", A3: "industria_y_negocio", A4: "gestion_y_vision", A5: "identidad_y_socios" };
+const fuente = (id, que, extra) => ({
+  estado: "implementado", valor: () => [F[id].estado, F[id].estado === "conectada" ? "verde" : "rojo"],
+  detalle: () => `<p>${que}</p><h3>En la Panadería Los Aromos</h3><p>Estado: ${estadoFuente(F[id].estado)} ${F[id].motivo ? esc(F[id].motivo) : ""}</p>${extra ? extra() : ""}
+    <h3>Estados posibles</h3><p><b>conectada</b> respondió con datos · <b>vacía</b> respondió sin datos · <b>fallida</b> error, timeout (60 s por llamada, 3 min por fuente), credencial rechazada o cuota agotada. Una fuente fallida deja el expediente parcial, no lo bota.</p>`
+});
+const NODOS = {
+  ERP: Object.assign({ titulo: "ERP por API" }, fuente("ERP", "Cualquier ERP conectado por un adaptador al <b>modelo común</b>: empresa, contrapartes, documentos (con <code>costo</code> opcional), pagos, cuentas y movimientos. Se leen 13 meses cerrados.",
+    () => tabla(["Entidad", "Registros"], Object.entries(C.ERP).map(([k, v]) => [k, nf.format(v)])) + `<p class="nota">Faltan los adaptadores reales de SUCY y HiGestio.</p>` + archivo(["modules/riesgo/obtencion/erp.py"]))),
+  PK: Object.assign({ titulo: "Payku" }, fuente("PK", "<code>GET /api/transaction</code> paginado y <code>POST /api/conciliation</code> en ventanas de 30 días, con el token de la pyme. Montos brutos, con IVA.",
+    () => tabla(["Dato", "Cantidad"], [["transacciones", nf.format(C.PK.transacciones)], ["conciliaciones", nf.format(C.PK.conciliaciones)]]) + archivo(["modules/riesgo/obtencion/payku.py"]))),
+  FA: Object.assign({ titulo: "Fapro (SII)" }, fuente("FA", "Login con la cuenta del equipo (token de 9 h), enrolamiento con la <b>Clave SII</b> de la pyme (se reenvía a Fapro y no se guarda) y 19 consultas en paralelo más las boletas de 12 meses.",
+    () => tabla(["Parte", "Estado"], Object.entries(F.FA.partes).filter(([k]) => !k.startsWith("boletas_")).map(([k, v]) => [k, estadoFuente(v)])) +
+      `<p class="nota">Con certificado digital, socios, representantes y TGR vuelven vacíos sin error: <b>vacío no es "no tiene"</b>.</p>` + archivo(["modules/riesgo/obtencion/fapro.py"]))),
+  CR: Object.assign({ titulo: "Croma" }, fuente("CR", "Busca por <b>nombre</b> la razón social, el representante y cada socio con 10 % o más en sanciones CMF y sentencias civiles, laborales y de cobranza laboral. Caché de 7 días y reserva de cuota.",
+    () => `<p>${C.CR.busquedas} búsquedas · ${C.CR.coincidencias.length} coincidencia(s)</p>` + tabla(["Rol", "Tipo", "Exacta", "Fecha"], C.CR.coincidencias.map(c => [esc(c.rol), esc(c.tipo), c.exacta ? "sí" : "posible (homónimo)", esc(c.fecha)])) +
+      `<p class="nota">Las sanciones y sentencias no se preguntan en la entrevista: van al informe.</p>` + archivo(["modules/riesgo/obtencion/croma.py"]))),
+  KYC: Object.assign({ titulo: "KYC" }, fuente("KYC", "Lo entrega <code>modules/identidad</code>: <code>kyc_ok</code> y el representante verificado. Junto con el KYC llega lo <b>declarado</b> en el formulario: monto, plazo y destino de los fondos.",
+    () => tabla(["Declarado", "Valor"], [["monto", fmtVar(V.monto_solicitado)], ["destino", fmtVar(V.destino_fondos)], ["cuota estimada", fmtVar(V.cuota_estimada)]]))),
+  CONS: { titulo: "Consentimiento de la pyme", estado: "implementado", valor: () => ["dado", "verde"],
+    detalle: () => `<p>Ninguna fuente se consulta sin consentimiento. El consentimiento dice <b>qué fuentes</b> acepta la pyme (<code>alcance</code>) y cuándo.</p><ul><li>Sin consentimiento o sin alcance: error <code>SinConsentimiento</code>.</li><li>Alcance vacío: no se consulta nada.</li><li>Una fuente fuera del alcance queda vacía con motivo <code>fuera_del_consentimiento</code>.</li></ul>${archivo(["modules/riesgo/obtencion/__init__.py"])}` },
+  NORM: { titulo: "1 · Normalización", estado: "implementado",
+    detalle: () => `<ul><li>Montos de texto a CLP enteros (<code>"71225368"</code>, <code>"$71.225.368"</code>).</li><li>Porcentajes de Fapro <code>"12.000"</code> a 0,12.</li><li>Todas las series en los mismos 12 meses cerrados.</li><li>Clientes y proveedores solo como participaciones: ningún RUT ni nombre de terceros pasa a las variables.</li><li>Casillas del F29 a conceptos: <b>por verificar</b>.</li></ul>
+      <h3>Ventas por mes según cada fuente</h3>${grafico(DATA.series, DATA.meses, ["2026-03", "2026-04", "2026-05", "2026-06"])}
+      <p class="nota">Payku se divide por 1,19 para compararlo con lo declarado neto. Si lo cobrado supera lo declarado, se activa T1.</p>${archivo(["modules/riesgo/normalizar.py"])}` },
+  SINCAL: { titulo: "Sin calificación", estado: "implementado", valor: () => DATA.estado === "sin_calificacion" ? ["aquí", "rojo"] : ["no aplica", "gris"],
+    detalle: () => `<p>Si alguna compuerta falla, la pyme <b>no recibe un puntaje malo</b>: queda "sin calificación" y cada cosa que falta entra a la base de faltantes como <code>dato_faltante</code> con el disparador G1, G2 o G3. Se evalúan las tres para juntar todo lo que falta de una vez.</p><p>La panadería pasa las tres compuertas, así que no llega aquí.</p>${archivo(["modules/riesgo/compuertas.py"])}` },
+  VAR: { titulo: "3 · Variables", estado: "implementado", valor: () => [`${DATA.variables.length} variables`, ""],
+    detalle: () => `<p>Cada variable trae su valor (o <b>sin dato</b> con el motivo; nunca se rellena con 0), su fuente y su <b>calidad</b>: verificado (lo registra un tercero), declarado (lo dice la pyme) o derivado (mezcla; toma la peor).</p>
+      <input type="search" id="filtro" placeholder="Filtrar variables…" aria-label="Filtrar variables"><div id="tablaVars"></div>${archivo(["modules/riesgo/variables.py", "modules/riesgo/VARIABLES.md"])}`,
+    alAbrir: () => { const pintar = q => document.getElementById("tablaVars").innerHTML = tabla(["Variable", "Grupo", "Valor", "Fuente", "Calidad"],
+        DATA.variables.filter(v => !q || (v.codigo + v.area).includes(q.toLowerCase())).map(v => [`<code>${v.codigo}</code>`, esc(nomArea(v.area)), fmtVar(v), esc(v.fuente), esc(v.calidad)]));
+      pintar(""); document.getElementById("filtro").addEventListener("input", e => pintar(e.target.value)); } },
+  TRIG: { titulo: "Disparadores T1 a T13", estado: "implementado", valor: () => [`${ACTIVOS.length} activos: ${ACTIVOS.map(t => t.id).join(", ") || "ninguno"}`, ACTIVOS.length ? "rojo" : "verde"],
+    detalle: () => `<p>Revisan las variables y los cruces entre fuentes. Cada disparador activo crea una fila en la base de faltantes. Los umbrales viven en <code>scorecards.json</code> y se calibran con datos reales. Una variable sin dato no activa su disparador.</p>
+      ${tabla(["#", "Disparador", "Regla", "Valor", "Sev.", "¿Activo?"], DISP.map(t => [t.id, esc(t.nombre), esc(t.regla), esc(t.valor), sev(t.severidad), ins(t.activo ? "si" : "no", t.activo ? "sí" : "no")]))}
+      ${archivo(["modules/riesgo/disparadores.py", "modules/riesgo/scorecards.json"])}` },
+  DUD: { titulo: "Dudas", estado: "implementado", valor: () => { const d = FALT.filter(f => /^T/.test(f.disparador || "")); return [`${d.length} filas`, d.length ? "amarillo" : "verde"]; },
+    detalle: () => { const d = FALT.filter(f => /^T/.test(f.disparador || ""));
+      return `<p>Cada disparador activo se convierte en una fila con tipo (dato faltante, duda o confirmación), severidad, evidencia y lo que hay que averiguar. Las dudas restan puntos a su área: ${Object.entries(DATA.scorecards.castigos || {}).map(([k, v]) => `${k} ${v}`).join(", ")}.</p>
+        ${tabla(["Fila", "Área", "Sev.", "Castigo", "Evidencia"], d.map(f => [`<code>${esc(f.id)}</code>`, esc(nomArea(f.area)), sev(f.severidad), num(f.impacto_puntos, 1), evid(f.evidencia)]))}
+        ${(DATA.informe || []).length ? `<h3>Al informe, no a la entrevista</h3>${tabla(["Qué", "Detalle"], DATA.informe.map(i => [esc(i.tipo || i.titulo || "información"), esc(i.detalle || i.descripcion || JSON.stringify(i))]))}` : ""}` } },
+  GLOB: { titulo: "Global", estado: "implementado", valor: () => [CAL.global == null ? "—" : num(CAL.global, 1), ""],
+    detalle: () => `<p><b>Global</b> = Σ (peso × puntaje con castigos × confianza) / Σ (peso × confianza), solo con las áreas que tienen dato.</p>
+      ${tabla(["Área", "Peso", "Puntaje", "Con castigos", "Confianza"], DATA.areas.map(a => [esc(nomArea(a.area)), a.peso_global, num(a.puntaje, 1), num(a.puntaje_ajustado, 1), num(a.confianza, 2)]))}
+      <div class="kpis"><div class="kpi"><b>${num(CAL.global, 1)}</b><span>global</span></div><div class="kpi"><b>${num(CAL.confianza_global, 2)}</b><span>confianza global</span></div></div>${archivo(["modules/riesgo/calificacion.py"])}` },
+  PD: { titulo: "PD logística", estado: "implementado", valor: () => [CAL.pd == null ? "—" : "PD " + pct(CAL.pd, 2), ""],
+    detalle: () => { const c = DATA.scorecards.calificacion || {};
+      return `<p>El global se convierte en probabilidad de incumplimiento con una logística. El centro del tramo medio se ancla en <b>${pct(c.pd_ancla ?? 0.0491, 2)}</b>, la PD estándar de la CMF para cartera comercial grupal al día y sin garantía (Compendio de Normas Contables, cap. B-1). Más global, menor PD.</p>
+        <div class="kpis"><div class="kpi"><b>${pct(CAL.pd, 2)}</b><span>PD de la panadería</span></div><div class="kpi"><b>${esc(CAL.tramo)}</b><span>tramo</span></div></div>
+        <p class="nota">Parámetros: ${esc(JSON.stringify(c))}. Sin calibrar con incumplimientos reales: es un ancla experta.</p>${archivo(["modules/riesgo/calificacion.py"])}`; } },
+  SEM: { titulo: "Tramo y semáforo", estado: "implementado", valor: () => [`${CAL.tramo || "—"} · ${CAL.semaforo || "—"}`, semCls(CAL.semaforo)],
+    detalle: () => `<p>${ins(semCls(CAL.semaforo), CAL.semaforo)} tramo <b>${esc(CAL.tramo)}</b></p><ul>${(CAL.motivos || []).map(m => `<li>${esc(m)}</li>`).join("")}</ul>
+      <h3>Reglas</h3><ul><li><b>Verde</b>: tramo bajo o medio y la base de faltantes vacía.</li><li><b>Amarillo</b>: tiene dudas o faltantes que se pueden resolver.</li><li><b>Rojo</b>: falla una compuerta o es tramo alto.</li></ul>${archivo(["modules/riesgo/calificacion.py"])}` },
+  ACT: { titulo: "¿Hay filas en la base de faltantes?", estado: "implementado", valor: () => DATA.requiere_entrevista ? [`sí · ${FALT.length} filas`, "amarillo"] : ["no", "verde"],
+    detalle: () => `<p>Si la base tiene al menos una fila, se activa la entrevista de voz. Si queda vacía, la pyme pasa directo al filtro de calidad.</p><p>La panadería tiene <b>${FALT.length}</b> filas: ${DATA.requiere_entrevista ? "hay entrevista" : "va directo al filtro"}.</p>` },
+  BASE: { titulo: "Base de faltantes", estado: "implementado", valor: () => [`${FALT.length} filas`, ""],
+    detalle: () => `<p>Una fila por cosa que falta o no calza, ordenada por <b>prioridad</b> = severidad (alta 3, media 2, baja 1) × |impacto| × (1 − confianza del área). El modelo <b>no redacta preguntas</b>: dice qué averiguar.</p>
+      <h3>Panadería Los Aromos</h3>${tablaFaltantes(FALT, false)}
+      <h3>Forma de una fila</h3><p class="nota"><code>{id, area, tipo, disparador, variable, evidencia: {fuente, valor, referencia}, severidad, impacto_puntos, pregunta_objetivo, accionable, estado, prioridad}</code></p>
+      <p class="nota">Histéresis de 30 días para lo ya explicado. Sanciones y sentencias van al informe, no a la base.</p>${archivo(["modules/riesgo/faltantes.py"])}` },
+  AG: { titulo: "Agente de preguntas", estado: "danilo",
+    detalle: () => `<p>Recibe la base completa ordenada por prioridad y redacta las preguntas a partir de <code>pregunta_objetivo</code>. El modelo sugiere de 3 a 5; el agente decide cuántas hace.</p><h3>Lo que recibiría primero</h3><ol>${FALT.slice(0, 5).map(f => `<li>${esc(f.pregunta_objetivo)}</li>`).join("")}</ol>` },
+  VOZ: { titulo: "Entrevista de voz", estado: "danilo",
+    detalle: () => `<p>La entrevista de voz con ElevenLabs (<code>modules/entrevista</code>), como la de un analista de crédito que lee el flujo de caja y repregunta.</p>` },
+  RESP: { titulo: "Respuestas estructuradas", estado: "danilo", valor: () => [`${(R().respuestas || []).length} respuestas`, ""],
+    detalle: () => `${escenarioBox()}<p>Vuelven como las mismas filas de la base, con un nuevo <code>estado</code>: explicada, contradicha, sin_respuesta o dato_aportado. Las filas que no vienen quedan sin respuesta.</p>
+      ${tabla(["Fila", "Estado", "Resumen"], (R().respuestas || []).map(r => [`<code>${esc(r.id)}</code>`, esc(r.estado), esc(r.resumen)]))}
+      ${archivo(["demo/fixtures/pymes/panaderia-los-aromos/respuestas-buenas.json", "respuestas-malas.json"])}` },
+  SAT: { titulo: "¿Datos recopilados satisfactoriamente?", estado: "implementado",
+    valor: () => R().estado ? (R().estado === "rechazado" ? ["no → rechazo", "rojo"] : ["sí → segunda calificación", "verde"]) : ["—", "gris"],
+    detalle: () => `${escenarioBox()}<p>Pasa a la segunda calificación solo si se cumplen las cuatro condiciones (criterio confirmado por Marco el 06-12):</p><ol><li>Ninguna fila de severidad alta queda abierta ni sin respuesta.</li><li>T11 quedó en <code>dato_aportado</code>: hay monto, plazo y destino.</li><li>Ninguna fila de severidad alta quedó contradicha.</li><li>Las compuertas siguen pasando con los datos nuevos.</li></ol>
+      <h3>Resultado</h3><p>${R().estado === "rechazado" ? ins("rojo", "rechazado") + " el perfil no va al banco" : ins("verde", "pasa") + " sigue a la segunda calificación"}</p>
+      ${tablaFaltantes(R().faltantes || [], true)}${archivo(["modules/riesgo/entrevista.py"])}` },
+  RECH: { titulo: "Perfil rechazado con justificación", estado: "implementado",
+    valor: () => R().estado === "rechazado" ? [`${(R().justificacion || []).length} motivo(s)`, "rojo"] : ["no aplica", "gris"],
+    detalle: () => `${escenarioBox()}<p>La justificación se arma desde la base de faltantes, no es texto libre. Es un rechazo del <b>perfil</b>, no del crédito: no está listo para mostrarse a un banco y no entra a la base de bancos (D-014). La pyme puede reintentar cuando aporte lo que falta.</p>
+      ${R().estado === "rechazado" ? tabla(["Condición", "Fila", "Área · variable", "Evidencia", "Qué aportar"], (R().justificacion || []).map(j => [esc(j.condicion), `<code>${esc(j.fila_id)}</code>`, esc(nomArea(j.area)) + (j.variable ? ` · <code>${esc(j.variable)}</code>` : ""), evid(j.evidencia), esc(j.que_aportar)])) : `<p class="vacio">En este escenario el perfil no se rechaza. Cambia a "T1 contradicha" para ver un rechazo.</p>`}${archivo(["modules/riesgo/entrevista.py"])}` },
+  REC: { titulo: "8 · Segunda calificación", estado: "implementado",
+    valor: () => R().estado === "segunda_calificacion" ? [`global ${num((R().calificacion || {}).global, 1)} · ${(R().calificacion || {}).semaforo || ""}`, semCls((R().calificacion || {}).semaforo)] : ["no aplica", "gris"],
+    detalle: () => { const c2 = R().calificacion || {};
+      return `${escenarioBox()}${tabla(["Estado de la fila", "Efecto en el puntaje", "La alerta"], [["explicada", "recupera 50 % del castigo", "sigue visible, con la explicación"], ["contradicha", "el castigo sube 50 %", "sigue visible y se marca"], ["sin_respuesta", "sin cambio", "sigue abierta"], ["dato_aportado", "se recalculan las variables que lo usan", "se cierra"]])}
+        <p>Lo verificado por terceros (sanción, sentencia, deuda TGR) <b>no cambia</b> con la entrevista.</p>
+        ${R().estado === "segunda_calificacion" ? `<h3>Panadería, antes y después</h3>${tabla(["", "Primera", "Segunda"], [["global", num(CAL.global, 1), num(c2.global, 1)], ["PD", pct(CAL.pd, 2), pct(c2.pd, 2)], ["tramo", esc(CAL.tramo), esc(c2.tramo)], ["semáforo", ins(semCls(CAL.semaforo), CAL.semaforo), ins(semCls(c2.semaforo), c2.semaforo)]])}
+          ${tabla(["Área", "Primera", "Segunda"], DATA.areas.map(a => [esc(nomArea(a.area)), num(a.puntaje_ajustado, 1), num(((R().areas || []).find(x => x.area === a.area) || {}).puntaje_ajustado, 1)]))}` : `<p class="vacio">En este escenario el perfil se rechazó antes de recalcular.</p>`}
+        ${archivo(["modules/riesgo/entrevista.py"])}`; } },
+  FIL: { titulo: "9 · Filtro de calidad", estado: "implementado",
+    valor: () => R().estado === "rechazado" ? ["no aplica", "gris"] : R().filtro ? (R().filtro.pasa ? ["pasa", "verde"] : ["no pasa", "rojo"]) : ["no aplica", "gris"],
+    detalle: () => `${escenarioBox()}<p>Pasan las pymes <b>verificadas y completas, de cualquier tramo</b>: compuertas en verde, sin dudas de severidad alta abiertas ni contradichas y con ERP, Payku, Fapro y Croma conectados.</p>
+      ${R().estado !== "rechazado" && R().filtro ? `<p>${ins(R().filtro.pasa ? "verde" : "rojo", R().filtro.pasa ? "pasa" : "no pasa")}</p><ul>${(R().filtro.motivos || []).map(m => `<li>${esc(m)}</li>`).join("")}</ul>` : `<p class="vacio">El perfil se rechazó antes del filtro.</p>`}${archivo(["modules/riesgo/entrevista.py"])}` },
+  OUTP: { titulo: "Pyme", estado: "implementado", valor: () => ["informe", ""],
+    detalle: () => { const p = ((R().salidas || {}).pyme) || {};
+      return `${escenarioBox()}<p>Informe por áreas, <b>qué pulir</b> (las variables accionables que más suben el puntaje) y los bancos donde tiene más chance (D-014, otro modelo).</p>
+        <h3>Qué pulir</h3>${tabla(["Variable", "Hacia", "Límite", "Puntos"], (p.que_pulir || []).map(q => [`<code>${esc(q.codigo || q.variable)}</code>`, esc(q.hacia), num(q.limite), num(q.puntos, 1)]))}
+        ${(p.justificacion || []).length ? `<h3>Por qué se rechazó</h3><ul>${p.justificacion.map(j => `<li>${esc(j.condicion)}: <code>${esc(j.fila_id)}</code> — ${esc(j.que_aportar)}</li>`).join("")}</ul>` : ""}
+        ${(p.informe || []).length ? `<h3>Información</h3><ul>${p.informe.map(i => `<li>${esc(i.texto || i.detalle || i.descripcion || i.tipo || JSON.stringify(i))}</li>`).join("")}</ul>` : ""}`; } },
+  OUTB: { titulo: "Banco", estado: "implementado", valor: () => (R().salidas || {}).banco ? ["recibe la ficha", "verde"] : ["no recibe nada", "gris"],
+    detalle: () => { const b = (R().salidas || {}).banco;
+      return `${escenarioBox()}<p>Solo la ficha que la pyme aceptó compartir (D-014). Prestar es siempre decisión de una persona del banco.</p>${b ? `<h3>Ficha</h3><pre style="white-space:pre-wrap;font-size:12px;background:#f6f7f9;padding:10px;border-radius:6px">${esc(JSON.stringify(b, null, 2))}</pre>` : `<p class="vacio">En este escenario el perfil no llega al banco.</p>`}`; } },
+};
+for (const [k, area] of Object.entries(AREA_DE)) {
+  NODOS[k] = { titulo: nomArea(area), estado: "implementado",
+    valor: () => { const a = A[area]; if (!a || a.puntaje == null) return ["sin dato", "gris"]; const aj = a.puntaje_ajustado;
+      return [`${num(a.puntaje, 1)}${aj != null && aj !== a.puntaje ? " → " + num(aj, 1) : ""} · conf ${num(a.confianza, 2)}`, ""]; },
+    detalle: () => detalleArea(area) };
+}
+for (const [id, nombre, regla] of [["G1", "G1 · Identidad", "Pasa si <code>kyc_ok</code> y quien hizo el KYC figura como representante vigente en el SII (Fapro)."],
+  ["G2", "G2 · Socios", "Pasa si Fapro trajo los socios, o si los trajo vacíos estando vinculada con <b>Clave SII</b> (no tiene socios). Vacío con certificado digital <b>no pasa</b>."],
+  ["G3", "G3 · Historia", "Pasa con 6 meses o más de datos y una serie de ventas de un tercero (Payku o SII), no solo del ERP."]]) {
+  NODOS[id] = { titulo: nombre, estado: "implementado", valor: () => DATA.compuertas[id].pasa ? ["pasa", "verde"] : ["no pasa", "rojo"],
+    detalle: () => `<p>${regla}</p><h3>En la Panadería Los Aromos</h3>${tabla(["Campo", "Valor"], Object.entries(DATA.compuertas[id]).map(([k, v]) => [k, esc(typeof v === "object" ? JSON.stringify(v) : v)]))}${archivo(["modules/riesgo/compuertas.py"])}` };
+}
+
+
+// ---------- ecuaciones de cada bloque (las mismas del código; la línea verde es la Panadería) ----------
+const fr = (a, b) => `<span class="frac"><span>${a}</span><span>${b}</span></span>`;
+const op = x => `<span class="op">${x}</span>`;
+const fn = x => `<span class="fn">${x}</span>`;
+const eq = (nombre, formula, sust, donde) => ({ nombre, formula, sust, donde });
+const vv = c => V[c] ? V[c].valor : null;
+const SC = DATA.scorecards, CC = SC.calificacion || {}, CE = SC.entrevista || {}, CS = SC.castigos || {};
+const TD = SC.disparadores || {};
+const centroMedio = CC.tramos ? (CC.tramos.bajo + CC.tramos.medio) / 2 : null;
+function ecArea(area) {
+  const a = A[area]; if (!a) return [];
+  const obt = (a.aportes || []).reduce((s, x) => s + x.puntos, 0), max = (a.aportes || []).reduce((s, x) => s + x.puntos_max, 0);
+  const castigo = a.castigo || 0;
+  return [
+    eq("Puntos de una variable", `p<sub>j</sub> ${op("=")} w<sub>j</sub> ${op("·")} ${fn("tramo")}(x<sub>j</sub>) ${op(",")} &nbsp; ${fn("tramo")}(x) ${op("∈")} {0, …, 10}`, null,
+      "x<sub>j</sub>: valor de la variable; w<sub>j</sub>: su peso interno. El primer tramo con «hasta» ≥ x da los puntos."),
+    eq("Puntaje del área", `S ${op("=")} 100 ${op("·")} ${fr("Σ<sub>j∈D</sub> p<sub>j</sub>", "Σ<sub>j∈D</sub> 10 w<sub>j</sub>")}`,
+      `S = 100 · ${num(obt, 1)} / ${num(max, 1)} = ${num(a.puntaje, 1)}`, "D: variables del área que tienen dato (las sin dato no cuentan como 0)."),
+    eq("Cobertura, calidad y confianza", `c ${op("=")} ${fr("Σ<sub>j∈D</sub> w<sub>j</sub>", "Σ<sub>j</sub> w<sub>j</sub>")} ${op(",")} &nbsp; q ${op("=")} ${fr("Σ<sub>j∈D</sub> w<sub>j</sub> q<sub>j</sub>", "Σ<sub>j∈D</sub> w<sub>j</sub>")} ${op(",")} &nbsp; κ ${op("=")} c ${op("·")} q`,
+      `κ = ${num(a.cobertura, 3)} · ${num(a.calidad, 3)} = ${num(a.confianza, 3)}`,
+      `q<sub>j</sub>: verificado ${SC.calidad.verificado}, derivado ${SC.calidad.derivado}, declarado ${SC.calidad.declarado}. Si c < ${SC.cobertura_minima}, el área queda sin dato.`),
+    eq("Puntaje con castigos", `S′ ${op("=")} ${fn("máx")}(0, S ${op("−")} Σ<sub>k</sub> δ<sub>k</sub>)`,
+      `S′ = máx(0, ${num(a.puntaje, 1)} − ${num(castigo, 1)}) = ${num(a.puntaje_ajustado, 1)}`,
+      `δ<sub>k</sub>: castigo de cada duda activa del área (alta ${CS.alta}, media ${CS.media}, baja ${CS.baja}).`),
+    eq("Qué pulir (subida aproximada del global)", `ΔG<sub>j</sub> ${op("≈")} 100 ${op("·")} ${fr("p<sub>j</sub><sup>vecino</sup> − p<sub>j</sub>", "Σ 10 w<sub>j</sub>")} ${op("·")} ${fr("W<sub>a</sub> κ<sub>a</sub>", "Σ<sub>b</sub> W<sub>b</sub> κ<sub>b</sub>")}`, null,
+      "Solo variables accionables; el tramo vecino es el que da más puntos."),
+  ];
+}
+const ECUACIONES = {
+  NORM: () => [
+    eq("Montos de Payku comparables con el SII", `PK<sub>m</sub><sup>neto</sup> ${op("=")} ${fr("PK<sub>m</sub><sup>bruto</sup>", "1 + IVA")} ${op(",")} &nbsp; IVA ${op("=")} 0,19`, null, "m: cada uno de los 12 meses cerrados antes del corte."),
+    eq("Porcentajes de Fapro", `π ${op("=")} ${fr(`${fn("número")}("12.000")`, "100")} ${op("=")} 0,12`, null, null),
+  ],
+  VAR: () => [
+    eq("Tendencia de ventas (pendiente log anual)", `β ${op("=")} 12 ${op("·")} ${fr("Σ<sub>t</sub> (t − t̄)(ln v<sub>t</sub> − <span style='text-decoration:overline'>ln v</span>)", "Σ<sub>t</sub> (t − t̄)<sup>2</sup>")}`,
+      `β = ${pct(vv("ventas_tendencia"), 1)} anual`, "Mínimo 6 meses con ventas positivas. 0,10 ≈ +10 % al año."),
+    eq("Volatilidad", `CV ${op("=")} ${fr("σ(v)", "μ(v)")}`, `CV = ${num(vv("ventas_volatilidad"), 3)}`, "Desviación estándar poblacional sobre la media de las ventas mensuales."),
+    eq("Cuota estimada (francesa)", `Q ${op("=")} ${fr("M · i", "1 − (1 + i)<sup>−n</sup>")} ${op(",")} &nbsp; i ${op("=")} 2 % mensual`, `Q = ${clp(vv("cuota_estimada"))} / mes`, "M: monto solicitado; n: plazo en meses. La tasa es un parámetro, no un dato."),
+    eq("Cobertura de la cuota (DSCR completo)", `DSCR ${op("=")} ${fr("flujo neto + pagos financieros ya descontados", "Q<sub>nueva</sub> + Q<sub>vigentes</sub>")}`, `DSCR = flujo antes de deuda / (${clp(vv("cuota_estimada"))} + ${clp(vv("servicio_deuda_vigente"))}) = ${num(vv("cobertura_cuota"), 3)}`, "Q<sub>vigentes</sub>: cuotas que ya paga (declaradas o vistas en el ERP)."),
+    eq("Cruce Payku frente al SII", `X<sub>PK/SII</sub> ${op("=")} ${fr("Σ<sub>m∈M</sub> PK<sub>m</sub><sup>neto</sup>", "Σ<sub>m∈M</sub> SII<sub>m</sub>")} ${op(",")} &nbsp; X<sup>máx</sup> ${op("=")} ${fn("máx")}<sub>m∈M</sub> ${fr("PK<sub>m</sub><sup>neto</sup>", "SII<sub>m</sub>")}`,
+      `X = ${num(vv("x_payku_vs_sii"), 3)} · X<sup>máx</sup> = ${num(vv("x_payku_vs_sii_max_mes"), 3)}`, "M: meses con dato en ambas fuentes."),
+    eq("Concentración de clientes (Herfindahl)", `HHI ${op("=")} Σ<sub>i</sub> s<sub>i</sub><sup>2</sup>`, `HHI = ${num(vv("hhi_clientes"), 3)}`, "s<sub>i</sub>: participación de cada cliente en las ventas con factura (sin identificar al cliente)."),
+    eq("Margen bruto", `MB ${op("=")} ${fr("ventas − costo", "ventas")}`, `MB = ${pct(vv("margen_bruto"), 1)}`, null),
+  ],
+  TRIG: () => [
+    eq("T1 · Payku sobre el SII", `X<sub>PK/SII</sub> ${op(">")} ${TD.T1?.total_max} ${op("∨")} X<sup>máx</sup> ${op(">")} ${TD.T1?.mes_max}`, `${num(vv("x_payku_vs_sii"), 2)} > ${TD.T1?.total_max} ∨ ${num(vv("x_payku_vs_sii_max_mes"), 2)} > ${TD.T1?.mes_max}`, null),
+    eq("T2 · ERP frente al SII", `X<sub>ERP/SII</sub> ${op("∉")} [${TD.T2?.min} ; ${TD.T2?.max}]`, null, null),
+    eq("T4 · Caída de ventas", `${fr("v̄<sub>últ. trimestre</sub>", "v̄<sub>12 meses</sub>")} ${op("<")} ${TD.T4?.trimestre_sobre_promedio_min} ${op("∨")} β ${op("<")} ${TD.T4?.tendencia_min}`, null, null),
+    eq("T5 · Mes atípico (robusto)", `v<sub>m</sub> ${op(">")} ${fn("mediana")}(v) ${op("+")} ${TD.T5?.mad_k} ${op("·")} ${fn("MAD")}(v) ${op(",")} &nbsp; ${fn("MAD")} ${op("=")} ${fn("mediana")}|v − ${fn("mediana")}(v)|`, null, "Con MAD = 0 no se marca ningún mes."),
+    eq("T10 · Capacidad de pago", `DSCR ${op("<")} ${TD.T10?.min ?? TD.T10?.cobertura_min ?? 1.2}`, `${num(vv("cobertura_cuota"), 3)} < ${TD.T10?.min ?? TD.T10?.cobertura_min ?? 1.2}`, null),
+  ],
+  DUD: () => [eq("Castigo de una duda", `δ<sub>k</sub> ${op("=")} castigo(severidad<sub>k</sub>) ${op(",")} &nbsp; impacto<sub>k</sub> ${op("=")} −δ<sub>k</sub>`, `alta ${CS.alta} · media ${CS.media} · baja ${CS.baja}`, "Los datos faltantes no castigan: ya bajan la confianza del área.")],
+  GLOB: () => { const con = DATA.areas.filter(a => a.puntaje_ajustado != null && a.confianza > 0);
+    const n = con.map(a => `${a.peso_global}·${num(a.puntaje_ajustado, 1)}·${num(a.confianza, 2)}`).join(" + "), d = con.map(a => `${a.peso_global}·${num(a.confianza, 2)}`).join(" + ");
+    return [eq("Global", `G ${op("=")} ${fr("Σ<sub>a</sub> W<sub>a</sub> S′<sub>a</sub> κ<sub>a</sub>", "Σ<sub>a</sub> W<sub>a</sub> κ<sub>a</sub>")}`, `G = (${n}) / (${d}) = ${num(CAL.global, 1)}`, "W<sub>a</sub>: peso del área; solo áreas con dato."),
+      eq("Confianza global", `κ<sub>G</sub> ${op("=")} ${fr("Σ<sub>a</sub> W<sub>a</sub> κ<sub>a</sub>", "Σ<sub>a</sub> W<sub>a</sub>")}`, `κ<sub>G</sub> = ${num(CAL.confianza_global, 3)}`, null)]; },
+  PD: () => [
+    eq("PD logística anclada", `PD(G) ${op("=")} ${fr("1", `1 + ${fn("exp")}[ ${fn("ln")}(1/π<sub>0</sub> − 1) + b (G − G<sub>0</sub>) ]`)}`,
+      `PD(${num(CAL.global, 1)}) = 1 / (1 + exp[ln(1/${CC.pd_ancla} − 1) + ${CC.pendiente}·(${num(CAL.global, 1)} − ${centroMedio})]) = ${pct(CAL.pd, 2)}`,
+      `π<sub>0</sub> = ${pct(CC.pd_ancla, 2)} (CMF B-1); G<sub>0</sub> = ${centroMedio}, centro del tramo medio; b = ${CC.pendiente} > 0, así que más global da menos PD. En G = G<sub>0</sub>, PD = π<sub>0</sub>.`),
+  ],
+  SEM: () => [eq("Tramo", `${fn("tramo")}(G) ${op("=")} bajo si G ${op("≥")} ${CC.tramos?.bajo} · medio si G ${op("≥")} ${CC.tramos?.medio} · alto en otro caso`, `G = ${num(CAL.global, 1)} → ${CAL.tramo}`, null),
+    eq("Semáforo", `rojo ⇐ compuerta caída ${op("∨")} tramo alto · verde ⇐ |base| ${op("=")} 0 · amarillo en otro caso`, `|base| = ${FALT.length} → ${CAL.semaforo}`, null)],
+  BASE: () => [eq("Prioridad de una fila", `P<sub>k</sub> ${op("=")} σ<sub>k</sub> ${op("·")} |impacto<sub>k</sub>| ${op("·")} (1 ${op("−")} κ<sub>área(k)</sub>)`,
+      FALT.map(f => `${f.id}: ${{ alta: 3, siempre: 3, media: 2, baja: 1 }[f.severidad] || 1} · ${num(Math.abs(f.impacto_puntos || 1), 1)} · (1 − ${num((A[f.area] || {}).confianza, 3)}) = ${num(f.prioridad, 2)}`).join("<br>"),
+      "σ: alta 3, media 2, baja 1 (T11 cuenta como alta). Sin impacto cuenta 1.")],
+  SAT: () => [eq("Datos satisfactorios", `SAT ${op("=")} C<sub>1</sub> ${op("∧")} C<sub>2</sub> ${op("∧")} C<sub>3</sub> ${op("∧")} C<sub>4</sub>`, null,
+    "C<sub>1</sub>: ∀ fila alta, estado ∈ {explicada, dato_aportado}; C<sub>2</sub>: T11 no activo o dato_aportado; C<sub>3</sub>: ninguna alta contradicha; C<sub>4</sub>: G1 ∧ G2 ∧ G3 con los datos nuevos.")],
+  REC: () => [eq("Castigo después de la entrevista", `δ′<sub>k</sub> ${op("=")} δ<sub>k</sub> ${op("·")} { 1 − ${CE.explicada_recupera} si explicada ; 1 + ${CE.contradicha_sube} si contradicha ; 0 si dato_aportado ; 1 si sin respuesta }`, null,
+      `Excepciones (verificado por terceros, no cambia): ${(CE.no_cambian || []).join(", ")}.`),
+    eq("Segunda calificación", `S″<sub>a</sub> ${op("=")} ${fn("máx")}(0, S<sub>a</sub> ${op("−")} Σ<sub>k</sub> δ′<sub>k</sub>) ${op("→")} G″, PD(G″)`,
+      R().calificacion && R().estado === "segunda_calificacion" ? `G″ = ${num(R().calificacion.global, 1)} · PD = ${pct(R().calificacion.pd, 2)}` : null, "Mismas fórmulas del global y la PD de la primera calificación.")],
+  FIL: () => [eq("Filtro de calidad", `pasa ${op("=")} G1 ${op("∧")} G2 ${op("∧")} G3 ${op("∧")} (∄ fila alta abierta, sin respuesta o contradicha) ${op("∧")} (∀ f ∈ {${(SC.filtro?.fuentes_requeridas || []).join(", ")}}: conectada)`, null, "No depende del tramo: pasan pymes de cualquier riesgo si están verificadas y completas.")],
+  G3: () => [eq("Historia", `meses con datos ${op("≥")} 6 ${op("∧")} (serie PK ${op("∨")} serie SII)`, null, null)],
+};
+for (const [k, area] of Object.entries(AREA_DE)) ECUACIONES[k] = () => ecArea(area);
+const bloqueEcuaciones = id => {
+  const f = ECUACIONES[id]; if (!f) return "";
+  const lista = f().filter(Boolean); if (!lista.length) return "";
+  return `<details class="ecuaciones" open><summary>Ecuaciones (${lista.length})</summary>${lista.map(e => `<div class="eq"><div class="eq-nombre">${e.nombre}</div><div class="formula">${e.formula}</div>${e.sust ? `<div class="sust">${e.sust}</div>` : ""}${e.donde ? `<div class="donde">${e.donde}</div>` : ""}</div>`).join("")}</details>`;
+};
+
+
+// ---------- bloques del modelo 0.3.0: estrés, referencia CMF e indicadores estándar ----------
+const LECT = { sano: "verde", medio: "amarillo", alerta: "rojo", sin_dato: "gris" };
+const CMF = CAL.cmf || {}, PE = CAL.perdida_esperada || {}, ESTR = DATA.estres || {}, IE = DATA.indicadores_estandar || [], C5 = DATA.cinco_c || [];
+const fmtInd = i => i.valor == null ? `<span class="vacio">sin dato</span>` : (typeof i.valor === "string" ? esc(i.valor) : fmtVar({ valor: i.valor, unidad: i.unidad || "" }));
+const tablaIndicadores = lista => tabla(["Indicador", "5 C", "Valor", "Umbral típico", "Lectura", "Fuente"],
+  lista.map(i => [esc(i.nombre || i.codigo), esc(i.cinco_c), fmtInd(i), esc(i.umbral), ins(LECT[i.lectura] || "gris", (i.lectura || "").replace("_", " ")), `<span class="nota">${esc(i.fuente)}</span>`]));
+const tablaCincoC = lista => tabla(["C", "Cobertura", "Lectura", "Falta"], lista.map(c => [`<b>${esc(c.c)}</b>`, esc(c.cobertura), ins(LECT[c.lectura] || "gris", (c.lectura || "").replace("_", " ")), esc(c.falta || "")]));
+Object.assign(NODOS, {
+  EST: { titulo: "Escenario de estrés (EBA)", estado: "implementado",
+    valor: () => ESTR.dscr_estresado == null ? ["sin dato", "gris"] : [`DSCR ${num(ESTR.dscr_base, 2)} → ${num(ESTR.dscr_estresado, 2)}`, ESTR.pasa ? "verde" : "rojo"],
+    detalle: () => `<p>Un comité serio pide que la pyme pueda pagar también en un escenario malo (EBA/GL/2020/06, análisis de sensibilidad): las ventas caen y la tasa sube.</p>
+      <div class="kpis"><div class="kpi"><b>${num(ESTR.dscr_base, 2)}</b><span>DSCR base</span></div><div class="kpi"><b>${num(ESTR.dscr_estresado, 2)}</b><span>DSCR estresado</span></div><div class="kpi"><b>${ESTR.pasa ? "sí" : "no"}</b><span>¿alcanza?</span></div></div>
+      <h3>Supuestos</h3>${tabla(["Supuesto", "Valor"], Object.entries(ESTR.supuestos || {}).map(([k, v]) => [esc(k.replace(/_/g, " ")), esc(typeof v === "number" ? num(v, 3) : v)]))}
+      ${archivo(["modules/riesgo/variables.py", "modules/riesgo/scorecards.json"])}` },
+  CMF: { titulo: "Referencia CMF y pérdida esperada", estado: "implementado",
+    valor: () => [`${CMF.categoria_equivalente || "—"} · EL ${clp(PE.el_clp)}`, ""],
+    detalle: () => `<p>Traduce el resultado al lenguaje de un banco chileno: la PI estándar de la CMF para la cartera comercial grupal (Compendio de Normas Contables, cap. B-1), la categoría equivalente de la cartera individual y la pérdida esperada.</p>
+      <div class="kpis"><div class="kpi"><b>${pct(CMF.pi_estandar, 2)}</b><span>PI estándar CMF</span></div><div class="kpi"><b>${esc(CMF.categoria_equivalente || "—")}</b><span>categoría equivalente</span></div><div class="kpi"><b>${clp(PE.el_clp)}</b><span>pérdida esperada</span></div><div class="kpi"><b>${pct(PE.el_pct, 2)}</b><span>EL / monto</span></div></div>
+      <p>Columna usada: <b>${esc((CMF.columna || "").replace(/_/g, " "))}</b>. ${esc(CMF.nota || "")}</p>
+      <h3>Sensibilidad (tabla CMF B-1)</h3>${tabla(["Escenario", "PI"], (CMF.sensibilidad || []).map(x => [esc(x.escenario), pct(x.pi, 2)]))}
+      <h3>Pérdida esperada</h3>${tabla(["Parámetro", "Valor"], [["PD del modelo", pct(PE.pd, 2)], ["LGD", pct(PE.lgd, 0) + ` <span class="nota">(${esc(PE.lgd_fuente)})</span>`], ["EAD (monto pedido)", clp(PE.ead)], ["EL", clp(PE.el_clp)]])}
+      <p class="nota">La LGD es una referencia, no un dato: la PDI de colocaciones genéricas de la CMF está en una imagen del cap. B-1 y falta leerla a mano.</p>${archivo(["modules/riesgo/calificacion.py", "modules/riesgo/scorecards.json"])}` },
+  IND: { titulo: "Indicadores estándar y 5 C", estado: "implementado",
+    valor: () => { const al = IE.filter(i => i.lectura === "alerta").length; return [`${IE.filter(i => i.lectura !== "sin_dato").length} de ${IE.length} con dato · ${al} alerta${al === 1 ? "" : "s"}`, al ? "rojo" : "verde"]; },
+    detalle: () => `<p>Los ratios que mira un analista de crédito, con el umbral típico de mercado y su lectura. No reemplazan al puntaje: sirven para el informe a la pyme y la ficha del banco. Los umbrales están en <code>scorecards.json</code> y se calibran por rubro.</p>
+      <h3>Las 5 C del crédito</h3>${tablaCincoC(C5)}<h3>Indicadores</h3>${tablaIndicadores(IE)}
+      ${archivo(["modules/riesgo/estandar.py", "modules/riesgo/investigacion/variables-analista.md"])}` },
+});
+const pdDetalleBase = NODOS.PD.detalle;
+NODOS.PD.detalle = () => pdDetalleBase() + (CMF.pi_estandar != null ? `<h3>Comparación con la CMF</h3><p>PI estándar sin garantía y al día: <b>${pct(CMF.pi_estandar, 2)}</b> · categoría equivalente <b>${esc(CMF.categoria_equivalente)}</b>. Detalle en la caja «Referencia CMF».</p>` : "");
+const outbBase = NODOS.OUTB.detalle;
+NODOS.OUTB.detalle = () => { const b = (R().salidas || {}).banco;
+  if (!b) return outbBase();
+  const cal = b.calificacion || {};
+  return `${escenarioBox()}<p>Solo la ficha que la pyme aceptó compartir (D-014). Prestar es siempre decisión de una persona del banco.</p>
+    <div class="kpis"><div class="kpi"><b>${num(cal.global, 1)}</b><span>global</span></div><div class="kpi"><b>${pct(cal.pd, 2)}</b><span>PD</span></div><div class="kpi"><b>${esc((b.cmf || cal.cmf || {}).categoria_equivalente || "—")}</b><span>categoría</span></div><div class="kpi"><b>${clp((b.perdida_esperada || cal.perdida_esperada || {}).el_clp)}</b><span>EL</span></div></div>
+    ${b.cinco_c ? `<h3>5 C</h3>${tablaCincoC(b.cinco_c)}` : ""}${b.indicadores_estandar ? `<h3>Indicadores</h3>${tablaIndicadores(b.indicadores_estandar)}` : ""}
+    <details><summary class="nota">Ficha completa (JSON)</summary><pre style="white-space:pre-wrap;font-size:12px;background:#f6f7f9;padding:10px;border-radius:6px">${esc(JSON.stringify(b, null, 2))}</pre></details>`; };
+Object.assign(ECUACIONES, {
+  EST: () => [eq("DSCR completo", `DSCR ${op("=")} ${fr("flujo neto mensual", "Q<sub>nueva</sub> + Q<sub>vigentes</sub>")}`, ESTR.dscr_base != null ? `DSCR = ${num(ESTR.dscr_base, 3)}` : null, "Q<sub>vigentes</sub>: cuotas que la pyme ya paga (declaradas)."),
+    eq("DSCR estresado", `DSCR<sub>e</sub> ${op("=")} ${fr("flujo − Δv · v̄ · MB", "Q(i + Δi) + Q<sub>vigentes</sub>")}`, ESTR.dscr_estresado != null ? `DSCR<sub>e</sub> = ${num(ESTR.dscr_estresado, 3)}` : null, "Δv: caída de ventas; v̄: ventas mensuales; MB: margen bruto; Δi: alza de tasa.")],
+  CMF: () => [eq("Pérdida esperada", `EL ${op("=")} PD ${op("·")} LGD ${op("·")} EAD`, PE.el_clp != null ? `EL = ${pct(PE.pd, 2)} · ${pct(PE.lgd, 0)} · ${clp(PE.ead)} = ${clp(PE.el_clp)}` : null, "EAD = monto solicitado (sin líneas no giradas)."),
+    eq("PTVG (garantía)", `PTVG ${op("=")} ${fr("obligaciones con el banco", "valor de la garantía real")}`, null, "Elige la columna de la tabla CMF: ≤ 100 %, > 100 % o sin garantía."),
+    eq("Categoría equivalente", `cat ${op("=")} ${fn("mín")} { c ∈ A1…B4 : PI<sub>c</sub> ${op("≥")} PD }`, CMF.categoria_equivalente ? `PD ${pct(CAL.pd, 2)} → ${CMF.categoria_equivalente}` : null, "Escala de la cartera individual, CMF B-1 §2.1.")],
+  IND: () => [eq("Deuda / EBITDA", `${fr("deuda financiera", "EBITDA<sub>12m</sub>")}`, null, null),
+    eq("Margen EBITDA", `${fr("ventas − costo − gastos operativos", "ventas")}`, null, "Proxy sin balance: sin intereses ni impuestos."),
+    eq("Días de pago y ciclo de caja", `DPO ${op("=")} ${fr("CxP", "compras")} ${op("·")} 365 ${op(",")} &nbsp; CCC ${op("≈")} DSO ${op("−")} DPO`, null, "Sin DIO: en una panadería el inventario rota en días."),
+    eq("Carga de la cuota", `${fr("Q<sub>nueva</sub> + Q<sub>vigentes</sub>", "ventas mensuales")}`, null, null)],
+});
+
+
+// ---------- distribuciones (modelo 0.4.0): Monte Carlo del DSCR y variables robustas ----------
+const DISTS = DATA.variables.filter(v => v.distribucion);
+const probDe = (d, k) => d && d.prob ? d.prob[k] : (d ? d["prob_" + k] : null);
+function cajaBigotes(d, umbrales = [1, 1.25]) {
+  if (!d || d.p10 == null) return "";
+  const vals = [d.p10, d.p50, d.p90, ...umbrales].filter(x => x != null);
+  const lo = Math.min(...vals) - 0.1, hi = Math.max(...vals) + 0.1, W = 440, H = 70, x = v => 20 + (W - 40) * (v - lo) / (hi - lo);
+  let g = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Percentiles 10, 50 y 90 del DSCR simulado">`;
+  g += `<line x1="${x(d.p10)}" x2="${x(d.p90)}" y1="30" y2="30" stroke="#1d2430" stroke-width="2"/><rect x="${x(d.p10)}" y="20" width="${x(d.p90) - x(d.p10)}" height="20" fill="#e8f5e9" stroke="#43a047"/>`;
+  g += `<line x1="${x(d.p50)}" x2="${x(d.p50)}" y1="16" y2="44" stroke="#1b5e20" stroke-width="3"/>`;
+  umbrales.forEach(u => g += `<line x1="${x(u)}" x2="${x(u)}" y1="8" y2="52" stroke="#e53935" stroke-dasharray="3 3"/><text x="${x(u)}" y="64" font-size="11" text-anchor="middle" fill="#b71c1c">${num(u, 2)}</text>`);
+  [["p10", d.p10], ["p50", d.p50], ["p90", d.p90]].forEach(([k, v]) => g += `<text x="${x(v)}" y="13" font-size="10.5" text-anchor="middle" fill="#1d2430">${k} ${num(v, 2)}</text>`);
+  return g + "</svg>";
+}
+function bloqueDistribucion(v, titulo) {
+  const d = v && v.distribucion; if (!d) return v && v.motivo_sin_distribucion ? `<p class="vacio">Sin distribución: ${esc(v.motivo_sin_distribucion)}</p>` : "";
+  const filasProb = Object.entries(d.prob || {}).map(([k, p]) => [esc(k.replace(/_/g, " ").replace("bajo 1 25", "bajo 1,25")), pct(p, 1)]);
+  const otros = Object.entries(d).filter(([k, x]) => !["prob", "p10", "p50", "p90"].includes(k) && (typeof x !== "object" || x === null)).map(([k, x]) => [esc(k.replace(/_/g, " ")), esc(typeof x === "number" ? num(x, 3) : x)]);
+  return `<h3>${esc(titulo || "Distribución")}</h3>${cajaBigotes(d)}${filasProb.length ? tabla(["Probabilidad", "Valor"], filasProb) : ""}${otros.length ? tabla(["Parámetro", "Valor"], otros) : ""}
+    ${Object.entries(d).filter(([k, x]) => x && typeof x === "object" && k !== "prob").map(([k, x]) => `<h3>${esc(k.replace(/_/g, " "))}</h3>${tabla(["", ""], Object.entries(x).map(([a, b]) => [esc(a.replace(/_/g, " ")), esc(typeof b === "number" ? num(b, 3) : JSON.stringify(b))]))}`).join("")}`;
+}
+const estBase = NODOS.EST.detalle;
+NODOS.EST.detalle = () => estBase() + bloqueDistribucion(V.cobertura_cuota, "Monte Carlo del DSCR (bootstrap por bloques)");
+const estValorBase = NODOS.EST.valor;
+NODOS.EST.valor = () => { const d = V.cobertura_cuota && V.cobertura_cuota.distribucion, p = probDe(d, "bajo_1");
+  return p == null ? estValorBase() : [`P(DSCR < 1) = ${pct(p, 0)}`, p > 0.5 ? "rojo" : p > 0.2 ? "amarillo" : "verde"]; };
+const varBase = NODOS.VAR.detalle;
+NODOS.VAR.detalle = () => varBase().replace("<input", `${DISTS.length ? `<h3>Variables con distribución (${DISTS.length})</h3>${tabla(["Variable", "Punto", "p10", "p50", "p90", "Método"], DISTS.map(v => [`<code>${v.codigo}</code>`, fmtVar(v), num(v.distribucion.p10, 3), num(v.distribucion.p50, 3), num(v.distribucion.p90, 3), esc(v.distribucion.metodo || "")]))}<p class="nota">El puntaje sigue usando el valor puntual; la distribución dice cuán seguro es.</p><h3>Todas las variables</h3>` : ""}<input`);
+Object.assign(ECUACIONES, { EST: (() => { const base = ECUACIONES.EST; return () => [...base(),
+  eq("Monte Carlo por bloques", `DSCR<sup>(s)</sup> ${op("=")} ${fr("(1/k) Σ<sub>t</sub> F<sub>t</sub><sup>(s)</sup>", "Q<sub>nueva</sub> + Q<sub>vigentes</sub>")} ${op(",")} &nbsp; F<sup>(s)</sup> ~ remuestreo por bloques de la serie mensual`, (() => { const d = V.cobertura_cuota && V.cobertura_cuota.distribucion; return d ? `P(DSCR < 1) = ${pct(probDe(d, "bajo_1"), 1)} · P(DSCR < 1,25) = ${pct(probDe(d, "bajo_1_25"), 1)} · ${d.n_simulaciones || ""} simulaciones, semilla ${d.semilla ?? ""}` : null; })(),
+    "Se remuestrean bloques de meses consecutivos de la propia pyme (conserva la autocorrelación). P(DSCR < u) = fracción de simulaciones bajo u."),
+  eq("Punto de equilibrio de ventas", `v<sup>*</sup>(u) ${op(":")} DSCR(v<sup>*</sup>) ${op("=")} u ${op(",")} &nbsp; u ∈ {1 ; 1,25}`, null, "Ventas mensuales con las que el flujo alcanza exactamente para la cuota (u = 1) o con holgura (u = 1,25).")]; })(),
+});
+ECUACIONES.VAR = (() => { const base = ECUACIONES.VAR; return () => [...base(),
+  eq("CV robusto", `CV<sub>r</sub> ${op("=")} ${fr("1,4826 · MAD(v)", "mediana(v)")}`, V.ventas_cv_robusto ? `CV<sub>r</sub> = ${num(vv("ventas_cv_robusto"), 3)} frente a CV = ${num(vv("ventas_volatilidad"), 3)}` : null, "1,4826 hace al MAD comparable con la desviación estándar en una normal; un mes extremo casi no lo mueve.")]; })();
+
+// ---------- engancha el SVG ----------
+const lienzo = document.getElementById("lienzo"), svg = lienzo.querySelector("svg"), NS = "http://www.w3.org/2000/svg";
+const ANCHO = svg.viewBox.baseVal.width, ALTO = svg.viewBox.baseVal.height;
+let zoom = 1;
+function aplicarZoom() { svg.setAttribute("width", ANCHO * zoom); svg.setAttribute("height", ALTO * zoom); svg.style.maxWidth = "none"; }
+function ajustar() { const disp = lienzo.clientWidth - (document.body.classList.contains("abierto") && innerWidth > 900 ? 500 : 0) - 32; zoom = Math.max(0.35, Math.min(1, disp / ANCHO)); aplicarZoom(); }
+const GRUPOS = {};
+svg.querySelectorAll("g.node").forEach(g => {
+  const m = g.id.match(/flowchart-([A-Za-z0-9]+)-\d+$/); if (!m || !NODOS[m[1]]) return;
+  const id = m[1], n = NODOS[id]; GRUPOS[id] = g;
+  g.classList.add("clic"); g.setAttribute("tabindex", "0"); g.setAttribute("role", "button"); g.setAttribute("aria-label", n.titulo);
+  const caja = g.getBBox();
+  const punto = document.createElementNS(NS, "circle");
+  punto.setAttribute("cx", caja.x + 8); punto.setAttribute("cy", caja.y + 8); punto.setAttribute("r", 6);
+  punto.setAttribute("fill", { implementado: "#2e7d32", diseno: "#9aa4b2", danilo: "#1e88e5" }[n.estado]);
+  const t = document.createElementNS(NS, "title"); t.textContent = ESTADO_TXT[n.estado]; punto.appendChild(t);
+  g.appendChild(punto);
+  n.caja = caja;
+});
+function pintarValores() {
+  svg.querySelectorAll(".valor-svg").forEach(e => e.remove());
+  for (const [id, n] of Object.entries(NODOS)) {
+    const g = GRUPOS[id]; if (!g || !n.valor) continue;
+    const [txt, cls] = n.valor(); if (!txt) continue;
+    const v = document.createElementNS(NS, "g"); v.setAttribute("class", "valor-svg " + (cls || ""));
+    const r = document.createElementNS(NS, "rect"), tx = document.createElementNS(NS, "text");
+    tx.textContent = txt; v.append(r, tx); g.appendChild(v);
+    const w = tx.getComputedTextLength() + 14, c = n.caja;
+    const x = c.x + c.width - w + 10, y = c.y - 12;
+    r.setAttribute("x", x); r.setAttribute("y", y); r.setAttribute("width", w); r.setAttribute("height", 22); r.setAttribute("rx", 11);
+    tx.setAttribute("x", x + 7); tx.setAttribute("y", y + 15.5);
+  }
+}
+
+// ---------- panel ----------
+const contenido = document.getElementById("contenido"), panel = document.getElementById("panel");
+let actual = null;
+function abrir(id) {
+  const n = NODOS[id]; if (!n) return;
+  actual = id;
+  Object.entries(GRUPOS).forEach(([k, g]) => g.classList.toggle("activo", k === id));
+  contenido.innerHTML = `<h2>${esc(n.titulo)}</h2>${ins(n.estado, ESTADO_TXT[n.estado])}${bloqueEcuaciones(id)}<div style="margin-top:10px">${n.detalle()}</div>`;
+  if (n.alAbrir) n.alAbrir();
+  const ya = document.body.classList.contains("abierto");
+  document.body.classList.add("abierto"); panel.scrollTop = 0;
+  history.replaceState(null, "", "#" + id);
+  if (!ya) GRUPOS[id].scrollIntoView({ block: "nearest", inline: "nearest" });
+}
+function cerrar() { actual = null; document.body.classList.remove("abierto"); Object.values(GRUPOS).forEach(g => g.classList.remove("activo")); history.replaceState(null, "", location.pathname); }
+function inicio() {
+  actual = "inicio";
+  contenido.innerHTML = `<h2>Cómo leer el diagrama</h2>
+    <p>El modelo prepara a una pyme para pedir crédito (D-013): junta sus datos, revisa que se puedan calificar, puntúa cinco áreas, detecta dudas y, si algo falta o no calza, arma la base de faltantes para la entrevista de voz. Después de la entrevista revisa si los datos quedaron completos y vuelve a calificar, o rechaza el perfil con su justificación.</p>
+    <p><b>Haz clic en cualquier caja</b> del diagrama para ver su modelo interno con los números de la Panadería Los Aromos. Las etiquetas sobre las cajas son los resultados reales del código. Usa los botones de arriba para ver qué pasa con respuestas buenas o con T1 contradicha.</p>
+    <div class="kpis"><div class="kpi"><b>${num(CAL.global, 1)}</b><span>global</span></div><div class="kpi"><b>${pct(CAL.pd, 2)}</b><span>PD</span></div><div class="kpi"><b>${ins(semCls(CAL.semaforo), CAL.semaforo || "—")}</b><span>semáforo</span></div><div class="kpi"><b>${FALT.length}</b><span>filas de faltantes</span></div></div>
+    <h3>Las cinco áreas</h3>
+    ${tabla(["Área", "Puntaje", "Confianza"], Object.entries(AREA_DE).map(([k, area]) => [`<a href="#${k}" data-ir="${k}">${esc(nomArea(area))}</a>`, `<span class="barra"><i style="width:${A[area]?.puntaje_ajustado ?? A[area]?.puntaje ?? 0}%"></i></span>${num(A[area]?.puntaje_ajustado ?? A[area]?.puntaje, 1)}`, num(A[area]?.confianza, 2)]))}
+    <p class="nota">Datos ficticios (mocks de <code>demo/fixtures/pymes/panaderia-los-aromos</code>). El agente de preguntas y la entrevista de voz son de Danilo. Esc cierra este panel.</p>`;
+  document.body.classList.add("abierto");
+}
+lienzo.addEventListener("click", e => { const g = e.target.closest("g.node.clic"); if (!g) return; const id = Object.keys(GRUPOS).find(k => GRUPOS[k] === g); abrir(id); });
+lienzo.addEventListener("keydown", e => { if (e.key !== "Enter" && e.key !== " ") return; const g = e.target.closest("g.node.clic"); if (!g) return; e.preventDefault(); abrir(Object.keys(GRUPOS).find(k => GRUPOS[k] === g)); });
+document.addEventListener("click", e => {
+  const ir = e.target.closest("[data-ir]"); if (ir) { e.preventDefault(); abrir(ir.dataset.ir); return; }
+  const b = e.target.closest("[data-esc]"); if (b) { ESC = b.dataset.esc; document.querySelectorAll("[data-esc]").forEach(x => x.setAttribute("aria-pressed", x.dataset.esc === ESC)); pintarValores(); if (actual && actual !== "inicio") abrir(actual); }
+});
+document.getElementById("cerrar").addEventListener("click", cerrar);
+document.addEventListener("keydown", e => { if (e.key === "Escape") cerrar(); });
+document.getElementById("mas").onclick = () => { zoom = Math.min(2, zoom * 1.2); aplicarZoom(); };
+document.getElementById("menos").onclick = () => { zoom = Math.max(0.3, zoom / 1.2); aplicarZoom(); };
+document.getElementById("ajustar").onclick = ajustar;
+
+document.getElementById("meta").innerHTML = `Ejemplo: <b>${esc(DATA.pyme)}</b> · corte ${esc(DATA.corte)} · modelo ${esc(DATA.version_modelo)} · scorecards ${esc(DATA.version_scorecards)}`;
+pintarValores();
+const h = location.hash.slice(1);
+if (NODOS[h] && GRUPOS[h]) { abrir(h); ajustar(); } else { inicio(); ajustar(); }
+</script>
+</body>
+</html>

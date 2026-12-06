@@ -1,0 +1,148 @@
+"""Paso 6 de MODELO.md: castigo de las dudas por área y primera calificación (global, PD, tramo, semáforo).
+
+- Global = Σ(peso × puntaje_ajustado × confianza) / Σ(peso × confianza), solo áreas con dato.
+- PD logística anclada: en el centro del tramo medio vale `pd_ancla` (4,91 %, CMF B-1); más global, menos PD.
+- Semáforo: rojo si falla una compuerta o el tramo es alto; verde si el tramo es bajo o medio y no hay
+  filas abiertas en la base de faltantes; amarillo en otro caso.
+- Referencias de la CMF (`cmf`, cap. B-1) y pérdida esperada (`perdida_esperada`, EL = PD × LGD × EAD): no cambian
+  el global ni la PD; traducen la PD al lenguaje del banco. La LGD es una referencia (Basilea), no un dato.
+Parámetros en scorecards.json["calificacion"] y ["cmf_b1"]. Función pura.
+"""
+from __future__ import annotations
+
+import math
+from typing import Any, Dict, List, Optional
+
+BAJO, MEDIO, ALTO = "bajo", "medio", "alto"
+VERDE, AMARILLO, ROJO = "verde", "amarillo", "rojo"
+
+
+def ajustar_areas(areas: List[Dict[str, Any]], faltantes: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """Agrega `puntaje_ajustado` = puntaje + Σ impacto_puntos de las filas del área (mínimo 0) y `castigo`.
+    `puntaje` queda sin castigo. Un área sin dato queda con puntaje_ajustado None."""
+    out = []
+    for a in areas:
+        castigo = sum(f.get("impacto_puntos") or 0 for f in faltantes if f["area"] == a["area"])
+        aj = None if a["puntaje"] is None else round(max(0.0, a["puntaje"] + castigo), 1)
+        out.append(dict(a, puntaje_ajustado=aj, castigo=round(-castigo, 1)))
+    return out
+
+
+def tramo(global_: float, cfg: Dict[str, Any]) -> str:
+    t = cfg["tramos"]
+    return BAJO if global_ >= t["bajo"] else (MEDIO if global_ >= t["medio"] else ALTO)
+
+
+def centro_medio(cfg: Dict[str, Any]) -> float:
+    return (cfg["tramos"]["bajo"] + cfg["tramos"]["medio"]) / 2
+
+
+def pd(global_: float, cfg: Dict[str, Any]) -> float:
+    """pd = 1 / (1 + exp(ln(1/ancla − 1) + b·(global − centro_medio))), con b > 0."""
+    b, ancla = cfg["pendiente"], cfg["pd_ancla"]
+    z = math.log(1 / ancla - 1) + b * (global_ - centro_medio(cfg))
+    return 1 / (1 + math.exp(z))
+
+
+def primera(areas: List[Dict[str, Any]], faltantes: List[Dict[str, Any]], compuertas_pasan: bool,
+            cfg: Dict[str, Any]) -> Dict[str, Any]:
+    """`areas` con `puntaje_ajustado` (ver ajustar_areas); `faltantes`: las filas abiertas de la base;
+    `cfg`: scorecards completo o solo su sección "calificacion"."""
+    c = cfg.get("calificacion", cfg)
+    if not compuertas_pasan:
+        return {"global": None, "confianza_global": None, "pd": None, "tramo": None, "semaforo": ROJO,
+                "motivos": ["falla una compuerta: sin calificación hasta aportar lo que falta"]}
+    con_dato = [a for a in areas if a.get("puntaje_ajustado") is not None and a["confianza"] > 0]
+    den = sum(a["peso_global"] * a["confianza"] for a in con_dato)
+    peso_total = sum(a["peso_global"] for a in areas)
+    conf_global = round(den / peso_total, 3) if peso_total else 0.0
+    if not den:
+        return {"global": None, "confianza_global": conf_global, "pd": None, "tramo": None, "semaforo": AMARILLO,
+                "motivos": ["ninguna área tiene datos suficientes para puntuar"]}
+    g = sum(a["peso_global"] * a["puntaje_ajustado"] * a["confianza"] for a in con_dato) / den
+    g = round(g, 1)
+    tr, p = tramo(g, c), pd(g, c)
+    altas = [f for f in faltantes if f["severidad"] in ("alta", "siempre")]
+    motivos = [f"global {g} sobre 100 (confianza {conf_global}): tramo {tr}, PD {100 * p:.2f} %"]
+    if tr == ALTO:
+        semaforo = ROJO
+        motivos.append(f"tramo alto: el global queda bajo {c['tramos']['medio']}")
+    elif not faltantes:
+        semaforo = VERDE
+        motivos.append("sin filas abiertas en la base de faltantes")
+    else:
+        semaforo = AMARILLO
+        motivos.append(f"{len(faltantes)} filas abiertas en la base de faltantes ({len(altas)} de severidad alta): "
+                       + ", ".join(f["id"] for f in faltantes[:5]))
+    sin_dato = [a["area"] for a in areas if a.get("puntaje_ajustado") is None]
+    if sin_dato:
+        motivos.append("áreas sin dato (no cuentan como 0): " + ", ".join(sin_dato))
+    return {"global": g, "confianza_global": conf_global, "pd": round(p, 5), "tramo": tr, "semaforo": semaforo,
+            "motivos": motivos}
+
+
+
+# ---------- referencias de la CMF y pérdida esperada ----------
+
+SIN_GARANTIA, PTVG_HASTA_100, PTVG_SOBRE_100 = "sin_garantia", "ptvg_hasta_100", "ptvg_sobre_100"
+ESCENARIOS_MORA = (("1-29", "mora de 1 a 29 días"), ("30-59", "mora de 30 a 59 días"), ("60-89", "mora de 60 a 89 días"))
+
+
+def columna_cmf(ptvg: Optional[float]) -> str:
+    if ptvg is None:
+        return SIN_GARANTIA
+    return PTVG_HASTA_100 if ptvg <= 1.0 else PTVG_SOBRE_100
+
+
+def pi_generica(mora: str, columna: str, cfg: Dict[str, Any]) -> float:
+    tabla = cfg["cmf_b1"]["genericas"]["pi"]
+    return next(f[columna] for f in tabla if f["mora"] == mora)
+
+
+def categoria_equivalente(pd_: Optional[float], cfg: Dict[str, Any]) -> Optional[str]:
+    """La categoría de la cartera individual (A1…B4) con la menor PI >= PD del modelo; None si no hay PD o
+    si la PD supera la PI de B4."""
+    if pd_ is None:
+        return None
+    for c in sorted(cfg["cmf_b1"]["individual"]["categorias"], key=lambda c: c["pi"]):
+        if c["pi"] >= pd_ - 1e-12:
+            return c["categoria"]
+    return None
+
+
+def cmf(pd_: Optional[float], ptvg: Optional[float], cfg: Dict[str, Any]) -> Dict[str, Any]:
+    col = columna_cmf(ptvg)
+    sens = [{"escenario": texto, "pi": pi_generica(mora, col, cfg)} for mora, texto in ESCENARIOS_MORA]
+    if col != PTVG_HASTA_100:
+        sens.append({"escenario": "con garantía real, PTVG <= 100 %", "pi": pi_generica("0", PTVG_HASTA_100, cfg)})
+    cat = categoria_equivalente(pd_, cfg)
+    nota = ("PI del método estándar de la CMF para colocaciones comerciales genéricas (cap. B-1 §3.1.2 c), con 0 días "
+            "de mora supuestos: sin informe de deuda de la CMF no se verifica la mora en el sistema. ")
+    if pd_ is None:
+        nota += "Sin PD del modelo no hay categoría equivalente."
+    elif cat is None:
+        nota += "La PD del modelo supera la PI de B4 (45 %): no tiene equivalente en la cartera normal ni subestándar."
+    else:
+        nota += f"Categoría equivalente: la de la cartera individual con la menor PI que cubre la PD del modelo ({cat})."
+    return {"pi_estandar": pi_generica("0", col, cfg), "columna": col, "sensibilidad": sens,
+            "categoria_equivalente": cat, "nota": nota}
+
+
+def perdida_esperada(pd_: Optional[float], ead: Optional[float], cfg: Dict[str, Any]) -> Dict[str, Any]:
+    """EL = PD × LGD × EAD, con EAD = monto solicitado y la LGD de referencia de scorecards.json."""
+    c = cfg.get("calificacion", cfg)
+    lgd = c["lgd_referencia"]
+    el_pct = None if pd_ is None else round(pd_ * lgd, 6)
+    return {"pd": pd_, "lgd": lgd, "lgd_fuente": c["lgd_fuente"], "ead": ead,
+            "el_clp": None if el_pct is None or ead is None else round(el_pct * ead),
+            "el_pct": el_pct,
+            "nota": "referencia, no dato: la LGD no sale de la pyme sino de Basilea; EAD = monto solicitado"}
+
+
+def con_referencias(cal: Dict[str, Any], vs_por_codigo: Dict[str, Dict[str, Any]], cfg: Dict[str, Any]) -> Dict[str, Any]:
+    """Devuelve la calificación con `cmf` y `perdida_esperada` (no la modifica)."""
+    def v(codigo):
+        x = vs_por_codigo.get(codigo)
+        return None if x is None else x["valor"]
+    return dict(cal, cmf=cmf(cal.get("pd"), v("ptvg"), cfg),
+                perdida_esperada=perdida_esperada(cal.get("pd"), v("monto_solicitado"), cfg))

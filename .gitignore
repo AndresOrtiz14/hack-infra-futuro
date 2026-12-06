@@ -25,3 +25,10 @@ venv/
 .DS_Store
 Thumbs.db
 *.log
+
+# Resultados del modelo de riesgo (no se suben: el repo lleva solo el diseño, para que otro equipo pueda escribir pruebas ciegas)
+# Se regeneran en local: python3 modules/riesgo/diagramas/generar_interactivo.py
+modules/riesgo/diagramas/modelo-interactivo.html
+modules/riesgo/investigacion/distribuciones-estocasticas.md
+modules/riesgo/resultados/
+demo/fixtures/pymes/*/esperado.json

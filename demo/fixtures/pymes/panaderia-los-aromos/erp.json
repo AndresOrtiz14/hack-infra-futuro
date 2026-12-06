@@ -1,0 +1,4368 @@
+{
+ "estado": "conectada",
+ "motivo": null,
+ "obtenido_en": "2026-12-06T06:33:54+00:00",
+ "periodo": {
+  "desde": "2025-11-01",
+  "hasta": "2026-11-30"
+ },
+ "partes": {},
+ "mock": false,
+ "crudo": {
+  "adaptador": "mock-modelo-comun",
+  "empresa": {
+   "id_fiscal": "77123456-7",
+   "pais": "CL",
+   "razon_social": "PANADERIA LOS AROMOS SPA",
+   "actividad": "107100",
+   "inicio": "2019-03-01"
+  },
+  "contrapartes": [
+   {
+    "id": "C-boletas",
+    "tipo": "cliente",
+    "id_fiscal": null,
+    "nombre": "Ventas con boleta"
+   },
+   {
+    "id": "C-76900100",
+    "tipo": "cliente",
+    "id_fiscal": "76900100-4",
+    "nombre": "CAFE CENTRAL SPA"
+   },
+   {
+    "id": "C-76900200",
+    "tipo": "cliente",
+    "id_fiscal": "76900200-5",
+    "nombre": "HOTEL ARAUCO LTDA"
+   },
+   {
+    "id": "C-76900300",
+    "tipo": "cliente",
+    "id_fiscal": "76900300-6",
+    "nombre": "COLEGIO LOS ROBLES"
+   },
+   {
+    "id": "C-76900400",
+    "tipo": "cliente",
+    "id_fiscal": "76900400-7",
+    "nombre": "MINIMARKET DON LUCHO"
+   },
+   {
+    "id": "P-76111222",
+    "tipo": "proveedor",
+    "id_fiscal": "76111222-1",
+    "nombre": "MOLINO SAN JOSE SPA"
+   },
+   {
+    "id": "P-76333444",
+    "tipo": "proveedor",
+    "id_fiscal": "76333444-K",
+    "nombre": "LACTEOS DEL VALLE LTDA"
+   },
+   {
+    "id": "P-76555666",
+    "tipo": "proveedor",
+    "id_fiscal": "76555666-2",
+    "nombre": "DISTRIBUIDORA EL TRIGO SPA"
+   },
+   {
+    "id": "P-76777888",
+    "tipo": "proveedor",
+    "id_fiscal": "76777888-3",
+    "nombre": "ENVASES SUR LTDA"
+   }
+  ],
+  "documentos": [
+   {
+    "id": "D1",
+    "tipo": "compra",
+    "contraparte": "P-76111222",
+    "fecha": "2025-11-05",
+    "neto": 1084590,
+    "impuesto": 206072,
+    "total": 1290662,
+    "estado": "pagado",
+    "vencimiento": "2025-12-05",
+    "numero_fiscal": "9001"
+   },
+   {
+    "id": "D2",
+    "tipo": "compra",
+    "contraparte": "P-76111222",
+    "fecha": "2025-11-17",
+    "neto": 1084590,
+    "impuesto": 206072,
+    "total": 1290662,
+    "estado": "pagado",
+    "vencimiento": "2025-12-17",
+    "numero_fiscal": "9002"
+   },
+   {
+    "id": "D3",
+    "tipo": "compra",
+    "contraparte": "P-76333444",
+    "fecha": "2025-11-05",
+    "neto": 602550,
+    "impuesto": 114484,
+    "total": 717034,
+    "estado": "pagado",
+    "vencimiento": "2025-12-05",
+    "numero_fiscal": "9003"
+   },
+   {
+    "id": "D4",
+    "tipo": "compra",
+    "contraparte": "P-76333444",
+    "fecha": "2025-11-17",
+    "neto": 602550,
+    "impuesto": 114484,
+    "total": 717034,
+    "estado": "pagado",
+    "vencimiento": "2025-12-17",
+    "numero_fiscal": "9004"
+   },
+   {
+    "id": "D5",
+    "tipo": "compra",
+    "contraparte": "P-76555666",
+    "fecha": "2025-11-05",
+    "neto": 433836,
+    "impuesto": 82429,
+    "total": 516265,
+    "estado": "pagado",
+    "vencimiento": "2025-12-05",
+    "numero_fiscal": "9005"
+   },
+   {
+    "id": "D6",
+    "tipo": "compra",
+    "contraparte": "P-76555666",
+    "fecha": "2025-11-17",
+    "neto": 433836,
+    "impuesto": 82429,
+    "total": 516265,
+    "estado": "pagado",
+    "vencimiento": "2025-12-17",
+    "numero_fiscal": "9006"
+   },
+   {
+    "id": "D7",
+    "tipo": "compra",
+    "contraparte": "P-76777888",
+    "fecha": "2025-11-05",
+    "neto": 289224,
+    "impuesto": 54953,
+    "total": 344177,
+    "estado": "pagado",
+    "vencimiento": "2025-12-05",
+    "numero_fiscal": "9007"
+   },
+   {
+    "id": "D8",
+    "tipo": "venta",
+    "contraparte": "C-boletas",
+    "fecha": "2025-11-07",
+    "neto": 1738125,
+    "impuesto": 330244,
+    "total": 2068369,
+    "estado": "pagado",
+    "vencimiento": null,
+    "numero_fiscal": null,
+    "costo": 955969
+   },
+   {
+    "id": "D9",
+    "tipo": "venta",
+    "contraparte": "C-boletas",
+    "fecha": "2025-11-14",
+    "neto": 1738125,
+    "impuesto": 330244,
+    "total": 2068369,
+    "estado": "pagado",
+    "vencimiento": null,
+    "numero_fiscal": null,
+    "costo": 955969
+   },
+   {
+    "id": "D10",
+    "tipo": "venta",
+    "contraparte": "C-boletas",
+    "fecha": "2025-11-21",
+    "neto": 1738125,
+    "impuesto": 330244,
+    "total": 2068369,
+    "estado": "pagado",
+    "vencimiento": null,
+    "numero_fiscal": null,
+    "costo": 955969
+   },
+   {
+    "id": "D11",
+    "tipo": "venta",
+    "contraparte": "C-boletas",
+    "fecha": "2025-11-28",
+    "neto": 1738125,
+    "impuesto": 330244,
+    "total": 2068369,
+    "estado": "pagado",
+    "vencimiento": null,
+    "numero_fiscal": null,
+    "costo": 955969
+   },
+   {
+    "id": "D12",
+    "tipo": "venta",
+    "contraparte": "C-76900100",
+    "fecha": "2025-11-10",
+    "neto": 741600,
+    "impuesto": 140904,
+    "total": 882504,
+    "estado": "pagado",
+    "vencimiento": "2025-12-10",
+    "numero_fiscal": null,
+    "costo": 407880
+   },
+   {
+    "id": "D13",
+    "tipo": "venta",
+    "contraparte": "C-76900200",
+    "fecha": "2025-11-10",
+    "neto": 602550,
+    "impuesto": 114484,
+    "total": 717034,
+    "estado": "pagado",
+    "vencimiento": "2025-12-10",
+    "numero_fiscal": null,
+    "costo": 331402
+   },
+   {
+    "id": "D14",
+    "tipo": "venta",
+    "contraparte": "C-76900300",
+    "fecha": "2025-11-10",
+    "neto": 509850,
+    "impuesto": 96872,
+    "total": 606722,
+    "estado": "pagado",
+    "vencimiento": "2025-12-10",
+    "numero_fiscal": null,
+    "costo": 280418
+   },
+   {
+    "id": "D15",
+    "tipo": "venta",
+    "contraparte": "C-76900400",
+    "fecha": "2025-11-10",
+    "neto": 463500,
+    "impuesto": 88065,
+    "total": 551565,
+    "estado": "pagado",
+    "vencimiento": "2025-12-10",
+    "numero_fiscal": null,
+    "costo": 254925
+   },
+   {
+    "id": "D16",
+    "tipo": "compra",
+    "contraparte": "P-76111222",
+    "fecha": "2025-12-05",
+    "neto": 1269917,
+    "impuesto": 241284,
+    "total": 1511201,
+    "estado": "pagado",
+    "vencimiento": "2026-01-04",
+    "numero_fiscal": "9009"
+   },
+   {
+    "id": "D17",
+    "tipo": "compra",
+    "contraparte": "P-76111222",
+    "fecha": "2025-12-17",
+    "neto": 1269917,
+    "impuesto": 241284,
+    "total": 1511201,
+    "estado": "pagado",
+    "vencimiento": "2026-01-16",
+    "numero_fiscal": "9010"
+   },
+   {
+    "id": "D18",
+    "tipo": "compra",
+    "contraparte": "P-76333444",
+    "fecha": "2025-12-05",
+    "neto": 705509,
+    "impuesto": 134047,
+    "total": 839556,
+    "estado": "pagado",
+    "vencimiento": "2026-01-04",
+    "numero_fiscal": "9011"
+   },
+   {
+    "id": "D19",
+    "tipo": "compra",
+    "contraparte": "P-76333444",
+    "fecha": "2025-12-17",
+    "neto": 705509,
+    "impuesto": 134047,
+    "total": 839556,
+    "estado": "pagado",
+    "vencimiento": "2026-01-16",
+    "numero_fiscal": "9012"
+   },
+   {
+    "id": "D20",
+    "tipo": "compra",
+    "contraparte": "P-76555666",
+    "fecha": "2025-12-05",
+    "neto": 507967,
+    "impuesto": 96514,
+    "total": 604481,
+    "estado": "pagado",
+    "vencimiento": "2026-01-04",
+    "numero_fiscal": "9013"
+   },
+   {
+    "id": "D21",
+    "tipo": "compra",
+    "contraparte": "P-76555666",
+    "fecha": "2025-12-17",
+    "neto": 507967,
+    "impuesto": 96514,
+    "total": 604481,
+    "estado": "pagado",
+    "vencimiento": "2026-01-16",
+    "numero_fiscal": "9014"
+   },
+   {
+    "id": "D22",
+    "tipo": "compra",
+    "contraparte": "P-76777888",
+    "fecha": "2025-12-05",
+    "neto": 338644,
+    "impuesto": 64342,
+    "total": 402986,
+    "estado": "pagado",
+    "vencimiento": "2026-01-04",
+    "numero_fiscal": "9015"
+   },
+   {
+    "id": "D23",
+    "tipo": "venta",
+    "contraparte": "C-boletas",
+    "fecha": "2025-12-07",
+    "neto": 2035125,
+    "impuesto": 386674,
+    "total": 2421799,
+    "estado": "pagado",
+    "vencimiento": null,
+    "numero_fiscal": null,
+    "costo": 1119319
+   },
+   {
+    "id": "D24",
+    "tipo": "venta",
+    "contraparte": "C-boletas",
+    "fecha": "2025-12-14",
+    "neto": 2035125,
+    "impuesto": 386674,
+    "total": 2421799,
+    "estado": "pagado",
+    "vencimiento": null,
+    "numero_fiscal": null,
+    "costo": 1119319
+   },
+   {
+    "id": "D25",
+    "tipo": "venta",
+    "contraparte": "C-boletas",
+    "fecha": "2025-12-21",
+    "neto": 2035125,
+    "impuesto": 386674,
+    "total": 2421799,
+    "estado": "pagado",
+    "vencimiento": null,
+    "numero_fiscal": null,
+    "costo": 1119319
+   },
+   {
+    "id": "D26",
+    "tipo": "venta",
+    "contraparte": "C-boletas",
+    "fecha": "2025-12-28",
+    "neto": 2035125,
+    "impuesto": 386674,
+    "total": 2421799,
+    "estado": "pagado",
+    "vencimiento": null,
+    "numero_fiscal": null,
+    "costo": 1119319
+   },
+   {
+    "id": "D27",
+    "tipo": "venta",
+    "contraparte": "C-76900100",
+    "fecha": "2025-12-10",
+    "neto": 868320,
+    "impuesto": 164981,
+    "total": 1033301,
+    "estado": "pagado",
+    "vencimiento": "2026-01-09",
+    "numero_fiscal": null,
+    "costo": 477576
+   },
+   {
+    "id": "D28",
+    "tipo": "venta",
+    "contraparte": "C-76900200",
+    "fecha": "2025-12-10",
+    "neto": 705510,
+    "impuesto": 134047,
+    "total": 839557,
+    "estado": "pagado",
+    "vencimiento": "2026-01-09",
+    "numero_fiscal": null,
+    "costo": 388030
+   },
+   {
+    "id": "D29",
+    "tipo": "venta",
+    "contraparte": "C-76900300",
+    "fecha": "2025-12-10",
+    "neto": 596970,
+    "impuesto": 113424,
+    "total": 710394,
+    "estado": "pagado",
+    "vencimiento": "2026-01-09",
+    "numero_fiscal": null,
+    "costo": 328333
+   },
+   {
+    "id": "D30",
+    "tipo": "venta",
+    "contraparte": "C-76900400",
+    "fecha": "2025-12-10",
+    "neto": 542700,
+    "impuesto": 103113,
+    "total": 645813,
+    "estado": "pagado",
+    "vencimiento": "2026-01-09",
+    "numero_fiscal": null,
+    "costo": 298485
+   },
+   {
+    "id": "D31",
+    "tipo": "compra",
+    "contraparte": "P-76111222",
+    "fecha": "2026-01-05",
+    "neto": 978447,
+    "impuesto": 185905,
+    "total": 1164352,
+    "estado": "pagado",
+    "vencimiento": "2026-02-04",
+    "numero_fiscal": "9017"
+   },
+   {
+    "id": "D32",
+    "tipo": "compra",
+    "contraparte": "P-76111222",
+    "fecha": "2026-01-17",
+    "neto": 978447,
+    "impuesto": 185905,
+    "total": 1164352,
+    "estado": "pagado",
+    "vencimiento": "2026-02-16",
+    "numero_fiscal": "9018"
+   },
+   {
+    "id": "D33",
+    "tipo": "compra",
+    "contraparte": "P-76333444",
+    "fecha": "2026-01-05",
+    "neto": 543582,
+    "impuesto": 103281,
+    "total": 646863,
+    "estado": "pagado",
+    "vencimiento": "2026-02-04",
+    "numero_fiscal": "9019"
+   },
+   {
+    "id": "D34",
+    "tipo": "compra",
+    "contraparte": "P-76333444",
+    "fecha": "2026-01-17",
+    "neto": 543582,
+    "impuesto": 103281,
+    "total": 646863,
+    "estado": "pagado",
+    "vencimiento": "2026-02-16",
+    "numero_fiscal": "9020"
+   },
+   {
+    "id": "D35",
+    "tipo": "compra",
+    "contraparte": "P-76555666",
+    "fecha": "2026-01-05",
+    "neto": 391379,
+    "impuesto": 74362,
+    "total": 465741,
+    "estado": "pagado",
+    "vencimiento": "2026-02-04",
+    "numero_fiscal": "9021"
+   },
+   {
+    "id": "D36",
+    "tipo": "compra",
+    "contraparte": "P-76555666",
+    "fecha": "2026-01-17",
+    "neto": 391379,
+    "impuesto": 74362,
+    "total": 465741,
+    "estado": "pagado",
+    "vencimiento": "2026-02-16",
+    "numero_fiscal": "9022"
+   },
+   {
+    "id": "D37",
+    "tipo": "compra",
+    "contraparte": "P-76777888",
+    "fecha": "2026-01-05",
+    "neto": 260919,
+    "impuesto": 49575,
+    "total": 310494,
+    "estado": "pagado",
+    "vencimiento": "2026-02-04",
+    "numero_fiscal": "9023"
+   },
+   {
+    "id": "D38",
+    "tipo": "venta",
+    "contraparte": "C-boletas",
+    "fecha": "2026-01-07",
+    "neto": 1568025,
+    "impuesto": 297925,
+    "total": 1865950,
+    "estado": "pagado",
+    "vencimiento": null,
+    "numero_fiscal": null,
+    "costo": 862414
+   },
+   {
+    "id": "D39",
+    "tipo": "venta",
+    "contraparte": "C-boletas",
+    "fecha": "2026-01-14",
+    "neto": 1568025,
+    "impuesto": 297925,
+    "total": 1865950,
+    "estado": "pagado",
+    "vencimiento": null,
+    "numero_fiscal": null,
+    "costo": 862414
+   },
+   {
+    "id": "D40",
+    "tipo": "venta",
+    "contraparte": "C-boletas",
+    "fecha": "2026-01-21",
+    "neto": 1568025,
+    "impuesto": 297925,
+    "total": 1865950,
+    "estado": "pagado",
+    "vencimiento": null,
+    "numero_fiscal": null,
+    "costo": 862414
+   },
+   {
+    "id": "D41",
+    "tipo": "venta",
+    "contraparte": "C-boletas",
+    "fecha": "2026-01-28",
+    "neto": 1568025,
+    "impuesto": 297925,
+    "total": 1865950,
+    "estado": "pagado",
+    "vencimiento": null,
+    "numero_fiscal": null,
+    "costo": 862414
+   },
+   {
+    "id": "D42",
+    "tipo": "venta",
+    "contraparte": "C-76900100",
+    "fecha": "2026-01-10",
+    "neto": 669024,
+    "impuesto": 127115,
+    "total": 796139,
+    "estado": "pagado",
+    "vencimiento": "2026-02-09",
+    "numero_fiscal": null,
+    "costo": 367963
+   },
+   {
+    "id": "D43",
+    "tipo": "venta",
+    "contraparte": "C-76900200",
+    "fecha": "2026-01-10",
+    "neto": 543582,
+    "impuesto": 103281,
+    "total": 646863,
+    "estado": "pagado",
+    "vencimiento": "2026-02-09",
+    "numero_fiscal": null,
+    "costo": 298970
+   },
+   {
+    "id": "D44",
+    "tipo": "venta",
+    "contraparte": "C-76900300",
+    "fecha": "2026-01-10",
+    "neto": 459954,
+    "impuesto": 87391,
+    "total": 547345,
+    "estado": "pagado",
+    "vencimiento": "2026-02-09",
+    "numero_fiscal": null,
+    "costo": 252975
+   },
+   {
+    "id": "D45",
+    "tipo": "venta",
+    "contraparte": "C-76900400",
+    "fecha": "2026-01-10",
+    "neto": 418140,
+    "impuesto": 79447,
+    "total": 497587,
+    "estado": "pagado",
+    "vencimiento": "2026-02-09",
+    "numero_fiscal": null,
+    "costo": 229977
+   },
+   {
+    "id": "D46",
+    "tipo": "compra",
+    "contraparte": "P-76111222",
+    "fecha": "2026-02-05",
+    "neto": 961915,
+    "impuesto": 182764,
+    "total": 1144679,
+    "estado": "pagado",
+    "vencimiento": "2026-03-07",
+    "numero_fiscal": "9025"
+   },
+   {
+    "id": "D47",
+    "tipo": "compra",
+    "contraparte": "P-76111222",
+    "fecha": "2026-02-17",
+    "neto": 961915,
+    "impuesto": 182764,
+    "total": 1144679,
+    "estado": "pagado",
+    "vencimiento": "2026-03-19",
+    "numero_fiscal": "9026"
+   },
+   {
+    "id": "D48",
+    "tipo": "compra",
+    "contraparte": "P-76333444",
+    "fecha": "2026-02-05",
+    "neto": 534397,
+    "impuesto": 101535,
+    "total": 635932,
+    "estado": "pagado",
+    "vencimiento": "2026-03-07",
+    "numero_fiscal": "9027"
+   },
+   {
+    "id": "D49",
+    "tipo": "compra",
+    "contraparte": "P-76333444",
+    "fecha": "2026-02-17",
+    "neto": 534397,
+    "impuesto": 101535,
+    "total": 635932,
+    "estado": "pagado",
+    "vencimiento": "2026-03-19",
+    "numero_fiscal": "9028"
+   },
+   {
+    "id": "D50",
+    "tipo": "compra",
+    "contraparte": "P-76555666",
+    "fecha": "2026-02-05",
+    "neto": 384766,
+    "impuesto": 73106,
+    "total": 457872,
+    "estado": "pagado",
+    "vencimiento": "2026-03-07",
+    "numero_fiscal": "9029"
+   },
+   {
+    "id": "D51",
+    "tipo": "compra",
+    "contraparte": "P-76555666",
+    "fecha": "2026-02-17",
+    "neto": 384766,
+    "impuesto": 73106,
+    "total": 457872,
+    "estado": "pagado",
+    "vencimiento": "2026-03-19",
+    "numero_fiscal": "9030"
+   },
+   {
+    "id": "D52",
+    "tipo": "compra",
+    "contraparte": "P-76777888",
+    "fecha": "2026-02-05",
+    "neto": 256510,
+    "impuesto": 48737,
+    "total": 305247,
+    "estado": "pagado",
+    "vencimiento": "2026-03-07",
+    "numero_fiscal": "9031"
+   },
+   {
+    "id": "D53",
+    "tipo": "venta",
+    "contraparte": "C-boletas",
+    "fecha": "2026-02-07",
+    "neto": 1541531,
+    "impuesto": 292891,
+    "total": 1834422,
+    "estado": "pagado",
+    "vencimiento": null,
+    "numero_fiscal": null,
+    "costo": 847842
+   },
+   {
+    "id": "D54",
+    "tipo": "venta",
+    "contraparte": "C-boletas",
+    "fecha": "2026-02-14",
+    "neto": 1541531,
+    "impuesto": 292891,
+    "total": 1834422,
+    "estado": "pagado",
+    "vencimiento": null,
+    "numero_fiscal": null,
+    "costo": 847842
+   },
+   {
+    "id": "D55",
+    "tipo": "venta",
+    "contraparte": "C-boletas",
+    "fecha": "2026-02-21",
+    "neto": 1541531,
+    "impuesto": 292891,
+    "total": 1834422,
+    "estado": "pagado",
+    "vencimiento": null,
+    "numero_fiscal": null,
+    "costo": 847842
+   },
+   {
+    "id": "D56",
+    "tipo": "venta",
+    "contraparte": "C-boletas",
+    "fecha": "2026-02-28",
+    "neto": 1541531,
+    "impuesto": 292891,
+    "total": 1834422,
+    "estado": "pagado",
+    "vencimiento": null,
+    "numero_fiscal": null,
+    "costo": 847842
+   },
+   {
+    "id": "D57",
+    "tipo": "venta",
+    "contraparte": "C-76900100",
+    "fecha": "2026-02-10",
+    "neto": 657720,
+    "impuesto": 124967,
+    "total": 782687,
+    "estado": "pagado",
+    "vencimiento": "2026-03-12",
+    "numero_fiscal": null,
+    "costo": 361746
+   },
+   {
+    "id": "D58",
+    "tipo": "venta",
+    "contraparte": "C-76900200",
+    "fecha": "2026-02-10",
+    "neto": 534398,
+    "impuesto": 101536,
+    "total": 635933,
+    "estado": "pagado",
+    "vencimiento": "2026-03-12",
+    "numero_fiscal": null,
+    "costo": 293919
+   },
+   {
+    "id": "D59",
+    "tipo": "venta",
+    "contraparte": "C-76900300",
+    "fecha": "2026-02-10",
+    "neto": 452182,
+    "impuesto": 85915,
+    "total": 538097,
+    "estado": "pagado",
+    "vencimiento": "2026-03-12",
+    "numero_fiscal": null,
+    "costo": 248700
+   },
+   {
+    "id": "D60",
+    "tipo": "venta",
+    "contraparte": "C-76900400",
+    "fecha": "2026-02-10",
+    "neto": 411075,
+    "impuesto": 78104,
+    "total": 489179,
+    "estado": "pagado",
+    "vencimiento": "2026-03-12",
+    "numero_fiscal": null,
+    "costo": 226091
+   },
+   {
+    "id": "D61",
+    "tipo": "compra",
+    "contraparte": "P-76111222",
+    "fecha": "2026-03-05",
+    "neto": 1041838,
+    "impuesto": 197949,
+    "total": 1239787,
+    "estado": "pagado",
+    "vencimiento": "2026-04-04",
+    "numero_fiscal": "9033"
+   },
+   {
+    "id": "D62",
+    "tipo": "compra",
+    "contraparte": "P-76111222",
+    "fecha": "2026-03-17",
+    "neto": 1041838,
+    "impuesto": 197949,
+    "total": 1239787,
+    "estado": "pagado",
+    "vencimiento": "2026-04-16",
+    "numero_fiscal": "9034"
+   },
+   {
+    "id": "D63",
+    "tipo": "compra",
+    "contraparte": "P-76333444",
+    "fecha": "2026-03-05",
+    "neto": 578799,
+    "impuesto": 109972,
+    "total": 688771,
+    "estado": "pagado",
+    "vencimiento": "2026-04-04",
+    "numero_fiscal": "9035"
+   },
+   {
+    "id": "D64",
+    "tipo": "compra",
+    "contraparte": "P-76333444",
+    "fecha": "2026-03-17",
+    "neto": 578799,
+    "impuesto": 109972,
+    "total": 688771,
+    "estado": "pagado",
+    "vencimiento": "2026-04-16",
+    "numero_fiscal": "9036"
+   },
+   {
+    "id": "D65",
+    "tipo": "compra",
+    "contraparte": "P-76555666",
+    "fecha": "2026-03-05",
+    "neto": 416735,
+    "impuesto": 79180,
+    "total": 495915,
+    "estado": "pagado",
+    "vencimiento": "2026-04-04",
+    "numero_fiscal": "9037"
+   },
+   {
+    "id": "D66",
+    "tipo": "compra",
+    "contraparte": "P-76555666",
+    "fecha": "2026-03-17",
+    "neto": 416735,
+    "impuesto": 79180,
+    "total": 495915,
+    "estado": "pagado",
+    "vencimiento": "2026-04-16",
+    "numero_fiscal": "9038"
+   },
+   {
+    "id": "D67",
+    "tipo": "compra",
+    "contraparte": "P-76777888",
+    "fecha": "2026-03-05",
+    "neto": 277823,
+    "impuesto": 52786,
+    "total": 330609,
+    "estado": "pagado",
+    "vencimiento": "2026-04-04",
+    "numero_fiscal": "9039"
+   },
+   {
+    "id": "D68",
+    "tipo": "venta",
+    "contraparte": "C-boletas",
+    "fecha": "2026-03-07",
+    "neto": 1669612,
+    "impuesto": 317226,
+    "total": 1986839,
+    "estado": "pagado",
+    "vencimiento": null,
+    "numero_fiscal": null,
+    "costo": 918287
+   },
+   {
+    "id": "D69",
+    "tipo": "venta",
+    "contraparte": "C-boletas",
+    "fecha": "2026-03-14",
+    "neto": 1669612,
+    "impuesto": 317226,
+    "total": 1986839,
+    "estado": "pagado",
+    "vencimiento": null,
+    "numero_fiscal": null,
+    "costo": 918287
+   },
+   {
+    "id": "D70",
+    "tipo": "venta",
+    "contraparte": "C-boletas",
+    "fecha": "2026-03-21",
+    "neto": 1669612,
+    "impuesto": 317226,
+    "total": 1986839,
+    "estado": "pagado",
+    "vencimiento": null,
+    "numero_fiscal": null,
+    "costo": 918287
+   },
+   {
+    "id": "D71",
+    "tipo": "venta",
+    "contraparte": "C-boletas",
+    "fecha": "2026-03-28",
+    "neto": 1669612,
+    "impuesto": 317226,
+    "total": 1986839,
+    "estado": "pagado",
+    "vencimiento": null,
+    "numero_fiscal": null,
+    "costo": 918287
+   },
+   {
+    "id": "D72",
+    "tipo": "venta",
+    "contraparte": "C-76900100",
+    "fecha": "2026-03-10",
+    "neto": 712368,
+    "impuesto": 135350,
+    "total": 847718,
+    "estado": "pagado",
+    "vencimiento": "2026-04-09",
+    "numero_fiscal": null,
+    "costo": 391802
+   },
+   {
+    "id": "D73",
+    "tipo": "venta",
+    "contraparte": "C-76900200",
+    "fecha": "2026-03-10",
+    "neto": 578799,
+    "impuesto": 109972,
+    "total": 688771,
+    "estado": "pagado",
+    "vencimiento": "2026-04-09",
+    "numero_fiscal": null,
+    "costo": 318339
+   },
+   {
+    "id": "D74",
+    "tipo": "venta",
+    "contraparte": "C-76900300",
+    "fecha": "2026-03-10",
+    "neto": 489753,
+    "impuesto": 93053,
+    "total": 582806,
+    "estado": "pagado",
+    "vencimiento": "2026-04-09",
+    "numero_fiscal": null,
+    "costo": 269364
+   },
+   {
+    "id": "D75",
+    "tipo": "venta",
+    "contraparte": "C-76900400",
+    "fecha": "2026-03-10",
+    "neto": 445230,
+    "impuesto": 84594,
+    "total": 529824,
+    "estado": "pagado",
+    "vencimiento": "2026-04-09",
+    "numero_fiscal": null,
+    "costo": 244877
+   },
+   {
+    "id": "D76",
+    "tipo": "compra",
+    "contraparte": "P-76111222",
+    "fecha": "2026-04-05",
+    "neto": 1079325,
+    "impuesto": 205072,
+    "total": 1284397,
+    "estado": "pagado",
+    "vencimiento": "2026-05-05",
+    "numero_fiscal": "9041"
+   },
+   {
+    "id": "D77",
+    "tipo": "compra",
+    "contraparte": "P-76111222",
+    "fecha": "2026-04-17",
+    "neto": 1079325,
+    "impuesto": 205072,
+    "total": 1284397,
+    "estado": "pagado",
+    "vencimiento": "2026-05-17",
+    "numero_fiscal": "9042"
+   },
+   {
+    "id": "D78",
+    "tipo": "compra",
+    "contraparte": "P-76333444",
+    "fecha": "2026-04-05",
+    "neto": 599625,
+    "impuesto": 113929,
+    "total": 713554,
+    "estado": "pagado",
+    "vencimiento": "2026-05-05",
+    "numero_fiscal": "9043"
+   },
+   {
+    "id": "D79",
+    "tipo": "compra",
+    "contraparte": "P-76333444",
+    "fecha": "2026-04-17",
+    "neto": 599625,
+    "impuesto": 113929,
+    "total": 713554,
+    "estado": "pagado",
+    "vencimiento": "2026-05-17",
+    "numero_fiscal": "9044"
+   },
+   {
+    "id": "D80",
+    "tipo": "compra",
+    "contraparte": "P-76555666",
+    "fecha": "2026-04-05",
+    "neto": 431730,
+    "impuesto": 82029,
+    "total": 513759,
+    "estado": "pagado",
+    "vencimiento": "2026-05-05",
+    "numero_fiscal": "9045"
+   },
+   {
+    "id": "D81",
+    "tipo": "compra",
+    "contraparte": "P-76555666",
+    "fecha": "2026-04-17",
+    "neto": 431730,
+    "impuesto": 82029,
+    "total": 513759,
+    "estado": "pagado",
+    "vencimiento": "2026-05-17",
+    "numero_fiscal": "9046"
+   },
+   {
+    "id": "D82",
+    "tipo": "compra",
+    "contraparte": "P-76777888",
+    "fecha": "2026-04-05",
+    "neto": 287820,
+    "impuesto": 54686,
+    "total": 342506,
+    "estado": "pagado",
+    "vencimiento": "2026-05-05",
+    "numero_fiscal": "9047"
+   },
+   {
+    "id": "D83",
+    "tipo": "venta",
+    "contraparte": "C-boletas",
+    "fecha": "2026-04-07",
+    "neto": 1729688,
+    "impuesto": 328641,
+    "total": 2058328,
+    "estado": "pagado",
+    "vencimiento": null,
+    "numero_fiscal": null,
+    "costo": 951328
+   },
+   {
+    "id": "D84",
+    "tipo": "venta",
+    "contraparte": "C-boletas",
+    "fecha": "2026-04-14",
+    "neto": 1729688,
+    "impuesto": 328641,
+    "total": 2058328,
+    "estado": "pagado",
+    "vencimiento": null,
+    "numero_fiscal": null,
+    "costo": 951328
+   },
+   {
+    "id": "D85",
+    "tipo": "venta",
+    "contraparte": "C-boletas",
+    "fecha": "2026-04-21",
+    "neto": 1729688,
+    "impuesto": 328641,
+    "total": 2058328,
+    "estado": "pagado",
+    "vencimiento": null,
+    "numero_fiscal": null,
+    "costo": 951328
+   },
+   {
+    "id": "D86",
+    "tipo": "venta",
+    "contraparte": "C-boletas",
+    "fecha": "2026-04-28",
+    "neto": 1729688,
+    "impuesto": 328641,
+    "total": 2058328,
+    "estado": "pagado",
+    "vencimiento": null,
+    "numero_fiscal": null,
+    "costo": 951328
+   },
+   {
+    "id": "D87",
+    "tipo": "venta",
+    "contraparte": "C-76900100",
+    "fecha": "2026-04-10",
+    "neto": 738000,
+    "impuesto": 140220,
+    "total": 878220,
+    "estado": "pagado",
+    "vencimiento": "2026-05-10",
+    "numero_fiscal": null,
+    "costo": 405900
+   },
+   {
+    "id": "D88",
+    "tipo": "venta",
+    "contraparte": "C-76900200",
+    "fecha": "2026-04-10",
+    "neto": 599625,
+    "impuesto": 113929,
+    "total": 713554,
+    "estado": "pagado",
+    "vencimiento": "2026-05-10",
+    "numero_fiscal": null,
+    "costo": 329794
+   },
+   {
+    "id": "D89",
+    "tipo": "venta",
+    "contraparte": "C-76900300",
+    "fecha": "2026-04-10",
+    "neto": 507375,
+    "impuesto": 96401,
+    "total": 603776,
+    "estado": "pagado",
+    "vencimiento": "2026-05-10",
+    "numero_fiscal": null,
+    "costo": 279056
+   },
+   {
+    "id": "D90",
+    "tipo": "venta",
+    "contraparte": "C-76900400",
+    "fecha": "2026-04-10",
+    "neto": 461250,
+    "impuesto": 87638,
+    "total": 548888,
+    "estado": "pagado",
+    "vencimiento": "2026-05-10",
+    "numero_fiscal": null,
+    "costo": 253688
+   },
+   {
+    "id": "D91",
+    "tipo": "compra",
+    "contraparte": "P-76111222",
+    "fecha": "2026-05-05",
+    "neto": 1084590,
+    "impuesto": 206072,
+    "total": 1290662,
+    "estado": "pagado",
+    "vencimiento": "2026-06-04",
+    "numero_fiscal": "9049"
+   },
+   {
+    "id": "D92",
+    "tipo": "compra",
+    "contraparte": "P-76111222",
+    "fecha": "2026-05-17",
+    "neto": 1084590,
+    "impuesto": 206072,
+    "total": 1290662,
+    "estado": "pagado",
+    "vencimiento": "2026-06-16",
+    "numero_fiscal": "9050"
+   },
+   {
+    "id": "D93",
+    "tipo": "compra",
+    "contraparte": "P-76333444",
+    "fecha": "2026-05-05",
+    "neto": 602550,
+    "impuesto": 114484,
+    "total": 717034,
+    "estado": "pagado",
+    "vencimiento": "2026-06-04",
+    "numero_fiscal": "9051"
+   },
+   {
+    "id": "D94",
+    "tipo": "compra",
+    "contraparte": "P-76333444",
+    "fecha": "2026-05-17",
+    "neto": 602550,
+    "impuesto": 114484,
+    "total": 717034,
+    "estado": "pagado",
+    "vencimiento": "2026-06-16",
+    "numero_fiscal": "9052"
+   },
+   {
+    "id": "D95",
+    "tipo": "compra",
+    "contraparte": "P-76555666",
+    "fecha": "2026-05-05",
+    "neto": 433836,
+    "impuesto": 82429,
+    "total": 516265,
+    "estado": "pagado",
+    "vencimiento": "2026-06-04",
+    "numero_fiscal": "9053"
+   },
+   {
+    "id": "D96",
+    "tipo": "compra",
+    "contraparte": "P-76555666",
+    "fecha": "2026-05-17",
+    "neto": 433836,
+    "impuesto": 82429,
+    "total": 516265,
+    "estado": "pagado",
+    "vencimiento": "2026-06-16",
+    "numero_fiscal": "9054"
+   },
+   {
+    "id": "D97",
+    "tipo": "compra",
+    "contraparte": "P-76777888",
+    "fecha": "2026-05-05",
+    "neto": 289224,
+    "impuesto": 54953,
+    "total": 344177,
+    "estado": "pagado",
+    "vencimiento": "2026-06-04",
+    "numero_fiscal": "9055"
+   },
+   {
+    "id": "D98",
+    "tipo": "venta",
+    "contraparte": "C-boletas",
+    "fecha": "2026-05-07",
+    "neto": 1738125,
+    "impuesto": 330244,
+    "total": 2068369,
+    "estado": "pagado",
+    "vencimiento": null,
+    "numero_fiscal": null,
+    "costo": 955969
+   },
+   {
+    "id": "D99",
+    "tipo": "venta",
+    "contraparte": "C-boletas",
+    "fecha": "2026-05-14",
+    "neto": 1738125,
+    "impuesto": 330244,
+    "total": 2068369,
+    "estado": "pagado",
+    "vencimiento": null,
+    "numero_fiscal": null,
+    "costo": 955969
+   },
+   {
+    "id": "D100",
+    "tipo": "venta",
+    "contraparte": "C-boletas",
+    "fecha": "2026-05-21",
+    "neto": 1738125,
+    "impuesto": 330244,
+    "total": 2068369,
+    "estado": "pagado",
+    "vencimiento": null,
+    "numero_fiscal": null,
+    "costo": 955969
+   },
+   {
+    "id": "D101",
+    "tipo": "venta",
+    "contraparte": "C-boletas",
+    "fecha": "2026-05-28",
+    "neto": 1738125,
+    "impuesto": 330244,
+    "total": 2068369,
+    "estado": "pagado",
+    "vencimiento": null,
+    "numero_fiscal": null,
+    "costo": 955969
+   },
+   {
+    "id": "D102",
+    "tipo": "venta",
+    "contraparte": "C-76900100",
+    "fecha": "2026-05-10",
+    "neto": 741600,
+    "impuesto": 140904,
+    "total": 882504,
+    "estado": "pagado",
+    "vencimiento": "2026-06-09",
+    "numero_fiscal": null,
+    "costo": 407880
+   },
+   {
+    "id": "D103",
+    "tipo": "venta",
+    "contraparte": "C-76900200",
+    "fecha": "2026-05-10",
+    "neto": 602550,
+    "impuesto": 114484,
+    "total": 717034,
+    "estado": "pagado",
+    "vencimiento": "2026-06-09",
+    "numero_fiscal": null,
+    "costo": 331402
+   },
+   {
+    "id": "D104",
+    "tipo": "venta",
+    "contraparte": "C-76900300",
+    "fecha": "2026-05-10",
+    "neto": 509850,
+    "impuesto": 96872,
+    "total": 606722,
+    "estado": "pagado",
+    "vencimiento": "2026-06-09",
+    "numero_fiscal": null,
+    "costo": 280418
+   },
+   {
+    "id": "D105",
+    "tipo": "venta",
+    "contraparte": "C-76900400",
+    "fecha": "2026-05-10",
+    "neto": 463500,
+    "impuesto": 88065,
+    "total": 551565,
+    "estado": "pagado",
+    "vencimiento": "2026-06-09",
+    "numero_fiscal": null,
+    "costo": 254925
+   },
+   {
+    "id": "D106",
+    "tipo": "compra",
+    "contraparte": "P-76111222",
+    "fecha": "2026-06-05",
+    "neto": 1068057,
+    "impuesto": 202931,
+    "total": 1270988,
+    "estado": "pagado",
+    "vencimiento": "2026-07-05",
+    "numero_fiscal": "9057"
+   },
+   {
+    "id": "D107",
+    "tipo": "compra",
+    "contraparte": "P-76111222",
+    "fecha": "2026-06-17",
+    "neto": 1068057,
+    "impuesto": 202931,
+    "total": 1270988,
+    "estado": "pagado",
+    "vencimiento": "2026-07-17",
+    "numero_fiscal": "9058"
+   },
+   {
+    "id": "D108",
+    "tipo": "compra",
+    "contraparte": "P-76333444",
+    "fecha": "2026-06-05",
+    "neto": 593365,
+    "impuesto": 112739,
+    "total": 706104,
+    "estado": "pagado",
+    "vencimiento": "2026-07-05",
+    "numero_fiscal": "9059"
+   },
+   {
+    "id": "D109",
+    "tipo": "compra",
+    "contraparte": "P-76333444",
+    "fecha": "2026-06-17",
+    "neto": 593365,
+    "impuesto": 112739,
+    "total": 706104,
+    "estado": "pagado",
+    "vencimiento": "2026-07-17",
+    "numero_fiscal": "9060"
+   },
+   {
+    "id": "D110",
+    "tipo": "compra",
+    "contraparte": "P-76555666",
+    "fecha": "2026-06-05",
+    "neto": 427223,
+    "impuesto": 81172,
+    "total": 508395,
+    "estado": "pagado",
+    "vencimiento": "2026-07-05",
+    "numero_fiscal": "9061"
+   },
+   {
+    "id": "D111",
+    "tipo": "compra",
+    "contraparte": "P-76555666",
+    "fecha": "2026-06-17",
+    "neto": 427223,
+    "impuesto": 81172,
+    "total": 508395,
+    "estado": "pagado",
+    "vencimiento": "2026-07-17",
+    "numero_fiscal": "9062"
+   },
+   {
+    "id": "D112",
+    "tipo": "compra",
+    "contraparte": "P-76777888",
+    "fecha": "2026-06-05",
+    "neto": 284815,
+    "impuesto": 54115,
+    "total": 338930,
+    "estado": "pagado",
+    "vencimiento": "2026-07-05",
+    "numero_fiscal": "9063"
+   },
+   {
+    "id": "D113",
+    "tipo": "venta",
+    "contraparte": "C-boletas",
+    "fecha": "2026-06-07",
+    "neto": 1711631,
+    "impuesto": 325210,
+    "total": 2036841,
+    "estado": "pagado",
+    "vencimiento": null,
+    "numero_fiscal": null,
+    "costo": 941397
+   },
+   {
+    "id": "D114",
+    "tipo": "venta",
+    "contraparte": "C-boletas",
+    "fecha": "2026-06-14",
+    "neto": 1711631,
+    "impuesto": 325210,
+    "total": 2036841,
+    "estado": "pagado",
+    "vencimiento": null,
+    "numero_fiscal": null,
+    "costo": 941397
+   },
+   {
+    "id": "D115",
+    "tipo": "venta",
+    "contraparte": "C-boletas",
+    "fecha": "2026-06-21",
+    "neto": 1711631,
+    "impuesto": 325210,
+    "total": 2036841,
+    "estado": "pagado",
+    "vencimiento": null,
+    "numero_fiscal": null,
+    "costo": 941397
+   },
+   {
+    "id": "D116",
+    "tipo": "venta",
+    "contraparte": "C-boletas",
+    "fecha": "2026-06-28",
+    "neto": 1711631,
+    "impuesto": 325210,
+    "total": 2036841,
+    "estado": "pagado",
+    "vencimiento": null,
+    "numero_fiscal": null,
+    "costo": 941397
+   },
+   {
+    "id": "D117",
+    "tipo": "venta",
+    "contraparte": "C-76900100",
+    "fecha": "2026-06-10",
+    "neto": 730296,
+    "impuesto": 138756,
+    "total": 869052,
+    "estado": "pagado",
+    "vencimiento": "2026-07-10",
+    "numero_fiscal": null,
+    "costo": 401663
+   },
+   {
+    "id": "D118",
+    "tipo": "venta",
+    "contraparte": "C-76900200",
+    "fecha": "2026-06-10",
+    "neto": 593366,
+    "impuesto": 112739,
+    "total": 706105,
+    "estado": "pagado",
+    "vencimiento": "2026-07-10",
+    "numero_fiscal": null,
+    "costo": 326351
+   },
+   {
+    "id": "D119",
+    "tipo": "venta",
+    "contraparte": "C-76900300",
+    "fecha": "2026-06-10",
+    "neto": 502078,
+    "impuesto": 95395,
+    "total": 597473,
+    "estado": "pagado",
+    "vencimiento": "2026-07-10",
+    "numero_fiscal": null,
+    "costo": 276143
+   },
+   {
+    "id": "D120",
+    "tipo": "venta",
+    "contraparte": "C-76900400",
+    "fecha": "2026-06-10",
+    "neto": 456435,
+    "impuesto": 86723,
+    "total": 543158,
+    "estado": "pagado",
+    "vencimiento": "2026-07-10",
+    "numero_fiscal": null,
+    "costo": 251039
+   },
+   {
+    "id": "D121",
+    "tipo": "compra",
+    "contraparte": "P-76111222",
+    "fecha": "2026-07-05",
+    "neto": 1117022,
+    "impuesto": 212234,
+    "total": 1329256,
+    "estado": "pagado",
+    "vencimiento": "2026-08-04",
+    "numero_fiscal": "9065"
+   },
+   {
+    "id": "D122",
+    "tipo": "compra",
+    "contraparte": "P-76111222",
+    "fecha": "2026-07-17",
+    "neto": 1117022,
+    "impuesto": 212234,
+    "total": 1329256,
+    "estado": "pagado",
+    "vencimiento": "2026-08-16",
+    "numero_fiscal": "9066"
+   },
+   {
+    "id": "D123",
+    "tipo": "compra",
+    "contraparte": "P-76333444",
+    "fecha": "2026-07-05",
+    "neto": 620568,
+    "impuesto": 117908,
+    "total": 738476,
+    "estado": "pagado",
+    "vencimiento": "2026-08-04",
+    "numero_fiscal": "9067"
+   },
+   {
+    "id": "D124",
+    "tipo": "compra",
+    "contraparte": "P-76333444",
+    "fecha": "2026-07-17",
+    "neto": 620568,
+    "impuesto": 117908,
+    "total": 738476,
+    "estado": "pagado",
+    "vencimiento": "2026-08-16",
+    "numero_fiscal": "9068"
+   },
+   {
+    "id": "D125",
+    "tipo": "compra",
+    "contraparte": "P-76555666",
+    "fecha": "2026-07-05",
+    "neto": 446808,
+    "impuesto": 84894,
+    "total": 531702,
+    "estado": "pagado",
+    "vencimiento": "2026-08-04",
+    "numero_fiscal": "9069"
+   },
+   {
+    "id": "D126",
+    "tipo": "compra",
+    "contraparte": "P-76555666",
+    "fecha": "2026-07-17",
+    "neto": 446808,
+    "impuesto": 84894,
+    "total": 531702,
+    "estado": "pagado",
+    "vencimiento": "2026-08-16",
+    "numero_fiscal": "9070"
+   },
+   {
+    "id": "D127",
+    "tipo": "compra",
+    "contraparte": "P-76777888",
+    "fecha": "2026-07-05",
+    "neto": 297872,
+    "impuesto": 56596,
+    "total": 354468,
+    "estado": "pagado",
+    "vencimiento": "2026-08-04",
+    "numero_fiscal": "9071"
+   },
+   {
+    "id": "D128",
+    "tipo": "venta",
+    "contraparte": "C-boletas",
+    "fecha": "2026-07-07",
+    "neto": 1790100,
+    "impuesto": 340119,
+    "total": 2130219,
+    "estado": "pagado",
+    "vencimiento": null,
+    "numero_fiscal": null,
+    "costo": 984555
+   },
+   {
+    "id": "D129",
+    "tipo": "venta",
+    "contraparte": "C-boletas",
+    "fecha": "2026-07-14",
+    "neto": 1790100,
+    "impuesto": 340119,
+    "total": 2130219,
+    "estado": "pagado",
+    "vencimiento": null,
+    "numero_fiscal": null,
+    "costo": 984555
+   },
+   {
+    "id": "D130",
+    "tipo": "venta",
+    "contraparte": "C-boletas",
+    "fecha": "2026-07-21",
+    "neto": 1790100,
+    "impuesto": 340119,
+    "total": 2130219,
+    "estado": "pagado",
+    "vencimiento": null,
+    "numero_fiscal": null,
+    "costo": 984555
+   },
+   {
+    "id": "D131",
+    "tipo": "venta",
+    "contraparte": "C-boletas",
+    "fecha": "2026-07-28",
+    "neto": 1790100,
+    "impuesto": 340119,
+    "total": 2130219,
+    "estado": "pagado",
+    "vencimiento": null,
+    "numero_fiscal": null,
+    "costo": 984555
+   },
+   {
+    "id": "D132",
+    "tipo": "venta",
+    "contraparte": "C-76900100",
+    "fecha": "2026-07-10",
+    "neto": 763776,
+    "impuesto": 145117,
+    "total": 908893,
+    "estado": "pagado",
+    "vencimiento": "2026-08-09",
+    "numero_fiscal": null,
+    "costo": 420077
+   },
+   {
+    "id": "D133",
+    "tipo": "venta",
+    "contraparte": "C-76900200",
+    "fecha": "2026-07-10",
+    "neto": 620568,
+    "impuesto": 117908,
+    "total": 738476,
+    "estado": "pagado",
+    "vencimiento": "2026-08-09",
+    "numero_fiscal": null,
+    "costo": 341312
+   },
+   {
+    "id": "D134",
+    "tipo": "venta",
+    "contraparte": "C-76900300",
+    "fecha": "2026-07-10",
+    "neto": 525096,
+    "impuesto": 99768,
+    "total": 624864,
+    "estado": "pagado",
+    "vencimiento": "2026-08-09",
+    "numero_fiscal": null,
+    "costo": 288803
+   },
+   {
+    "id": "D135",
+    "tipo": "venta",
+    "contraparte": "C-76900400",
+    "fecha": "2026-07-10",
+    "neto": 477360,
+    "impuesto": 90698,
+    "total": 568058,
+    "estado": "pagado",
+    "vencimiento": "2026-08-09",
+    "numero_fiscal": null,
+    "costo": 262548
+   },
+   {
+    "id": "D136",
+    "tipo": "compra",
+    "contraparte": "P-76111222",
+    "fecha": "2026-08-05",
+    "neto": 1078377,
+    "impuesto": 204892,
+    "total": 1283269,
+    "estado": "pagado",
+    "vencimiento": "2026-09-04",
+    "numero_fiscal": "9073"
+   },
+   {
+    "id": "D137",
+    "tipo": "compra",
+    "contraparte": "P-76111222",
+    "fecha": "2026-08-17",
+    "neto": 1078377,
+    "impuesto": 204892,
+    "total": 1283269,
+    "estado": "pagado",
+    "vencimiento": "2026-09-16",
+    "numero_fiscal": "9074"
+   },
+   {
+    "id": "D138",
+    "tipo": "compra",
+    "contraparte": "P-76333444",
+    "fecha": "2026-08-05",
+    "neto": 599098,
+    "impuesto": 113829,
+    "total": 712927,
+    "estado": "pagado",
+    "vencimiento": "2026-09-04",
+    "numero_fiscal": "9075"
+   },
+   {
+    "id": "D139",
+    "tipo": "compra",
+    "contraparte": "P-76333444",
+    "fecha": "2026-08-17",
+    "neto": 599098,
+    "impuesto": 113829,
+    "total": 712927,
+    "estado": "pagado",
+    "vencimiento": "2026-09-16",
+    "numero_fiscal": "9076"
+   },
+   {
+    "id": "D140",
+    "tipo": "compra",
+    "contraparte": "P-76555666",
+    "fecha": "2026-08-05",
+    "neto": 431350,
+    "impuesto": 81956,
+    "total": 513306,
+    "estado": "pagado",
+    "vencimiento": "2026-09-04",
+    "numero_fiscal": "9077"
+   },
+   {
+    "id": "D141",
+    "tipo": "compra",
+    "contraparte": "P-76555666",
+    "fecha": "2026-08-17",
+    "neto": 431350,
+    "impuesto": 81956,
+    "total": 513306,
+    "estado": "pagado",
+    "vencimiento": "2026-09-16",
+    "numero_fiscal": "9078"
+   },
+   {
+    "id": "D142",
+    "tipo": "compra",
+    "contraparte": "P-76777888",
+    "fecha": "2026-08-05",
+    "neto": 287567,
+    "impuesto": 54638,
+    "total": 342205,
+    "estado": "pagado",
+    "vencimiento": "2026-09-04",
+    "numero_fiscal": "9079"
+   },
+   {
+    "id": "D143",
+    "tipo": "venta",
+    "contraparte": "C-boletas",
+    "fecha": "2026-08-07",
+    "neto": 1728169,
+    "impuesto": 328352,
+    "total": 2056521,
+    "estado": "pagado",
+    "vencimiento": null,
+    "numero_fiscal": null,
+    "costo": 950493
+   },
+   {
+    "id": "D144",
+    "tipo": "venta",
+    "contraparte": "C-boletas",
+    "fecha": "2026-08-14",
+    "neto": 1728169,
+    "impuesto": 328352,
+    "total": 2056521,
+    "estado": "pagado",
+    "vencimiento": null,
+    "numero_fiscal": null,
+    "costo": 950493
+   },
+   {
+    "id": "D145",
+    "tipo": "venta",
+    "contraparte": "C-boletas",
+    "fecha": "2026-08-21",
+    "neto": 1728169,
+    "impuesto": 328352,
+    "total": 2056521,
+    "estado": "pagado",
+    "vencimiento": null,
+    "numero_fiscal": null,
+    "costo": 950493
+   },
+   {
+    "id": "D146",
+    "tipo": "venta",
+    "contraparte": "C-boletas",
+    "fecha": "2026-08-28",
+    "neto": 1728169,
+    "impuesto": 328352,
+    "total": 2056521,
+    "estado": "pagado",
+    "vencimiento": null,
+    "numero_fiscal": null,
+    "costo": 950493
+   },
+   {
+    "id": "D147",
+    "tipo": "venta",
+    "contraparte": "C-76900100",
+    "fecha": "2026-08-10",
+    "neto": 737352,
+    "impuesto": 140097,
+    "total": 877449,
+    "estado": "pagado",
+    "vencimiento": "2026-09-09",
+    "numero_fiscal": null,
+    "costo": 405544
+   },
+   {
+    "id": "D148",
+    "tipo": "venta",
+    "contraparte": "C-76900200",
+    "fecha": "2026-08-10",
+    "neto": 599098,
+    "impuesto": 113829,
+    "total": 712927,
+    "estado": "pagado",
+    "vencimiento": "2026-09-09",
+    "numero_fiscal": null,
+    "costo": 329504
+   },
+   {
+    "id": "D149",
+    "tipo": "venta",
+    "contraparte": "C-76900300",
+    "fecha": "2026-08-10",
+    "neto": 506930,
+    "impuesto": 96317,
+    "total": 603246,
+    "estado": "pagado",
+    "vencimiento": "2026-09-09",
+    "numero_fiscal": null,
+    "costo": 278811
+   },
+   {
+    "id": "D150",
+    "tipo": "venta",
+    "contraparte": "C-76900400",
+    "fecha": "2026-08-10",
+    "neto": 460845,
+    "impuesto": 87561,
+    "total": 548406,
+    "estado": "pagado",
+    "vencimiento": "2026-09-09",
+    "numero_fiscal": null,
+    "costo": 253465
+   },
+   {
+    "id": "D151",
+    "tipo": "compra",
+    "contraparte": "P-76111222",
+    "fecha": "2026-09-05",
+    "neto": 1238328,
+    "impuesto": 235282,
+    "total": 1473610,
+    "estado": "pagado",
+    "vencimiento": "2026-10-05",
+    "numero_fiscal": "9081"
+   },
+   {
+    "id": "D152",
+    "tipo": "compra",
+    "contraparte": "P-76111222",
+    "fecha": "2026-09-17",
+    "neto": 1238328,
+    "impuesto": 235282,
+    "total": 1473610,
+    "estado": "pagado",
+    "vencimiento": "2026-10-17",
+    "numero_fiscal": "9082"
+   },
+   {
+    "id": "D153",
+    "tipo": "compra",
+    "contraparte": "P-76333444",
+    "fecha": "2026-09-05",
+    "neto": 687960,
+    "impuesto": 130712,
+    "total": 818672,
+    "estado": "pagado",
+    "vencimiento": "2026-10-05",
+    "numero_fiscal": "9083"
+   },
+   {
+    "id": "D154",
+    "tipo": "compra",
+    "contraparte": "P-76333444",
+    "fecha": "2026-09-17",
+    "neto": 687960,
+    "impuesto": 130712,
+    "total": 818672,
+    "estado": "pagado",
+    "vencimiento": "2026-10-17",
+    "numero_fiscal": "9084"
+   },
+   {
+    "id": "D155",
+    "tipo": "compra",
+    "contraparte": "P-76555666",
+    "fecha": "2026-09-05",
+    "neto": 495331,
+    "impuesto": 94113,
+    "total": 589444,
+    "estado": "pagado",
+    "vencimiento": "2026-10-05",
+    "numero_fiscal": "9085"
+   },
+   {
+    "id": "D156",
+    "tipo": "compra",
+    "contraparte": "P-76555666",
+    "fecha": "2026-09-17",
+    "neto": 495331,
+    "impuesto": 94113,
+    "total": 589444,
+    "estado": "pagado",
+    "vencimiento": "2026-10-17",
+    "numero_fiscal": "9086"
+   },
+   {
+    "id": "D157",
+    "tipo": "compra",
+    "contraparte": "P-76777888",
+    "fecha": "2026-09-05",
+    "neto": 330220,
+    "impuesto": 62742,
+    "total": 392962,
+    "estado": "pagado",
+    "vencimiento": "2026-10-05",
+    "numero_fiscal": "9087"
+   },
+   {
+    "id": "D158",
+    "tipo": "venta",
+    "contraparte": "C-boletas",
+    "fecha": "2026-09-07",
+    "neto": 1984500,
+    "impuesto": 377055,
+    "total": 2361555,
+    "estado": "pagado",
+    "vencimiento": null,
+    "numero_fiscal": null,
+    "costo": 1091475
+   },
+   {
+    "id": "D159",
+    "tipo": "venta",
+    "contraparte": "C-boletas",
+    "fecha": "2026-09-14",
+    "neto": 1984500,
+    "impuesto": 377055,
+    "total": 2361555,
+    "estado": "pagado",
+    "vencimiento": null,
+    "numero_fiscal": null,
+    "costo": 1091475
+   },
+   {
+    "id": "D160",
+    "tipo": "venta",
+    "contraparte": "C-boletas",
+    "fecha": "2026-09-21",
+    "neto": 1984500,
+    "impuesto": 377055,
+    "total": 2361555,
+    "estado": "pagado",
+    "vencimiento": null,
+    "numero_fiscal": null,
+    "costo": 1091475
+   },
+   {
+    "id": "D161",
+    "tipo": "venta",
+    "contraparte": "C-boletas",
+    "fecha": "2026-09-28",
+    "neto": 1984500,
+    "impuesto": 377055,
+    "total": 2361555,
+    "estado": "pagado",
+    "vencimiento": null,
+    "numero_fiscal": null,
+    "costo": 1091475
+   },
+   {
+    "id": "D162",
+    "tipo": "venta",
+    "contraparte": "C-76900100",
+    "fecha": "2026-09-10",
+    "neto": 846720,
+    "impuesto": 160877,
+    "total": 1007597,
+    "estado": "pagado",
+    "vencimiento": "2026-10-10",
+    "numero_fiscal": null,
+    "costo": 465696
+   },
+   {
+    "id": "D163",
+    "tipo": "venta",
+    "contraparte": "C-76900200",
+    "fecha": "2026-09-10",
+    "neto": 687960,
+    "impuesto": 130712,
+    "total": 818672,
+    "estado": "pagado",
+    "vencimiento": "2026-10-10",
+    "numero_fiscal": null,
+    "costo": 378378
+   },
+   {
+    "id": "D164",
+    "tipo": "venta",
+    "contraparte": "C-76900300",
+    "fecha": "2026-09-10",
+    "neto": 582120,
+    "impuesto": 110603,
+    "total": 692723,
+    "estado": "pagado",
+    "vencimiento": "2026-10-10",
+    "numero_fiscal": null,
+    "costo": 320166
+   },
+   {
+    "id": "D165",
+    "tipo": "venta",
+    "contraparte": "C-76900400",
+    "fecha": "2026-09-10",
+    "neto": 529200,
+    "impuesto": 100548,
+    "total": 629748,
+    "estado": "pagado",
+    "vencimiento": "2026-10-10",
+    "numero_fiscal": null,
+    "costo": 291060
+   },
+   {
+    "id": "D166",
+    "tipo": "compra",
+    "contraparte": "P-76111222",
+    "fecha": "2026-10-05",
+    "neto": 1110915,
+    "impuesto": 211074,
+    "total": 1321989,
+    "estado": "pagado",
+    "vencimiento": "2026-11-04",
+    "numero_fiscal": "9089"
+   },
+   {
+    "id": "D167",
+    "tipo": "compra",
+    "contraparte": "P-76111222",
+    "fecha": "2026-10-17",
+    "neto": 1110915,
+    "impuesto": 211074,
+    "total": 1321989,
+    "estado": "pagado",
+    "vencimiento": "2026-11-16",
+    "numero_fiscal": "9090"
+   },
+   {
+    "id": "D168",
+    "tipo": "compra",
+    "contraparte": "P-76333444",
+    "fecha": "2026-10-05",
+    "neto": 617175,
+    "impuesto": 117263,
+    "total": 734438,
+    "estado": "pagado",
+    "vencimiento": "2026-11-04",
+    "numero_fiscal": "9091"
+   },
+   {
+    "id": "D169",
+    "tipo": "compra",
+    "contraparte": "P-76333444",
+    "fecha": "2026-10-17",
+    "neto": 617175,
+    "impuesto": 117263,
+    "total": 734438,
+    "estado": "pagado",
+    "vencimiento": "2026-11-16",
+    "numero_fiscal": "9092"
+   },
+   {
+    "id": "D170",
+    "tipo": "compra",
+    "contraparte": "P-76555666",
+    "fecha": "2026-10-05",
+    "neto": 444366,
+    "impuesto": 84430,
+    "total": 528796,
+    "estado": "pagado",
+    "vencimiento": "2026-11-04",
+    "numero_fiscal": "9093"
+   },
+   {
+    "id": "D171",
+    "tipo": "compra",
+    "contraparte": "P-76555666",
+    "fecha": "2026-10-17",
+    "neto": 444366,
+    "impuesto": 84430,
+    "total": 528796,
+    "estado": "pagado",
+    "vencimiento": "2026-11-16",
+    "numero_fiscal": "9094"
+   },
+   {
+    "id": "D172",
+    "tipo": "compra",
+    "contraparte": "P-76777888",
+    "fecha": "2026-10-05",
+    "neto": 296244,
+    "impuesto": 56286,
+    "total": 352530,
+    "estado": "pagado",
+    "vencimiento": "2026-11-04",
+    "numero_fiscal": "9095"
+   },
+   {
+    "id": "D173",
+    "tipo": "venta",
+    "contraparte": "C-boletas",
+    "fecha": "2026-10-07",
+    "neto": 1780312,
+    "impuesto": 338259,
+    "total": 2118572,
+    "estado": "pagado",
+    "vencimiento": null,
+    "numero_fiscal": null,
+    "costo": 979172
+   },
+   {
+    "id": "D174",
+    "tipo": "venta",
+    "contraparte": "C-boletas",
+    "fecha": "2026-10-14",
+    "neto": 1780312,
+    "impuesto": 338259,
+    "total": 2118572,
+    "estado": "pagado",
+    "vencimiento": null,
+    "numero_fiscal": null,
+    "costo": 979172
+   },
+   {
+    "id": "D175",
+    "tipo": "venta",
+    "contraparte": "C-boletas",
+    "fecha": "2026-10-21",
+    "neto": 1780312,
+    "impuesto": 338259,
+    "total": 2118572,
+    "estado": "pagado",
+    "vencimiento": null,
+    "numero_fiscal": null,
+    "costo": 979172
+   },
+   {
+    "id": "D176",
+    "tipo": "venta",
+    "contraparte": "C-boletas",
+    "fecha": "2026-10-28",
+    "neto": 1780312,
+    "impuesto": 338259,
+    "total": 2118572,
+    "estado": "pagado",
+    "vencimiento": null,
+    "numero_fiscal": null,
+    "costo": 979172
+   },
+   {
+    "id": "D177",
+    "tipo": "venta",
+    "contraparte": "C-76900100",
+    "fecha": "2026-10-10",
+    "neto": 759600,
+    "impuesto": 144324,
+    "total": 903924,
+    "estado": "pagado",
+    "vencimiento": "2026-11-09",
+    "numero_fiscal": null,
+    "costo": 417780
+   },
+   {
+    "id": "D178",
+    "tipo": "venta",
+    "contraparte": "C-76900200",
+    "fecha": "2026-10-10",
+    "neto": 617175,
+    "impuesto": 117263,
+    "total": 734438,
+    "estado": "pagado",
+    "vencimiento": "2026-11-09",
+    "numero_fiscal": null,
+    "costo": 339446
+   },
+   {
+    "id": "D179",
+    "tipo": "venta",
+    "contraparte": "C-76900300",
+    "fecha": "2026-10-10",
+    "neto": 522225,
+    "impuesto": 99223,
+    "total": 621448,
+    "estado": "pagado",
+    "vencimiento": "2026-11-09",
+    "numero_fiscal": null,
+    "costo": 287224
+   },
+   {
+    "id": "D180",
+    "tipo": "venta",
+    "contraparte": "C-76900400",
+    "fecha": "2026-10-10",
+    "neto": 474750,
+    "impuesto": 90202,
+    "total": 564952,
+    "estado": "pagado",
+    "vencimiento": "2026-11-09",
+    "numero_fiscal": null,
+    "costo": 261113
+   },
+   {
+    "id": "D181",
+    "tipo": "compra",
+    "contraparte": "P-76111222",
+    "fecha": "2026-11-05",
+    "neto": 1149665,
+    "impuesto": 218436,
+    "total": 1368101,
+    "estado": "pagado",
+    "vencimiento": "2026-12-05",
+    "numero_fiscal": "9097"
+   },
+   {
+    "id": "D182",
+    "tipo": "compra",
+    "contraparte": "P-76111222",
+    "fecha": "2026-11-17",
+    "neto": 1149665,
+    "impuesto": 218436,
+    "total": 1368101,
+    "estado": "pagado",
+    "vencimiento": "2026-12-17",
+    "numero_fiscal": "9098"
+   },
+   {
+    "id": "D183",
+    "tipo": "compra",
+    "contraparte": "P-76333444",
+    "fecha": "2026-11-05",
+    "neto": 638703,
+    "impuesto": 121354,
+    "total": 760057,
+    "estado": "pagado",
+    "vencimiento": "2026-12-05",
+    "numero_fiscal": "9099"
+   },
+   {
+    "id": "D184",
+    "tipo": "compra",
+    "contraparte": "P-76333444",
+    "fecha": "2026-11-17",
+    "neto": 638703,
+    "impuesto": 121354,
+    "total": 760057,
+    "estado": "pagado",
+    "vencimiento": "2026-12-17",
+    "numero_fiscal": "9100"
+   },
+   {
+    "id": "D185",
+    "tipo": "compra",
+    "contraparte": "P-76555666",
+    "fecha": "2026-11-05",
+    "neto": 459866,
+    "impuesto": 87375,
+    "total": 547241,
+    "estado": "pagado",
+    "vencimiento": "2026-12-05",
+    "numero_fiscal": "9101"
+   },
+   {
+    "id": "D186",
+    "tipo": "compra",
+    "contraparte": "P-76555666",
+    "fecha": "2026-11-17",
+    "neto": 459866,
+    "impuesto": 87375,
+    "total": 547241,
+    "estado": "pagado",
+    "vencimiento": "2026-12-17",
+    "numero_fiscal": "9102"
+   },
+   {
+    "id": "D187",
+    "tipo": "compra",
+    "contraparte": "P-76777888",
+    "fecha": "2026-11-05",
+    "neto": 306577,
+    "impuesto": 58250,
+    "total": 364827,
+    "estado": "pagado",
+    "vencimiento": "2026-12-05",
+    "numero_fiscal": "9103"
+   },
+   {
+    "id": "D188",
+    "tipo": "venta",
+    "contraparte": "C-boletas",
+    "fecha": "2026-11-07",
+    "neto": 1842412,
+    "impuesto": 350058,
+    "total": 2192471,
+    "estado": "pagado",
+    "vencimiento": null,
+    "numero_fiscal": null,
+    "costo": 1013327
+   },
+   {
+    "id": "D189",
+    "tipo": "venta",
+    "contraparte": "C-boletas",
+    "fecha": "2026-11-14",
+    "neto": 1842412,
+    "impuesto": 350058,
+    "total": 2192471,
+    "estado": "pagado",
+    "vencimiento": null,
+    "numero_fiscal": null,
+    "costo": 1013327
+   },
+   {
+    "id": "D190",
+    "tipo": "venta",
+    "contraparte": "C-boletas",
+    "fecha": "2026-11-21",
+    "neto": 1842412,
+    "impuesto": 350058,
+    "total": 2192471,
+    "estado": "pagado",
+    "vencimiento": null,
+    "numero_fiscal": null,
+    "costo": 1013327
+   },
+   {
+    "id": "D191",
+    "tipo": "venta",
+    "contraparte": "C-boletas",
+    "fecha": "2026-11-28",
+    "neto": 1842412,
+    "impuesto": 350058,
+    "total": 2192471,
+    "estado": "pagado",
+    "vencimiento": null,
+    "numero_fiscal": null,
+    "costo": 1013327
+   },
+   {
+    "id": "D192",
+    "tipo": "venta",
+    "contraparte": "C-76900100",
+    "fecha": "2026-11-10",
+    "neto": 786096,
+    "impuesto": 149358,
+    "total": 935454,
+    "estado": "pagado",
+    "vencimiento": "2026-12-10",
+    "numero_fiscal": null,
+    "costo": 432353
+   },
+   {
+    "id": "D193",
+    "tipo": "venta",
+    "contraparte": "C-76900200",
+    "fecha": "2026-11-10",
+    "neto": 638703,
+    "impuesto": 121354,
+    "total": 760057,
+    "estado": "pagado",
+    "vencimiento": "2026-12-10",
+    "numero_fiscal": null,
+    "costo": 351287
+   },
+   {
+    "id": "D194",
+    "tipo": "venta",
+    "contraparte": "C-76900300",
+    "fecha": "2026-11-10",
+    "neto": 540441,
+    "impuesto": 102684,
+    "total": 643125,
+    "estado": "pagado",
+    "vencimiento": "2026-12-10",
+    "numero_fiscal": null,
+    "costo": 297243
+   },
+   {
+    "id": "D195",
+    "tipo": "venta",
+    "contraparte": "C-76900400",
+    "fecha": "2026-11-10",
+    "neto": 491310,
+    "impuesto": 93349,
+    "total": 584659,
+    "estado": "pagado",
+    "vencimiento": "2026-12-10",
+    "numero_fiscal": null,
+    "costo": 270220
+   }
+  ],
+  "pagos": [
+   {
+    "id": "P1",
+    "documento": "D1",
+    "contraparte": "P-76111222",
+    "fecha": "2025-12-02",
+    "monto": 1290662,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P2",
+    "documento": "D2",
+    "contraparte": "P-76111222",
+    "fecha": "2025-12-12",
+    "monto": 1290662,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P3",
+    "documento": "D3",
+    "contraparte": "P-76333444",
+    "fecha": "2025-12-10",
+    "monto": 717034,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P4",
+    "documento": "D4",
+    "contraparte": "P-76333444",
+    "fecha": "2025-12-17",
+    "monto": 717034,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P5",
+    "documento": "D5",
+    "contraparte": "P-76555666",
+    "fecha": "2025-12-06",
+    "monto": 516265,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P6",
+    "documento": "D6",
+    "contraparte": "P-76555666",
+    "fecha": "2025-12-18",
+    "monto": 516265,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P7",
+    "documento": "D7",
+    "contraparte": "P-76777888",
+    "fecha": "2025-12-08",
+    "monto": 344177,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P8",
+    "documento": "D12",
+    "contraparte": "C-76900100",
+    "fecha": "2025-12-12",
+    "monto": 882504,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P9",
+    "documento": "D13",
+    "contraparte": "C-76900200",
+    "fecha": "2025-12-13",
+    "monto": 717034,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P10",
+    "documento": "D14",
+    "contraparte": "C-76900300",
+    "fecha": "2025-12-17",
+    "monto": 606722,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P11",
+    "documento": "D15",
+    "contraparte": "C-76900400",
+    "fecha": "2025-12-08",
+    "monto": 551565,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P12",
+    "documento": "D16",
+    "contraparte": "P-76111222",
+    "fecha": "2025-12-30",
+    "monto": 1511201,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P13",
+    "documento": "D17",
+    "contraparte": "P-76111222",
+    "fecha": "2026-01-13",
+    "monto": 1511201,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P14",
+    "documento": "D18",
+    "contraparte": "P-76333444",
+    "fecha": "2026-01-04",
+    "monto": 839556,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P15",
+    "documento": "D19",
+    "contraparte": "P-76333444",
+    "fecha": "2026-01-20",
+    "monto": 839556,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P16",
+    "documento": "D20",
+    "contraparte": "P-76555666",
+    "fecha": "2026-01-08",
+    "monto": 604481,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P17",
+    "documento": "D21",
+    "contraparte": "P-76555666",
+    "fecha": "2026-01-17",
+    "monto": 604481,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P18",
+    "documento": "D22",
+    "contraparte": "P-76777888",
+    "fecha": "2026-01-05",
+    "monto": 402986,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P19",
+    "documento": "D27",
+    "contraparte": "C-76900100",
+    "fecha": "2026-01-08",
+    "monto": 1033301,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P20",
+    "documento": "D28",
+    "contraparte": "C-76900200",
+    "fecha": "2026-01-15",
+    "monto": 839557,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P21",
+    "documento": "D29",
+    "contraparte": "C-76900300",
+    "fecha": "2026-01-13",
+    "monto": 710394,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P22",
+    "documento": "D30",
+    "contraparte": "C-76900400",
+    "fecha": "2026-01-10",
+    "monto": 645813,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P23",
+    "documento": "D31",
+    "contraparte": "P-76111222",
+    "fecha": "2026-02-04",
+    "monto": 1164352,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P24",
+    "documento": "D32",
+    "contraparte": "P-76111222",
+    "fecha": "2026-02-18",
+    "monto": 1164352,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P25",
+    "documento": "D33",
+    "contraparte": "P-76333444",
+    "fecha": "2026-02-03",
+    "monto": 646863,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P26",
+    "documento": "D34",
+    "contraparte": "P-76333444",
+    "fecha": "2026-03-30",
+    "monto": 646863,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P27",
+    "documento": "D35",
+    "contraparte": "P-76555666",
+    "fecha": "2026-02-07",
+    "monto": 465741,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P28",
+    "documento": "D36",
+    "contraparte": "P-76555666",
+    "fecha": "2026-02-20",
+    "monto": 465741,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P29",
+    "documento": "D37",
+    "contraparte": "P-76777888",
+    "fecha": "2026-02-01",
+    "monto": 310494,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P30",
+    "documento": "D42",
+    "contraparte": "C-76900100",
+    "fecha": "2026-02-10",
+    "monto": 796139,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P31",
+    "documento": "D43",
+    "contraparte": "C-76900200",
+    "fecha": "2026-02-08",
+    "monto": 646863,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P32",
+    "documento": "D44",
+    "contraparte": "C-76900300",
+    "fecha": "2026-02-13",
+    "monto": 547345,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P33",
+    "documento": "D45",
+    "contraparte": "C-76900400",
+    "fecha": "2026-02-11",
+    "monto": 497587,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P34",
+    "documento": "D46",
+    "contraparte": "P-76111222",
+    "fecha": "2026-03-06",
+    "monto": 1144679,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P35",
+    "documento": "D47",
+    "contraparte": "P-76111222",
+    "fecha": "2026-03-15",
+    "monto": 1144679,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P36",
+    "documento": "D48",
+    "contraparte": "P-76333444",
+    "fecha": "2026-03-07",
+    "monto": 635932,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P37",
+    "documento": "D49",
+    "contraparte": "P-76333444",
+    "fecha": "2026-03-16",
+    "monto": 635932,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P38",
+    "documento": "D50",
+    "contraparte": "P-76555666",
+    "fecha": "2026-03-08",
+    "monto": 457872,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P39",
+    "documento": "D51",
+    "contraparte": "P-76555666",
+    "fecha": "2026-03-15",
+    "monto": 457872,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P40",
+    "documento": "D52",
+    "contraparte": "P-76777888",
+    "fecha": "2026-03-08",
+    "monto": 305247,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P41",
+    "documento": "D57",
+    "contraparte": "C-76900100",
+    "fecha": "2026-03-17",
+    "monto": 782687,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P42",
+    "documento": "D58",
+    "contraparte": "C-76900200",
+    "fecha": "2026-03-21",
+    "monto": 635933,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P43",
+    "documento": "D59",
+    "contraparte": "C-76900300",
+    "fecha": "2026-03-11",
+    "monto": 538097,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P44",
+    "documento": "D60",
+    "contraparte": "C-76900400",
+    "fecha": "2026-03-16",
+    "monto": 489179,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P45",
+    "documento": "D61",
+    "contraparte": "P-76111222",
+    "fecha": "2026-04-02",
+    "monto": 1239787,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P46",
+    "documento": "D62",
+    "contraparte": "P-76111222",
+    "fecha": "2026-04-14",
+    "monto": 1239787,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P47",
+    "documento": "D63",
+    "contraparte": "P-76333444",
+    "fecha": "2026-04-09",
+    "monto": 688771,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P48",
+    "documento": "D64",
+    "contraparte": "P-76333444",
+    "fecha": "2026-04-20",
+    "monto": 688771,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P49",
+    "documento": "D65",
+    "contraparte": "P-76555666",
+    "fecha": "2026-04-03",
+    "monto": 495915,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P50",
+    "documento": "D66",
+    "contraparte": "P-76555666",
+    "fecha": "2026-04-19",
+    "monto": 495915,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P51",
+    "documento": "D67",
+    "contraparte": "P-76777888",
+    "fecha": "2026-04-06",
+    "monto": 330609,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P52",
+    "documento": "D72",
+    "contraparte": "C-76900100",
+    "fecha": "2026-04-11",
+    "monto": 847718,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P53",
+    "documento": "D73",
+    "contraparte": "C-76900200",
+    "fecha": "2026-04-10",
+    "monto": 688771,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P54",
+    "documento": "D74",
+    "contraparte": "C-76900300",
+    "fecha": "2026-04-07",
+    "monto": 582806,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P55",
+    "documento": "D75",
+    "contraparte": "C-76900400",
+    "fecha": "2026-04-09",
+    "monto": 529824,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P56",
+    "documento": "D76",
+    "contraparte": "P-76111222",
+    "fecha": "2026-05-06",
+    "monto": 1284397,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P57",
+    "documento": "D77",
+    "contraparte": "P-76111222",
+    "fecha": "2026-05-15",
+    "monto": 1284397,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P58",
+    "documento": "D78",
+    "contraparte": "P-76333444",
+    "fecha": "2026-05-09",
+    "monto": 713554,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P59",
+    "documento": "D79",
+    "contraparte": "P-76333444",
+    "fecha": "2026-05-19",
+    "monto": 713554,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P60",
+    "documento": "D80",
+    "contraparte": "P-76555666",
+    "fecha": "2026-04-30",
+    "monto": 513759,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P61",
+    "documento": "D81",
+    "contraparte": "P-76555666",
+    "fecha": "2026-05-16",
+    "monto": 513759,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P62",
+    "documento": "D82",
+    "contraparte": "P-76777888",
+    "fecha": "2026-05-07",
+    "monto": 342506,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P63",
+    "documento": "D87",
+    "contraparte": "C-76900100",
+    "fecha": "2026-05-13",
+    "monto": 878220,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P64",
+    "documento": "D88",
+    "contraparte": "C-76900200",
+    "fecha": "2026-05-19",
+    "monto": 713554,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P65",
+    "documento": "D89",
+    "contraparte": "C-76900300",
+    "fecha": "2026-05-19",
+    "monto": 603776,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P66",
+    "documento": "D90",
+    "contraparte": "C-76900400",
+    "fecha": "2026-05-20",
+    "monto": 548888,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P67",
+    "documento": "D91",
+    "contraparte": "P-76111222",
+    "fecha": "2026-06-08",
+    "monto": 1290662,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P68",
+    "documento": "D92",
+    "contraparte": "P-76111222",
+    "fecha": "2026-06-13",
+    "monto": 1290662,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P69",
+    "documento": "D93",
+    "contraparte": "P-76333444",
+    "fecha": "2026-06-01",
+    "monto": 717034,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P70",
+    "documento": "D94",
+    "contraparte": "P-76333444",
+    "fecha": "2026-06-17",
+    "monto": 717034,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P71",
+    "documento": "D95",
+    "contraparte": "P-76555666",
+    "fecha": "2026-06-09",
+    "monto": 516265,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P72",
+    "documento": "D96",
+    "contraparte": "P-76555666",
+    "fecha": "2026-06-20",
+    "monto": 516265,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P73",
+    "documento": "D97",
+    "contraparte": "P-76777888",
+    "fecha": "2026-07-16",
+    "monto": 344177,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P74",
+    "documento": "D102",
+    "contraparte": "C-76900100",
+    "fecha": "2026-06-18",
+    "monto": 882504,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P75",
+    "documento": "D103",
+    "contraparte": "C-76900200",
+    "fecha": "2026-06-07",
+    "monto": 717034,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P76",
+    "documento": "D104",
+    "contraparte": "C-76900300",
+    "fecha": "2026-06-10",
+    "monto": 606722,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P77",
+    "documento": "D105",
+    "contraparte": "C-76900400",
+    "fecha": "2026-06-09",
+    "monto": 551565,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P78",
+    "documento": "D106",
+    "contraparte": "P-76111222",
+    "fecha": "2026-07-10",
+    "monto": 1270988,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P79",
+    "documento": "D107",
+    "contraparte": "P-76111222",
+    "fecha": "2026-07-22",
+    "monto": 1270988,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P80",
+    "documento": "D108",
+    "contraparte": "P-76333444",
+    "fecha": "2026-07-03",
+    "monto": 706104,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P81",
+    "documento": "D109",
+    "contraparte": "P-76333444",
+    "fecha": "2026-07-18",
+    "monto": 706104,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P82",
+    "documento": "D110",
+    "contraparte": "P-76555666",
+    "fecha": "2026-07-08",
+    "monto": 508395,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P83",
+    "documento": "D111",
+    "contraparte": "P-76555666",
+    "fecha": "2026-07-17",
+    "monto": 508395,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P84",
+    "documento": "D112",
+    "contraparte": "P-76777888",
+    "fecha": "2026-08-16",
+    "monto": 338930,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P85",
+    "documento": "D117",
+    "contraparte": "C-76900100",
+    "fecha": "2026-07-09",
+    "monto": 869052,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P86",
+    "documento": "D118",
+    "contraparte": "C-76900200",
+    "fecha": "2026-07-16",
+    "monto": 706105,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P87",
+    "documento": "D119",
+    "contraparte": "C-76900300",
+    "fecha": "2026-07-20",
+    "monto": 597473,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P88",
+    "documento": "D120",
+    "contraparte": "C-76900400",
+    "fecha": "2026-07-20",
+    "monto": 543158,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P89",
+    "documento": "D121",
+    "contraparte": "P-76111222",
+    "fecha": "2026-08-06",
+    "monto": 1329256,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P90",
+    "documento": "D122",
+    "contraparte": "P-76111222",
+    "fecha": "2026-08-14",
+    "monto": 1329256,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P91",
+    "documento": "D123",
+    "contraparte": "P-76333444",
+    "fecha": "2026-08-06",
+    "monto": 738476,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P92",
+    "documento": "D124",
+    "contraparte": "P-76333444",
+    "fecha": "2026-09-27",
+    "monto": 738476,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P93",
+    "documento": "D125",
+    "contraparte": "P-76555666",
+    "fecha": "2026-08-09",
+    "monto": 531702,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P94",
+    "documento": "D126",
+    "contraparte": "P-76555666",
+    "fecha": "2026-08-17",
+    "monto": 531702,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P95",
+    "documento": "D127",
+    "contraparte": "P-76777888",
+    "fecha": "2026-08-05",
+    "monto": 354468,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P96",
+    "documento": "D132",
+    "contraparte": "C-76900100",
+    "fecha": "2026-08-10",
+    "monto": 908893,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P97",
+    "documento": "D133",
+    "contraparte": "C-76900200",
+    "fecha": "2026-08-13",
+    "monto": 738476,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P98",
+    "documento": "D134",
+    "contraparte": "C-76900300",
+    "fecha": "2026-08-07",
+    "monto": 624864,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P99",
+    "documento": "D135",
+    "contraparte": "C-76900400",
+    "fecha": "2026-08-07",
+    "monto": 568058,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P100",
+    "documento": "D136",
+    "contraparte": "P-76111222",
+    "fecha": "2026-09-01",
+    "monto": 1283269,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P101",
+    "documento": "D137",
+    "contraparte": "P-76111222",
+    "fecha": "2026-09-18",
+    "monto": 1283269,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P102",
+    "documento": "D138",
+    "contraparte": "P-76333444",
+    "fecha": "2026-08-31",
+    "monto": 712927,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P103",
+    "documento": "D139",
+    "contraparte": "P-76333444",
+    "fecha": "2026-10-28",
+    "monto": 712927,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P104",
+    "documento": "D140",
+    "contraparte": "P-76555666",
+    "fecha": "2026-09-06",
+    "monto": 513306,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P105",
+    "documento": "D141",
+    "contraparte": "P-76555666",
+    "fecha": "2026-09-15",
+    "monto": 513306,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P106",
+    "documento": "D142",
+    "contraparte": "P-76777888",
+    "fecha": "2026-09-01",
+    "monto": 342205,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P107",
+    "documento": "D147",
+    "contraparte": "C-76900100",
+    "fecha": "2026-09-07",
+    "monto": 877449,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P108",
+    "documento": "D148",
+    "contraparte": "C-76900200",
+    "fecha": "2026-09-16",
+    "monto": 712927,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P109",
+    "documento": "D149",
+    "contraparte": "C-76900300",
+    "fecha": "2026-09-08",
+    "monto": 603246,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P110",
+    "documento": "D150",
+    "contraparte": "C-76900400",
+    "fecha": "2026-09-09",
+    "monto": 548406,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P111",
+    "documento": "D151",
+    "contraparte": "P-76111222",
+    "fecha": "2026-10-08",
+    "monto": 1473610,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P112",
+    "documento": "D152",
+    "contraparte": "P-76111222",
+    "fecha": "2026-10-14",
+    "monto": 1473610,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P113",
+    "documento": "D153",
+    "contraparte": "P-76333444",
+    "fecha": "2026-11-16",
+    "monto": 818672,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P114",
+    "documento": "D154",
+    "contraparte": "P-76333444",
+    "fecha": "2026-10-22",
+    "monto": 818672,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P115",
+    "documento": "D155",
+    "contraparte": "P-76555666",
+    "fecha": "2026-10-07",
+    "monto": 589444,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P116",
+    "documento": "D156",
+    "contraparte": "P-76555666",
+    "fecha": "2026-10-15",
+    "monto": 589444,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P117",
+    "documento": "D157",
+    "contraparte": "P-76777888",
+    "fecha": "2026-10-10",
+    "monto": 392962,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P118",
+    "documento": "D162",
+    "contraparte": "C-76900100",
+    "fecha": "2026-10-16",
+    "monto": 1007597,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P119",
+    "documento": "D163",
+    "contraparte": "C-76900200",
+    "fecha": "2026-10-11",
+    "monto": 818672,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P120",
+    "documento": "D164",
+    "contraparte": "C-76900300",
+    "fecha": "2026-10-15",
+    "monto": 692723,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P121",
+    "documento": "D165",
+    "contraparte": "C-76900400",
+    "fecha": "2026-10-19",
+    "monto": 629748,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P122",
+    "documento": "D167",
+    "contraparte": "P-76111222",
+    "fecha": "2026-11-19",
+    "monto": 1321989,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P123",
+    "documento": "D168",
+    "contraparte": "P-76333444",
+    "fecha": "2026-11-09",
+    "monto": 734438,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P124",
+    "documento": "D169",
+    "contraparte": "P-76333444",
+    "fecha": "2026-11-17",
+    "monto": 734438,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P125",
+    "documento": "D170",
+    "contraparte": "P-76555666",
+    "fecha": "2026-11-06",
+    "monto": 528796,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P126",
+    "documento": "D177",
+    "contraparte": "C-76900100",
+    "fecha": "2026-11-19",
+    "monto": 903924,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P127",
+    "documento": "D178",
+    "contraparte": "C-76900200",
+    "fecha": "2026-11-13",
+    "monto": 734438,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P128",
+    "documento": "D179",
+    "contraparte": "C-76900300",
+    "fecha": "2026-11-19",
+    "monto": 621448,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P129",
+    "documento": "D180",
+    "contraparte": "C-76900400",
+    "fecha": "2026-11-10",
+    "monto": 564952,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P130",
+    "documento": "D181",
+    "contraparte": "P-76111222",
+    "fecha": "2026-12-05",
+    "monto": 1368101,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P131",
+    "documento": "D185",
+    "contraparte": "P-76555666",
+    "fecha": "2026-12-03",
+    "monto": 547241,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   },
+   {
+    "id": "P132",
+    "documento": "D187",
+    "contraparte": "P-76777888",
+    "fecha": "2026-12-01",
+    "monto": 364827,
+    "medio": "transferencia",
+    "cuenta": "banco"
+   }
+  ],
+  "cuentas": [
+   {
+    "id": "caja",
+    "tipo": "caja",
+    "saldo": 650000,
+    "moneda": "CLP",
+    "conciliado": false
+   },
+   {
+    "id": "banco",
+    "tipo": "banco",
+    "saldo": 7400000,
+    "moneda": "CLP",
+    "conciliado": true
+   }
+  ],
+  "movimientos": [
+   {
+    "cuenta": "banco",
+    "fecha": "2025-11-28",
+    "monto": 11031300,
+    "concepto": "ventas del mes",
+    "referencia": null
+   },
+   {
+    "cuenta": "banco",
+    "fecha": "2025-11-28",
+    "monto": -5736276,
+    "concepto": "compras",
+    "referencia": null
+   },
+   {
+    "cuenta": "banco",
+    "fecha": "2025-11-28",
+    "monto": -2300000,
+    "concepto": "remuneraciones",
+    "referencia": null
+   },
+   {
+    "cuenta": "banco",
+    "fecha": "2025-11-28",
+    "monto": -1100000,
+    "concepto": "arriendo",
+    "referencia": null
+   },
+   {
+    "cuenta": "banco",
+    "fecha": "2025-11-28",
+    "monto": -450000,
+    "concepto": "servicios basicos",
+    "referencia": null
+   },
+   {
+    "cuenta": "banco",
+    "fecha": "2025-11-28",
+    "monto": -792585,
+    "concepto": "iva y ppm",
+    "referencia": null
+   },
+   {
+    "cuenta": "banco",
+    "fecha": "2025-11-28",
+    "monto": -180000,
+    "concepto": "cuota leasing horno",
+    "referencia": null
+   },
+   {
+    "cuenta": "banco",
+    "fecha": "2025-12-28",
+    "monto": 12916259,
+    "concepto": "ventas del mes",
+    "referencia": null
+   },
+   {
+    "cuenta": "banco",
+    "fecha": "2025-12-28",
+    "monto": -6716454,
+    "concepto": "compras",
+    "referencia": null
+   },
+   {
+    "cuenta": "banco",
+    "fecha": "2025-12-28",
+    "monto": -2300000,
+    "concepto": "remuneraciones",
+    "referencia": null
+   },
+   {
+    "cuenta": "banco",
+    "fecha": "2025-12-28",
+    "monto": -1100000,
+    "concepto": "arriendo",
+    "referencia": null
+   },
+   {
+    "cuenta": "banco",
+    "fecha": "2025-12-28",
+    "monto": -450000,
+    "concepto": "servicios basicos",
+    "referencia": null
+   },
+   {
+    "cuenta": "banco",
+    "fecha": "2025-12-28",
+    "monto": -928017,
+    "concepto": "iva y ppm",
+    "referencia": null
+   },
+   {
+    "cuenta": "banco",
+    "fecha": "2025-12-28",
+    "monto": -180000,
+    "concepto": "cuota leasing horno",
+    "referencia": null
+   },
+   {
+    "cuenta": "banco",
+    "fecha": "2026-01-28",
+    "monto": 9951732,
+    "concepto": "ventas del mes",
+    "referencia": null
+   },
+   {
+    "cuenta": "banco",
+    "fecha": "2026-01-28",
+    "monto": -5174901,
+    "concepto": "compras",
+    "referencia": null
+   },
+   {
+    "cuenta": "banco",
+    "fecha": "2026-01-28",
+    "monto": -2300000,
+    "concepto": "remuneraciones",
+    "referencia": null
+   },
+   {
+    "cuenta": "banco",
+    "fecha": "2026-01-28",
+    "monto": -1100000,
+    "concepto": "arriendo",
+    "referencia": null
+   },
+   {
+    "cuenta": "banco",
+    "fecha": "2026-01-28",
+    "monto": -450000,
+    "concepto": "servicios basicos",
+    "referencia": null
+   },
+   {
+    "cuenta": "banco",
+    "fecha": "2026-01-28",
+    "monto": -715019,
+    "concepto": "iva y ppm",
+    "referencia": null
+   },
+   {
+    "cuenta": "banco",
+    "fecha": "2026-01-28",
+    "monto": -180000,
+    "concepto": "cuota leasing horno",
+    "referencia": null
+   },
+   {
+    "cuenta": "banco",
+    "fecha": "2026-02-28",
+    "monto": 9783585,
+    "concepto": "ventas del mes",
+    "referencia": null
+   },
+   {
+    "cuenta": "banco",
+    "fecha": "2026-02-28",
+    "monto": -5087464,
+    "concepto": "compras",
+    "referencia": null
+   },
+   {
+    "cuenta": "banco",
+    "fecha": "2026-02-28",
+    "monto": -2300000,
+    "concepto": "remuneraciones",
+    "referencia": null
+   },
+   {
+    "cuenta": "banco",
+    "fecha": "2026-02-28",
+    "monto": -1100000,
+    "concepto": "arriendo",
+    "referencia": null
+   },
+   {
+    "cuenta": "banco",
+    "fecha": "2026-02-28",
+    "monto": -450000,
+    "concepto": "servicios basicos",
+    "referencia": null
+   },
+   {
+    "cuenta": "banco",
+    "fecha": "2026-02-28",
+    "monto": -702938,
+    "concepto": "iva y ppm",
+    "referencia": null
+   },
+   {
+    "cuenta": "banco",
+    "fecha": "2026-02-28",
+    "monto": -180000,
+    "concepto": "cuota leasing horno",
+    "referencia": null
+   },
+   {
+    "cuenta": "banco",
+    "fecha": "2026-03-28",
+    "monto": 10596474,
+    "concepto": "ventas del mes",
+    "referencia": null
+   },
+   {
+    "cuenta": "banco",
+    "fecha": "2026-03-28",
+    "monto": -5510166,
+    "concepto": "compras",
+    "referencia": null
+   },
+   {
+    "cuenta": "banco",
+    "fecha": "2026-03-28",
+    "monto": -2300000,
+    "concepto": "remuneraciones",
+    "referencia": null
+   },
+   {
+    "cuenta": "banco",
+    "fecha": "2026-03-28",
+    "monto": -1100000,
+    "concepto": "arriendo",
+    "referencia": null
+   },
+   {
+    "cuenta": "banco",
+    "fecha": "2026-03-28",
+    "monto": -450000,
+    "concepto": "servicios basicos",
+    "referencia": null
+   },
+   {
+    "cuenta": "banco",
+    "fecha": "2026-03-28",
+    "monto": -548167,
+    "concepto": "iva y ppm",
+    "referencia": null
+   },
+   {
+    "cuenta": "banco",
+    "fecha": "2026-03-28",
+    "monto": -180000,
+    "concepto": "cuota leasing horno",
+    "referencia": null
+   },
+   {
+    "cuenta": "banco",
+    "fecha": "2026-04-28",
+    "monto": 10977750,
+    "concepto": "ventas del mes",
+    "referencia": null
+   },
+   {
+    "cuenta": "banco",
+    "fecha": "2026-04-28",
+    "monto": -5708430,
+    "concepto": "compras",
+    "referencia": null
+   },
+   {
+    "cuenta": "banco",
+    "fecha": "2026-04-28",
+    "monto": -2300000,
+    "concepto": "remuneraciones",
+    "referencia": null
+   },
+   {
+    "cuenta": "banco",
+    "fecha": "2026-04-28",
+    "monto": -1100000,
+    "concepto": "arriendo",
+    "referencia": null
+   },
+   {
+    "cuenta": "banco",
+    "fecha": "2026-04-28",
+    "monto": -450000,
+    "concepto": "servicios basicos",
+    "referencia": null
+   },
+   {
+    "cuenta": "banco",
+    "fecha": "2026-04-28",
+    "monto": -567891,
+    "concepto": "iva y ppm",
+    "referencia": null
+   },
+   {
+    "cuenta": "banco",
+    "fecha": "2026-04-28",
+    "monto": -180000,
+    "concepto": "cuota leasing horno",
+    "referencia": null
+   },
+   {
+    "cuenta": "banco",
+    "fecha": "2026-05-28",
+    "monto": 11031300,
+    "concepto": "ventas del mes",
+    "referencia": null
+   },
+   {
+    "cuenta": "banco",
+    "fecha": "2026-05-28",
+    "monto": -5736276,
+    "concepto": "compras",
+    "referencia": null
+   },
+   {
+    "cuenta": "banco",
+    "fecha": "2026-05-28",
+    "monto": -2300000,
+    "concepto": "remuneraciones",
+    "referencia": null
+   },
+   {
+    "cuenta": "banco",
+    "fecha": "2026-05-28",
+    "monto": -1100000,
+    "concepto": "arriendo",
+    "referencia": null
+   },
+   {
+    "cuenta": "banco",
+    "fecha": "2026-05-28",
+    "monto": -450000,
+    "concepto": "servicios basicos",
+    "referencia": null
+   },
+   {
+    "cuenta": "banco",
+    "fecha": "2026-05-28",
+    "monto": -570661,
+    "concepto": "iva y ppm",
+    "referencia": null
+   },
+   {
+    "cuenta": "banco",
+    "fecha": "2026-05-28",
+    "monto": -180000,
+    "concepto": "cuota leasing horno",
+    "referencia": null
+   },
+   {
+    "cuenta": "banco",
+    "fecha": "2026-06-28",
+    "monto": 10863153,
+    "concepto": "ventas del mes",
+    "referencia": null
+   },
+   {
+    "cuenta": "banco",
+    "fecha": "2026-06-28",
+    "monto": -5648840,
+    "concepto": "compras",
+    "referencia": null
+   },
+   {
+    "cuenta": "banco",
+    "fecha": "2026-06-28",
+    "monto": -2300000,
+    "concepto": "remuneraciones",
+    "referencia": null
+   },
+   {
+    "cuenta": "banco",
+    "fecha": "2026-06-28",
+    "monto": -1100000,
+    "concepto": "arriendo",
+    "referencia": null
+   },
+   {
+    "cuenta": "banco",
+    "fecha": "2026-06-28",
+    "monto": -450000,
+    "concepto": "servicios basicos",
+    "referencia": null
+   },
+   {
+    "cuenta": "banco",
+    "fecha": "2026-06-28",
+    "monto": -561963,
+    "concepto": "iva y ppm",
+    "referencia": null
+   },
+   {
+    "cuenta": "banco",
+    "fecha": "2026-06-28",
+    "monto": -180000,
+    "concepto": "cuota leasing horno",
+    "referencia": null
+   },
+   {
+    "cuenta": "banco",
+    "fecha": "2026-07-28",
+    "monto": 11361168,
+    "concepto": "ventas del mes",
+    "referencia": null
+   },
+   {
+    "cuenta": "banco",
+    "fecha": "2026-07-28",
+    "monto": -5907807,
+    "concepto": "compras",
+    "referencia": null
+   },
+   {
+    "cuenta": "banco",
+    "fecha": "2026-07-28",
+    "monto": -2300000,
+    "concepto": "remuneraciones",
+    "referencia": null
+   },
+   {
+    "cuenta": "banco",
+    "fecha": "2026-07-28",
+    "monto": -1100000,
+    "concepto": "arriendo",
+    "referencia": null
+   },
+   {
+    "cuenta": "banco",
+    "fecha": "2026-07-28",
+    "monto": -450000,
+    "concepto": "servicios basicos",
+    "referencia": null
+   },
+   {
+    "cuenta": "banco",
+    "fecha": "2026-07-28",
+    "monto": -816286,
+    "concepto": "iva y ppm",
+    "referencia": null
+   },
+   {
+    "cuenta": "banco",
+    "fecha": "2026-07-28",
+    "monto": -180000,
+    "concepto": "cuota leasing horno",
+    "referencia": null
+   },
+   {
+    "cuenta": "banco",
+    "fecha": "2026-08-28",
+    "monto": 10968111,
+    "concepto": "ventas del mes",
+    "referencia": null
+   },
+   {
+    "cuenta": "banco",
+    "fecha": "2026-08-28",
+    "monto": -5703418,
+    "concepto": "compras",
+    "referencia": null
+   },
+   {
+    "cuenta": "banco",
+    "fecha": "2026-08-28",
+    "monto": -2300000,
+    "concepto": "remuneraciones",
+    "referencia": null
+   },
+   {
+    "cuenta": "banco",
+    "fecha": "2026-08-28",
+    "monto": -1100000,
+    "concepto": "arriendo",
+    "referencia": null
+   },
+   {
+    "cuenta": "banco",
+    "fecha": "2026-08-28",
+    "monto": -450000,
+    "concepto": "servicios basicos",
+    "referencia": null
+   },
+   {
+    "cuenta": "banco",
+    "fecha": "2026-08-28",
+    "monto": -788045,
+    "concepto": "iva y ppm",
+    "referencia": null
+   },
+   {
+    "cuenta": "banco",
+    "fecha": "2026-08-28",
+    "monto": -180000,
+    "concepto": "cuota leasing horno",
+    "referencia": null
+   },
+   {
+    "cuenta": "banco",
+    "fecha": "2026-09-28",
+    "monto": 12594960,
+    "concepto": "ventas del mes",
+    "referencia": null
+   },
+   {
+    "cuenta": "banco",
+    "fecha": "2026-09-28",
+    "monto": -6549379,
+    "concepto": "compras",
+    "referencia": null
+   },
+   {
+    "cuenta": "banco",
+    "fecha": "2026-09-28",
+    "monto": -2300000,
+    "concepto": "remuneraciones",
+    "referencia": null
+   },
+   {
+    "cuenta": "banco",
+    "fecha": "2026-09-28",
+    "monto": -1100000,
+    "concepto": "arriendo",
+    "referencia": null
+   },
+   {
+    "cuenta": "banco",
+    "fecha": "2026-09-28",
+    "monto": -450000,
+    "concepto": "servicios basicos",
+    "referencia": null
+   },
+   {
+    "cuenta": "banco",
+    "fecha": "2026-09-28",
+    "monto": -904932,
+    "concepto": "iva y ppm",
+    "referencia": null
+   },
+   {
+    "cuenta": "banco",
+    "fecha": "2026-09-28",
+    "monto": -180000,
+    "concepto": "cuota leasing horno",
+    "referencia": null
+   },
+   {
+    "cuenta": "banco",
+    "fecha": "2026-10-28",
+    "monto": 11299050,
+    "concepto": "ventas del mes",
+    "referencia": null
+   },
+   {
+    "cuenta": "banco",
+    "fecha": "2026-10-28",
+    "monto": -5875506,
+    "concepto": "compras",
+    "referencia": null
+   },
+   {
+    "cuenta": "banco",
+    "fecha": "2026-10-28",
+    "monto": -2300000,
+    "concepto": "remuneraciones",
+    "referencia": null
+   },
+   {
+    "cuenta": "banco",
+    "fecha": "2026-10-28",
+    "monto": -1100000,
+    "concepto": "arriendo",
+    "referencia": null
+   },
+   {
+    "cuenta": "banco",
+    "fecha": "2026-10-28",
+    "monto": -450000,
+    "concepto": "servicios basicos",
+    "referencia": null
+   },
+   {
+    "cuenta": "banco",
+    "fecha": "2026-10-28",
+    "monto": -811822,
+    "concepto": "iva y ppm",
+    "referencia": null
+   },
+   {
+    "cuenta": "banco",
+    "fecha": "2026-10-28",
+    "monto": -180000,
+    "concepto": "cuota leasing horno",
+    "referencia": null
+   },
+   {
+    "cuenta": "banco",
+    "fecha": "2026-11-28",
+    "monto": 11693178,
+    "concepto": "ventas del mes",
+    "referencia": null
+   },
+   {
+    "cuenta": "banco",
+    "fecha": "2026-11-28",
+    "monto": -6080453,
+    "concepto": "compras",
+    "referencia": null
+   },
+   {
+    "cuenta": "banco",
+    "fecha": "2026-11-28",
+    "monto": -2300000,
+    "concepto": "remuneraciones",
+    "referencia": null
+   },
+   {
+    "cuenta": "banco",
+    "fecha": "2026-11-28",
+    "monto": -1100000,
+    "concepto": "arriendo",
+    "referencia": null
+   },
+   {
+    "cuenta": "banco",
+    "fecha": "2026-11-28",
+    "monto": -450000,
+    "concepto": "servicios basicos",
+    "referencia": null
+   },
+   {
+    "cuenta": "banco",
+    "fecha": "2026-11-28",
+    "monto": -840140,
+    "concepto": "iva y ppm",
+    "referencia": null
+   },
+   {
+    "cuenta": "banco",
+    "fecha": "2026-11-28",
+    "monto": -180000,
+    "concepto": "cuota leasing horno",
+    "referencia": null
+   }
+  ]
+ }
+}
