@@ -1,17 +1,23 @@
 // PLANTILLA: pendiente de validación de Danilo.
 import { useEffect, useRef, useState } from 'react'
 
-/** Carga un dato async (las funciones de datos.ts). null mientras carga. */
+/** Carga un dato async (las funciones de datos.ts). null mientras carga. Si falla, el error sube al
+ *  Resguardo de la pantalla, que lo dice en simple (sin la panadería de respaldo no hay otra cosa que mostrar). */
 export function useCargar<T>(fn: () => Promise<T>, deps: unknown[] = []): T | null {
   const [valor, setValor] = useState<T | null>(null)
+  const [error, setError] = useState<Error | null>(null)
   useEffect(() => {
     let vivo = true
-    fn().then((v) => vivo && setValor(v))
+    fn().then(
+      (v) => vivo && setValor(v),
+      (e) => vivo && setError(e instanceof Error ? e : new Error(String(e))),
+    )
     return () => {
       vivo = false
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, deps)
+  if (error) throw error
   return valor
 }
 

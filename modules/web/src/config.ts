@@ -7,12 +7,20 @@ export type CodigoFuente = 'FA' | 'PK' | 'BANCO' | 'VENTAS' | 'ERP' | 'CR' | 'KY
 export const config = {
   /** P1 · ¿La entrevista es solo cuando algo no calza o falta (true) o para todas (false)? */
   entrevistaSoloConDudas: true,
-  /** P2 · ¿Se muestra que aclarar dudas con el agente es pagado? */
-  mostrarAgentePagado: false,
+  /** P2 · Aclarar dudas con el agente es gratis: entra solo si los documentos no cuadran. Lo pagado es la
+   *  orientación sobre la documentación financiera (/pyme/orientacion). Danilo, 06-12. */
+  /** El lado del banco (/banco, compartir el perfil, pedidos de un banco) queda en pausa: primero se termina
+   *  todo lo de la pyme (Danilo, 06-12). Con true vuelve tal como estaba. */
+  ladoBanco: false,
   /** P3 · ¿El banco ve la ficha sin nombre ni RUT hasta que la pyme acepta? */
   fichaAnonimaHastaAceptar: true,
-  /** P6 · Fuentes que la pyme conecta, en orden. 'BANCO' (Fintoc) no está en el modelo de Marco: sus datos son de ejemplo. */
-  fuentesDelGuion: ['FA', 'PK', 'BANCO', 'VENTAS', 'ERP'] as CodigoFuente[],
+  /** P6 · Fuentes que la pyme conecta, en orden. Desde el 06-12 se conectan de verdad el SII (Fapro) y el
+   *  sistema de ventas (HiGestio), con "Cargar información". Payku y el banco (Fintoc) quedan opcionales. */
+  fuentesDelGuion: ['FA', 'VENTAS', 'PK', 'BANCO'] as CodigoFuente[],
+  fuentesOpcionales: ['PK', 'BANCO'] as CodigoFuente[],
+  /** Si el servidor no responde, ¿se muestran los datos de prueba (la panadería)? Danilo, 06-12: no, la demo
+   *  corre con don Claudio. Con false también se esconde la entrevista grabada (es de la panadería). */
+  respaldoFicticio: false,
   /** P7 · ¿Puede compartir su perfil con dudas abiertas (se ven como abiertas)? */
   compartirConDudasAbiertas: true,
   /** Montos (en millones) y plazos que la pyme puede elegir. Deben calzar con scripts/generar_fixtures.py. */
@@ -20,10 +28,8 @@ export const config = {
   /** Monto que se puede escribir en "Otro", en millones enteros (calza con generar_fixtures.py). */
   montoOtroM: { min: 1, max: 30 },
   plazos: [12, 24, 36],
-  /** Estilo visual: 'neu' = neumorphism con botones glass (elegido en /estilos), 'apta' = el de docs/diseno. */
-  tema: 'neu' as 'neu' | 'apta',
-  /** Fondo con destellos de color detrás de toda la app (pedido por Danilo). */
-  fondoDestellos: true,
+  /** Estilo visual: 'apta' = el plano de docs/diseno (Danilo, 06-12: sin vidrio), 'neu' = neumorphism. */
+  tema: 'apta' as 'neu' | 'apta',
   /** Velocidad de la entrevista grabada (1 = tiempo real). */
   velocidadEntrevista: 1,
 }
