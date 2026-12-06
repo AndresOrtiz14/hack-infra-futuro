@@ -18,23 +18,23 @@ Andrés lo eligió en `/estilos`: **neumorphism con botones glass**, y Danilo pi
 | Tinta suave | `#5b6270` | Notas, etiquetas, botones fantasma |
 | Línea | `#d3d8e0` | Separadores |
 | Morado | `#9d69a3` (suave `#f3ecf4`, línea `#dcc8de`) | Validada, Payku, paso actual, opción elegida, barras, punto del logo |
-| Amarillo | `#f8f32b` (línea `#e6e11f`) | Explicada, diferencias, fuente de las cifras, ✓ del logo, burbuja de la repregunta. **Siempre de fondo con texto negro encima, nunca como texto** (sobre blanco o gris no se lee) |
+| Amarillo | `#fcf8a0`, pastel (línea `#ece67a`). Sale del `#F8F32B` de la paleta, suavizado el 06-12 porque era muy chillón | Explicada, diferencias, fuente de las cifras, ✓ del logo, burbuja de la repregunta. **Siempre de fondo con texto negro encima, nunca como texto** (sobre blanco o gris no se lee) |
 
 Contraste: el morado sobre blanco da 4,2:1 y sobre el gris `#e6eaf0` un poco menos. Úsalo en texto de 16 px o más, en negrita, o como relleno; para texto chico va negro.
 
 - **En relieve** (sombra `8px 8px 18px #c3c8d0, -8px -8px 18px #fff`): tarjetas (radio 22 px), portada (28 px), pasos, íconos de fuentes, opciones de monto.
 - **Hundido** (la misma sombra, `inset`, 4 px): chips, campos (radio 14 px), barras de puntaje y de cruce, el paso actual y la opción elegida.
 - **Botones glass, en píldora** (radio 999 px): primario negro al 85 % con desenfoque y sombra `0 8px 24px rgba(10,10,10,.2)`, que al pasar el mouse sube 2 px con un brillo morado; secundario blanco al 50 % con borde blanco.
-- **Destellos**: tres manchas difusas fijas detrás de todo: morado `rgba(157,105,163,.5)` arriba a la izquierda, amarillo `rgba(248,243,43,.45)` a la derecha y lila `rgba(220,200,222,.8)` abajo, con 30 px de desenfoque. La barra de arriba es de vidrio y las deja ver.
+- **Destellos**: tres manchas difusas fijas detrás de todo: morado `rgba(157,105,163,.4)` arriba a la izquierda, amarillo `rgba(248,243,43,.25)` a la derecha y lila `rgba(220,200,222,.8)` abajo, con 30 px de desenfoque. La barra de arriba es de vidrio y las deja ver.
 - Letras sin cambio: **Geist** (títulos en 600, con letra apretada) y **JetBrains Mono** para el trace.
 
 ## Para presentaciones (Canva, Slides o PPT)
 Lo mismo que la app, simplificado, porque Canva no hace dos sombras:
-- **Fondo**: `#e6eaf0` con 2 o 3 círculos grandes y muy difuminados (morado `#9d69a3`, amarillo `#f8f32b`, lila `#dcc8de`, al 40–50 %). O una imagen del fondo de la app.
+- **Fondo**: `#e6eaf0` con 2 o 3 círculos grandes y muy difuminados (morado `#9d69a3`, amarillo `#f8f32b` al 20–25 %, lila `#dcc8de`; morado y lila al 40 %). O una imagen del fondo de la app.
 - **Tarjetas**: rectángulo `#e6eaf0`, esquinas de 22 px, sombra suave hacia abajo a la derecha (gris `#c3c8d0`, desenfoque alto). Sin borde.
 - **Texto**: títulos en Geist 600 color `#000000`; cuerpo en Geist 400 `#2a2f3a`; notas en `#5b6270`. Si no está Geist, usar Inter.
-- **Cifras grandes** en `#000000`, con la fuente debajo en una píldora amarilla `#f8f32b` con texto negro. Igual que en la app, ninguna cifra sin su fuente.
-- **Acentos**: morado `#9d69a3` para lo validado y lo que avanza; amarillo `#f8f32b` (de fondo, como resaltador) para diferencias y lo explicado. Nunca de adorno, y nunca texto amarillo.
+- **Cifras grandes** en `#000000`, con la fuente debajo en una píldora amarilla `#fcf8a0` con texto negro. Igual que en la app, ninguna cifra sin su fuente.
+- **Acentos**: morado `#9d69a3` para lo validado y lo que avanza; amarillo `#fcf8a0` (de fondo, como resaltador) para diferencias y lo explicado. Nunca de adorno, y nunca texto amarillo.
 - **Botón o llamado**: píldora negra con texto blanco.
 - Logo: "apta." en negro con el punto morado y el ✓ amarillo en un cuadrado negro.
 
@@ -55,7 +55,7 @@ Lo mismo que la app, simplificado, porque Canva no hace dos sombras:
 
 ## Marca (minimalista, base de `apta.css`; con el tema actual mandan las diferencias de arriba)
 - **Blanco y negro.** Fondo blanco, texto y botón primario negros, portada negra. Bordes de 1 px, sin sombras, radios chicos.
-- **Detalles en morado (`#9d69a3`) y amarillo (`#f8f32b`)**, siempre con significado: morado = validada, Payku y foco; amarillo = explicada y diferencias, de fondo con texto negro. Nunca de adorno.
+- **Detalles en morado (`#9d69a3`) y amarillo (`#fcf8a0`)**, siempre con significado: morado = validada, Payku y foco; amarillo = explicada y diferencias, de fondo con texto negro. Nunca de adorno.
 - Letras: **Geist** en todo (títulos en 600 con letra apretada) y **JetBrains Mono** en el trace y los ID anónimos.
 - Logo: "apta." en minúscula, con el punto en morado y un ✓ amarillo en un cuadrado negro (también el favicon). Está en SVG dentro de `vista-previa.html`.
 - Tono: de tú, frases cortas, sin jerga bancaria. "Te falta la cotización del horno", no "documentación pendiente".

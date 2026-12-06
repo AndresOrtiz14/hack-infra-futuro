@@ -132,8 +132,8 @@
 :root[data-destellos] body::before {
   content: ""; position: fixed; inset: -10%; z-index: -1; pointer-events: none;
   background:
-    radial-gradient(38% 42% at 12% 8%, rgba(157, 105, 163, .5), transparent 70%),
-    radial-gradient(34% 40% at 92% 45%, rgba(248, 243, 43, .45), transparent 70%),
+    radial-gradient(38% 42% at 12% 8%, rgba(157, 105, 163, .4), transparent 70%),
+    radial-gradient(34% 40% at 92% 45%, rgba(248, 243, 43, .25), transparent 70%),
     radial-gradient(40% 38% at 35% 98%, rgba(220, 200, 222, .8), transparent 70%);
   filter: blur(30px);
   animation: destellos 22s ease-in-out infinite alternate;
