@@ -5,6 +5,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom'
 import { Cargando, Chip, Tarjeta } from '../componentes/piezas'
 import { ErrorBanco, leerFicha, NoEncontrado, pedirAvanzar, SesionBancoVencida, type FichaBanco } from '../banco'
 import { useDemo } from '../estado'
+import { NOMBRE_AREA } from '../datos'
 import { millones } from '../formato'
 import { InsigniaSolicitud } from './BancoBuscar'
 
@@ -150,7 +151,7 @@ export function BancoFicha() {
           {ficha.calificacion ? (
             <>
               <div className="dato-valor">{Math.round(ficha.calificacion.global)} / 100</div>
-              <p className="nota">Tramo {ficha.calificacion.tramo} · semáforo {ficha.calificacion.semaforo}</p>
+              <p className="nota">{ficha.calificacion.tramo ? `Tramo ${ficha.calificacion.tramo} · ` : ''}semáforo {ficha.calificacion.semaforo}</p>
             </>
           ) : (
             <p className="nota" style={{ marginTop: 8 }}>Todavía sin calificación.</p>
@@ -165,7 +166,7 @@ export function BancoFicha() {
           {ficha.areas.map((a, i) => (
             <div key={a.area} className="area">
               <div className="area-top">
-                <span className="area-nombre">{a.area}</span>
+                <span className="area-nombre">{NOMBRE_AREA[a.area] ?? a.area}</span>
                 <span className="area-pts">{a.puntaje}</span>
               </div>
               <div className="area-barra">

@@ -143,6 +143,16 @@ async function filaDe(s: Sesion, e: Compartir, institucion: string) {
   };
 }
 
+/** Las dudas de "fuente no conectada" (T12 del modelo) traen texto interno ("fallida (sin motivo)"): al banco se le dice en simple qué falta. */
+const FUENTE_T12: Record<string, string> = {
+  ERP: 'su sistema de ventas', FA: 'el SII', CR: 'los registros públicos (Croma)', PK: 'Payku', BA: 'su banco', 'PK+BA': 'Payku ni su banco', cobros: 'Payku ni su banco',
+};
+function resumenDuda(id: string): string | null {
+  const m = /^T12-(.+)$/.exec(id);
+  if (!m) return null;
+  return `No conectó ${FUENTE_T12[m[1]] ?? m[1]} para esta revisión.`;
+}
+
 async function fichaDe(s: Sesion, e: Compartir, institucion: string) {
   const inf = await armarInforme(s);
   const d = s.caso.real?.declarado;
@@ -157,10 +167,11 @@ async function fichaDe(s: Sesion, e: Compartir, institucion: string) {
     region: d?.region ?? null,
     generado: inf.generado,
     pide: { monto: s.caso.pedido.monto, plazoMeses: s.caso.pedido.plazoMeses, paraQue: anonimo(s, d?.paraQue ?? s.caso.pedido.para) },
-    calificacion: cal ? { global: cal.global, tramo: cal.tramo, semaforo: cal.semaforo } : null,
-    areas: (inf.calificacion?.areas ?? []).map((a) => ({ area: a.area, puntaje: a.puntaje })),
+    // Sin puntaje global todavía (por ejemplo, el modelo no alcanzó a calificar) no se muestra un 0: va null.
+    calificacion: cal && cal.global != null ? { global: cal.global, tramo: cal.tramo, semaforo: cal.semaforo } : null,
+    areas: (inf.calificacion?.areas ?? []).filter((a) => a.puntaje != null).map((a) => ({ area: a.area, puntaje: a.puntaje })),
     ventas: seriesCompartidas(inf, e),
-    dudas: inf.dudas.map((x) => ({ id: x.id, titulo: anonimo(s, x.titulo), estado: x.estado, resumen: anonimo(s, x.loQueDijo ?? x.conQue ?? x.queNoCalza) })),
+    dudas: inf.dudas.map((x) => ({ id: x.id, titulo: anonimo(s, x.titulo), estado: x.estado, resumen: resumenDuda(x.id) ?? anonimo(s, x.loQueDijo ?? x.conQue ?? x.queNoCalza) })),
     fuentesCompartidas: e.fuentes,
     fuentesNoCompartidas: conectadas(s).filter((f) => !e.fuentes.includes(f)),
     solicitud: q?.estado ?? null,

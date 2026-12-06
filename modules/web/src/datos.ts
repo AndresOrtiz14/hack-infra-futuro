@@ -290,7 +290,7 @@ function pymeDe(inf: InformeServidor, base: Pyme): Pyme {
   }
 }
 
-const NOMBRE_AREA: Record<string, string> = {
+export const NOMBRE_AREA: Record<string, string> = {
   flujo_de_caja: 'Flujo de caja',
   uso_de_fondos_y_capacidad_de_pago: 'Uso de la plata y capacidad de pago',
   industria_y_negocio: 'Industria y negocio',
