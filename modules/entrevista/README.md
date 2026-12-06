@@ -6,7 +6,7 @@ El camino, como lo pidió Danilo el 06-12:
 
 1. El modelo de riesgo junta los datos de las APIs y califica a la pyme.
 2. El analista (`../analista/`) ve qué hace ruido y arma el guion: una duda por cosa que no calza, en orden de importancia.
-3. El agente de voz hace esas preguntas, y nada más. Si todo calza, no hay entrevista ni cobro.
+3. El agente de voz hace esas preguntas, y nada más. Si todo calza, no hay entrevista.
 4. Lo que falta queda marcado en la cuenta para subirlo; el código lo revisa y el modelo vuelve a calificar.
 
 Con la panadería salen 4 dudas:
@@ -20,7 +20,7 @@ Además:
 
 - Al final, el agente dice con qué banco o financista tiene más chance. Para eso usa los 24 financistas de `datos/financistas.json`, con sus requisitos públicos, y avisa que es una guía.
 - Con todo eso se arma el **informe financiero**: las dos calificaciones, las ventas por fuente, las dudas, los documentos leídos, lo que falta y los financistas, cada cifra con su fuente.
-- Hablar con el agente es pagado: el servidor crea un cobro en Payku y solo entrega el token de voz si está pagado. En la demo y en la prueba privada el cobro es simulado.
+- Hablar con el agente es gratis. Lo que se paga es la orientación sobre la documentación financiera (Danilo, 06-12). `POST /api/sesion/:id/orientacion` crea el cobro de Payku, uno por sesión. `GET /api/sesion/:id/orientacion` entrega `{pagado, precio, cobro, contenido}`, y el contenido (los tres financistas que más calzan, como `ver_financistas`) sale solo si está pagado. En la demo y en la prueba privada el cobro es simulado.
 
 El agente nunca promete un crédito: la decisión de prestar la toma siempre una persona. Cada cifra que dice sale de una herramienta, y el estado de cada duda lo decide el código, no el modelo.
 
@@ -76,7 +76,7 @@ npm run privado
 Abre las sesiones con la empresa de prueba real de Fapro y HiGestio, en vez de la panadería. Lee Fapro y la API de HiGestio en modo real y solo lectura, con `FAPRO_RUT_PRUEBA` y `HIGESTIO_SUBDOMINIO_PRUEBA` de `../senales/.env`. Desde el 06-12 (usar todas las APIs que andan) usa también:
 
 - **Croma** en real: busca sanciones de la CMF con el nombre de la empresa en el SII.
-- **Payku** simulado, como en la demo (`MODO_PAYKU=grabado` en el script, pedido de Danilo del 06-12): "Pagar y hablar" no crea un cobro en Payku. El trace muestra `payku_crear_cobro` con `simulado: true` y ninguna dirección de des.payku.cl.
+- **Payku** simulado, como en la demo (`MODO_PAYKU=grabado` en el script, pedido de Danilo del 06-12): la orientación no crea un cobro de verdad en Payku. El trace muestra `payku_crear_cobro` con `simulado: true` y ninguna dirección de des.payku.cl.
 - **Fintoc** en modo de prueba, pero sin conectar el banco: sus movimientos de prueba son ficticios y se cruzarían con ventas reales.
 - **El analista**, como la panadería. Claude va en `grabado` (`MODO_CLAUDE=grabado` en el script): nada de la empresa real va a Anthropic, el guion sale de la plantilla y los documentos subidos los revisa una persona.
 
@@ -94,7 +94,7 @@ Como es persona natural con giro, no tiene representante legal en el SII: el mod
 `src/sesiones.ts` llama una vez por sesión a `analizar()` de `../analista/src/index.ts` (se importa tal cual; lo mantiene otra sesión). De ahí salen:
 
 - **la primera calificación** (de 0 a 100, con semáforo) y un resumen;
-- **`requiereEntrevista`**: si es `false`, la sesión se crea sin cobro (`sinEntrevista: true`), la pantalla lo dice y el agente, si igual lo llaman, se despide sin preguntar nada;
+- **`requiereEntrevista`**: si es `false`, la sesión viene con `sinEntrevista: true`, la pantalla lo dice y el agente, si igual lo llaman, se despide sin preguntar nada;
 - **el guion**: el saludo (`{{apertura}}` en ElevenLabs) y cada duda con su id (`T10`, `R-COTIZACION`…), qué no calza, la pregunta, la repregunta si no responde claro, qué decir si calza y con qué documento se cierra.
 
 El agente sigue ese guion. El estado lo decide el código, igual que antes: una duda del modelo queda **explicada** con la respuesta (nunca validada sin documento); las reglas (socio con sanción, ventas declaradas, cotización, Tesorería) usan sus mismas reglas de siempre.
@@ -163,7 +163,7 @@ Ninguna llave va en el código. `npm run servidor` y `npm run elevenlabs` leen p
 | `URL_PUBLICA` | `.env` | La dirección https a la que llama ElevenLabs: https://apta.higestio.com (Dokploy) o la del túnel, si pruebas en el Mac. |
 | `TOOL_SECRET` | `.env` | Lo que ElevenLabs manda en el header `x-tool-secret`. En ElevenLabs vive como secreto del workspace (`antesala_tool_secret`). |
 | `USE_MOCKS`, `MODO_<FUENTE>` | `.env` | Fapro, Payku, Fintoc, Croma y HiGestio van grabados; ElevenLabs va real. |
-| `PRECIO_DUDAS_CLP` | `.env` | Lo que paga la pyme por aclarar sus dudas. Por defecto, 50000. |
+| `PRECIO_ORIENTACION_CLP` | `.env` | Lo que paga la pyme por la orientación sobre su documentación. Por defecto, 50000 (`PRECIO_DUDAS_CLP`, el nombre viejo, también sirve). |
 | `MODO_CLAUDE` | `.env` | `grabado` o `real`, para leer los documentos (ver arriba). |
 | `ANTHROPIC_API_KEY` | `.env` | Solo con `MODO_CLAUDE=real`, si no usas `ant auth login`. |
 
@@ -205,7 +205,7 @@ Todas responden 200 con el contrato del equipo, `{ok, data, error, source, ms}`,
 
 - `prompt.md`: el prompt de voz (español de Chile, tuteo, frases cortas).
 - `src/`:
-  - `servidor.ts`: `/api/sesion`, `/api/token` (402 si no está pagado), `/api/grabacion`, la subida de documentos, el informe, `/tools/*` y `/salud`;
+  - `servidor.ts`: `/api/sesion`, `/api/token` (gratis), la orientación pagada (`/api/sesion/:id/orientacion`), `/api/grabacion`, la subida de documentos, el informe, `/tools/*` y `/salud`;
   - `herramientas.ts`, `dudas.ts` (las del analista y las del cruce), `financistas.ts`, `sesiones.ts` (llama al analista y recalifica), `caso-demo.ts`, `caso-privado.ts` y `texto.ts`;
   - `pendientes.ts` (qué documento cierra cada duda), `analisis.ts` (la lectura con Claude), `documentos.ts` (las reglas) e `informe.ts`.
 - `public/index.html`: la pantalla, con pagar y hablar, la conversación, las dudas, lo que falta subir y el trace. Usa `@elevenlabs/client` desde jsDelivr.
@@ -227,7 +227,7 @@ Todas responden 200 con el contrato del equipo, `{ok, data, error, source, ms}`,
 
 ## Ojo
 
-- Mientras el túnel está arriba, quien tenga su dirección puede abrir una sesión. Con Payku grabado el cobro se aprueba solo, así que podría gastar minutos de voz (hasta 15 por llamada). Apaga el túnel cuando no lo uses.
+- Mientras el túnel está arriba, quien tenga su dirección puede abrir una sesión. Como hablar es gratis, podría gastar minutos de voz (hasta 15 por llamada). Apaga el túnel cuando no lo uses.
 - **Datos reales:** la empresa de la prueba privada es real, así que no se usa en la demo. Antes de mostrar una conversación bajada con `bajar`, revisa que no tenga datos reales.
 - **Documentos reales:** con `MODO_CLAUDE=real`, lo que se sube va a la API de Anthropic. En la prueba privada, no subas documentos de la empresa real sin que Danilo lo diga.
 - **El informe de la prueba privada** trae datos reales: no se comparte ni se muestra.

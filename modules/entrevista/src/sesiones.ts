@@ -1,4 +1,5 @@
-// Una sesión = una pyme aclarando sus dudas: el cobro de Payku, los datos juntados, las dudas y el trace.
+// Una sesión = una pyme aclarando sus dudas: los datos juntados, las dudas, el trace y, si la pide, el cobro
+// de Payku de la orientación sobre su documentación (la entrevista es gratis).
 // En memoria para la hackatón (un solo proceso). En producción: una tabla.
 import { randomUUID } from 'node:crypto';
 import { juntarDatos } from '../../senales/src/index.ts';
@@ -23,6 +24,7 @@ export interface Sesion {
   id: string;
   creada: string;
   caso: CasoPyme;
+  /** El cobro de la orientación pagada (POST /api/sesion/:id/orientacion). La entrevista no se cobra. */
   cobro: Cobro | null;
   pagado: boolean;
   dudas: Duda[];

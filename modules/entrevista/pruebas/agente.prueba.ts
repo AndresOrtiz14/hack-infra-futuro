@@ -264,7 +264,7 @@ describe('financistas', () => {
   });
 });
 
-describe('servidor: seguridad, pago y token', () => {
+describe('servidor: seguridad, entrevista gratis, orientación pagada y token', () => {
   test('con TOOL_SECRET, /tools pide el header secreto', async () => {
     entorno({ TOOL_SECRET: 'secreto-de-prueba-largo' });
     assert.equal((await tool('cruzar_fuentes', { sesion_id: 'demo' })).status, 401);
@@ -275,11 +275,11 @@ describe('servidor: seguridad, pago y token', () => {
     assert.equal((await getJson('/tools', { headers: { authorization: 'Bearer secreto-de-prueba-largo' } })).status, 200);
   });
 
-  test('aclarar dudas es pagado: crea el cobro en Payku y, en modo grabado, la pantalla pasa la entrevista grabada', async () => {
+  test('la entrevista es gratis: la sesión no crea cobro y el token sale sin pagar; en modo grabado, la pantalla pasa la grabada', async () => {
     const s = await getJson('/api/sesion', { method: 'POST' });
     assert.equal(s.status, 201);
-    assert.equal(s.body.cobro.monto, 50_000);
-    assert.equal(s.body.cobro.simulado, true);
+    assert.equal(s.body.cobro, null);
+    assert.equal(s.body.pagado, false);
     const t = await getJson(`/api/token?sesion=${s.body.id}`);
     assert.equal(t.status, 200);
     assert.deepEqual({ token: t.body.token, usarGrabacion: t.body.usarGrabacion }, { token: null, usarGrabacion: true });
@@ -287,21 +287,44 @@ describe('servidor: seguridad, pago y token', () => {
     assert.equal(g.status, 200);
     assert.ok(g.body.pasos.length > 10);
     const v = await getJson(`/api/sesion/${s.body.id}`);
-    assert.equal(v.body.pagado, true);
     assert.ok(v.body.dudas.length >= 2);
     assert.equal(typeof v.body.calificacion.inicial.global, 'number');
     assert.equal(v.body.requiereEntrevista, true);
-    assert.ok(v.body.traza.some((e: any) => e.name === 'payku_crear_cobro'));
+    assert.ok(!v.body.traza.some((e: any) => e.name === 'payku_crear_cobro'), 'conversar no crea ningún cobro');
     assert.equal(llamadasAfuera.length, 0);
+    assert.equal((await getJson('/api/token?sesion=demo')).status, 400);
   });
 
-  test('sin pago no hay token: si Payku no confirma, responde 402', async () => {
+  test('la orientación es pagada: un solo cobro por sesión y el contenido sale solo cuando está pagado', async () => {
     const s = await getJson('/api/sesion', { method: 'POST' });
-    entorno({ MODO_PAYKU: 'real' }); // Payku real sin token: no se puede confirmar el pago, y con plata no hay respaldo.
-    const t = await getJson(`/api/token?sesion=${s.body.id}`);
-    assert.equal(t.status, 402);
-    assert.match(t.body.error, /falta pagar/);
-    assert.equal((await getJson('/api/token?sesion=demo')).status, 400);
+    const antes = await getJson(`/api/sesion/${s.body.id}/orientacion`);
+    assert.equal(antes.status, 200);
+    assert.deepEqual(antes.body, { pagado: false, precio: 50_000, cobro: null, contenido: null });
+    const c = await getJson(`/api/sesion/${s.body.id}/orientacion`, { method: 'POST' });
+    assert.equal(c.status, 201);
+    assert.equal(c.body.cobro.monto, 50_000);
+    assert.equal(c.body.cobro.simulado, true);
+    assert.equal(c.body.pagado, true, 'Payku grabado: el pago de prueba se aprueba solo');
+    const otra = await getJson(`/api/sesion/${s.body.id}/orientacion`, { method: 'POST' });
+    assert.equal(otra.status, 200);
+    assert.equal(otra.body.cobro.id, c.body.cobro.id, 'apretar dos veces no crea otro cobro');
+    const o = await getJson(`/api/sesion/${s.body.id}/orientacion`);
+    assert.equal(o.body.pagado, true);
+    assert.equal(o.body.contenido.financistas.length, 3);
+    for (const f of o.body.contenido.financistas) for (const k of ['corto', 'tipo', 'porQue', 'ojo', 'documentos', 'canal']) assert.ok(k in f, k);
+    const v = await getJson(`/api/sesion/${s.body.id}`);
+    assert.equal(v.body.traza.filter((e: any) => e.name === 'payku_crear_cobro').length, 1);
+    assert.equal((await getJson('/api/sesion/s_noexiste/orientacion')).status, 404);
+  });
+
+  test('sin pago no hay orientación: si Payku no crea el cobro, 502 y el contenido sigue en null', async () => {
+    const s = await getJson('/api/sesion', { method: 'POST' });
+    entorno({ MODO_PAYKU: 'real' }); // Payku real sin token: con plata no hay respaldo grabado.
+    const c = await getJson(`/api/sesion/${s.body.id}/orientacion`, { method: 'POST' });
+    assert.equal(c.status, 502);
+    assert.match(c.body.error, /cobro en Payku/);
+    const o = await getJson(`/api/sesion/${s.body.id}/orientacion`);
+    assert.deepEqual({ pagado: o.body.pagado, contenido: o.body.contenido }, { pagado: false, contenido: null });
   });
 
   test('con la key de ElevenLabs entrega el token y las variables de la sesión; la key no sale', async () => {

@@ -1,10 +1,12 @@
 // Servidor chico del asistente financiero (Node 22.6+, sin framework).
-//   POST /api/sesion        crea la sesión de la pyme y su cobro en Payku (aclarar dudas es pagado); el
-//                           cuerpo puede traer {monto, plazoMeses} que eligió en la pantalla
+//   POST /api/sesion        crea la sesión de la pyme (aclarar dudas con el agente es gratis); el cuerpo
+//                           puede traer {monto, plazoMeses} que eligió en la pantalla
 //   GET  /api/sesion/:id    dudas, pendientes, trace y estado del pago, para la pantalla
 //   POST /api/sesion/:id/pendientes/:pid/documento   sube un documento (PDF o foto) para algo marcado en la cuenta
 //   GET  /api/sesion/:id/informe                     el informe financiero en JSON (GET /informe?sesion= lo muestra)
-//   GET  /api/token?sesion= token WebRTC de ElevenLabs, solo si la sesión está pagada; sin key → usarGrabacion
+//   GET  /api/token?sesion= token WebRTC de ElevenLabs (gratis); sin key → usarGrabacion
+//   POST /api/sesion/:id/orientacion   crea (una vez) el cobro de Payku de la orientación sobre su documentación
+//   GET  /api/sesion/:id/orientacion   {pagado, precio, cobro, contenido}; contenido solo si está pagado
 //   GET  /api/grabacion     la entrevista de respaldo (respaldo/entrevista.json)
 //   POST /api/sesion/grabada  sesión con las herramientas de la entrevista grabada ya corridas (mismo cuerpo)
 //   GET  /tools             las herramientas y sus parámetros
@@ -24,12 +26,14 @@ import { casoActivo, modoPrivado } from './caso-privado.ts';
 import { ErrorDocumento, MAX_BYTES, recibirDocumento } from './documentos.ts';
 import { aperturaGenerica } from './config-elevenlabs.ts';
 import { HERRAMIENTAS, ejecutar } from './herramientas.ts';
+import { cargarFinancistas, ordenarFinancistas, perfilFinancistas } from './financistas.ts';
 import { armarInforme } from './informe.ts';
 import { ID_VALIDO, anotar, buscarSesion, crearSesion, datosDe, recalcular, vistaSesion } from './sesiones.ts';
 import type { Sesion } from './sesiones.ts';
 
 const aqui = (ruta: string) => fileURLToPath(new URL(ruta, import.meta.url));
-const precio = () => Number(process.env.PRECIO_DUDAS_CLP) || 50_000;
+/** Lo que se paga es la orientación sobre la documentación financiera (Danilo, 06-12); la entrevista es gratis. */
+const precio = () => Number(process.env.PRECIO_ORIENTACION_CLP ?? process.env.PRECIO_DUDAS_CLP) || 50_000;
 const WEB = aqui('../../web/dist');
 const TIPOS_WEB: Record<string, string> = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
@@ -103,8 +107,8 @@ function autorizado(req: IncomingMessage): boolean {
 
 async function cobrar(s: Sesion): Promise<{ ok: boolean; error?: string }> {
   const r = await payku.crearCobro({
-    orden: `antesala-${s.id}`,
-    asunto: 'Antesala: aclarar dudas con el asistente financiero',
+    orden: `apta-orientacion-${s.id}`,
+    asunto: 'Apta: orientación sobre tu documentación financiera',
     monto: precio(),
     email: s.caso.correo,
   });
@@ -112,6 +116,16 @@ async function cobrar(s: Sesion): Promise<{ ok: boolean; error?: string }> {
   if (!r.ok || !r.data) return { ok: false, error: r.error };
   s.cobro = { id: r.data.id, url: r.data.url, monto: precio(), simulado: Boolean(r.data.simulado), estado: r.data.status };
   return { ok: true };
+}
+
+const vistaCobro = (s: Sesion) =>
+  s.cobro ? { id: s.cobro.id, url: s.cobro.url, monto: s.cobro.monto, simulado: s.cobro.simulado, estado: s.cobro.estado } : null;
+
+/** Lo que trae la orientación pagada: los tres financistas que más calzan, como en ver_financistas. */
+async function orientacionDe(s: Sesion) {
+  const d = await datosDe(s);
+  const { segmento, opciones } = ordenarFinancistas(cargarFinancistas(), perfilFinancistas(d, s.caso));
+  return { segmento, financistas: opciones.slice(0, 3) };
 }
 
 /** Pregunta a Payku si se pagó. Con plata no hay respaldo grabado: si Payku falla, no está pagado. */
@@ -167,12 +181,10 @@ export function crearServidor(): Server {
         const s = crearSesion(casoConPedido(await leer(req).catch(() => ({}))));
         const datos = datosDe(s).catch(() => undefined); // Fapro real tarda ~20 s: que parta ya.
         if (s.caso.analista) {
-          // Con el analista se sabe antes de cobrar si hay algo que aclarar: si todo calza, no se cobra ni se conversa.
+          // Con el analista se sabe al tiro si hay algo que aclarar: si todo calza, no hay entrevista.
           await datos;
           if (s.analisis && !s.analisis.analisis.requiereEntrevista) return json(res, 201, { ...vistaSesion(s), sinEntrevista: true });
         }
-        const c = await cobrar(s);
-        if (!c.ok) return json(res, 502, { error: `No se pudo crear el cobro en Payku: ${c.error}`, sesion: vistaSesion(s) });
         return json(res, 201, vistaSesion(s));
       }
 
@@ -231,7 +243,6 @@ export function crearServidor(): Server {
         const id = url.searchParams.get('sesion');
         const s = id && ID_VALIDO.test(id) ? buscarSesion(id) : null;
         if (!s || s.id === 'demo') return json(res, 400, { error: 'falta una sesión creada con POST /api/sesion' });
-        if (!(await revisarPago(s))) return json(res, 402, { error: 'Aclarar dudas con el agente es pagado: falta pagar el cobro de Payku.', cobro: s.cobro });
         const r = await elevenlabs.tokenDeConversacion();
         anotar(s, { kind: r.ok ? 'tool_result' : 'error', name: 'elevenlabs_token', detail: { source: r.source, ms: r.ms, ...(r.respaldo ? { respaldo: r.respaldo } : {}), ...(r.error ? { error: r.error } : {}) } });
         if (!r.ok || !r.data) return json(res, 200, { token: null, usarGrabacion: true, motivo: r.error, grabacion: '/api/grabacion' });
@@ -239,6 +250,24 @@ export function crearServidor(): Server {
         await datosDe(s).catch(() => undefined);
         const variables = { sesion_id: s.id, nombre: s.caso.nombre, empresa: s.caso.empresa, apertura: s.analisis?.analisis.guion?.apertura ?? aperturaGenerica(s.caso.nombre) };
         return json(res, 200, r.data.token ? { token: r.data.token, variables } : { token: null, usarGrabacion: true, grabacion: '/api/grabacion', motivo: r.respaldo ?? 'modo grabado', variables });
+      }
+
+      const mOrientacion = /^\/api\/sesion\/([^/]+)\/orientacion$/.exec(ruta);
+      if (mOrientacion && (req.method === 'POST' || req.method === 'GET')) {
+        const s = buscarSesion(mOrientacion[1]);
+        if (!s || s.id !== mOrientacion[1]) return json(res, 404, { error: 'no existe esa sesión' });
+        if (req.method === 'POST') {
+          // Un cobro por sesión: si ya existe, se devuelve el mismo (apretar dos veces no cobra dos veces).
+          const nuevo = !s.cobro;
+          if (nuevo) {
+            const c = await cobrar(s);
+            if (!c.ok) return json(res, 502, { error: `No se pudo crear el cobro en Payku: ${c.error}` });
+          }
+          await revisarPago(s);
+          return json(res, nuevo ? 201 : 200, { pagado: s.pagado, cobro: vistaCobro(s) });
+        }
+        if (s.cobro && !s.pagado) await revisarPago(s);
+        return json(res, 200, { pagado: s.pagado, precio: precio(), cobro: vistaCobro(s), contenido: s.pagado ? await orientacionDe(s) : null });
       }
 
       if (req.method === 'GET' && ruta === '/api/grabacion') {
