@@ -10,6 +10,8 @@ import * as payku from './payku.ts';
 import * as fintoc from './fintoc.ts';
 import * as croma from './croma.ts';
 import * as higestio from './higestio.ts';
+import { negocioPorRut } from './negocios-de-prueba.ts';
+import { bancoDePrueba, cobrosDePrueba } from './cobros-de-prueba.ts';
 
 export interface OpcionesJuntar {
   /** Fecha de hoy `AAAA-MM-DD` (fija en las pruebas). */
@@ -67,7 +69,22 @@ export interface DatosJuntados {
     representantes: fapro.RepresentanteFapro[] | null;
     higestio: higestio.VentasHiGestio | null;
     banco: fintoc.MesBanco[] | null;
+    /** Cobros con tarjeta por Payku, mes a mes (solo los pagados; los anulados aparte). Opcional por lo mismo que crudos. */
+    payku?: { mes: string; cobros: number; monto: number; anulados: number }[] | null;
   };
+}
+
+/** Los cobros de Payku agrupados por mes, del más antiguo al más nuevo. */
+function paykuPorMes(cobros: payku.CobroPayku[]) {
+  const porMes = new Map<string, { mes: string; cobros: number; monto: number; anulados: number }>();
+  for (const c of cobros) {
+    const mes = String(c.created_at).slice(0, 7);
+    const m = porMes.get(mes) ?? { mes, cobros: 0, monto: 0, anulados: 0 };
+    if (c.status === 'nullified' || c.nullify?.status === 'complete') m.anulados += 1;
+    else if (c.status === 'success') { m.cobros += 1; m.monto += Number(c.amount) || 0; }
+    porMes.set(mes, m);
+  }
+  return [...porMes.values()].filter((m) => m.cobros || m.anulados).sort((a, b) => a.mes.localeCompare(b.mes));
 }
 
 const prom = (xs: number[]) => (xs.length ? Math.round(xs.reduce((s, x) => s + x, 0) / xs.length) : 0);
@@ -94,7 +111,7 @@ export async function juntarDatos(rutEmpresa: string, o: OpcionesJuntar = {}): P
   const cuantos = (xs: unknown[]) => ({ filas: xs.length });
 
   const sub = o.subdominioHigestio;
-  const [socios, reps, carpeta, ventas, tgr, cobros, banco, erp] = await Promise.all([
+  let [socios, reps, carpeta, ventas, tgr, cobros, banco, erp] = await Promise.all([
     conTraza(traza, 'fapro_socios', { rut }, () => fapro.socios(rut), cuantos).then((r) => anotar('fapro_socios', r)),
     conTraza(traza, 'fapro_representantes', { rut }, () => fapro.representantes(rut), cuantos).then((r) => anotar('fapro_representantes', r)),
     conTraza(traza, 'fapro_carpeta_tributaria', { rut }, () => fapro.carpetaTributaria(rut), (c) => ({ f29: (c.F29 ?? []).length })).then((r) => anotar('fapro_carpeta_tributaria', r)),
@@ -106,6 +123,14 @@ export async function juntarDatos(rutEmpresa: string, o: OpcionesJuntar = {}): P
       ? conTraza(traza, 'higestio_ventas', { subdominio: sub }, () => higestio.ventasDelNegocio(sub), (d) => ({ meses: d.meses.length })).then((r) => anotar('higestio_ventas', r))
       : Promise.resolve(null),
   ]);
+
+  // Un negocio de prueba no tiene Payku ni banco: se arman desde lo que registró HiGestio (cobros-de-prueba.ts),
+  // igual que en el expediente del analista, para que la carpeta y el cruce los muestren.
+  if (negocioPorRut(rut) && erp?.ok && erp.data) {
+    const mesesPrueba = ultimosMeses(hasta, 13);
+    cobros = anotar('payku_historial_cobros', { ok: true, data: cobrosDePrueba(erp.data, mesesPrueba), source: 'prueba', ms: 0 });
+    banco = anotar('fintoc_movimientos', { ok: true, data: bancoDePrueba(erp.data, mesesPrueba), source: 'prueba', ms: 0 });
+  }
 
   // Socios: Fapro (registro del SII) y la carpeta tributaria tienen que decir lo mismo.
   const carpetaResumen = carpeta.ok && carpeta.data ? fapro.resumenCarpeta(carpeta.data, hoy) : null;
@@ -190,6 +215,7 @@ export async function juntarDatos(rutEmpresa: string, o: OpcionesJuntar = {}): P
       representantes: reps.ok ? reps.data ?? [] : null,
       higestio: erpDatos,
       banco: resumenBanco ? resumenBanco.meses : null,
+      payku: cobros.ok ? paykuPorMes(cobros.data ?? []) : null,
     },
   };
 }
