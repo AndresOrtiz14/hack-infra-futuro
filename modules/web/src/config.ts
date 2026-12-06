@@ -2,7 +2,7 @@
 // Lo que depende de las 7 preguntas abiertas de docs/financiamiento/flujo-de-inicio-a-fin.md.
 // No lo decide la interfaz: cuando el equipo cierre una pregunta, se cambia aquí y nada más.
 
-export type CodigoFuente = 'FA' | 'PK' | 'BANCO' | 'VENTAS' | 'ERP' | 'CR' | 'KYC' | 'DEC'
+export type CodigoFuente = 'FA' | 'PK' | 'BANCO' | 'VENTAS' | 'ERP' | 'CR' | 'KYC' | 'DEC' | 'CALC'
 
 export const config = {
   /** P1 · ¿La entrevista es solo cuando algo no calza o falta (true) o para todas (false)? */
@@ -17,6 +17,8 @@ export const config = {
   compartirConDudasAbiertas: true,
   /** Montos (en millones) y plazos que la pyme puede elegir. Deben calzar con scripts/generar_fixtures.py. */
   montosM: [5, 10, 15, 20, 25],
+  /** Monto que se puede escribir en "Otro", en millones enteros (calza con generar_fixtures.py). */
+  montoOtroM: { min: 1, max: 30 },
   plazos: [12, 24, 36],
   /** Velocidad de la entrevista grabada (1 = tiempo real). */
   velocidadEntrevista: 1,

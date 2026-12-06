@@ -4,7 +4,7 @@
 // Si un banco pidió avanzar, aquí mismo aparece "Aceptar".
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { Cargando, Chip, Contador, Fuente, Navegacion, Pasos, Tarjeta } from '../componentes/piezas'
+import { Cargando, Chip, Contador, Fuente, Navegacion, Odometro, Pasos, Tarjeta } from '../componentes/piezas'
 import { config, type CodigoFuente } from '../config'
 import { leerPerfil, leerPyme, NOMBRE_FUENTE, type Dato } from '../datos'
 import { useDemo } from '../estado'
@@ -15,9 +15,9 @@ import { PASOS_PYME, RUTAS_PYME } from './PymeRevision'
 const FUENTES_COMPARTIBLES: CodigoFuente[] = [...config.fuentesDelGuion, 'CR']
 
 export function ValorDato({ d }: { d: Dato }) {
-  if (d.formato === 'texto') return <span className="num">{d.texto}</span>
+  if (d.formato === 'texto') return <Odometro texto={d.texto ?? ''} />
   const f = d.formato === 'millones' ? (n: number) => millones(n) : d.formato === 'veces' ? veces : (n: number) => String(Math.round(n))
-  return <Contador valor={d.valor} formato={f} />
+  return <Odometro texto={f(d.valor)} />
 }
 
 export function PymePerfil() {

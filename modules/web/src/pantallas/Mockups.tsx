@@ -4,7 +4,7 @@
 // Los números salen del modelo de Marco (escenario $15 M a 24 meses) por src/datos.ts.
 import { useEffect, useState, type ReactNode } from 'react'
 import { IconoFuente, TRAZOS } from '../componentes/Iconos'
-import { Chip, Logo } from '../componentes/piezas'
+import { Chip, Logo, Odometro } from '../componentes/piezas'
 import { config } from '../config'
 import { leerCruce, leerPerfil, type Perfil } from '../datos'
 import { millones } from '../formato'
@@ -89,37 +89,6 @@ function IconoAnillo({ fuente, avance = 1 }: { fuente: string; avance?: number }
       <IconoTrazado fuente={fuente} tam={24} />
     </span>
   )
-}
-
-/** Número que "rueda" dígito por dígito, como un odómetro. */
-function Odometro({ texto }: { texto: string }) {
-  return (
-    <span className="mk-odometro" aria-label={texto}>
-      {[...texto].map((c, i) =>
-        /\d/.test(c) ? (
-          <span key={i} className="mk-digito" style={{ transform: `translateY(-${Number(c)}em)` }} aria-hidden>
-            {Array.from({ length: 10 }, (_, d) => (
-              <span key={d}>{d}</span>
-            ))}
-          </span>
-        ) : (
-          <span key={i} aria-hidden style={{ whiteSpace: 'pre' }}>
-            {c}
-          </span>
-        ),
-      )}
-    </span>
-  )
-}
-
-/** Odómetro que arranca en ceros y gira a su valor al montarse. */
-function OdometroQueGira({ texto }: { texto: string }) {
-  const [mostrar, setMostrar] = useState(texto.replace(/\d/g, '0'))
-  useEffect(() => {
-    const id = setTimeout(() => setMostrar(texto), 60)
-    return () => clearTimeout(id)
-  }, [texto])
-  return <Odometro texto={mostrar} />
 }
 
 function useReloj(hasta: number, ms: number) {
@@ -243,7 +212,7 @@ function MontoOdometro() {
   const [m, setM] = useState(15)
   return (
     <>
-      <Odometro texto={`$${String(m).padStart(2, '0')} M`} />
+      <span style={{ font: '700 var(--text-3xl) var(--font-titulo)' }}><Odometro texto={`$${String(m).padStart(2, '0')} M`} /></span>
       <input className="rango" type="range" min={5} max={25} step={5} value={m} onChange={(e) => setM(Number(e.target.value))} aria-label="Monto" />
     </>
   )
@@ -731,7 +700,7 @@ export function Mockups() {
           {() => (
             <>
               <div className="etiqueta">Ventas al mes · SII</div>
-              <OdometroQueGira texto={millones(perfil.datos[0].valor)} />
+              <span className="dato-valor"><Odometro texto={millones(perfil.datos[0].valor)} /></span>
             </>
           )}
         </Opcion>

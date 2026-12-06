@@ -95,8 +95,9 @@ export interface FichaModelo {
 
 // Los JSON del modelo pueden no existir (si no se corrió `npm run fixtures`): se cargan con glob.
 // Hay un escenario por monto y plazo (scripts/generar_fixtures.py): m<millones>-p<meses>-primera|segunda.json.
-const modelo = import.meta.glob<EvaluacionModelo>('./fixtures/modelo/*.json', { eager: true, import: 'default' })
-const base = modelo['./fixtures/modelo/m15-p24-primera.json']
+// Son 90 escenarios (~8 MB): se cargan solo cuando se piden. El base ($15 M a 24 meses) va en la página.
+const modelo = import.meta.glob<EvaluacionModelo>('./fixtures/modelo/*.json', { import: 'default' })
+const base = Object.values(import.meta.glob<EvaluacionModelo>('./fixtures/modelo/m15-p24-primera.json', { eager: true, import: 'default' }))[0]
 export const hayModelo = Boolean(base)
 
 /** Lo que la pyme pide: elige el escenario del modelo. */
@@ -105,10 +106,9 @@ export interface Pedido {
   plazoMeses: number
 }
 
-function escenario(pd: Pedido): { primera: EvaluacionModelo; segunda: EvaluacionModelo } {
+async function escenario(pd: Pedido): Promise<{ primera: EvaluacionModelo; segunda: EvaluacionModelo }> {
   const k = `./fixtures/modelo/m${Math.round(pd.monto / 1_000_000)}-p${pd.plazoMeses}`
-  const primera = modelo[`${k}-primera.json`]
-  const segunda = modelo[`${k}-segunda.json`]
+  const [primera, segunda] = await Promise.all([modelo[`${k}-primera.json`]?.(), modelo[`${k}-segunda.json`]?.()])
   if (!primera || !segunda) throw new Error(`No hay escenario del modelo para ${pd.monto} a ${pd.plazoMeses} meses: corre npm run fixtures.`)
   return { primera, segunda }
 }
@@ -456,7 +456,7 @@ export async function leerAnalisisFuentes(): Promise<AnalisisFuente[]> {
 
 /** Perfil de la pyme. momento 'primera' = antes de aclarar dudas; 'segunda' = después. */
 export async function leerPerfil(momento: 'primera' | 'segunda', pd: Pedido): Promise<Perfil> {
-  const { primera, segunda } = escenario(pd)
+  const { primera, segunda } = await escenario(pd)
   const ev = momento === 'segunda' ? segunda : primera
   return {
     version: ev.version_modelo,
@@ -475,7 +475,7 @@ export async function leerPerfil(momento: 'primera' | 'segunda', pd: Pedido): Pr
  */
 export async function leerEntrevista(pd: Pedido): Promise<Entrevista> {
   const e = entrevistaFx
-  const { primera } = escenario(pd)
+  const { primera } = await escenario(pd)
   const ids = new Set(dudas(primera).map((d) => d.id))
   const v = (c: string) => Number(variable(primera, c)?.valor ?? 0)
   const llenar = (t: string) =>
@@ -508,10 +508,11 @@ export async function leerEntrevista(pd: Pedido): Promise<Entrevista> {
 /** Pymes que aceptaron compartir. `compartida` = si la panadería ya compartió en esta demo. */
 export async function buscarPymes(filtro: { rubro: string; region: string; montoMax: number }, compartida: boolean, pd: Pedido): Promise<FilaBanco[]> {
   const p = pyme()
+  const esc = compartida ? await escenario(pd) : null
   const filas: FilaBanco[] = bancoFx.pymes.flatMap((f): FilaBanco[] => {
     if ('desde_modelo' in f) {
-      if (!compartida) return []
-      const { primera, segunda } = escenario(pd)
+      if (!esc) return []
+      const { primera, segunda } = esc
       return [{ id: p.idAnonimo, rubro: p.rubro, region: p.region, ventasMes: Number(variable(primera, 'ventas_nivel')?.valor ?? 0), pide: pd.monto, plazoMeses: pd.plazoMeses, dudasAbiertas: dudas(segunda).filter((d) => d.estado === 'abierta').length, ejemplo: false }]
     }
     return [{ id: f.id, rubro: f.rubro!, region: f.region!, ventasMes: f.ventas_mes!, pide: f.pide!, plazoMeses: f.plazo_meses!, dudasAbiertas: f.dudas_abiertas!, ejemplo: true }]
@@ -524,7 +525,7 @@ export async function buscarPymes(filtro: { rubro: string; region: string; monto
 export async function leerFicha(id: string, pd: Pedido): Promise<Ficha | null> {
   const p = pyme()
   if (id !== p.idAnonimo) return null
-  const { primera, segunda } = escenario(pd)
+  const { primera, segunda } = await escenario(pd)
   const f = segunda.salidas?.banco
   if (!f) return null
   return {

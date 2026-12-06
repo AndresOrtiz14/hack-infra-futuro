@@ -158,3 +158,46 @@ export function useDespues(ms: number, disparo: unknown): boolean {
   }, [ms, disparo])
   return listo
 }
+
+/** Número que rueda dígito por dígito (odómetro, 7B de /mockups). Arranca en ceros al montarse. */
+export function Odometro({ texto }: { texto: string }) {
+  const [mostrar, setMostrar] = useState(texto.replace(/\d/g, '0'))
+  useEffect(() => {
+    const id = setTimeout(() => setMostrar(texto), 60)
+    return () => clearTimeout(id)
+  }, [texto])
+  return (
+    <span className="mk-odometro num" aria-label={texto} role="img">
+      {[...mostrar].map((c, i) =>
+        /\d/.test(c) ? (
+          <span key={i} className="mk-digito" style={{ transform: `translateY(-${Number(c)}em)` }} aria-hidden>
+            {Array.from({ length: 10 }, (_, d) => (
+              <span key={d}>{d}</span>
+            ))}
+          </span>
+        ) : (
+          <span key={i} aria-hidden style={{ whiteSpace: 'pre' }}>
+            {c}
+          </span>
+        ),
+      )}
+    </span>
+  )
+}
+
+/** Texto que aparece letra por letra (máquina de escribir, 9D de /mockups). Sin `activo`, sale entero. */
+export function Escribir({ texto, activo, ms = 28 }: { texto: string; activo: boolean; ms?: number }) {
+  const [n, setN] = useState(activo ? 0 : texto.length)
+  useEffect(() => {
+    if (!activo) return setN(texto.length)
+    const id = setInterval(() => setN((x) => (x >= texto.length ? x : x + 1)), ms)
+    return () => clearInterval(id)
+  }, [activo, texto, ms])
+  return (
+    <span aria-label={texto}>
+      <span aria-hidden className={n < texto.length ? 'mk-cursor' : ''}>
+        {texto.slice(0, n)}
+      </span>
+    </span>
+  )
+}

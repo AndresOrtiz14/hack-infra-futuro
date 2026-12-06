@@ -31,6 +31,9 @@ export function PymeConectar() {
   const [entrando, setEntrando] = useState(false)
   const [rechazado, setRechazado] = useState(false)
   const [conectando, setConectando] = useState<CodigoFuente[]>([])
+  const montoM = Math.round(estado.monto / 1_000_000)
+  const [otro, setOtro] = useState(!config.montosM.includes(montoM))
+  const [textoOtro, setTextoOtro] = useState(String(montoM))
 
   if (!pyme) return <Cargando />
 
@@ -53,6 +56,18 @@ export function PymeConectar() {
       cambiar((prev) => ({ conectadas: prev.conectadas.includes(f) ? prev.conectadas : [...prev.conectadas, f] }))
       setConectando((c) => c.filter((x) => x !== f))
     }
+  }
+
+  const elegirMonto = (m: number) => {
+    setOtro(false)
+    setTextoOtro(String(m))
+    cambiar({ monto: m * 1_000_000 })
+  }
+  // "Otro": solo millones enteros dentro del rango; hay un escenario del modelo para cada uno.
+  const escribirMonto = (texto: string) => {
+    setTextoOtro(texto)
+    const m = Math.round(Number(texto))
+    if (Number.isFinite(m) && m >= config.montoOtroM.min && m <= config.montoOtroM.max) cambiar({ monto: m * 1_000_000 })
   }
 
   const faltan = config.fuentesDelGuion.filter((f) => !estado.conectadas.includes(f))
@@ -115,6 +130,11 @@ export function PymeConectar() {
       </div>
 
       <Tarjeta i={1}>
+        <div className="mk-segmentos" aria-hidden style={{ gridTemplateColumns: `repeat(${config.fuentesDelGuion.length}, 1fr)`, marginBottom: 12 }}>
+          {config.fuentesDelGuion.map((f) => (
+            <span key={f}>{estado.conectadas.includes(f) && <i />}</span>
+          ))}
+        </div>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap', marginBottom: 4 }}>
           <span className="etiqueta">
             <span className="num">{estado.conectadas.length}</span> de <span className="num">{config.fuentesDelGuion.length}</span> conectadas
@@ -127,7 +147,9 @@ export function PymeConectar() {
           const lista = estado.conectadas.includes(f)
           return (
             <div key={f} className="conexion">
-              <IconoFuente fuente={f} />
+              <span className={conectando[0] === f ? 'mk-pulso' : ''} style={{ borderRadius: 'var(--radius-md)', display: 'inline-flex' }}>
+                <IconoFuente fuente={f} estilo={lista ? 'negro' : 'borde'} />
+              </span>
               <div className="conexion-texto">
                 <b>{NOMBRE_FUENTE[f]}</b>
                 <div className="nota">{PARA_QUE[f]}</div>
@@ -153,11 +175,37 @@ export function PymeConectar() {
         </div>
         <div className="opciones" role="group" aria-label="Monto">
           {config.montosM.map((m) => (
-            <button key={m} className="opcion" aria-pressed={estado.monto === m * 1_000_000} onClick={() => cambiar({ monto: m * 1_000_000 })}>
+            <button key={m} className="opcion" aria-pressed={!otro && estado.monto === m * 1_000_000} onClick={() => elegirMonto(m)}>
               ${m} M
             </button>
           ))}
+          <button className="opcion" aria-pressed={otro} onClick={() => setOtro(true)}>
+            Otro
+          </button>
         </div>
+        {otro && (
+          <label className="otro-monto aparecer">
+            <span>$</span>
+            <input
+              className="campo num"
+              type="number"
+              inputMode="numeric"
+              min={config.montoOtroM.min}
+              max={config.montoOtroM.max}
+              step={1}
+              autoFocus
+              value={textoOtro}
+              onChange={(e) => escribirMonto(e.target.value)}
+              aria-label="Monto en millones"
+            />
+            <span>millones</span>
+          </label>
+        )}
+        {otro && (
+          <p className="nota" style={{ marginTop: 6 }}>
+            Entre ${config.montoOtroM.min} M y ${config.montoOtroM.max} M, en millones enteros.
+          </p>
+        )}
         <div className="etiqueta" style={{ marginTop: 14 }}>¿En cuántos meses?</div>
         <div className="opciones" role="group" aria-label="Plazo" style={{ marginTop: 4 }}>
           {config.plazos.map((p) => (

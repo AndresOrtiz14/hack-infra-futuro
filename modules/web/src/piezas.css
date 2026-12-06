@@ -181,3 +181,26 @@
   .opcion[aria-pressed="true"] { background: var(--color-negro); color: #fff; border-color: var(--color-negro); }
   .opcion:focus-visible { outline: 2px solid var(--color-azul); outline-offset: 2px; }
 }
+
+/* Elegidos en /mockups: pulso al conectar (1D), barra en segmentos (3B), odómetro (7B) y máquina de escribir (9D). */
+@keyframes mk-pulso { 0% { transform: scale(1); opacity: .5; } 100% { transform: scale(1.9); opacity: 0; } }
+@keyframes mk-llenar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.mk-pulso { position: relative; }
+.mk-pulso::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius-md); border: 1px solid var(--color-azul);
+                   animation: mk-pulso 1.2s ease-out infinite; }
+/* Segmentos */
+.mk-segmentos { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+.mk-segmentos span { height: 8px; border-radius: 999px; background: #e5e5e5; overflow: hidden; }
+.mk-segmentos span i { display: block; height: 100%; background: var(--color-negro); transform-origin: left; animation: mk-llenar .5s ease-out both; }
+/* Odómetro */
+.mk-odometro { display: inline-flex; font: inherit; line-height: 1; font-variant-numeric: tabular-nums; overflow: hidden; height: 1em; }
+.mk-digito { display: inline-flex; flex-direction: column; transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+.mk-digito span { height: 1em; }
+@keyframes mk-cursor { 50% { opacity: 0; } }
+.mk-cursor::after { content: "▍"; animation: mk-cursor 1s steps(1) infinite; }
+.otro-monto { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
+.otro-monto .campo { width: 140px; }
+@media (prefers-reduced-motion: reduce) {
+  .mk-pulso::after, .mk-segmentos i, .mk-cursor::after { animation: none !important; }
+  .mk-digito { transition: none !important; }
+}

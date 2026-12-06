@@ -6,7 +6,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { IconoFuente } from '../componentes/Iconos'
-import { Cargando, Chip, Contador, Fuente, Navegacion, Pasos, Tarjeta } from '../componentes/piezas'
+import { Cargando, Chip, Contador, Fuente, Navegacion, Pasos, Tarjeta, Escribir } from '../componentes/piezas'
 import { config } from '../config'
 import { estadoDuda, leerAnalisisFuentes, leerCruce, leerEntrevista, leerPerfil, leerPyme, NOMBRE_FUENTE, type Duda, type Entrevista } from '../datos'
 import { useDemo } from '../estado'
@@ -251,7 +251,7 @@ function SeccionAgente({ entrevista, dudas, alTerminar }: { entrevista: Entrevis
                   {x.quien === 'agente' ? entrevista.agente : entrevista.pyme}
                   {x.repregunta ? ' · repregunta' : ''}
                 </div>
-                {x.texto}
+                <Escribir texto={x.texto} activo={reloj.andando && i === turnos.length - 1} />
               </div>
             ))}
           </div>

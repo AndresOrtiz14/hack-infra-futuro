@@ -26,7 +26,8 @@ pyme = {"rut": "76543210-K", "razon_social": "Panadería Los Aromos SpA", "slug"
 consentimiento = {"alcance": ["DEC", "KYC", "ERP", "PK", "FA", "CR"], "aceptado_en": "2026-12-06T09:00:00-03:00"}
 
 # Montos y plazos que la pyme puede elegir en la interfaz (src/config.ts debe calzar con estos).
-MONTOS_M = (5, 10, 15, 20, 25)
+# Los botones muestran 5, 10, 15, 20 y 25; "Otro" deja escribir cualquier monto entero entre 1 y 30 millones.
+MONTOS_M = tuple(range(1, 31))
 PLAZOS = (12, 24, 36)
 
 FX = os.path.join(RAIZ, "demo", "fixtures", "pymes", SLUG)

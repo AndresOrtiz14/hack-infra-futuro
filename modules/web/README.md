@@ -25,7 +25,7 @@ Los pasos de arriba (Conectar, Revisión, Mi perfil) se pueden tocar para ir y v
 | Pantalla | Botón primario → destino | Otros |
 |---|---|---|
 | Portada `/` | Soy una pyme → `/pyme` | Soy un banco → `/banco` |
-| 1. Conectar `/pyme` | Entrar con ClaveÚnica (simulada) → en la misma pantalla: Revisar mis datos → `/pyme/revision` | Probar con alguien que no es representante (no entra) · Conectar (cada fuente) · Conectar todas · elegir monto ($5 a $25 M) y plazo (12, 24 o 36 meses) |
+| 1. Conectar `/pyme` | Entrar con ClaveÚnica (simulada) → en la misma pantalla: Revisar mis datos → `/pyme/revision` | Probar con alguien que no es representante (no entra) · Conectar (cada fuente) · Conectar todas · elegir monto ($5 a $25 M, u "Otro" para escribir de $1 a $30 M) y plazo (12, 24 o 36 meses) |
 | 2. Revisión `/pyme/revision` | Aclarar con el agente (reproduce la entrevista grabada) → al terminar: Ver mi perfil → `/pyme/perfil` | Lo que encontramos en cada fuente · Saltar al final · ← 1. Conectar · 3. Mi perfil → |
 | 3. Mi perfil `/pyme/perfil` | Compartir con bancos (consentimiento por fuente en la misma pantalla). Si un banco pidió avanzar: Aceptar | No por ahora · Ver como banco |
 | Banco `/banco` | Buscar | Abrir ficha → `/banco/pyme_017` |
@@ -36,7 +36,7 @@ El estado de la demo (qué conectó, si compartió, si el banco pidió avanzar, 
 ## De dónde salen los datos (`src/datos.ts`, el único archivo que lee datos)
 | Dato | Fixture | Formato |
 |---|---|---|
-| Áreas, dudas, calificación, ficha del banco, variables | `fixtures/modelo/m<M>-p<P>-primera.json` y `-segunda.json`, uno por monto (5 a 25 M) y plazo (12, 24, 36) | **Real**: salida de `evaluar_pyme` y `aplicar_respuestas` de `modules/riesgo` (ver su `CLAUDE.md`). Al elegir otro monto, la interfaz usa ese escenario: no recalcula nada |
+| Áreas, dudas, calificación, ficha del banco, variables | `fixtures/modelo/m<M>-p<P>-primera.json` y `-segunda.json`, uno por monto (1 a 30 M, de a 1 M) y plazo (12, 24, 36): 90 escenarios, ~8 MB, cargados solo cuando se piden. `npm run fixtures` no los regenera si nada de `modules/riesgo` ni de `demo/fixtures/pymes` cambió (forzar con `npm run fixtures -- --forzar`; generarlos toma ~40 s) | **Real**: salida de `evaluar_pyme` y `aplicar_respuestas` de `modules/riesgo` (ver su `CLAUDE.md`). Al elegir otro monto, la interfaz usa ese escenario: no recalcula nada |
 | Banco (Fintoc) | `fixtures/fuentes-ejemplo.json` | **Ejemplo**: el modelo no trae banco; se marca "Datos de ejemplo" en pantalla |
 | Identidad, socios, lo que pide | `fixtures/pyme.json` | **Inventado** (ver abajo), desde `demo/fixtures/pymes/panaderia-los-aromos/fa.json` y `kyc.json` |
 | Entrevista: transcripción y trace | `fixtures/entrevista.json` | **Inventado** (ver abajo), escrito desde las dudas T1 y T10 del modelo y `respuestas-buenas.json` |
@@ -52,7 +52,7 @@ Las pantallas solo usan las funciones async de `datos.ts` (`leerPyme`, `leerCruc
 - **Entrevista**: `entrevista.json` trae `{cuota}`, `{vigentes}`, `{cubre}` y `{cosas}`, que se llenan con el escenario elegido. Si con ese monto una duda no existe (por ejemplo T10 con $10 M a 36 meses), sus turnos se sacan y el resto se corre en el tiempo.
 
 ## Propuestas para elegir: `/mockups`
-Página fuera de la navegación con 11 bloques (íconos, conectar una fuente, conectar todas, monto, cruce, puntaje por área, tarjeta de dato, estado de duda, entrevista, carga y pasos), cada uno con opciones de recursos y efectos distintos (trazo SVG, anillos, interruptor, deslizar, odómetro, radar, medidor, sello, karaoke, esqueleto…). Efectos en `src/pantallas/mockups.css`. Marcada con ★ la que está hoy en la app. Los íconos son propios: los logos reales de Payku, Fintoc o el SII necesitan permiso de cada marca.
+Página fuera de la navegación con 11 bloques (íconos, conectar una fuente, conectar todas, monto, cruce, puntaje por área, tarjeta de dato, estado de duda, entrevista, carga y pasos), cada uno con opciones de recursos y efectos distintos (trazo SVG, anillos, interruptor, deslizar, odómetro, radar, medidor, sello, karaoke, esqueleto…). Efectos en `src/pantallas/mockups.css`. Marcada con ★ la que está hoy en la app. Elegidas por Andrés y aplicadas: 1D (pulso al conectar y ícono negro cuando ya está), 2A, 3B (barra en segmentos), 4A con "Otro", 5A, 6A, 7B (odómetro en las tarjetas de datos), 8A, 9D (la frase que suena se escribe letra por letra), 10A, 11A. Los íconos son propios: los logos reales de Payku, Fintoc o el SII necesitan permiso de cada marca.
 
 ## Preguntas abiertas → `src/config.ts`
 Las 7 preguntas de `docs/financiamiento/flujo-de-inicio-a-fin.md` no las decide la interfaz. Lo que depende de ellas está en `config.ts`: entrevista solo con dudas (P1), mostrar que el agente es pagado (P2), ficha anónima hasta que la pyme acepta (P3), fuentes del guion (P6) y compartir con dudas abiertas (P7).
