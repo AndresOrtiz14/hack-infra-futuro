@@ -1,0 +1,258 @@
+[
+  {
+    "tool_config": {
+      "type": "webhook",
+      "name": "cruzar_fuentes",
+      "description": "Lee el análisis de la pyme: lo que pide, sus ventas según cada fuente, su calificación, las dudas con su estado y el guion para cada duda abierta (por qué importa, la pregunta, la repregunta y qué decir si calza). Si todo calza, lo dice y no hay nada que preguntar. Úsala al empezar, antes de decir cualquier cifra, y cada vez que necesites una cifra o el estado de las dudas.",
+      "response_timeout_secs": 25,
+      "tool_error_handling_mode": "passthrough",
+      "pre_tool_speech": "auto",
+      "api_schema": {
+        "url": "{{URL_PUBLICA}}/tools/cruzar_fuentes",
+        "method": "POST",
+        "request_headers": {
+          "x-tool-secret": {
+            "secret_id": "{{SECRET_ID}}"
+          }
+        },
+        "request_body_schema": {
+          "type": "object",
+          "description": "Parámetros de cruzar_fuentes",
+          "required": [],
+          "properties": {
+            "sesion_id": {
+              "type": "string",
+              "dynamic_variable": "sesion_id"
+            },
+            "conversacion_id": {
+              "type": "string",
+              "dynamic_variable": "system__conversation_id"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "tool_config": {
+      "type": "webhook",
+      "name": "fapro_ventas_y_boletas",
+      "description": "Revisa en el SII, vía Fapro, las ventas de la pyme de los últimos meses: cuánto fue con boletas, cuánto con facturas y cuántas boletas emitió. Úsala cuando la pyme diga que parte de sus ventas no pasa por Payku (por ejemplo, efectivo en el mesón), antes de llamar a validar_dato con la duda de ventas.",
+      "response_timeout_secs": 20,
+      "tool_error_handling_mode": "passthrough",
+      "pre_tool_speech": "auto",
+      "api_schema": {
+        "url": "{{URL_PUBLICA}}/tools/fapro_ventas_y_boletas",
+        "method": "POST",
+        "request_headers": {
+          "x-tool-secret": {
+            "secret_id": "{{SECRET_ID}}"
+          }
+        },
+        "request_body_schema": {
+          "type": "object",
+          "description": "Parámetros de fapro_ventas_y_boletas",
+          "required": [],
+          "properties": {
+            "meses": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 12,
+              "description": "Cuántos meses revisar, del más reciente hacia atrás. Normalmente 12."
+            },
+            "sesion_id": {
+              "type": "string",
+              "dynamic_variable": "sesion_id"
+            },
+            "conversacion_id": {
+              "type": "string",
+              "dynamic_variable": "system__conversation_id"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "tool_config": {
+      "type": "webhook",
+      "name": "validar_dato",
+      "description": "Revisa con las fuentes lo que la pyme te explicó sobre una duda y la deja en su perfil. El servidor decide el estado: validada (la prueba una fuente o un documento), explicada (lo dijo la pyme y no hay cómo probarlo) o abierta (falta algo). Úsala apenas la pyme responda una duda. Nunca digas que una duda quedó validada si esta herramienta no lo dice.",
+      "response_timeout_secs": 15,
+      "tool_error_handling_mode": "passthrough",
+      "pre_tool_speech": "auto",
+      "api_schema": {
+        "url": "{{URL_PUBLICA}}/tools/validar_dato",
+        "method": "POST",
+        "request_headers": {
+          "x-tool-secret": {
+            "secret_id": "{{SECRET_ID}}"
+          }
+        },
+        "request_body_schema": {
+          "type": "object",
+          "description": "Parámetros de validar_dato",
+          "required": [
+            "duda",
+            "lo_que_dice_la_pyme"
+          ],
+          "properties": {
+            "duda": {
+              "type": "string",
+              "description": "El id de la duda, tal como lo trae cruzar_fuentes. Ejemplos: \"T10\", \"R-COTIZACION\"."
+            },
+            "lo_que_dice_la_pyme": {
+              "type": "string",
+              "description": "Lo que respondió la pyme, en una frase y con sus palabras. Ejemplo: \"mucha gente paga en efectivo en el mesón\"."
+            },
+            "sesion_id": {
+              "type": "string",
+              "dynamic_variable": "sesion_id"
+            },
+            "conversacion_id": {
+              "type": "string",
+              "dynamic_variable": "system__conversation_id"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "tool_config": {
+      "type": "webhook",
+      "name": "marcar_duda",
+      "description": "Deja una duda como explicada por la pyme o como abierta, cuando no hay fuente con qué revisarla o la pyme prefiere responder después. No puede dejar una duda validada: eso lo hace solo validar_dato, con una fuente.",
+      "response_timeout_secs": 10,
+      "tool_error_handling_mode": "passthrough",
+      "pre_tool_speech": "auto",
+      "api_schema": {
+        "url": "{{URL_PUBLICA}}/tools/marcar_duda",
+        "method": "POST",
+        "request_headers": {
+          "x-tool-secret": {
+            "secret_id": "{{SECRET_ID}}"
+          }
+        },
+        "request_body_schema": {
+          "type": "object",
+          "description": "Parámetros de marcar_duda",
+          "required": [
+            "duda",
+            "estado",
+            "explicacion"
+          ],
+          "properties": {
+            "duda": {
+              "type": "string",
+              "description": "El id de la duda, tal como lo trae cruzar_fuentes. Ejemplos: \"T10\", \"R-COTIZACION\"."
+            },
+            "estado": {
+              "type": "string",
+              "enum": [
+                "explicada",
+                "abierta"
+              ],
+              "description": "\"explicada\" si la pyme lo explicó y no hay cómo probarlo; \"abierta\" si falta algo."
+            },
+            "explicacion": {
+              "type": "string",
+              "description": "Lo que dijo la pyme o lo que falta, en una frase. Ejemplo: \"la cotización la sube después\"."
+            },
+            "sesion_id": {
+              "type": "string",
+              "dynamic_variable": "sesion_id"
+            },
+            "conversacion_id": {
+              "type": "string",
+              "dynamic_variable": "system__conversation_id"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "tool_config": {
+      "type": "webhook",
+      "name": "pedir_documento",
+      "description": "Deja marcado en la cuenta de la pyme un documento para que lo suba después, cuando la pyme mencione algo que lo respaldaría (un contrato, una factura grande, un permiso) y no esté ya pedido. Las dudas abiertas ya dejan marcado su documento solas: no lo pidas dos veces.",
+      "response_timeout_secs": 10,
+      "tool_error_handling_mode": "passthrough",
+      "pre_tool_speech": "auto",
+      "api_schema": {
+        "url": "{{URL_PUBLICA}}/tools/pedir_documento",
+        "method": "POST",
+        "request_headers": {
+          "x-tool-secret": {
+            "secret_id": "{{SECRET_ID}}"
+          }
+        },
+        "request_body_schema": {
+          "type": "object",
+          "description": "Parámetros de pedir_documento",
+          "required": [
+            "que",
+            "para_que"
+          ],
+          "properties": {
+            "que": {
+              "type": "string",
+              "description": "Qué documento, en pocas palabras. Ejemplo: \"contrato con el casino de la empresa\"."
+            },
+            "para_que": {
+              "type": "string",
+              "description": "Para qué sirve, en una frase. Ejemplo: \"respalda ventas fijas de 1,2 millones al mes\"."
+            },
+            "duda": {
+              "type": "string",
+              "description": "La duda que ayuda a cerrar, si hay una, con el id que trae cruzar_fuentes. Ejemplo: \"T10\"."
+            },
+            "sesion_id": {
+              "type": "string",
+              "dynamic_variable": "sesion_id"
+            },
+            "conversacion_id": {
+              "type": "string",
+              "dynamic_variable": "system__conversation_id"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "tool_config": {
+      "type": "webhook",
+      "name": "ver_financistas",
+      "description": "Dice en qué bancos o financistas calza mejor la pyme según los requisitos públicos de cada uno (tamaño, antigüedad, ventas, monto, plazo y para qué es la plata). Úsala cuando ya revisaste las dudas o la pyme pregunta dónde pedir. Es una guía, no una aprobación.",
+      "response_timeout_secs": 10,
+      "tool_error_handling_mode": "passthrough",
+      "pre_tool_speech": "auto",
+      "api_schema": {
+        "url": "{{URL_PUBLICA}}/tools/ver_financistas",
+        "method": "POST",
+        "request_headers": {
+          "x-tool-secret": {
+            "secret_id": "{{SECRET_ID}}"
+          }
+        },
+        "request_body_schema": {
+          "type": "object",
+          "description": "Parámetros de ver_financistas",
+          "required": [],
+          "properties": {
+            "sesion_id": {
+              "type": "string",
+              "dynamic_variable": "sesion_id"
+            },
+            "conversacion_id": {
+              "type": "string",
+              "dynamic_variable": "system__conversation_id"
+            }
+          }
+        }
+      }
+    }
+  }
+]

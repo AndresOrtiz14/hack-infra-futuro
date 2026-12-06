@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Antesala · informe financiero</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --azul: #2B59FF; --rosa: #FF3EA5; --rosa-texto: #C8007A; --negro: #0A0A0A; --gris: #6B6B6B; --linea: #E6E6E6; --suave: #F6F6F6; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Geist, system-ui, sans-serif; color: var(--negro); background: #fff; }
+  .mono { font-family: 'Geist Mono', ui-monospace, monospace; }
+  header.barra { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 28px; border-bottom: 1px solid var(--linea); }
+  .marca { font-weight: 700; font-size: 20px; letter-spacing: -0.02em; }
+  .marca span { color: var(--azul); }
+  .aviso { font-size: 12px; color: var(--gris); }
+  .aviso.privado { background: var(--rosa); color: var(--negro); font-weight: 600; padding: 6px 12px; border-radius: 999px; }
+  main { max-width: 980px; margin: 0 auto; padding: 28px; }
+  h1 { font-size: 30px; letter-spacing: -0.02em; margin: 0 0 4px; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--gris); margin: 34px 0 12px; font-weight: 600; }
+  .sub { color: var(--gris); margin: 0; font-size: 14px; }
+  .frase { font-size: 19px; line-height: 1.45; margin: 22px 0 0; padding: 18px 20px; border-radius: 14px; background: var(--suave); }
+  .acciones { display: flex; gap: 10px; flex-wrap: wrap; }
+  button, a.boton { font: inherit; font-size: 14px; font-weight: 600; border-radius: 999px; padding: 9px 16px; cursor: pointer; border: 1px solid var(--negro); background: #fff; color: var(--negro); text-decoration: none; }
+  button.principal { background: var(--negro); color: #fff; }
+  .grilla { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+  .dato { border: 1px solid var(--linea); border-radius: 12px; padding: 12px 14px; }
+  .dato small { display: block; color: var(--gris); font-size: 12px; margin-bottom: 4px; }
+  .dato b { font-size: 18px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: right; padding: 7px 8px; border-bottom: 1px solid var(--linea); white-space: nowrap; }
+  th:first-child, td:first-child { text-align: left; white-space: normal; }
+  th { color: var(--gris); font-weight: 600; font-size: 12px; }
+  td small { display: block; color: var(--gris); font-size: 11px; font-weight: 400; }
+  .tabla { overflow-x: auto; border: 1px solid var(--linea); border-radius: 12px; padding: 4px 8px; }
+  .nota { font-size: 13px; color: var(--gris); margin: 8px 0 0; line-height: 1.45; }
+  .tarjeta { border: 1px solid var(--linea); border-radius: 12px; padding: 14px 16px; margin-bottom: 10px; break-inside: avoid; }
+  .tarjeta.validada, .tarjeta.revisado { border-color: var(--azul); }
+  .tarjeta.no_calza, .tarjeta.abierta { border-color: var(--rosa); }
+  .tarjeta .cabeza { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+  .tarjeta .titulo { font-weight: 600; }
+  .tarjeta p { margin: 6px 0 0; font-size: 14px; line-height: 1.45; color: var(--gris); }
+  .tarjeta p b { color: var(--negro); font-weight: 600; }
+  .pill { font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
+  .pill.validada, .pill.revisado { background: var(--azul); color: #fff; }
+  .pill.explicada, .pill.por_revisar, .pill.analizando { border: 1px solid var(--negro); }
+  .pill.abierta, .pill.no_calza { background: var(--rosa); color: var(--negro); }
+  .pill.por_subir { background: var(--suave); border: 1px dashed var(--gris); }
+  ul { margin: 6px 0 0; padding-left: 18px; font-size: 14px; line-height: 1.5; }
+  .ojo { color: var(--rosa-texto); }
+  .vacio { color: var(--gris); font-size: 14px; }
+  .error { color: var(--rosa-texto); }
+  .semaforo { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-left: 8px; vertical-align: middle; }
+  .semaforo.verde { background: #1FA45B; } .semaforo.amarillo { background: #F2B705; } .semaforo.rojo { background: #E5484D; }
+  .barra-area { height: 6px; border-radius: 3px; background: var(--azul); }
+  .estado-informe { margin: 12px 0 0; padding: 12px 16px; border-radius: 12px; font-size: 15px; line-height: 1.45; }
+  .estado-informe.si { background: var(--azul); color: #fff; font-weight: 600; }
+  .estado-informe.no { border: 1px solid var(--rosa); }
+  .estado-informe ul { margin-top: 4px; }
+  td.cuadre { white-space: normal; text-align: left; }
+  footer { margin-top: 36px; padding-top: 14px; border-top: 1px solid var(--linea); font-size: 12px; color: var(--gris); line-height: 1.6; }
+  @media print {
+    header.barra .acciones, .no-imprimir { display: none !important; }
+    main { padding: 0; }
+    .frase { background: none; border: 1px solid var(--linea); }
+    h2 { break-after: avoid; }
+  }
+</style>
+</head>
+<body>
+<header class="barra">
+  <div class="marca">Ante<span>sala</span></div>
+  <div class="acciones">
+    <a class="boton" id="volver" href="/">Volver</a>
+    <a class="boton" id="json" href="#" download>Bajar en JSON</a>
+    <button class="principal" id="imprimir">Imprimir o guardar en PDF</button>
+  </div>
+</header>
+<main id="informe"><p class="vacio">Cargando el informe…</p></main>
+
+<script type="module">
+const $ = (id) => document.getElementById(id);
+const clp = (n) => '$' + Math.round(n).toLocaleString('es-CL');
+const mm = (n) => (n / 1e6).toLocaleString('es-CL', { maximumFractionDigits: 1 });
+const MES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+const mesCorto = (m) => `${MES[Number(m.slice(5, 7)) - 1]} ${m.slice(2, 4)}`;
+const ETIQUETA = {
+  validada: 'Validada', explicada: 'Explicada', abierta: 'Abierta',
+  por_subir: 'Por subir', analizando: 'Leyendo', revisado: 'Revisado', no_calza: 'No calza', por_revisar: 'Lo revisa una persona',
+};
+const AREA = {
+  flujo_de_caja: 'Flujo de caja', uso_de_fondos_y_capacidad_de_pago: 'Uso de la plata y capacidad de pago', industria_y_negocio: 'Industria y negocio',
+  gestion_y_vision: 'Gestión', identidad_y_socios: 'Identidad y socios',
+};
+const ORIGEN = { modelo: 'del modelo de riesgo', regla: 'regla de Antesala', cruce: 'cruce de fuentes' };
+const coma = (n) => (n == null ? '—' : String(n).replace('.', ','));
+const LEIDO = { claude: 'leído con Claude', grabado: 'lectura grabada de la demo', sin_analizar: 'sin leer' };
+
+// Todo con textContent: el informe trae texto de documentos que subió la pyme.
+function el(tag, clase, texto) {
+  const e = document.createElement(tag);
+  if (clase) e.className = clase;
+  if (texto !== undefined && texto !== null) e.textContent = texto;
+  return e;
+}
+function con(padre, ...hijos) { for (const h of hijos) if (h) padre.append(h); return padre; }
+const titulo = (t) => el('h2', null, t);
+function dato(etiqueta, valor, mono = false) {
+  return con(el('div', 'dato'), el('small', null, etiqueta), el('b', mono ? 'mono' : null, valor));
+}
+function linea(etiqueta, valor) {
+  if (!valor) return null;
+  const p = el('p');
+  return con(p, el('b', null, `${etiqueta}: `), document.createTextNode(valor));
+}
+function tarjeta(clase, nombre, estado, ...cuerpo) {
+  const cabeza = con(el('div', 'cabeza'), el('span', 'titulo', nombre), estado ? el('span', `pill ${estado}`, ETIQUETA[estado] ?? estado) : null);
+  return con(el('div', `tarjeta ${estado ?? ''}`), cabeza, ...cuerpo);
+}
+
+function pintar(inf) {
+  const m = $('informe');
+  m.replaceChildren();
+  document.title = `Antesala · informe de ${inf.empresa.nombre}`;
+
+  const aviso = inf.privado
+    ? el('p', 'aviso privado no-imprimir', 'Prueba privada · datos reales de un cliente · no mostrar ni compartir')
+    : el('p', 'aviso', 'Demo · todos los datos son ficticios');
+  const fecha = new Date(inf.generado).toLocaleString('es-CL', { dateStyle: 'long', timeStyle: 'short' });
+  con(m, aviso, el('h1', null, `Informe financiero · ${inf.empresa.nombre}`), el('p', 'sub', `Armado por Antesala el ${fecha} · ${inf.version}`), el('p', 'frase', inf.resumen.frase));
+
+  // ¿Listo para compartir? Lo dice la auditoría: cada fuente cuadra con las demás o quedó aclarada, y no falta nada.
+  const aud = inf.auditoria;
+  if (aud) {
+    const caja = el('div', `estado-informe ${aud.listo ? 'si' : 'no'}`, aud.listo ? 'Listo para compartir: todo cuadra o quedó aclarado, y no falta nada por subir.' : 'Todavía no está listo:');
+    if (!aud.listo && aud.motivos.length) {
+      const ul = el('ul');
+      for (const x of aud.motivos) ul.append(el('li', null, x.charAt(0).toUpperCase() + x.slice(1) + '.'));
+      caja.append(ul);
+    }
+    m.append(caja);
+  }
+
+  // Calificación del modelo de riesgo
+  const cal = inf.calificacion;
+  if (cal) {
+    const nota = (c) => {
+      const b = el('b', 'mono', !c ? '—' : c.global == null ? 'Sin nota' : `${coma(c.global)} de 100`);
+      if (c?.semaforo) b.append(el('span', 'semaforo ' + c.semaforo));
+      return b;
+    };
+    const caja = (etiqueta, c, extra) => con(el('div', 'dato'), el('small', null, etiqueta), nota(c), extra ? el('small', null, extra) : null);
+    con(m, titulo('Calificación'), con(el('div', 'grilla'),
+      caja('Antes de la entrevista', cal.inicial, cal.inicial.tramo ? `tramo ${cal.inicial.tramo}` : null),
+      caja('Con lo aclarado', cal.final, cal.final?.tramo ? `tramo ${cal.final.tramo}` : null),
+      cal.filtro ? dato('Filtro del modelo', cal.filtro.pasa ? 'Pasa' : 'No pasa') : null,
+    ));
+    if (cal.filtro?.motivos?.length) m.append(el('p', 'nota', cal.filtro.motivos.join('; ')));
+    if (cal.areas?.length) {
+      const t = el('table');
+      con(t, con(el('tr'), el('th', null, 'Área'), el('th', null, 'Puntaje'), el('th', null, '')));
+      for (const a of cal.areas) {
+        const barra = el('div', 'barra-area');
+        barra.style.width = `${Math.max(2, Math.min(100, a.puntaje ?? 0))}%`;
+        con(t, con(el('tr'), el('td', null, AREA[a.area] ?? a.area), el('td', 'mono', coma(a.puntaje)), con(el('td'), barra)));
+      }
+      con(m, con(el('div', 'tabla'), t));
+    }
+  }
+
+  // Lo que revisamos: cada cuadre entre fuentes
+  if (aud?.controles?.length) {
+    const RESULTADO = { cuadra: 'Cuadra', sin_dato: 'Sin dato', no_cuadra: 'No cuadra' };
+    const t = el('table');
+    con(t, con(el('tr'), el('th', null, 'Qué revisamos'), el('th', null, 'Fuentes'), el('th', null, 'Resultado')));
+    for (const c of aud.controles) {
+      const que = con(el('td', 'cuadre'), document.createTextNode(c.que), el('small', null, c.detalle));
+      const res = c.resultado === 'no_cuadra' && c.aclarado ? `No cuadra · ${(ETIQUETA[c.aclarado] ?? c.aclarado).toLowerCase()}` : RESULTADO[c.resultado] ?? c.resultado;
+      const pill = el('span', `pill ${c.resultado === 'cuadra' ? 'validada' : c.resultado === 'no_cuadra' ? (c.aclarado === 'abierta' ? 'abierta' : 'explicada') : 'por_subir'}`, res);
+      con(t, con(el('tr'), que, el('td', 'cuadre', c.fuentes.join(' y ')), con(el('td'), pill)));
+    }
+    const cuantos = aud.controles.filter((c) => c.resultado === 'cuadra').length;
+    con(m, titulo('Lo que revisamos'), el('p', 'nota', `${cuantos} de ${aud.controles.length} cuadres entre las fuentes calzan.`), con(el('div', 'tabla'), t));
+  }
+
+  // Pedido y empresa
+  const p = inf.pedido;
+  con(m, titulo('Lo que pide'), con(el('div', 'grilla'),
+    dato('Monto', clp(p.monto), true),
+    dato('Plazo', `${p.plazoMeses} meses`, true),
+    dato('Para', p.para),
+    dato('Cotización', p.cotizacion ? 'Subida y revisada' : 'Falta'),
+  ));
+  const e = inf.empresa;
+  con(m, titulo('La empresa'), con(el('div', 'grilla'),
+    dato('Rubro', e.rubro || '—'),
+    dato('Antigüedad', e.antiguedadMeses != null ? `${Math.floor(e.antiguedadMeses / 12)} años ${e.antiguedadMeses % 12} meses` : '—'),
+    dato('Tamaño', e.tamano ? `${e.tamano}${e.ventasUfAnual ? ` (${Math.round(e.ventasUfAnual).toLocaleString('es-CL')} UF al año)` : ''}` : '—'),
+    dato('Identidad', e.identidadVerificada ? 'Verificada' : 'Sin verificar'),
+  ));
+
+  // Ventas
+  const v = inf.ventas;
+  con(m, titulo('Ventas por fuente (millones de pesos)'));
+  if (v.series.length) {
+    const t = el('table', 'mono');
+    const cab = con(el('tr'), el('th', null, 'Fuente'), ...v.meses.map((x) => el('th', null, mesCorto(x))), el('th', null, 'Promedio'));
+    const filas = v.series.map((s) => con(el('tr'),
+      con(el('td'), document.createTextNode(s.fuente), el('small', null, s.mide + (s.mesesConDato < v.meses.length ? ` · ${s.mesesConDato} meses con dato` : ''))),
+      ...s.porMes.map((x) => el('td', null, x > 0 ? mm(x) : '—')),
+      el('td', null, mm(s.promedio)),
+    ));
+    con(m, con(el('div', 'tabla'), con(t, el('thead'), cab, ...filas)));
+  } else {
+    m.append(el('p', 'vacio', 'No hay series de ventas.'));
+  }
+  const notas = [];
+  if (v.declaradoMes) notas.push(`Declaró vender ${clp(v.declaradoMes)} al mes.`);
+  if (v.ultimosTresMesesSii) notas.push(`En el SII, los últimos tres meses promedian ${clp(v.ultimosTresMesesSii)}.`);
+  if (v.caida) notas.push(`Las ventas en el SII bajan de ${clp(v.caida.antes)} al mes${v.caida.hasta ? ` (hasta ${mesCorto(v.caida.hasta)})` : ''} a ${clp(v.caida.ultimos)} al mes en los últimos tres meses.`);
+  if (notas.length) m.append(el('p', 'nota', notas.join(' ')));
+
+  // Dudas
+  con(m, titulo('Las dudas y cómo quedaron'));
+  const docs = new Map(inf.documentos.map((d) => [d.pendiente, d]));
+  for (const d of inf.dudas) {
+    const respaldos = d.documentos.map((id) => docs.get(id)?.archivo).filter(Boolean).join(', ');
+    m.append(tarjeta(d.estado, `${d.titulo}`, d.estado,
+      el('p', null, d.queNoCalza),
+      linea('Origen', `${ORIGEN[d.origen] ?? d.origen}${d.severidad ? `, prioridad ${d.severidad}` : ''} · ${d.id}`),
+      d.origen === 'modelo' ? linea('Dato del modelo', d.dato) : null,
+      linea('Con qué', d.conQue),
+      linea('Lo que dijo la pyme', d.loQueDijo),
+      linea('Documento', respaldos),
+    ));
+  }
+  if (!inf.dudas.length) m.append(el('p', 'vacio', 'Todavía no hay dudas.'));
+
+  // Documentos
+  con(m, titulo('Documentos que subió'));
+  for (const d of inf.documentos) {
+    const x = d.datos ?? {};
+    const extra = [];
+    if (x.proveedor) extra.push(linea('Proveedor', x.proveedor));
+    if (typeof x.total_clp === 'number') extra.push(linea('Total', `${clp(x.total_clp)}${x.incluye_iva ? ' con IVA' : ''}`));
+    if (Array.isArray(x.items) && x.items.length) {
+      extra.push(con(el('ul'), ...x.items.map((i) => el('li', null, `${i.descripcion}${typeof i.monto_clp === 'number' ? ` · ${clp(i.monto_clp)}` : ''}`))));
+    }
+    if (Array.isArray(x.meses) && x.meses.length) {
+      extra.push(con(el('ul'), ...x.meses.map((i) => el('li', null, `${mesCorto(i.mes)} · ${clp(i.monto_clp)}`))));
+    }
+    if (x.clase && typeof x.cuotas === 'number') extra.push(linea('Convenio', `${x.cuotas} cuotas${x.cuota_clp ? ` de ${clp(x.cuota_clp)}` : ''}`));
+    m.append(tarjeta(d.estado, d.titulo, d.estado,
+      el('p', null, `${d.archivo} · ${LEIDO[d.leidoCon] ?? d.leidoCon}`),
+      linea('Qué es', d.resumen),
+      linea('Revisión', d.revision),
+      ...extra,
+    ));
+  }
+  if (!inf.documentos.length) m.append(el('p', 'vacio', 'Todavía no sube documentos.'));
+
+  // Lo que falta
+  if (inf.faltan.length) {
+    con(m, titulo('Lo que falta subir'));
+    for (const f of inf.faltan) m.append(tarjeta(f.estado, `${f.titulo}${f.obligatorio ? '' : ' (opcional)'}`, f.estado, el('p', null, f.paraQue)));
+  }
+
+  // Obligaciones y socios
+  const o = inf.obligaciones;
+  con(m, titulo('Obligaciones con el Estado'), con(el('div', 'grilla'),
+    dato('Deuda con la Tesorería sin convenio', o.deudaTesoreriaSinConvenio == null ? '—' : clp(o.deudaTesoreriaSinConvenio), true),
+    dato('Declaraciones de IVA (F29) que faltan', o.f29PeriodosFaltantes == null ? '—' : String(o.f29PeriodosFaltantes), true),
+    dato('Observaciones vigentes en el SII', o.observacionesSii == null ? '—' : String(o.observacionesSii), true),
+  ));
+  if (inf.socios.length) {
+    con(m, titulo('Socios'));
+    const t = el('table');
+    con(t, con(el('tr'), el('th', null, 'Socio'), el('th', null, 'Participación'), el('th', null, 'Sanciones CMF'), el('th', null, 'En la carpeta tributaria')));
+    for (const s of inf.socios) {
+      con(t, con(el('tr'), el('td', null, s.nombre), el('td', 'mono', `${s.porcentaje}%`), el('td', s.sancionesCmf ? 'mono ojo' : 'mono', String(s.sancionesCmf)), el('td', null, s.validadoEnCarpeta ? 'Sí' : 'No')));
+    }
+    con(m, con(el('div', 'tabla'), t));
+  }
+
+  // Financistas
+  con(m, titulo('Dónde tiene más chance (guía)'));
+  for (const f of inf.financistas) {
+    m.append(tarjeta('', f.nombre, null,
+      f.porQue.length ? con(el('ul'), ...f.porQue.map((x) => el('li', null, x))) : null,
+      f.ojo.length ? con(el('ul', 'ojo'), ...f.ojo.map((x) => el('li', null, x))) : null,
+      f.documentos.length ? linea('Pide', f.documentos.join(', ')) : null,
+    ));
+  }
+  if (!inf.financistas.length) m.append(el('p', 'vacio', 'Ningún financista calza con este perfil.'));
+
+  // Fuentes
+  con(m, titulo('De dónde salen los datos'));
+  const tf = el('table', 'mono');
+  con(tf, con(el('tr'), el('th', null, 'Fuente'), el('th', null, 'Respondió'), el('th', null, 'Modo'), el('th', null, 'Tiempo')));
+  for (const f of inf.fuentes) con(tf, con(el('tr'), el('td', null, f.nombre), el('td', f.ok ? null : 'ojo', f.ok ? 'Sí' : 'No'), el('td', null, f.source), el('td', null, `${f.ms} ms`)));
+  con(m, con(el('div', 'tabla'), tf));
+  if (inf.conversaciones.length) m.append(el('p', 'nota', `Entrevista por voz: ${inf.conversaciones.join(', ')}.`));
+
+  con(m, con(el('footer'), ...inf.avisos.map((a) => el('div', null, a))));
+}
+
+const sesion = new URLSearchParams(location.search).get('sesion');
+$('imprimir').onclick = () => window.print();
+if (!sesion || !/^[A-Za-z0-9_-]{1,64}$/.test(sesion)) {
+  $('informe').replaceChildren(el('p', 'error', 'Falta la sesión: entra al informe desde la pantalla del asistente.'));
+} else {
+  $('volver').href = `/?sesion=${encodeURIComponent(sesion)}`;
+  $('json').href = `/api/sesion/${encodeURIComponent(sesion)}/informe`;
+  $('json').download = `informe-${sesion}.json`;
+  fetch(`/api/sesion/${encodeURIComponent(sesion)}/informe`)
+    .then(async (r) => {
+      const j = await r.json();
+      if (!r.ok) throw new Error(j.error ?? `respondió ${r.status}`);
+      pintar(j);
+    })
+    .catch((err) => $('informe').replaceChildren(el('p', 'error', `No se pudo armar el informe: ${err.message}`)));
+}
+</script>
+</body>
+</html>

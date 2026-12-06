@@ -1,0 +1,26 @@
+{
+  "name": "entrevista-antesala",
+  "private": true,
+  "type": "module",
+  "description": "Asistente financiero de voz (ElevenLabs) para la pyme: aclara las dudas del cruce de fuentes, marca lo que falta subir, lee los documentos con Claude y arma el informe financiero. Node 22.6 o más.",
+  "scripts": {
+    "servidor": "node --experimental-strip-types --no-warnings --env-file-if-exists=../senales/.env --env-file-if-exists=.env src/servidor.ts",
+    "grabado": "USE_MOCKS=1 node --experimental-strip-types --no-warnings src/servidor.ts",
+    "privado": "CASO=privado MODO_FAPRO=real MODO_HIGESTIO=real MODO_CROMA=real MODO_PAYKU=real MODO_FINTOC=real MODO_CLAUDE=grabado node --experimental-strip-types --no-warnings --env-file-if-exists=../senales/.env --env-file-if-exists=.env src/servidor.ts",
+    "probar": "node --experimental-strip-types --no-warnings --test --test-concurrency=1 pruebas/agente.prueba.ts",
+    "respaldo": "node --experimental-strip-types --no-warnings scripts/grabar-respaldo.ts",
+    "config": "node --experimental-strip-types --no-warnings scripts/armar-config.ts",
+    "elevenlabs": "node --experimental-strip-types --no-warnings --env-file-if-exists=../senales/.env --env-file-if-exists=.env scripts/elevenlabs.ts",
+    "financistas": "cp ../../demo/fixtures/requisitos-credito/financistas.json datos/financistas.json",
+    "tipos": "tsc -p tsconfig.json",
+    "cotizacion-demo": "node --experimental-strip-types --no-warnings scripts/armar-cotizacion-demo.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "typescript": "^5.9.3"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "nota": "Lectura grabada de public/demo/cotizacion-horno-ficticia.pdf (la arma scripts/armar-cotizacion-demo.ts).",
+  "tipo": "cotizacion",
+  "datos": {
+    "es_lo_que_se_pidio": true,
+    "a_nombre_de": "Panadería Los Aromos SpA",
+    "fecha": "2026-11-28",
+    "resumen": "Cotización de Hornos del Sur por un horno rotativo a gas de 18 bandejas, con instalación y capacitación, por $ 14.875.000 con IVA.",
+    "proveedor": "Hornos del Sur Ltda.",
+    "vigencia_dias": 30,
+    "items": [
+      {
+        "descripcion": "Horno rotativo a gas, 18 bandejas, acero inoxidable",
+        "monto_clp": 11700000
+      },
+      {
+        "descripcion": "Instalación y conexión a la red de gas",
+        "monto_clp": 520000
+      },
+      {
+        "descripcion": "Capacitación de uso y primera mantención",
+        "monto_clp": 280000
+      }
+    ],
+    "total_clp": 14875000,
+    "incluye_iva": true
+  }
+}

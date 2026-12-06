@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Antesala · aclara tus dudas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --azul: #2B59FF; --rosa: #FF3EA5; --rosa-texto: #C8007A; --negro: #0A0A0A; --gris: #6B6B6B; --linea: #E6E6E6; --suave: #F6F6F6; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Geist, system-ui, sans-serif; color: var(--negro); background: #fff; }
+  .mono { font-family: 'Geist Mono', ui-monospace, monospace; }
+  header { display: flex; align-items: center; justify-content: space-between; padding: 18px 28px; border-bottom: 1px solid var(--linea); }
+  .marca { font-weight: 700; font-size: 20px; letter-spacing: -0.02em; }
+  .marca span { color: var(--azul); }
+  .aviso { font-size: 12px; color: var(--gris); }
+  main { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 28px; padding: 28px; max-width: 1240px; margin: 0 auto; }
+  @media (max-width: 880px) { main { grid-template-columns: 1fr; } }
+  h1 { font-size: 28px; letter-spacing: -0.02em; margin: 0 0 6px; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--gris); margin: 0 0 12px; font-weight: 600; }
+  .sub { color: var(--gris); margin: 0 0 20px; line-height: 1.45; }
+  .tarjeta { border: 1px solid var(--linea); border-radius: 14px; padding: 18px; background: #fff; }
+  .pedido { display: flex; gap: 22px; flex-wrap: wrap; margin-bottom: 18px; }
+  .pedido div { min-width: 120px; }
+  .pedido b { display: block; font-size: 20px; }
+  .pedido small { color: var(--gris); }
+  .acciones { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin: 18px 0; }
+  button { font: inherit; font-weight: 600; border-radius: 999px; padding: 13px 22px; cursor: pointer; border: 1px solid var(--negro); background: #fff; color: var(--negro); }
+  button.principal { background: var(--negro); color: #fff; }
+  button:disabled { opacity: 0.45; cursor: default; }
+  .enlace { background: none; border: none; padding: 0; color: var(--azul); text-decoration: underline; font-weight: 500; }
+  .estado { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--gris); }
+  .punto { width: 10px; height: 10px; border-radius: 50%; background: var(--linea); }
+  .estado[data-modo="escucha"] .punto { background: var(--azul); }
+  .estado[data-modo="habla"] .punto { background: var(--rosa); animation: latido 0.9s infinite; }
+  @keyframes latido { 50% { transform: scale(1.5); } }
+  .pago { font-size: 13px; color: var(--gris); }
+  .charla { display: flex; flex-direction: column; gap: 10px; min-height: 260px; max-height: 56vh; overflow-y: auto; padding: 4px 2px; }
+  .vacio { color: var(--gris); font-size: 14px; }
+  .msj { max-width: 86%; padding: 10px 14px; border-radius: 14px; line-height: 1.45; font-size: 15px; }
+  .msj.agente { background: var(--suave); align-self: flex-start; border-top-left-radius: 4px; }
+  .msj.carla { background: var(--negro); color: #fff; align-self: flex-end; border-top-right-radius: 4px; }
+  .msj small { display: block; font-size: 11px; opacity: 0.6; margin-bottom: 2px; }
+  .herr { align-self: flex-start; font-size: 12px; color: var(--azul); border: 1px solid var(--azul); border-radius: 999px; padding: 3px 10px; }
+  .dudas { display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px; }
+  .duda { border: 1px solid var(--linea); border-radius: 12px; padding: 14px; transition: border-color 0.3s; }
+  .duda header, .pendiente header { all: unset; display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+  .duda .titulo { font-weight: 600; }
+  .duda p { margin: 6px 0 0; font-size: 14px; line-height: 1.4; color: var(--gris); }
+  .duda .con { color: var(--negro); }
+  .pill { font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
+  .pill.validada { background: var(--azul); color: #fff; }
+  .pill.explicada { border: 1px solid var(--negro); }
+  .pill.abierta { background: var(--rosa); color: var(--negro); }
+  .duda.validada { border-color: var(--azul); }
+  .pendientes { display: flex; flex-direction: column; gap: 12px; margin-bottom: 12px; }
+  .pendiente { border: 1px dashed var(--gris); border-radius: 12px; padding: 14px; }
+  .pendiente .titulo { font-weight: 600; }
+  .pendiente p { margin: 6px 0 0; font-size: 14px; line-height: 1.4; color: var(--gris); }
+  .pendiente .con { color: var(--negro); }
+  .pendiente.revisado { border: 1px solid var(--azul); }
+  .pendiente.no_calza { border: 1px solid var(--rosa); }
+  .pendiente .archivo { font-size: 12px; }
+  .pendiente .error { color: var(--rosa-texto); }
+  .subir { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; margin-top: 12px; }
+  button.chico { padding: 8px 14px; font-size: 14px; }
+  .pill.revisado { background: var(--azul); color: #fff; }
+  .pill.por_subir { border: 1px dashed var(--negro); }
+  .pill.analizando, .pill.por_revisar { border: 1px solid var(--negro); }
+  .pill.no_calza { background: var(--rosa); color: var(--negro); }
+  .informe { display: inline-block; margin: 4px 0 24px; font-weight: 600; color: var(--azul); }
+  .listo { margin: 4px 0 0; font-size: 13px; line-height: 1.4; }
+  .listo.si { color: var(--azul); font-weight: 600; }
+  .listo.no { color: var(--gris); }
+  .traza { font-size: 12px; line-height: 1.5; max-height: 34vh; overflow-y: auto; background: var(--suave); border-radius: 12px; padding: 12px; }
+  .traza div { display: grid; grid-template-columns: 64px 92px 1fr; gap: 8px; padding: 2px 0; }
+  .traza .k-tool_call { color: var(--negro); }
+  .traza .k-tool_result { color: var(--azul); }
+  .traza .k-error { color: var(--rosa-texto); }
+  .traza .k-llm { color: var(--gris); }
+  .aviso.privado { background: var(--rosa); color: var(--negro); font-weight: 600; padding: 6px 12px; border-radius: 999px; }
+  .pie { font-size: 12px; color: var(--gris); margin-top: 18px; line-height: 1.5; }
+  .semaforo { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-left: 6px; vertical-align: middle; }
+  .semaforo.verde { background: #1FA45B; } .semaforo.amarillo { background: #F2B705; } .semaforo.rojo { background: #E5484D; }
+  #resumen { margin: 0 0 4px; font-size: 14px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="marca">Ante<span>sala</span></div>
+  <div class="aviso" id="aviso">Demo · todos los datos son ficticios · Payku en modo de prueba</div>
+</header>
+<main>
+  <section>
+    <h1>Aclara tus dudas con el asistente financiero</h1>
+    <p class="sub" id="bajada">Al cruzar tus datos quedaron unas dudas que un banco te preguntaría. Conversa por voz con el asistente y quedan aclaradas en tu perfil.</p>
+
+    <div class="tarjeta">
+      <div class="pedido">
+        <div><small>Empresa</small><b id="empresa">Panadería Los Aromos SpA</b></div>
+        <div><small>Pide</small><b id="monto" class="mono">$15.000.000</b></div>
+        <div><small>Plazo</small><b id="plazo" class="mono">24 meses</b></div>
+        <div><small>Para</small><b id="para" style="font-size:16px">un segundo horno industrial</b></div>
+        <div id="cajaNota" hidden><small>Calificación</small><b id="nota" class="mono"></b></div>
+      </div>
+      <p class="sub" id="resumen" hidden></p>
+      <div class="acciones">
+        <button class="principal" id="hablar">Pagar y hablar</button>
+        <button id="colgar" hidden>Terminar</button>
+        <span class="estado" id="estado" data-modo=""><span class="punto"></span><span id="estadoTexto">Listo para empezar</span></span>
+      </div>
+      <div class="pago" id="pago"></div>
+      <div class="pie" id="pieGrabada"><button class="enlace" id="verGrabada">Ver la entrevista grabada</button> · sirve de respaldo si falla la conexión.</div>
+    </div>
+
+    <h2 style="margin-top:26px">Conversación</h2>
+    <div class="charla" id="charla"><div class="vacio">Aquí aparece lo que dicen tú y el asistente.</div></div>
+  </section>
+
+  <aside>
+    <h2>Tus dudas</h2>
+    <div class="dudas" id="dudas"><div class="vacio">Se cargan al empezar.</div></div>
+    <h2>Lo que falta subir</h2>
+    <div class="pendientes" id="pendientes"><div class="vacio">Si en la conversación falta un documento, queda marcado aquí para que lo subas.</div></div>
+    <p class="listo" id="listo" hidden></p>
+    <a class="informe" id="verInforme" href="/informe" target="_blank" hidden>Ver el informe financiero →</a>
+    <h2>Trace</h2>
+    <div class="traza mono" id="traza"><div style="display:block" class="vacio">Cada llamada a una herramienta queda aquí.</div></div>
+    <p class="pie">El asistente no promete créditos: la decisión de prestar la toma siempre una persona del banco o del financista. Cada cifra que dice viene de una herramienta.</p>
+  </aside>
+</main>
+
+<script type="module">
+const $ = (id) => document.getElementById(id);
+const clp = (n) => '$' + Math.round(n).toLocaleString('es-CL');
+const ETIQUETA = { validada: 'Validada', explicada: 'Explicada', abierta: 'Abierta' };
+const ESTADO_DOC = { por_subir: 'Por subir', analizando: 'Leyendo…', revisado: 'Revisado', no_calza: 'No calza', por_revisar: 'Lo revisa una persona' };
+const VACIO_PEND = 'Si en la conversación falta un documento, queda marcado aquí para que lo subas.';
+
+let sesionId = new URLSearchParams(location.search).get('sesion');
+let conversacion = null;
+let sondeo = null;
+let enGrabacion = false;
+let privado = false;
+let firmaPend = '';
+
+function el(tag, clase, texto) {
+  const e = document.createElement(tag);
+  if (clase) e.className = clase;
+  if (texto !== undefined) e.textContent = texto;
+  return e;
+}
+
+function estado(texto, modo = '') {
+  $('estadoTexto').textContent = texto;
+  $('estado').dataset.modo = modo;
+}
+
+function decir(quien, texto) {
+  const charla = $('charla');
+  charla.querySelector('.vacio')?.remove();
+  const m = el('div', 'msj ' + (quien === 'agente' ? 'agente' : 'carla'));
+  m.append(el('small', '', quien === 'agente' ? 'Asistente' : 'Tú'), document.createTextNode(texto));
+  charla.append(m);
+  charla.scrollTop = charla.scrollHeight;
+}
+
+function herramienta(nombre, ms) {
+  const charla = $('charla');
+  charla.append(el('div', 'herr mono', `${nombre}${ms !== undefined ? ` · ${ms} ms` : ''}`));
+  charla.scrollTop = charla.scrollHeight;
+}
+
+function pintarDudas(dudas) {
+  if (!dudas?.length) return;
+  const caja = $('dudas');
+  // En pantalla van numeradas; el id (T10, R-COTIZACION…) es para las herramientas.
+  caja.replaceChildren(...dudas.map((d, i) => {
+    const c = el('div', 'duda ' + d.estado);
+    const h = el('header');
+    h.append(el('span', 'titulo', `${i + 1} · ${d.titulo}`), el('span', 'pill ' + d.estado, ETIQUETA[d.estado] ?? d.estado));
+    c.append(h, el('p', '', d.queNoCalza));
+    if (d.conQue) c.append(el('p', 'con', d.conQue));
+    return c;
+  }));
+}
+
+function pintarTraza(traza) {
+  if (!traza?.length) return;
+  const caja = $('traza');
+  const abajo = caja.scrollTop + caja.clientHeight >= caja.scrollHeight - 8;
+  caja.replaceChildren(...traza.map((e) => {
+    const f = el('div', 'k-' + e.kind);
+    const hora = (e.t ?? '').slice(11, 19);
+    const det = e.detail ? (e.detail.texto ?? e.detail.error ?? JSON.stringify(e.detail)) : '';
+    f.append(el('span', '', hora), el('span', '', e.kind), el('span', '', `${e.name}${det ? ' · ' + String(det).slice(0, 140) : ''}`));
+    return f;
+  }));
+  if (abajo) caja.scrollTop = caja.scrollHeight;
+}
+
+// Se repinta solo si algo cambió: si no, el sondeo de 1,5 s le borra a la pyme el archivo que está eligiendo.
+function pintarPendientes(pendientes, soloVer = false) {
+  if (!pendientes) return;
+  const firma = JSON.stringify([soloVer, sesionId, pendientes.map((p) => [p.id, p.estado, p.revision, p.obligatorio])]);
+  if (firma === firmaPend) return;
+  firmaPend = firma;
+  const caja = $('pendientes');
+  if (!pendientes.length) return caja.replaceChildren(el('div', 'vacio', VACIO_PEND));
+  caja.replaceChildren(...pendientes.map((p) => {
+    const c = el('div', 'pendiente ' + p.estado);
+    const h = el('header');
+    h.append(el('span', 'titulo', p.titulo + (p.obligatorio ? '' : ' (opcional)')), el('span', 'pill ' + p.estado, ESTADO_DOC[p.estado] ?? p.estado));
+    c.append(h, el('p', '', p.paraQue));
+    if (p.documento) c.append(el('p', 'archivo mono', `${p.documento.nombre} · ${Math.max(1, Math.round(p.documento.bytes / 1024))} KB`));
+    if (p.revision) c.append(el('p', 'con', p.revision));
+    if (!soloVer && sesionId && ['por_subir', 'no_calza', 'por_revisar'].includes(p.estado)) {
+      const fila = el('div', 'subir');
+      const input = el('input');
+      input.type = 'file';
+      input.accept = 'application/pdf,image/png,image/jpeg,image/webp';
+      input.hidden = true;
+      input.onchange = () => input.files[0] && subir(c, p.id, input.files[0], input.files[0].name);
+      const b = el('button', 'chico', p.documento ? 'Subir otro' : 'Subir PDF o foto');
+      b.onclick = () => input.click();
+      fila.append(input, b);
+      if (p.tipo === 'cotizacion' && !privado) {
+        const ej = el('button', 'enlace', 'Usar la cotización de ejemplo');
+        ej.onclick = async () => {
+          const r = await fetch('/demo/cotizacion-horno-ficticia.pdf');
+          if (r.ok) subir(c, p.id, await r.blob(), 'cotizacion-horno-ficticia.pdf');
+        };
+        fila.append(ej);
+      }
+      c.append(fila);
+    }
+    return c;
+  }));
+}
+
+async function subir(tarjeta, pid, archivo, nombre) {
+  const lugar = [...$('pendientes').children].indexOf(tarjeta);
+  tarjeta.querySelector('.subir')?.replaceChildren(el('span', 'pill analizando', 'Leyendo el documento…'));
+  tarjeta.querySelector('.error')?.remove();
+  try {
+    const r = await fetch(`/api/sesion/${encodeURIComponent(sesionId)}/pendientes/${encodeURIComponent(pid)}/documento`, {
+      method: 'POST',
+      headers: { 'Content-Type': archivo.type || 'application/octet-stream', 'x-nombre-archivo': encodeURIComponent(nombre) },
+      body: archivo,
+    });
+    const j = await r.json();
+    if (!r.ok) throw new Error(j.error ?? `respondió ${r.status}`);
+    firmaPend = '';
+    pintarSesion(j.sesion);
+  } catch (e) {
+    firmaPend = '';
+    await leerSesion();
+    $('pendientes').children[lugar]?.append(el('p', 'error', `No se pudo subir: ${e.message}`));
+  }
+}
+
+// La calificación del modelo de riesgo: la primera y, apenas cambia una duda, la de después.
+const coma = (n) => String(n).replace('.', ',');
+function pintarNota(s) {
+  const c = s.calificacion;
+  if (!c?.inicial) return;
+  const nota = $('nota');
+  const punto = (sem) => el('span', 'semaforo ' + (sem ?? ''));
+  // Sin nota (el modelo no califica, por ejemplo a una persona natural sin representante legal): solo el semáforo.
+  const texto = (g) => (g == null ? 'Sin nota' : coma(g));
+  nota.replaceChildren(document.createTextNode(texto(c.inicial.global)), punto(c.inicial.semaforo));
+  if (c.final && (c.final.global !== c.inicial.global || c.final.semaforo !== c.inicial.semaforo)) nota.append(document.createTextNode(` → ${texto(c.final.global)}`), punto(c.final.semaforo));
+  $('cajaNota').hidden = false;
+  if (s.resumen && s.requiereEntrevista === false) {
+    $('resumen').textContent = s.resumen;
+    $('resumen').hidden = false;
+  }
+}
+
+function pintarSesion(s) {
+  $('empresa').textContent = s.empresa;
+  if (s.pedido) {
+    $('monto').textContent = clp(s.pedido.monto);
+    $('plazo').textContent = `${s.pedido.plazoMeses} meses`;
+    $('para').textContent = s.pedido.para;
+  }
+  pintarDudas(s.dudas);
+  pintarNota(s);
+  pintarPendientes(s.pendientes);
+  pintarTraza(s.traza);
+  if (s.id) {
+    $('verInforme').href = `/informe?sesion=${encodeURIComponent(s.id)}`;
+    $('verInforme').hidden = !s.dudas?.length && s.requiereEntrevista !== false;
+  }
+  // Lo que dice la auditoría del analista: si el informe ya se puede compartir y, si no, por qué.
+  const inf = s.informe;
+  $('listo').hidden = !inf || $('verInforme').hidden;
+  if (inf) {
+    $('listo').className = `listo ${inf.listo ? 'si' : 'no'}`;
+    $('listo').textContent = inf.listo ? 'Todo cuadra: el informe está listo para compartir.' : `El informe todavía no está listo: ${inf.motivos.join('; ')}.`;
+  }
+}
+
+async function leerSesion() {
+  if (!sesionId || enGrabacion) return;
+  const r = await fetch(`/api/sesion/${encodeURIComponent(sesionId)}`);
+  if (r.ok) pintarSesion(await r.json());
+}
+
+function vigilar(on) {
+  clearInterval(sondeo);
+  sondeo = on ? setInterval(leerSesion, 1500) : null;
+}
+
+async function pedirToken() {
+  for (let i = 0; i < 100; i++) {
+    const r = await fetch(`/api/token?sesion=${encodeURIComponent(sesionId)}`);
+    if (r.status !== 402) return r.json();
+    estado('Esperando el pago…');
+    await new Promise((ok) => setTimeout(ok, 3000));
+  }
+  throw new Error('El pago no se confirmó.');
+}
+
+async function hablar() {
+  $('hablar').disabled = true;
+  $('verGrabada').disabled = true;
+  try {
+    estado('Creando el cobro…');
+    const r = await fetch('/api/sesion', { method: 'POST' });
+    const s = await r.json();
+    if (!r.ok) throw new Error(s.error ?? 'No se pudo crear la sesión.');
+    sesionId = s.id;
+    history.replaceState(null, '', `?sesion=${encodeURIComponent(sesionId)}`);
+    pintarSesion(s);
+    if (s.sinEntrevista) {
+      // Todo calza: no se cobra, no se conversa y no se pide nada.
+      estado('Todo calza: no hace falta conversar');
+      $('pago').textContent = s.resumen ?? '';
+      $('verInforme').hidden = false;
+      $('listo').hidden = !s.informe;
+      return;
+    }
+    if (s.cobro?.simulado) {
+      $('pago').textContent = `Pago de prueba por ${clp(s.cobro.monto)} aprobado (Payku, simulado).`;
+    } else if (s.cobro?.url) {
+      $('pago').textContent = `Paga ${clp(s.cobro.monto)} en Payku (sandbox) en la pestaña que se abrió.`;
+      window.open(s.cobro.url, '_blank', 'noopener');
+    }
+    vigilar(true);
+    const t = await pedirToken();
+    if (!t.token) {
+      $('pago').textContent += ' ' + (t.motivo ?? 'Sin conexión a ElevenLabs: se muestra la entrevista grabada.');
+      return grabacion();
+    }
+    estado('Conectando…');
+    const { Conversation } = await import('https://cdn.jsdelivr.net/npm/@elevenlabs/client@1.39.1/+esm');
+    conversacion = await Conversation.startSession({
+      conversationToken: t.token,
+      connectionType: 'webrtc',
+      dynamicVariables: t.variables,
+      onConnect: () => { estado('Te escucha', 'escucha'); $('colgar').hidden = false; },
+      onModeChange: ({ mode }) => estado(mode === 'speaking' ? 'Hablando' : 'Te escucha', mode === 'speaking' ? 'habla' : 'escucha'),
+      onMessage: (m) => decir(m.source === 'ai' ? 'agente' : 'carla', m.message),
+      onError: (msg) => { console.error(msg); $('pago').textContent = 'Error de la conexión: ' + msg; },
+      onDisconnect: () => terminar(),
+    });
+  } catch (e) {
+    console.error(e);
+    estado('No se pudo conectar');
+    $('pago').textContent = (e?.message ?? String(e)) + ' Puedes ver la entrevista grabada.';
+    $('hablar').disabled = false;
+    $('verGrabada').disabled = false;
+  }
+}
+
+async function terminar() {
+  $('colgar').hidden = true;
+  estado('Terminó');
+  const c = conversacion;
+  conversacion = null;
+  if (c) await c.endSession().catch(() => {});
+  await leerSesion();
+  setTimeout(() => { leerSesion(); vigilar(false); }, 4000);
+  $('hablar').disabled = false;
+  $('verGrabada').disabled = false;
+}
+
+async function grabacion() {
+  vigilar(false);
+  enGrabacion = true;
+  $('hablar').disabled = true;
+  $('verGrabada').disabled = true;
+  const r = await fetch('/api/grabacion');
+  if (!r.ok) { estado('Falta grabar el respaldo'); return; }
+  const g = await r.json();
+  // En paralelo, una sesión con las mismas herramientas: al terminar se puede subir lo marcado y ver el informe.
+  const grabada = fetch('/api/sesion/grabada', { method: 'POST' }).then((x) => (x.ok ? x.json() : null)).catch(() => null);
+  $('verInforme').hidden = true;
+  $('listo').hidden = true;
+  $('charla').replaceChildren();
+  $('traza').replaceChildren();
+  const traza = [];
+  estado('Entrevista grabada', 'escucha');
+  const inicio = performance.now();
+  for (const p of g.pasos) {
+    const espera = p.ms - (performance.now() - inicio);
+    if (espera > 0) await new Promise((ok) => setTimeout(ok, espera));
+    if (p.quien === 'herramienta') {
+      herramienta(p.nombre, p.traza?.find((e) => e.kind !== 'tool_call' && e.name === p.nombre)?.detail?.ms);
+      traza.push(...(p.traza ?? []));
+      pintarTraza(traza);
+      pintarDudas(p.dudas);
+      pintarPendientes(p.pendientes ?? [], true);
+    } else {
+      estado(p.quien === 'agente' ? 'Hablando' : 'Te escucha', p.quien === 'agente' ? 'habla' : 'escucha');
+      decir(p.quien === 'agente' ? 'agente' : 'carla', p.texto);
+    }
+  }
+  estado('Terminó (grabada)');
+  enGrabacion = false;
+  const sg = await grabada;
+  if (sg?.id) {
+    sesionId = sg.id;
+    history.replaceState(null, '', `?sesion=${encodeURIComponent(sesionId)}`);
+    pintarSesion(sg);
+  }
+  $('hablar').disabled = false;
+  $('verGrabada').disabled = false;
+}
+
+$('hablar').addEventListener('click', hablar);
+$('colgar').addEventListener('click', terminar);
+$('verGrabada').addEventListener('click', grabacion);
+
+// ?sesion=demo muestra en vivo las dudas y el trace de la sesión que usa el botón "Test AI agent" del dashboard.
+fetch('/salud').then((r) => r.json()).then((s) => {
+  if (s.precio) $('hablar').textContent = `Pagar ${clp(s.precio)} y hablar`;
+  if (s.caso && !sesionId) pintarSesion({ ...s.caso, dudas: [], traza: [] });
+  if (s.privado) {
+    privado = true;
+    // Prueba privada con datos reales de un cliente: no se muestra en la demo ni se graba.
+    $('aviso').textContent = 'Prueba privada · datos reales de un cliente · no mostrar ni grabar';
+    $('aviso').classList.add('privado');
+    $('pieGrabada').hidden = true;
+    document.title = 'Antesala · prueba privada';
+  }
+}).catch(() => {});
+if (sesionId) { leerSesion(); vigilar(true); }
+</script>
+</body>
+</html>

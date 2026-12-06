@@ -1,0 +1,13 @@
+{
+  "secret_id": "vAsc1Oygf5Y9scG6RW8x",
+  "tools": {
+    "cruzar_fuentes": "tool_1201m953d2bjetsrfjnr8wz5v9xh",
+    "fapro_ventas_y_boletas": "tool_0401m953d3x7e0ramq7a615t56e4",
+    "validar_dato": "tool_5401m953d49ke8eaenmcxdjqhmbv",
+    "marcar_duda": "tool_8201m953d5qpewrrsvq3nkm1ppy9",
+    "ver_financistas": "tool_9101m953d642fyt8wdn3tw0ja26c",
+    "pedir_documento": "tool_7501m956g9sbex38va239qzpjgak"
+  },
+  "agent_id": "agent_5001m953d7bcfh1vwav5f86qzhxm",
+  "actualizado": "2026-12-06T08:44:05.942Z"
+}

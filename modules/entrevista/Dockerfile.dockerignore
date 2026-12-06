@@ -1,0 +1,7 @@
+**/node_modules
+**/.env
+**/.env.*
+**/salidas
+**/respaldo/real
+**/__pycache__
+.git
