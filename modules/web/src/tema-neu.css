@@ -1,9 +1,10 @@
 /*
  * PLANTILLA: pendiente de validación de Danilo.
- * Tema elegido por Andrés en /estilos: B · Neumorphism con los botones de A · Glassmorphism.
+ * Tema B · Neumorphism de /estilos. Hoy está apagado: desde el 06-12 la app va con el estilo plano
+ * de docs/diseno (config.tema = 'apta'), sin vidrio ni destellos, por pedido de Danilo.
  * Es una capa encima de apta.css y piezas.css: solo actúa con <html data-tema="neu">, que pone
- * src/main.tsx según config.tema. Para volver al estilo original: config.tema = 'apta'.
- * Suma un gris de fondo, sombras en relieve y transparencias que docs/diseno hoy no tiene.
+ * src/main.tsx según config.tema. Suma un gris de fondo y sombras en relieve que docs/diseno no tiene.
+ * Los botones son los de piezas.css, sin transparencias.
  * Va sin @layer a propósito, para ganarle a las capas de apta.css y piezas.css.
  */
 :root[data-tema="neu"] {
@@ -100,47 +101,13 @@
 [data-tema="neu"] .tabla tr.sel td { background: rgba(255, 255, 255, .45); }
 [data-tema="neu"] .conexion, [data-tema="neu"] .fuente-conectar, [data-tema="neu"] .duda { border-top-color: #d3d8e0; }
 
-/* ---------- Botones: los de A · Glassmorphism ---------- */
+/* ---------- Botones: los de piezas.css, en píldora ---------- */
 [data-tema="neu"] .btn { border-radius: 999px; transition: transform .15s ease, box-shadow .2s ease, background .2s ease; }
 [data-tema="neu"] .btn:active:not([disabled]) { transform: scale(.97); }
-[data-tema="neu"] .btn-primario, [data-tema="neu"] .btn-claro {
-  background: rgba(10, 10, 10, .85); color: #fff; border: 1px solid rgba(255, 255, 255, .15);
-  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 8px 24px rgba(10, 10, 10, .2);
-}
-[data-tema="neu"] .btn-primario:hover:not([disabled]), [data-tema="neu"] .btn-claro:hover:not([disabled]) {
-  background: rgba(10, 10, 10, .9); transform: translateY(-2px); box-shadow: 0 12px 30px rgba(43, 80, 240, .35);
-}
-[data-tema="neu"] .btn-secundario, [data-tema="neu"] .btn-oscuro {
-  background: rgba(255, 255, 255, .5); color: var(--neu-tinta-fuerte); border: 1px solid rgba(255, 255, 255, .85);
-  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 4px 14px rgba(10, 10, 10, .06);
-}
-[data-tema="neu"] .btn-secundario:hover:not([disabled]), [data-tema="neu"] .btn-oscuro:hover:not([disabled]) { background: rgba(255, 255, 255, .78); border-color: #fff; }
 [data-tema="neu"] .btn-fantasma { color: var(--neu-tinta-suave); }
 [data-tema="neu"] .btn-fantasma:hover { color: var(--neu-tinta-fuerte); }
 
 @media (prefers-reduced-motion: reduce) {
   [data-tema="neu"] .btn, [data-tema="neu"] .tarjeta, [data-tema="neu"] .opcion { transition: none; }
   [data-tema="neu"] .btn:active, [data-tema="neu"] .btn:hover { transform: none !important; }
-}
-
-/* ---------- Fondo con destellos de color (el de A · Glassmorphism), pedido por Danilo ----------
- * Se prende con config.fondoDestellos (<html data-destellos>). Es una capa fija detrás de todo:
- * las tarjetas siguen opacas, así el relieve no cambia y los destellos se ven entre ellas. */
-:root[data-destellos] body::before {
-  content: ""; position: fixed; inset: -10%; z-index: -1; pointer-events: none;
-  background:
-    radial-gradient(38% 42% at 12% 8%, rgba(43, 80, 240, .5), transparent 70%),
-    radial-gradient(34% 40% at 92% 45%, rgba(255, 79, 163, .42), transparent 70%),
-    radial-gradient(40% 38% at 35% 98%, rgba(201, 211, 255, .8), transparent 70%);
-  filter: blur(30px);
-  animation: destellos 22s ease-in-out infinite alternate;
-}
-@keyframes destellos {
-  from { transform: translate(0, 0) scale(1); }
-  to { transform: translate(3%, 2%) scale(1.08); }
-}
-/* La barra de arriba deja pasar los destellos como vidrio. */
-:root[data-destellos] .barra { background: rgba(230, 234, 240, .65); backdrop-filter: blur(16px) saturate(150%); -webkit-backdrop-filter: blur(16px) saturate(150%); }
-@media (prefers-reduced-motion: reduce) {
-  :root[data-destellos] body::before { animation: none; }
 }

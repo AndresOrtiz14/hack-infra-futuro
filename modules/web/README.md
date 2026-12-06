@@ -63,8 +63,7 @@ Página fuera de la navegación con 11 bloques (íconos, conectar una fuente, co
 ## Estilos para elegir: `/estilos`
 La pantalla de Mi perfil en tres estilos, lado a lado: A · Glassmorphism, B · Neumorphism, C · Neobrutalismo. Cada uno vive bajo su clase en `src/pantallas/estilos.css` y no toca el resto de la app. Glass y neumorfismo suman transparencias, sombras y un gris de fondo que el sistema de diseño de Apta hoy no tiene: si se elige uno, hay que sumarlo a `docs/diseno` con Danilo.
 
-**Elegido por Andrés: B (neumorphism) con los botones de A (glass).** Está en `src/tema-neu.css`, una capa encima de `apta.css` y `piezas.css` que solo actúa con `<html data-tema="neu">`. Se prende y se apaga con `config.tema` en `src/config.ts` (`'neu'` o `'apta'`).
-Detrás de todo va el fondo con destellos de color del estilo A (pedido por Danilo), que se apaga con `config.fondoDestellos`.
+**Desde el 06-12 la app va con el estilo plano de `docs/diseno`** (`config.tema = 'apta'`), por pedido de Danilo: sin vidrio, sin transparencias y sin el fondo con destellos de color. Andrés había elegido B (neumorphism) con los botones de A (glass). El relieve sigue en `src/tema-neu.css`, ya sin vidrio, y se vuelve a prender con `config.tema = 'neu'`.
 
 ## Preguntas abiertas → `src/config.ts`
 Las 7 preguntas de `docs/financiamiento/flujo-de-inicio-a-fin.md` no las decide la interfaz. Lo que depende de ellas está en `config.ts`: entrevista solo con dudas (P1), mostrar que el agente es pagado (P2), ficha anónima hasta que la pyme acepta (P3), fuentes del guion (P6) y compartir con dudas abiertas (P7).
