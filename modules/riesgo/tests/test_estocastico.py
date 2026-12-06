@@ -121,7 +121,11 @@ class TestMontecarlo(unittest.TestCase):
 
     def test_calificacion_no_cambia(self):
         c = self.ev["calificacion"]
-        self.assertEqual((c["global"], c["pd"], c["tramo"], c["semaforo"]), (66.4, 0.03642, "medio", "amarillo"))
+        # 0.5.0: 66,4 -> 67,1 porque coherencia_con_sii suma en flujo de caja (la Panadería calza con el SII);
+        # la distribución sigue sin cambiar el global, la PD ni el tramo.
+        # 0.5.1: 67,1 -> 61,6 y PD 3,45 % -> 5,26 % por la calibración (castigo alta 10 -> 20 en sus dos dudas);
+        # sigue medio y amarilla.
+        self.assertEqual((c["global"], c["pd"], c["tramo"], c["semaforo"]), (61.6, 0.05257, "medio", "amarillo"))
         for nueva in ("ventas_cv_robusto", "ventas_equilibrio_cuota"):
             for a in SCORECARDS["areas"].values():
                 self.assertNotIn(nueva, a["variables"])

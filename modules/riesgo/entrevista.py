@@ -135,8 +135,8 @@ def revisar(filas: List[Dict[str, Any]], compuertas: Dict[str, Any]) -> List[Dic
 
 
 def filtro(evaluacion2: Dict[str, Any], cfg: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
-    """§9: compuertas en verde, sin filas altas abiertas, sin respuesta o contradichas, y fuentes requeridas
-    conectadas. Pasan pymes de cualquier tramo."""
+    """§9: compuertas en verde, sin filas altas abiertas, sin respuesta o contradichas, fuentes requeridas
+    conectadas y, desde 0.5.0, al menos una de cada grupo (Payku o el banco). Pasan pymes de cualquier tramo."""
     cfg = cfg or SCORECARDS
     motivos = []
     if evaluacion2.get("estado") == "rechazado":
@@ -152,6 +152,9 @@ def filtro(evaluacion2: Dict[str, Any], cfg: Optional[Dict[str, Any]] = None) ->
         est = (fuentes.get(fu) or {}).get("estado")
         if est != CONECTADA:
             motivos.append(f"fuente {fu} no conectada ({est})")
+    for grupo in cfg["filtro"].get("al_menos_una_de") or []:  # 0.5.0: cobros por Payku o por el banco
+        if not any((fuentes.get(fu) or {}).get("estado") == CONECTADA for fu in grupo):
+            motivos.append(f"ninguna fuente de cobros conectada ({' o '.join(grupo)})")
     return {"pasa": not motivos, "motivos": motivos or ["verificada y completa"]}
 
 

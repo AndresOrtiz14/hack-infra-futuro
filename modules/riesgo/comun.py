@@ -11,7 +11,9 @@ CONECTADA = "conectada"
 VACIA = "vacia"
 FALLIDA = "fallida"
 ESTADOS = (CONECTADA, VACIA, FALLIDA)
-FUENTES = ("DEC", "KYC", "ERP", "PK", "FA", "CR")
+FUENTES = ("DEC", "KYC", "ERP", "PK", "FA", "CR", "BA")
+# BA = el banco de la pyme por Fintoc (0.5.0). Es opcional en el expediente: los armados antes no lo traen.
+FUENTES_OPCIONALES = ("BA",)
 UMBRAL_BENEFICIARIO_FINAL = 0.10  # UAF: socios con 10 % o más
 
 

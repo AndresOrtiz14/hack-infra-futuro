@@ -3,6 +3,8 @@
 - Puntaje del área = 100 × Σ puntos obtenidos / Σ puntos máximos, solo sobre variables con dato.
 - Cobertura = Σ peso con dato / Σ peso total. Calidad = promedio ponderado de la calidad de las variables con dato.
 - Confianza = cobertura × calidad. Si la cobertura es menor que la mínima, el área queda "sin_dato".
+- 0.5.0: `cobertura_castiga` = 1 − Σ peso de las variables que faltan por algo de la pyme (`falta_castiga`) / Σ peso.
+  La usa calificacion.primera para bajar el global; el puntaje del área no cambia.
 """
 from __future__ import annotations
 
@@ -41,13 +43,15 @@ def mejora_posible(i: int, tramos: List[Dict[str, Any]], peso: float) -> Optiona
 def puntuar_area(area: str, cfg_area: Dict[str, Any], variables: Dict[str, Dict[str, Any]],
                  cfg: Dict[str, Any]) -> Dict[str, Any]:
     peso_total = sum(v["peso"] for v in cfg_area["variables"].values())
-    obtenidos = maximos = peso_con_dato = calidad_pond = 0.0
+    obtenidos = maximos = peso_con_dato = calidad_pond = peso_castiga = 0.0
     aportes, sin_dato_vars = [], []
     for codigo, cv in cfg_area["variables"].items():
         v = variables.get(codigo)
         if v is None or v["valor"] is None:
+            castiga = bool(v and v.get("falta_castiga"))
+            peso_castiga += cv["peso"] if castiga else 0
             sin_dato_vars.append({"codigo": codigo, "motivo": v["motivo_sin_dato"] if v else "no_calculada",
-                              "peso": cv["peso"]})
+                              "peso": cv["peso"], "castiga": castiga})
             continue
         if not isinstance(v["valor"], (int, float)):
             raise ValueError(f"{codigo}: el scorecard solo puntúa valores numéricos")
@@ -72,6 +76,7 @@ def puntuar_area(area: str, cfg_area: Dict[str, Any], variables: Dict[str, Dict[
         "cobertura": round(cobertura, 3),
         "calidad": round(calidad, 3),
         "confianza": 0.0 if sin_dato else round(cobertura * calidad, 3),
+        "cobertura_castiga": round(1 - peso_castiga / peso_total, 3) if peso_total else 1.0,
         "aportes": sorted(aportes, key=lambda a: a["puntos"] - a["puntos_max"]),
         "variables_sin_dato": sin_dato_vars,
     }

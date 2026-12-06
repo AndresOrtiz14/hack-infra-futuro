@@ -152,7 +152,7 @@ class TestCalificacion(unittest.TestCase):
         self.assertEqual(c["tramo"], "medio")
         self.assertEqual(c["semaforo"], "amarillo")
         area = next(a for a in ev["areas"] if a["area"] == "flujo_de_caja")
-        self.assertEqual(area["puntaje_ajustado"], round(area["puntaje"] - 10, 1))
+        self.assertEqual(area["puntaje_ajustado"], round(area["puntaje"] - 20, 1))  # 0.5.1: castigo alta 20 (antes 10)
 
 
 class TestEntrevista(unittest.TestCase):
@@ -185,7 +185,7 @@ class TestEntrevista(unittest.TestCase):
         self.assertGreater(r["calificacion"]["global"], self.ev["calificacion"]["global"])
         self.assertLess(r["calificacion"]["pd"], self.ev["calificacion"]["pd"])
         t1 = next(f for f in r["faltantes"] if f["disparador"] == "T1")
-        self.assertEqual(t1["impacto_puntos"], -5.0)  # recupera el 50 % y la alerta sigue visible
+        self.assertEqual(t1["impacto_puntos"], -10.0)  # recupera el 50 % de 20 (0.5.1; antes 10) y la alerta sigue visible
         self.assertEqual(t1["estado"], "explicada")
         self.assertTrue(r["filtro"]["pasa"])
         self.assertIsNotNone(r["salidas"]["banco"])
@@ -199,7 +199,7 @@ class TestEntrevista(unittest.TestCase):
         r = riesgo.aplicar_respuestas(ev, [{"id": "T1-2026-03-06", "estado": "contradicha", "resumen": ""}])
         self.assertEqual(r["estado"], "segunda_calificacion")
         t1 = next(f for f in r["faltantes"] if f["disparador"] == "T1")
-        self.assertEqual(t1["impacto_puntos"], -7.5)
+        self.assertEqual(t1["impacto_puntos"], -9.6)  # 0.5.1: media 6,4 (antes 5) × 1,5
 
     def test_dato_aportado_recalcula(self):
         exp = expediente_demo(declarado={"rubro": "panaderia"})

@@ -15,7 +15,15 @@ from . import estocastico
 
 
 VERIFICADO, DECLARADO, DERIVADO = "verificado", "declarado", "derivado"
-CALIDAD_FUENTE = {"PK": VERIFICADO, "FA": VERIFICADO, "CR": VERIFICADO, "ERP": DECLARADO, "DEC": DECLARADO}
+CALIDAD_FUENTE = {"PK": VERIFICADO, "FA": VERIFICADO, "CR": VERIFICADO, "BA": VERIFICADO, "ERP": DECLARADO,
+                  "DEC": DECLARADO}
+# 0.5.0: una variable que falta "castiga" (baja el global, ver calificacion.primera) si falta porque la pyme no
+# conectó una fuente o no declaró algo. Payku y el banco se reemplazan entre sí: con uno basta.
+FUENTES_EXTERNAS = ("ERP", "PK", "FA", "CR", "BA")
+ALTERNATIVAS = {"PK": ("BA",), "BA": ("PK",)}
+# Umbrales de coherencia con el SII: los de T1, T2 y T3 (se leen de scorecards.json) y el rango del banco.
+COHERENCIA = {"payku_max": 1.10, "erp_min": 0.85, "erp_max": 1.15, "compras_max": 0.10,
+              "banco_min": 0.70, "banco_max": 1.20}
 TASA_MENSUAL_REFERENCIA = 0.02  # para estimar la cuota; parámetro, no dato
 # Escenario de estrés (EBA/GL/2020/06, análisis de sensibilidad): se sobrescribe con scorecards.json["estres"]
 ESTRES = {"caida_ventas": 0.20, "alza_tasa_anual": 0.02}
@@ -47,7 +55,8 @@ def var(codigo: str, area: str, valor: Any, unidad: str, fuentes: List[str],
 
 def serie_principal(n: Dict[str, Any]) -> Tuple[Optional[Dict[str, int]], List[str]]:
     """Ventas por mes: SII (Fapro) primero, luego Payku, luego el ERP."""
-    for fuente, llave, campo in (("FA", "fa", "ventas_mes"), ("PK", "pk", "cobrado_mes"), ("ERP", "erp", "ventas_mes")):
+    for fuente, llave, campo in (("FA", "fa", "ventas_mes"), ("PK", "pk", "cobrado_mes"), ("ERP", "erp", "ventas_mes"),
+                                 ("BA", "ba", "entradas_mes")):
         serie = (n.get(llave) or {}).get(campo)
         if serie and any(serie.values()):
             return serie, [fuente]
@@ -91,13 +100,46 @@ def con_distribucion(v: Dict[str, Any], distribucion: Optional[Dict[str, Any]], 
     v["motivo_sin_distribucion"] = None if distribucion is not None else (motivo or "sin_dato")
 
 
+def umbrales_coherencia(cfg: Optional[Dict[str, Any]]) -> Dict[str, float]:
+    """Los umbrales de T1 (Payku/SII y banco/SII), T2 (ERP/SII) y T3 (compras) de scorecards.json, y el piso del
+    banco. Calzar con el SII (coherencia_con_sii) usa los mismos topes que activan las dudas."""
+    d = (cfg or {}).get("disparadores") or {}
+    u = dict(COHERENCIA)
+    u["payku_max"] = (d.get("T1") or {}).get("total_max", u["payku_max"])
+    u["banco_max"] = (d.get("T1") or {}).get("banco_total_max", u["banco_max"])
+    u["erp_min"] = (d.get("T2") or {}).get("min", u["erp_min"])
+    u["erp_max"] = (d.get("T2") or {}).get("max", u["erp_max"])
+    u["compras_max"] = (d.get("T3") or {}).get("max", u["compras_max"])
+    u.update({k: v for k, v in ((cfg or {}).get("coherencia_con_sii") or {}).items() if not k.startswith("_")})
+    return u
+
+
+def marcar_faltas(V: List[Dict[str, Any]], estados: Dict[str, Any]) -> None:
+    """`falta_castiga` en cada variable: True si no tiene dato porque la pyme no conectó una de sus fuentes (y
+    tampoco la alternativa) o porque no declaró algo. Si las fuentes están y el dato no existe (no vende a
+    crédito, el mapeo del F29 pendiente), no castiga."""
+    def conectada(f: str) -> bool:
+        return estados.get(f) == "conectada"
+    for v in V:
+        if v["valor"] is not None:
+            v["falta_castiga"] = False
+            continue
+        fs = [f for f in (v["fuente"] or "").split("+") if f]
+        sin_conectar = [f for f in fs if f in FUENTES_EXTERNAS and not conectada(f)
+                        and not any(conectada(a) for a in ALTERNATIVAS.get(f, ()))]
+        v["falta_castiga"] = bool(sin_conectar) or "DEC" in fs
+
+
 def calcular(n: Dict[str, Any], estres: Optional[Dict[str, float]] = None,
-             estoc: Optional[Dict[str, Any]] = None) -> List[Dict[str, Any]]:
+             estoc: Optional[Dict[str, Any]] = None,
+             coherencia: Optional[Dict[str, float]] = None) -> List[Dict[str, Any]]:
     """`estres`: {caida_ventas, alza_tasa_anual, dscr_minimo}; por defecto ESTRES (scorecards.json["estres"] lo
     reemplaza). `estoc`: parámetros de scorecards.json["estocastico"] (semilla, n_sim, bloques, mínimos)."""
     estres = dict(ESTRES, **(estres or {}))
     ec = estocastico.config(estoc)
     pk, fa, erp, cr = n.get("pk") or {}, n.get("fa") or {}, n.get("erp") or {}, n.get("cr")
+    ba = n.get("ba") or {}
+    u_coh = dict(COHERENCIA, **(coherencia or {}))
     dec = n["dec"]
     V: List[Dict[str, Any]] = []
     A1, A2, A3, A4, A5 = AREAS
@@ -143,13 +185,18 @@ def calcular(n: Dict[str, Any], estres: Optional[Dict[str, float]] = None,
                  f_vc + (["ERP"] if f_vc != ["ERP"] else []), motivo_ebitda, calidad=DERIVADO))
     V.append(var("margen_ebitda", A1, _cociente(ebitda_12m, v), "fraccion", f_vc + (["ERP"] if f_vc != ["ERP"] else []),
                  motivo_ebitda, calidad=DERIVADO))
-    flujo = erp.get("flujo_mes")
+    # Flujo, caja y egresos: del ERP; sin ERP, del banco (Fintoc, 0.5.0), que además es verificado.
+    flujo, f_flujo = erp.get("flujo_mes"), ["ERP"]
+    if not flujo and ba.get("flujo_mes"):
+        flujo, f_flujo = ba["flujo_mes"], ["BA"]
     flujo_prom = statistics.mean(flujo.values()) if flujo else None
-    V.append(var("flujo_neto_mes", A1, flujo_prom, "CLP/mes", ["ERP"], "erp_sin_movimientos"))
-    V.append(var("caja_hoy", A1, erp.get("caja"), "CLP", ["ERP"], "erp_sin_cuentas"))
-    egresos = erp.get("egresos_mes")
-    V.append(var("meses_de_caja", A1, _cociente(erp.get("caja"), statistics.mean(egresos.values()) if egresos else None),
-                 "meses", ["ERP"]))
+    V.append(var("flujo_neto_mes", A1, flujo_prom, "CLP/mes", f_flujo, "erp_sin_movimientos"))
+    caja, egresos, f_caja = erp.get("caja"), erp.get("egresos_mes"), ["ERP"]
+    if caja is None and ba.get("saldo") is not None:
+        caja, egresos, f_caja = ba["saldo"], ba.get("salidas_mes"), ["BA"]
+    V.append(var("caja_hoy", A1, caja, "CLP", f_caja, "erp_sin_cuentas"))
+    V.append(var("meses_de_caja", A1, _cociente(caja, statistics.mean(egresos.values()) if egresos else None),
+                 "meses", f_caja))
     V.append(var("dso", A1, erp.get("dso"), "dias", ["ERP"], "sin_ventas_a_credito"))
     # DPO = CxP pendiente / compras de 12 meses × 365, ambos con IVA y del ERP (el SII no trae pagos).
     compras_erp = _suma(erp.get("compras_mes"))
@@ -173,8 +220,11 @@ def calcular(n: Dict[str, Any], estres: Optional[Dict[str, float]] = None,
     V.append(var("cuota_estimada", A2, cuota, "CLP/mes", ["DEC"], "falta_monto_o_plazo", calidad=DERIVADO))
     # Servicio de la deuda que ya paga: lo declarado; si no, los pagos financieros que se ven en el ERP.
     fin = erp.get("financieros_mes")
-    fin_prom = statistics.mean(fin.values()) if fin else None
     vigentes = dec.get("cuotas_vigentes_mes")
+    if f_flujo == ["BA"]:
+        # el flujo del banco ya descontó las cuotas que la pyme paga: se suman de vuelta las que declaró
+        fin = {m: vigentes for m in n["meses"]} if vigentes else None
+    fin_prom = statistics.mean(fin.values()) if fin else None
     if vigentes is not None:
         V.append(var("servicio_deuda_vigente", A2, vigentes, "CLP/mes", ["DEC"]))
     else:
@@ -184,7 +234,7 @@ def calcular(n: Dict[str, Any], estres: Optional[Dict[str, float]] = None,
     # / (cuota nueva + cuotas vigentes).
     flujo_antes = flujo_prom + (fin_prom or 0) if flujo_prom is not None else None
     V.append(var("cobertura_cuota", A2, _cociente(flujo_antes, cuota + servicio if cuota else None), "veces",
-                 ["ERP", "DEC"], "falta_flujo_o_cuota", calidad=DERIVADO))
+                 f_flujo + ["DEC"], "falta_flujo_o_cuota", calidad=DERIVADO))
     # Estrés: ventas −caida_ventas (se pierde ese tramo del margen bruto; los costos fijos quedan) y tasa
     # + alza_tasa_anual/12 al mes en la cuota nueva (las cuotas vigentes se suponen a tasa fija).
     cuota_e = cuota_francesa(monto, int(plazo), TASA_MENSUAL_REFERENCIA + estres["alza_tasa_anual"] / 12) \
@@ -192,11 +242,11 @@ def calcular(n: Dict[str, Any], estres: Optional[Dict[str, float]] = None,
     flujo_e = (flujo_antes - estres["caida_ventas"] * ventas_mes_base * margen
                if None not in (flujo_antes, ventas_mes_base, margen) else None)
     V.append(var("cobertura_cuota_estresada", A2, _cociente(flujo_e, cuota_e + servicio if cuota_e else None), "veces",
-                 ["ERP", "DEC"], "falta_flujo_margen_o_cuota", calidad=DERIVADO))
+                 f_flujo + ["DEC"], "falta_flujo_margen_o_cuota", calidad=DERIVADO))
     # Monte Carlo por bloques del flujo antes de la deuda (el mismo numerador del DSCR puntual) y estrés en los
     # mismos escenarios; el `valor` puntual, sus tramos y T10 no cambian.
     cob = V[[x["codigo"] for x in V].index("cobertura_cuota")]
-    meses_mov = erp.get("meses_con_movimientos") or 0
+    meses_mov = (erp if f_flujo == ["ERP"] else ba).get("meses_con_movimientos") or 0
     dist, motivo_dist = None, None
     if cob["valor"] is None:
         motivo_dist = cob["motivo_sin_dato"]
@@ -339,13 +389,49 @@ def calcular(n: Dict[str, Any], estres: Optional[Dict[str, float]] = None,
                      ["FA", "ERP"]))
     else:
         V.append(var("x_compras_sii_vs_erp", "cruces", None, "fraccion", ["FA", "ERP"], "falta_erp_o_sii"))
+    # 0.5.0. Banco contra el SII: entradas del banco / 1,19 contra lo declarado. normalizar.banco ya sacó los
+    # traspasos entre cuentas propias y los préstamos; igual pueden quedar aportes del dueño o devoluciones, y el
+    # efectivo que no se deposita no aparece: por eso el rango es más ancho que el de Payku.
+    ba_ent = ba.get("entradas_mes")
+    comunes_b = [m for m in n["meses"] if ba_ent and fa_s and ba_ent.get(m) and fa_s.get(m)]
+    V.append(var("x_banco_vs_sii", "cruces",
+                 _cociente(sum(ba_ent[m] for m in comunes_b) / (1 + IVA), sum(fa_s[m] for m in comunes_b))
+                 if comunes_b else None, "veces", ["BA", "FA"], "falta_banco_o_sii"))
+    V.append(var("x_banco_vs_sii_max_mes", "cruces",
+                 max(ba_ent[m] / (1 + IVA) / fa_s[m] for m in comunes_b) if comunes_b else None, "veces",
+                 ["BA", "FA"], "falta_banco_o_sii"))
+    # Lo que Payku dice que depositó tiene que llegar como abono de Payku a la cuenta conectada.
+    dep, abonos = pk.get("depositado_mes"), ba.get("payku_mes")
+    comunes_d = [m for m in n["meses"] if dep and abonos is not None and dep.get(m)]
+    V.append(var("x_payku_llega_al_banco", "cruces",
+                 _cociente(sum(abonos.get(m, 0) for m in comunes_d), sum(dep[m] for m in comunes_d))
+                 if comunes_d else None, "veces", ["PK", "BA"], "falta_payku_o_banco"))
+
+    # ---- coherencia con el SII (0.5.0, puntúa en flujo de caja) ----
+    # Fracción de los cruces con el SII que calzan. Antes los cruces solo restaban (T1–T3); ahora calzar suma.
+    val = {x["codigo"]: x["valor"] for x in V}
+    chequeos: List[Tuple[str, bool]] = []
+    if val["x_payku_vs_sii"] is not None:
+        chequeos.append(("PK", val["x_payku_vs_sii"] <= u_coh["payku_max"]))
+    if val["x_erp_vs_sii"] is not None:
+        chequeos.append(("ERP", u_coh["erp_min"] <= val["x_erp_vs_sii"] <= u_coh["erp_max"]))
+    if val["x_compras_sii_vs_erp"] is not None:
+        chequeos.append(("ERP", val["x_compras_sii_vs_erp"] <= u_coh["compras_max"]))
+    if val["x_banco_vs_sii"] is not None:
+        chequeos.append(("BA", u_coh["banco_min"] <= val["x_banco_vs_sii"] <= u_coh["banco_max"]))
+    usadas = [f for f in ("PK", "ERP", "BA") if any(c == f for c, _ in chequeos)]
+    V.append(var("coherencia_con_sii", A1, sum(p for _, p in chequeos) / len(chequeos) if chequeos else None,
+                 "fraccion", (usadas or ["PK", "ERP", "BA"]) + ["FA"], "sin_fuentes_para_cruzar_con_el_sii",
+                 calidad=DERIVADO if "ERP" in usadas else VERIFICADO))
+    V[-1]["chequeos"] = len(chequeos)
 
     # ---- calidad del dato ----
     estados = n["estados"]
     V.append(var("meses_con_datos", "calidad", n["meses_con_datos"], "meses", ["PK", "FA", "ERP"], calidad=DERIVADO))
-    V.append(var("fuentes_conectadas", "calidad", sum(1 for f in ("ERP", "PK", "FA", "CR") if estados.get(f) == "conectada"),
-                 "cantidad", ["ERP", "PK", "FA", "CR"], calidad=DERIVADO))
+    V.append(var("fuentes_conectadas", "calidad", sum(1 for f in FUENTES_EXTERNAS if estados.get(f) == "conectada"),
+                 "cantidad", list(FUENTES_EXTERNAS), calidad=DERIVADO))
     V.append(var("saldos_conciliados", "calidad", erp.get("saldos_conciliados"), "fraccion", ["ERP"], "erp_sin_cuentas"))
     V.append(var("pct_documentos_sin_costo", "calidad", erp.get("pct_ventas_sin_costo"), "fraccion", ["ERP"],
                  "erp_no_conectado"))
+    marcar_faltas(V, estados)
     return V

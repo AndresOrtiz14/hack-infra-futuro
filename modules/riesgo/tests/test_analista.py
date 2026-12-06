@@ -245,8 +245,8 @@ class TestSalidas(unittest.TestCase):
         cls.ev = riesgo.evaluar_pyme(cls.exp)
 
     def test_version_y_config(self):
-        self.assertEqual(riesgo.VERSION_MODELO, "0.4.0")
-        self.assertEqual(self.ev["version_scorecards"], "0.4.0")
+        self.assertEqual(riesgo.VERSION_MODELO, "0.5.0")  # el código no cambió; scorecards.json pasa a 0.5.1 (calibrado)
+        self.assertEqual(self.ev["version_scorecards"], "0.5.1")
         self.assertEqual(SCORECARDS["disparadores"]["T10"]["cobertura_min"], 1.25)
         areas = SCORECARDS["areas"]
         for area, codigo in (("flujo_de_caja", "margen_ebitda"), ("uso_de_fondos_y_capacidad_de_pago", "dpo"),
@@ -270,7 +270,8 @@ class TestSalidas(unittest.TestCase):
         self.assertEqual(c["cmf"]["categoria_equivalente"], calificacion.categoria_equivalente(c["pd"], SCORECARDS))
         pe = c["perdida_esperada"]
         self.assertEqual(pe["ead"], 15_000_000)
-        self.assertEqual(pe["el_clp"], round(c["pd"] * 0.45 * 15_000_000))
+        # 0.5.1: la PE usa la PD sin redondear (c["pd"] va a 5 decimales): hasta ±34 pesos de diferencia
+        self.assertAlmostEqual(pe["el_clp"], c["pd"] * 0.45 * 15_000_000, delta=0.000005 * 0.45 * 15_000_000 + 1)
 
     def test_t10_con_cuotas_vigentes(self):
         t10 = next(d for d in self.ev["disparadores"] if d["id"] == "T10")

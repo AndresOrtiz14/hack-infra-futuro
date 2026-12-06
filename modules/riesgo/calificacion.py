@@ -1,6 +1,8 @@
 """Paso 6 de MODELO.md: castigo de las dudas por área y primera calificación (global, PD, tramo, semáforo).
 
 - Global = Σ(peso × puntaje_ajustado × confianza) / Σ(peso × confianza), solo áreas con dato.
+- 0.5.0: lo que falta por algo de la pyme baja el global. Con c = Σ(peso × cobertura_castiga) / Σ peso (todas las
+  áreas), global = min(global_con_datos, c × global_con_datos + (1 − c) × piso). Sin faltas, c = 1 y no cambia.
 - PD logística anclada: en el centro del tramo medio vale `pd_ancla` (4,91 %, CMF B-1); más global, menos PD.
 - Semáforo: rojo si falla una compuerta o el tramo es alto; verde si el tramo es bajo o medio y no hay
   filas abiertas en la base de faltantes; amarillo en otro caso.
@@ -60,10 +62,17 @@ def primera(areas: List[Dict[str, Any]], faltantes: List[Dict[str, Any]], compue
         return {"global": None, "confianza_global": conf_global, "pd": None, "tramo": None, "semaforo": AMARILLO,
                 "motivos": ["ninguna área tiene datos suficientes para puntuar"]}
     g = sum(a["peso_global"] * a["puntaje_ajustado"] * a["confianza"] for a in con_dato) / den
-    g = round(g, 1)
+    g = g_datos = round(g, 1)
+    cob = round(sum(a["peso_global"] * a.get("cobertura_castiga", 1.0) for a in areas) / peso_total, 3)
+    piso = (c.get("faltas") or {}).get("piso")
+    if piso is not None and cob < 1:
+        g = min(g_datos, round(cob * g_datos + (1 - cob) * piso, 1))
     tr, p = tramo(g, c), pd(g, c)
     altas = [f for f in faltantes if f["severidad"] in ("alta", "siempre")]
     motivos = [f"global {g} sobre 100 (confianza {conf_global}): tramo {tr}, PD {100 * p:.2f} %"]
+    if g < g_datos:
+        motivos.append(f"faltan datos que dependen de la pyme (cobertura {100 * cob:.0f} %): "
+                       f"el global baja de {g_datos} a {g}")
     if tr == ALTO:
         semaforo = ROJO
         motivos.append(f"tramo alto: el global queda bajo {c['tramos']['medio']}")
@@ -78,7 +87,7 @@ def primera(areas: List[Dict[str, Any]], faltantes: List[Dict[str, Any]], compue
     if sin_dato:
         motivos.append("áreas sin dato (no cuentan como 0): " + ", ".join(sin_dato))
     return {"global": g, "confianza_global": conf_global, "pd": round(p, 5), "tramo": tr, "semaforo": semaforo,
-            "motivos": motivos}
+            "motivos": motivos, "global_con_datos": g_datos, "cobertura_datos": cob}
 
 
 
