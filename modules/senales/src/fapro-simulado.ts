@@ -3,7 +3,10 @@
 // negocios de prueba de negocios-de-prueba.ts. Todo es ficticio.
 //
 // Se enciende con FAPRO_SIMULADO=1 en el servidor de modules/entrevista, que lo atiende en /fapro-simulado. Para que
-// Apta lo consulte basta con FAPRO_BASE_URL=<url del servidor>/fapro-simulado: el adaptador no cambia.
+// Apta lo consulte hay dos caminos y el adaptador no cambia:
+//   - Todo simulado: FAPRO_BASE_URL=<url del servidor>/fapro-simulado.
+//   - Mixto (Danilo, 06-12): FAPRO_SIMULADO_BASE_URL=<url del servidor>/fapro-simulado. Solo los RUT de los negocios
+//     de prueba van acá (con el login ficticio simulado@apta.local); las empresas reales siguen en el Fapro de verdad.
 //   - El login acepta cualquier correo y clave no vacíos (no hay datos reales que proteger). No guarda ni muestra
 //     lo que recibe.
 //   - "Vincular con Clave SII" acepta la clave FAPRO_SIMULADO_CLAVE_SII si está puesta; si no, cualquiera de 4

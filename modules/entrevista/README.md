@@ -215,6 +215,7 @@ Ninguna llave va en el código. `npm run servidor` y `npm run elevenlabs` leen p
 | `HIGESTIO_CODIGOS` | Dokploy | El código de conexión de cada negocio: `subdominio:codigo,…`. |
 | `HIGESTIO_FINANCIAMIENTO_LLAVE` | Dokploy | La llave para leer las ventas de HiGestio (la del módulo financiamiento). `HIGESTIO_API_URL` cambia la dirección (por defecto, https://api.higestio.com/api). |
 | `FAPRO_EMAIL`, `FAPRO_PASSWORD` | Dokploy | La cuenta de Apta en Fapro: con ella se vinculan las empresas que dan su Clave SII y se leen sus datos. |
+| `FAPRO_SIMULADO_BASE_URL` | Dokploy | Solo los negocios de prueba van al Fapro simulado; las empresas reales siguen en el Fapro de verdad (Danilo, 06-12). Ej.: `<url de la entrevista>/fapro-simulado`, con `FAPRO_SIMULADO=1`. |
 | `RESEND_API_KEY`, `CORREO_REMITENTE` | Dokploy | Para mandar la carpeta. El remitente tiene que ser de un dominio verificado en Resend. |
 | `VALOR_UF` | Dokploy | La UF en pesos, para pasar el monto y las ventas a UF (tamaño de la empresa y montos de los financistas). Para una empresa real, por defecto 41.481 (06-12-2026); la panadería sigue con 39.500. |
 | `VOZ_CON_DATOS_REALES` | Dokploy | `1` deja hablar por voz a una empresa real. Apagado mientras Danilo no lo decida. |

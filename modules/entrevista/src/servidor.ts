@@ -209,6 +209,7 @@ export function crearServidor(): Server {
             correo: Boolean(process.env.RESEND_API_KEY && process.env.CORREO_REMITENTE),
             vozConDatosReales: process.env.VOZ_CON_DATOS_REALES === '1',
             faproSimulado: faproSimuladoActivo(),
+            faproMixto: Boolean(process.env.FAPRO_SIMULADO_BASE_URL),
           },
           modos: Object.fromEntries((['fapro', 'payku', 'fintoc', 'croma', 'elevenlabs'] as const).map((f) => [f, modo(f)])),
           herramientas: HERRAMIENTAS.map((h) => h.nombre),

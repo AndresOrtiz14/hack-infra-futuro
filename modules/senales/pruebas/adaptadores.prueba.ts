@@ -4,12 +4,13 @@ import { afterEach, describe, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { fapro, payku, fintoc, croma, elevenlabs, higestio, juntarDatos, normalizarRut, slug, ultimosMeses } from '../src/index.ts';
 import { leerGrabado } from '../src/base.ts';
+import { NEGOCIOS_DE_PRUEBA } from '../src/negocios-de-prueba.ts';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { armarExpediente, riesgo } from '../src/index.ts';
 import type { OpcionesExpediente } from '../src/index.ts';
 
-const VARIABLES = ['USE_MOCKS', 'MODO_FAPRO', 'MODO_PAYKU', 'MODO_FINTOC', 'MODO_CROMA', 'MODO_ELEVENLABS', 'FAPRO_EMAIL', 'FAPRO_PASSWORD',
+const VARIABLES = ['USE_MOCKS', 'MODO_FAPRO', 'MODO_PAYKU', 'MODO_FINTOC', 'MODO_CROMA', 'MODO_ELEVENLABS', 'FAPRO_EMAIL', 'FAPRO_PASSWORD', 'FAPRO_BASE_URL', 'FAPRO_SIMULADO_BASE_URL',
   'PAYKU_TOKEN_PUBLICO', 'FINTOC_SECRET_KEY', 'FINTOC_PUBLIC_KEY', 'CROMA_API_KEY', 'ELEVENLABS_API_KEY', 'ELEVENLABS_AGENT_ID', 'GRABAR',
   'MODO_HIGESTIO', 'HIGESTIO_API_URL', 'HIGESTIO_FINANCIAMIENTO_LLAVE'];
 const fetchOriginal = globalThis.fetch;
@@ -233,6 +234,91 @@ describe('modo real: credenciales, errores y respaldo', () => {
     assert.equal(llamadas.filter((l) => l.url.includes('/representante')).length, 2, 'el 500 y el bueno');
     await fapro.socios('76543210-K');
     assert.equal(llamadas.filter((l) => l.url.includes('/socios')).length, 1, 'un 404 no se repite');
+  });
+
+  describe('Fapro mixto: solo los negocios de prueba van al Fapro simulado (Danilo, 06-12)', () => {
+    const SIM = 'https://sim.example.test/fapro-simulado';
+    const REAL = 'https://api.fapro.app';
+    const rutPrueba = NEGOCIOS_DE_PRUEBA[0].rut;
+    const sobre = (data: unknown) => ({ body: { status: 'success', data } });
+    const responder = (url: string) => {
+      if (url.endsWith('/api/v1.0/login')) return { body: { status: 'success', data: { accessToken: url.startsWith(SIM) ? 'token-simulado' : 'token-real', token: { expires_at: new Date(Date.now() + 9 * 3600_000).toISOString() } } } };
+      if (url.includes('/api/v2/companies')) return { body: { data: [{ identifier: url.startsWith(SIM) ? 'SIM-1' : 'REAL-1' }] } };
+      return sobre({ Socios: [{ rut_socio: '1' }] });
+    };
+    const cuerpo = (l: { init: RequestInit }) => l.init.body as string;
+    const auth = (l: { init: RequestInit }) => (l.init.headers as Record<string, string>).Authorization;
+
+    test('un negocio de prueba va al simulado con el login ficticio; otra empresa va al real con el login real', async () => {
+      entorno({ USE_MOCKS: '0', FAPRO_EMAIL: 'demo@example.com', FAPRO_PASSWORD: 'clave-real', FAPRO_SIMULADO_BASE_URL: SIM });
+      const llamadas = simularFetch(responder);
+      await fapro.socios(rutPrueba);
+      await fapro.socios('76543210-K');
+      const logins = llamadas.filter((l) => l.url.endsWith('/login'));
+      assert.deepEqual(logins.map((l) => l.url), [`${SIM}/api/v1.0/login`, `${REAL}/api/v1.0/login`]);
+      assert.deepEqual(JSON.parse(cuerpo(logins[0])), { email: 'simulado@apta.local', password: 'simulado' });
+      assert.deepEqual(JSON.parse(cuerpo(logins[1])), { email: 'demo@example.com', password: 'clave-real' });
+      assert.ok(!llamadas.filter((l) => l.url.startsWith(SIM)).some((l) => cuerpo(l)?.includes('clave-real')), 'nada real viaja al simulado');
+      const datos = llamadas.filter((l) => l.url.includes('/company/socios'));
+      assert.ok(datos[0].url.startsWith(SIM) && datos[1].url.startsWith(REAL));
+      assert.equal(auth(datos[0]), 'Bearer token-simulado', 'cada base con su token');
+      assert.equal(auth(datos[1]), 'Bearer token-real');
+    });
+
+    test('un negocio de prueba no necesita la cuenta real', async () => {
+      entorno({ USE_MOCKS: '0', FAPRO_SIMULADO_BASE_URL: SIM });
+      simularFetch(responder);
+      const r = await fapro.socios(rutPrueba);
+      assert.equal(r.source, 'fapro');
+      assert.equal(r.data!.length, 1);
+    });
+
+    test('olvidarSesion borra los dos tokens; cada base se loguea una sola vez', async () => {
+      entorno({ USE_MOCKS: '0', FAPRO_EMAIL: 'demo@example.com', FAPRO_PASSWORD: 'x', FAPRO_SIMULADO_BASE_URL: SIM });
+      const llamadas = simularFetch(responder);
+      await fapro.estado(rutPrueba); await fapro.estado(rutPrueba); await fapro.estado('76543210-K'); await fapro.estado('76543210-K');
+      assert.equal(llamadas.filter((l) => l.url.endsWith('/login')).length, 2);
+      fapro.olvidarSesion();
+      await fapro.estado(rutPrueba); await fapro.estado('76543210-K');
+      assert.equal(llamadas.filter((l) => l.url.endsWith('/login')).length, 4);
+    });
+
+    test('listarEmpresas junta la cartera real y la simulada; si una falla queda la otra; si fallan las dos, falla', async () => {
+      entorno({ USE_MOCKS: '0', MODO_FAPRO: 'real', FAPRO_EMAIL: 'demo@example.com', FAPRO_PASSWORD: 'x', FAPRO_SIMULADO_BASE_URL: SIM });
+      simularFetch(responder);
+      const ambas = await fapro.listarEmpresas();
+      assert.deepEqual(ambas.data!.map((e) => e.identifier), ['REAL-1', 'SIM-1']);
+      fapro.olvidarSesion();
+      simularFetch((url) => (url.startsWith(SIM) ? { status: 500, body: {} } : responder(url)));
+      assert.deepEqual((await fapro.listarEmpresas()).data!.map((e) => e.identifier), ['REAL-1']);
+      fapro.olvidarSesion();
+      simularFetch((url) => (url.startsWith(REAL) ? { status: 403, body: {} } : responder(url)));
+      assert.deepEqual((await fapro.listarEmpresas()).data!.map((e) => e.identifier), ['SIM-1']);
+      fapro.olvidarSesion();
+      simularFetch(() => ({ status: 403, body: {} }));
+      const ninguna = await fapro.listarEmpresas();
+      assert.equal(ninguna.source === 'fapro' && ninguna.ok, false);
+    });
+
+    test('probarCuenta usa solo el Fapro real', async () => {
+      entorno({ USE_MOCKS: '0', FAPRO_EMAIL: 'demo@example.com', FAPRO_PASSWORD: 'x', FAPRO_SIMULADO_BASE_URL: SIM });
+      const llamadas = simularFetch(responder);
+      const r = await fapro.probarCuenta();
+      assert.equal(r.source, 'fapro');
+      assert.ok(llamadas.every((l) => l.url.startsWith(REAL)));
+    });
+
+    test('sin FAPRO_SIMULADO_BASE_URL nada cambia: todo va a FAPRO_BASE_URL con la cuenta real', async () => {
+      entorno({ USE_MOCKS: '0', FAPRO_EMAIL: 'demo@example.com', FAPRO_PASSWORD: 'clave-real', FAPRO_BASE_URL: SIM });
+      const llamadas = simularFetch(responder);
+      await fapro.socios(rutPrueba);
+      await fapro.socios('76543210-K');
+      assert.ok(llamadas.every((l) => l.url.startsWith(SIM)));
+      assert.equal(llamadas.filter((l) => l.url.endsWith('/login')).length, 1);
+      assert.deepEqual(JSON.parse(cuerpo(llamadas[0])), { email: 'demo@example.com', password: 'clave-real' });
+      entorno({ USE_MOCKS: '0', FAPRO_PASSWORD: 'x' });
+      assert.equal((await fapro.socios('76543210-K')).respaldo, 'faltan FAPRO_EMAIL');
+    });
   });
 
   test('Payku: si el cobro real falla, falla (con plata no hay respaldo)', async () => {

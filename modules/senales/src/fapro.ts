@@ -1,9 +1,13 @@
 // Fapro: el SII de la pyme (docs.fapro.app). Entra con la cuenta de la plataforma (email y clave),
 // no hay API key. El token dura 9 horas: se guarda en memoria y se renueva 10 minutos antes.
+// Modo mixto (Danilo, 06-12): con FAPRO_SIMULADO_BASE_URL puesta, solo los RUT de negocios-de-prueba.ts van al Fapro
+// simulado (con un login ficticio fijo, nunca la cuenta real); todas las demás empresas siguen en el Fapro de
+// verdad. Cada base guarda su propio token. Sin esa variable nada cambia (FAPRO_BASE_URL sigue valiendo para todo).
 // Ojo: Fapro responde algunos errores con HTTP 200 y `status: "error"`; por eso se revisa `status` siempre.
 import { faltan, llamar, mesDe, normalizarRut, ultimosMeses } from './base.ts';
 import type { Resultado } from './base.ts';
 import { ErrorHttp, pedirJson } from './http.ts';
+import { negocioPorRut } from './negocios-de-prueba.ts';
 
 export interface SocioFapro {
   rut_socio: string;
@@ -77,12 +81,29 @@ export interface CategoriaSii {
 /** La carpeta tributaria trae llaves con espacios y tildes, tal como las entrega el SII. */
 export type CarpetaTributaria = Record<string, any>;
 
-const base = () => process.env.FAPRO_BASE_URL ?? 'https://api.fapro.app';
-let sesion: { token: string; vence: number } | null = null;
+/** A qué Fapro va una llamada: el de verdad o el simulado (solo en modo mixto, solo para negocios de prueba). */
+interface Destino {
+  base: string;
+  simulado: boolean;
+}
+const baseReal = () => process.env.FAPRO_BASE_URL ?? 'https://api.fapro.app';
+const baseSimulada = () => process.env.FAPRO_SIMULADO_BASE_URL || undefined;
+const REAL = (): Destino => ({ base: baseReal(), simulado: false });
+const SIMULADO = (): Destino | undefined => {
+  const b = baseSimulada();
+  return b ? { base: b, simulado: true } : undefined;
+};
+/** Sin FAPRO_SIMULADO_BASE_URL siempre es el real; con ella, los negocios de prueba van al simulado. */
+const destinoDe = (rut: string): Destino => (negocioPorRut(rut) ? SIMULADO() : undefined) ?? REAL();
+const claveDe = (d: Destino) => `${d.simulado ? 'simulado' : 'real'} ${d.base}`;
+// Login ficticio para el Fapro simulado: nunca se le mandan las credenciales reales.
+const LOGIN_SIMULADO = { email: 'simulado@apta.local', password: 'simulado' };
+/** Un token por base, para que el real y el simulado no se mezclen. */
+const sesiones = new Map<string, { token: string; vence: number }>();
 
 /** Para las pruebas: olvida el token guardado y lo que Fapro ya respondió. */
 export function olvidarSesion(): void {
-  sesion = null;
+  sesiones.clear();
   recientes.clear();
 }
 
@@ -94,13 +115,13 @@ export function olvidarSesion(): void {
 const RECIENTE_MS = 5 * 60_000;
 const recientes = new Map<string, { vence: number; valor: Promise<unknown> }>();
 
-async function reciente(ruta: string, timeoutMs: number): Promise<any> {
-  const clave = `${process.env.FAPRO_EMAIL ?? ''} ${base()}${ruta}`;
+async function reciente(d: Destino, ruta: string, timeoutMs: number): Promise<any> {
+  const clave = `${d.simulado ? '' : process.env.FAPRO_EMAIL ?? ''} ${claveDe(d)}${ruta}`;
   const ahora = Date.now();
   const hay = recientes.get(clave);
   // Cada uno recibe su copia: si alguien ordena o cambia lo que recibió, la siguiente vuelta no lo ve.
   if (hay && hay.vence > ahora) return structuredClone(await hay.valor);
-  const valor = get(ruta, timeoutMs);
+  const valor = get(d, ruta, timeoutMs);
   recientes.set(clave, { vence: ahora + RECIENTE_MS, valor });
   try {
     return structuredClone(await valor);
@@ -117,29 +138,31 @@ function revisar(json: any, que: string): any {
   return json.data;
 }
 
-async function token(): Promise<string> {
-  if (sesion && sesion.vence - Date.now() > 10 * 60_000) return sesion.token;
-  const { json } = await pedirJson(`${base()}/api/v1.0/login`, {
+async function token(dest: Destino): Promise<string> {
+  const guardada = sesiones.get(claveDe(dest));
+  if (guardada && guardada.vence - Date.now() > 10 * 60_000) return guardada.token;
+  const { json } = await pedirJson(`${dest.base}/api/v1.0/login`, {
     method: 'POST',
-    body: { email: process.env.FAPRO_EMAIL, password: process.env.FAPRO_PASSWORD },
+    body: dest.simulado ? LOGIN_SIMULADO : { email: process.env.FAPRO_EMAIL, password: process.env.FAPRO_PASSWORD },
     quien: 'Fapro',
   });
   const d = revisar(json, 'login') ?? {};
   if (!d.accessToken) throw new Error('Fapro login: no devolvió accessToken');
-  sesion = { token: d.accessToken, vence: Date.parse(d.token?.expires_at ?? '') || Date.now() + 9 * 3600_000 };
-  return sesion.token;
+  const nueva = { token: d.accessToken, vence: Date.parse(d.token?.expires_at ?? '') || Date.now() + 9 * 3600_000 };
+  sesiones.set(claveDe(dest), nueva);
+  return nueva.token;
 }
 
-async function get(ruta: string, timeoutMs = 20_000): Promise<any> {
+async function get(d: Destino, ruta: string, timeoutMs = 20_000): Promise<any> {
   for (let intento = 0; ; intento++) {
-    const t = await token();
+    const t = await token(d);
     try {
-      const { json } = await pedirJson(`${base()}${ruta}`, { headers: { Authorization: `Bearer ${t}` }, timeoutMs, quien: 'Fapro' });
+      const { json } = await pedirJson(`${d.base}${ruta}`, { headers: { Authorization: `Bearer ${t}` }, timeoutMs, quien: 'Fapro' });
       return revisar(json, ruta.split('?')[0]);
     } catch (e) {
       // Token vencido o revocado: se pide uno nuevo una vez.
       if (e instanceof ErrorHttp && e.status === 401 && intento === 0) {
-        sesion = null;
+        sesiones.delete(claveDe(d));
         continue;
       }
       // Fapro se cayó un momento (5xx o 429): se vuelve a preguntar, hasta dos veces más. Sin esto, un 500 suelto en el representante
@@ -156,17 +179,17 @@ async function get(ruta: string, timeoutMs = 20_000): Promise<any> {
 /** Cuánto esperar antes de volver a preguntarle a Fapro después de un 5xx. */
 const ESPERA_REINTENTO_MS = 700;
 
-async function post(ruta: string, cuerpo: unknown, timeoutMs = 20_000): Promise<any> {
+async function post(d: Destino, ruta: string, cuerpo: unknown, timeoutMs = 20_000): Promise<any> {
   // Vincular cambia lo que Fapro tiene de la empresa: lo guardado ya no vale.
   recientes.clear();
   for (let intento = 0; ; intento++) {
-    const t = await token();
+    const t = await token(d);
     try {
-      const { json } = await pedirJson(`${base()}${ruta}`, { method: 'POST', body: cuerpo, headers: { Authorization: `Bearer ${t}` }, timeoutMs, quien: 'Fapro' });
+      const { json } = await pedirJson(`${d.base}${ruta}`, { method: 'POST', body: cuerpo, headers: { Authorization: `Bearer ${t}` }, timeoutMs, quien: 'Fapro' });
       return revisar(json, ruta);
     } catch (e) {
       if (e instanceof ErrorHttp && e.status === 401 && intento === 0) {
-        sesion = null;
+        sesiones.delete(claveDe(d));
         continue;
       }
       throw e;
@@ -174,7 +197,8 @@ async function post(ruta: string, cuerpo: unknown, timeoutMs = 20_000): Promise<
   }
 }
 
-const credenciales = () => faltan('FAPRO_EMAIL', 'FAPRO_PASSWORD');
+// Un negocio de prueba en modo mixto no usa la cuenta real: no le faltan credenciales.
+const credenciales = (rut?: string) => (rut !== undefined && destinoDe(rut).simulado ? [] : faltan('FAPRO_EMAIL', 'FAPRO_PASSWORD'));
 const q = (rut: string) => encodeURIComponent(normalizarRut(rut));
 
 /** Solo prueba la cuenta: entra y dice hasta cuándo dura el token (sin mostrarlo). */
@@ -182,8 +206,9 @@ export function probarCuenta(): Promise<Resultado<{ venceEn: string }>> {
   return llamar({
     fuente: 'fapro', faltan: credenciales(),
     real: async () => {
-      await token();
-      return { venceEn: new Date(sesion!.vence).toISOString() };
+      const d = REAL();
+      await token(d);
+      return { venceEn: new Date(sesiones.get(claveDe(d))!.vence).toISOString() };
     },
   });
 }
@@ -199,16 +224,26 @@ export interface EmpresaCartera {
 
 /** Las empresas vinculadas a la cuenta (la cartera), de a 500. Esta respuesta no trae `status`. */
 export function listarEmpresas(soloConectadas = true): Promise<Resultado<EmpresaCartera[]>> {
+  const de = async (d: Destino): Promise<EmpresaCartera[]> => {
+    const todas: EmpresaCartera[] = [];
+    for (let pagina = 0; pagina < 20; pagina++) {
+      const lote: EmpresaCartera[] = (await get(d, `/api/v2/companies?page=${pagina}&page_size=500${soloConectadas ? '&connected=1' : ''}`)) ?? [];
+      todas.push(...lote);
+      if (lote.length < 500) break;
+    }
+    return todas;
+  };
+  const simulado = SIMULADO();
   return llamar<EmpresaCartera[]>({
-    fuente: 'fapro', faltan: credenciales(),
+    fuente: 'fapro',
+    // En modo mixto la cartera simulada no necesita la cuenta real: solo falla si fallan las dos.
+    faltan: simulado ? [] : credenciales(),
     real: async () => {
-      const todas: EmpresaCartera[] = [];
-      for (let pagina = 0; pagina < 20; pagina++) {
-        const lote: EmpresaCartera[] = (await get(`/api/v2/companies?page=${pagina}&page_size=500${soloConectadas ? '&connected=1' : ''}`)) ?? [];
-        todas.push(...lote);
-        if (lote.length < 500) break;
-      }
-      return todas;
+      if (!simulado) return de(REAL());
+      // Modo mixto: la cartera de verdad y la de los negocios de prueba, juntas. Si una falla, queda la otra.
+      const [real, sim] = await Promise.allSettled([credenciales().length ? Promise.reject(new Error(`faltan ${credenciales().join(', ')}`)) : de(REAL()), de(simulado)]);
+      if (real.status === 'rejected' && sim.status === 'rejected') throw real.reason;
+      return [...(real.status === 'fulfilled' ? real.value : []), ...(sim.status === 'fulfilled' ? sim.value : [])];
     },
   });
 }
@@ -221,77 +256,86 @@ export function listarEmpresas(soloConectadas = true): Promise<Resultado<Empresa
  */
 export function vincularConClave(rut: string, clave: string, razonSocial?: string): Promise<Resultado<{ id: number; business_name: string; rut: string }>> {
   const r = normalizarRut(rut);
+  const d = destinoDe(r);
   const rz = razonSocial && razonSocial.trim().length >= 3 ? razonSocial.trim().slice(0, 160) : undefined;
   return llamar({
-    fuente: 'fapro', faltan: credenciales(),
+    fuente: 'fapro', faltan: credenciales(r),
     // Sin respuesta grabada y sin respaldo: con la clave de una empresa nunca se finge que se vinculó.
     respaldoPermitido: false,
-    real: () => post('/api/v1.0/company/create_from_password', { rut: r, password: clave, ...(rz ? { rz } : {}) }, 60_000),
+    real: () => post(d, '/api/v1.0/company/create_from_password', { rut: r, password: clave, ...(rz ? { rz } : {}) }, 60_000),
   });
 }
 
 /** ¿La empresa ya conectó su SII en Fapro? */
 export function estado(rut: string): Promise<Resultado<{ conectada: boolean }>> {
   const r = normalizarRut(rut);
-  return llamar({ fuente: 'fapro', grabado: `fapro/${r}/estado`, faltan: credenciales(), real: () => get(`/api/v2/empresas/${q(r)}/estado`) });
+  const d = destinoDe(r);
+  return llamar({ fuente: 'fapro', grabado: `fapro/${r}/estado`, faltan: credenciales(r), real: () => get(d, `/api/v2/empresas/${q(r)}/estado`) });
 }
 
 export function socios(rut: string): Promise<Resultado<SocioFapro[]>> {
   const r = normalizarRut(rut);
+  const d = destinoDe(r);
   return llamar({
-    fuente: 'fapro', grabado: `fapro/${r}/socios`, faltan: credenciales(),
-    real: async () => (await reciente(`/api/v1.0/company/socios?rut=${q(r)}`, 20_000))?.Socios ?? [],
+    fuente: 'fapro', grabado: `fapro/${r}/socios`, faltan: credenciales(r),
+    real: async () => (await reciente(d, `/api/v1.0/company/socios?rut=${q(r)}`, 20_000))?.Socios ?? [],
   });
 }
 
 export function representantes(rut: string): Promise<Resultado<RepresentanteFapro[]>> {
   const r = normalizarRut(rut);
+  const d = destinoDe(r);
   return llamar({
-    fuente: 'fapro', grabado: `fapro/${r}/representantes`, faltan: credenciales(),
-    real: async () => (await reciente(`/api/v1.0/company/representante?rut=${q(r)}`, 20_000))?.representantes ?? [],
+    fuente: 'fapro', grabado: `fapro/${r}/representantes`, faltan: credenciales(r),
+    real: async () => (await reciente(d, `/api/v1.0/company/representante?rut=${q(r)}`, 20_000))?.representantes ?? [],
   });
 }
 
 /** Tarda unos 20 s: el tiempo máximo es 60 s. Trae actividades, socios con %, representantes, F29 y bienes raíces. */
 export function carpetaTributaria(rut: string): Promise<Resultado<CarpetaTributaria>> {
   const r = normalizarRut(rut);
+  const d = destinoDe(r);
   return llamar({
-    fuente: 'fapro', grabado: `fapro/${r}/carpeta-tributaria`, faltan: credenciales(),
-    real: () => reciente(`/api/20240319/sii/carpeta-tributaria?rut=${q(r)}`, 60_000),
+    fuente: 'fapro', grabado: `fapro/${r}/carpeta-tributaria`, faltan: credenciales(r),
+    real: () => reciente(d, `/api/20240319/sii/carpeta-tributaria?rut=${q(r)}`, 60_000),
   });
 }
 
 /** Compras y ventas netas por mes cerrado (unos 28 meses). */
 export function ventasPorMes(rut: string): Promise<Resultado<FilaConsolidada[]>> {
   const r = normalizarRut(rut);
+  const d = destinoDe(r);
   return llamar({
-    fuente: 'fapro', grabado: `fapro/${r}/ventas-por-mes`, faltan: credenciales(),
-    real: async () => (await reciente(`/api/v1.0/company/consolidated_summaries_month_closed?rut=${q(r)}`, 20_000))?.data ?? [],
+    fuente: 'fapro', grabado: `fapro/${r}/ventas-por-mes`, faltan: credenciales(r),
+    real: async () => (await reciente(d, `/api/v1.0/company/consolidated_summaries_month_closed?rut=${q(r)}`, 20_000))?.data ?? [],
   });
 }
 
 /** Total de boletas de un mes (`AAAAMM`). Solo totales, no boleta por boleta. */
 export function boletasMes(rut: string, periodo: string): Promise<Resultado<BoletasMes[]>> {
   const r = normalizarRut(rut);
+  const d = destinoDe(r);
   return llamar({
-    fuente: 'fapro', grabado: `fapro/${r}/boletas-${periodo}`, faltan: credenciales(),
-    real: async () => (await reciente(`/api/v1.0/company/boletas_venta?rut=${q(r)}&periodo=${encodeURIComponent(periodo)}`, 20_000)) ?? [],
+    fuente: 'fapro', grabado: `fapro/${r}/boletas-${periodo}`, faltan: credenciales(r),
+    real: async () => (await reciente(d, `/api/v1.0/company/boletas_venta?rut=${q(r)}&periodo=${encodeURIComponent(periodo)}`, 20_000)) ?? [],
   });
 }
 
 /** Certificado de deuda de la Tesorería. Lista vacía = sin deudas. */
 export function deudaTgr(rut: string): Promise<Resultado<DeudaTgr[]>> {
   const r = normalizarRut(rut);
+  const d = destinoDe(r);
   return llamar({
-    fuente: 'fapro', grabado: `fapro/${r}/deuda-tgr`, faltan: credenciales(),
-    real: async () => (await reciente(`/api/v1.0/tgr/debt_certificate?rut=${q(r)}`, 20_000))?.tgr_certificate_debt_agreements ?? [],
+    fuente: 'fapro', grabado: `fapro/${r}/deuda-tgr`, faltan: credenciales(r),
+    real: async () => (await reciente(d, `/api/v1.0/tgr/debt_certificate?rut=${q(r)}`, 20_000))?.tgr_certificate_debt_agreements ?? [],
   });
 }
 
 /** Categoría y tramo de ventas (dato público del SII). */
 export function categoria(rut: string): Promise<Resultado<CategoriaSii>> {
   const r = normalizarRut(rut);
-  return llamar({ fuente: 'fapro', grabado: `fapro/${r}/categoria`, faltan: credenciales(), real: () => reciente(`/api/v2/empresas/${q(r)}/categoria/sii`, 20_000) });
+  const d = destinoDe(r);
+  return llamar({ fuente: 'fapro', grabado: `fapro/${r}/categoria`, faltan: credenciales(r), real: () => reciente(d, `/api/v2/empresas/${q(r)}/categoria/sii`, 20_000) });
 }
 
 // ---------- De la respuesta de Fapro a lo que usan las pantallas y `riesgo` ----------
