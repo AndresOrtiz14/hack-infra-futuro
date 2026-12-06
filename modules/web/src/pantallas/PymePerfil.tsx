@@ -1,7 +1,8 @@
 // PLANTILLA: pendiente de validación de Danilo.
 // 3. Mi perfil: cada dato con su fuente, puntaje por área (lo ve solo la pyme) con lo que
-// falta, el estado de cada duda y compartir con los bancos (consentimiento por fuente).
-// Si un banco pidió avanzar, aquí mismo aparece "Aceptar".
+// falta, el estado de cada duda y la entrada a la orientación pagada (paso 4).
+// Con config.ladoBanco: compartir con los bancos (consentimiento por fuente) y, si un banco pidió
+// avanzar, aquí mismo aparece "Aceptar". El banco está en pausa desde el 06-12.
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { Cargando, Chip, Contador, Fuente, Navegacion, Odometro, Pasos, Tarjeta } from '../componentes/piezas'
@@ -33,7 +34,7 @@ export function PymePerfil() {
 
   const abiertas = perfil.dudas.filter((d) => d.estado === 'abierta').length
   const bloqueadoPorDudas = !config.compartirConDudasAbiertas && abiertas > 0
-  const pidiendo = estado.compartido && estado.bancoPidio && !estado.pymeAcepto && !estado.pymeRechazo
+  const pidiendo = config.ladoBanco && estado.compartido && estado.bancoPidio && !estado.pymeAcepto && !estado.pymeRechazo
   const sancion = pyme.socios.find((s) => s.alerta)
 
   return (
@@ -51,7 +52,7 @@ export function PymePerfil() {
           </span>
         </div>
       )}
-      {estado.pymeAcepto && (
+      {config.ladoBanco && estado.pymeAcepto && (
         <div className="aviso aviso-validado aparecer">
           <span>
             <b>Aceptaste.</b> El banco ya ve tu nombre y tu contacto, y te va a escribir.
@@ -109,7 +110,7 @@ export function PymePerfil() {
         </Tarjeta>
 
         <Tarjeta i={5}>
-          <div className="etiqueta">Lo que el banco te va a preguntar</div>
+          <div className="etiqueta">Lo que no cuadraba entre tus fuentes</div>
           {perfil.dudas.map((d) => (
             <div key={d.id} className="duda">
               <div>
@@ -138,7 +139,19 @@ export function PymePerfil() {
         </Tarjeta>
       </div>
 
-      {!estado.compartido ? (
+      <Tarjeta i={6}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 16, flexWrap: 'wrap' }}>
+          <div>
+            <h2 style={{ fontSize: 'var(--text-xl)' }}>¿Qué te falta para pedir crédito?</h2>
+            <p className="nota" style={{ margin: 0 }}>
+              La orientación te dice qué tienes en regla, qué te falta y dónde tienes más chance de que te presten.
+            </p>
+          </div>
+          <Link to="/pyme/orientacion" className="btn btn-primario">Ver la orientación</Link>
+        </div>
+      </Tarjeta>
+
+      {!config.ladoBanco ? null : !estado.compartido ? (
         <Tarjeta i={6}>
           <h2 style={{ fontSize: 'var(--text-xl)' }}>Compartir con bancos</h2>
           <p className="nota">
@@ -181,7 +194,7 @@ export function PymePerfil() {
         )
       )}
 
-      <Navegacion atras={{ a: '/pyme/revision', texto: '2. Revisión' }} />
+      <Navegacion atras={{ a: '/pyme/revision', texto: '2. Revisión' }} adelante={{ a: '/pyme/orientacion', texto: '4. Orientación' }} />
     </div>
   )
 }

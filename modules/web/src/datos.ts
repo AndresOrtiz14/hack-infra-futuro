@@ -95,6 +95,7 @@ const guardar = (id: string, clave: string) => localStorage.setItem(CLAVE_SESION
 /** "Reiniciar demo" la borra para que la pyme parta de cero. */
 export function olvidarSesion(): void {
   localStorage.removeItem(CLAVE_SESION)
+  localStorage.removeItem(CLAVE_PAGO_LOCAL)
   informes.clear()
 }
 
@@ -412,6 +413,113 @@ export async function usarEntrevistaGrabada(pd: Pedido): Promise<void> {
   }
 }
 
+// ---------- La orientación pagada (lo único que se cobra: Danilo, 06-12) ----------
+
+export interface Cobro {
+  id: string
+  url: string | null
+  monto: number
+  simulado: boolean
+  estado: string
+}
+
+/** Un financista donde la pyme tiene chance, con los requisitos públicos de cada uno (modules/entrevista/src/financistas.ts). */
+export interface Financista {
+  id: string
+  nombre: string
+  producto: string
+  corto: string
+  tipo: string
+  puntos: number
+  porQue: string[]
+  ojo: string[]
+  documentos: string[]
+  canal: string | null
+}
+
+export interface Orientacion {
+  pagado: boolean
+  precio: number
+  cobro: Cobro | null
+  /** Los tres que más calzan. Vacío si no está pagada o si el servidor no la trae. */
+  financistas: Financista[]
+  /** Deuda con Tesorería sin convenio, según el informe. null = no se sabe. */
+  deudaTesoreria: number | null
+  /** El servidor todavía no tiene la orientación (o no respondió): el pago se simula aquí y no hay financistas. */
+  enLaInterfaz: boolean
+}
+
+/** Precio por defecto del servidor (PRECIO_ORIENTACION_CLP); solo se usa si el servidor no responde. */
+const PRECIO_RESPALDO = 50_000
+const CLAVE_PAGO_LOCAL = 'apta-orientacion-v1'
+
+interface OrientacionServidor {
+  pagado: boolean
+  precio: number
+  cobro: Cobro | null
+  contenido: { segmento?: string; financistas: Financista[] } | null
+}
+
+async function deudaTesoreria(id: string): Promise<number | null> {
+  try {
+    return (await informe(id)).obligaciones.deudaTesoreriaSinConvenio
+  } catch {
+    return null
+  }
+}
+
+function orientacionLocal(): Orientacion {
+  const pagado = localStorage.getItem(CLAVE_PAGO_LOCAL) === '1'
+  return {
+    pagado,
+    precio: PRECIO_RESPALDO,
+    cobro: pagado ? { id: 'demo-local', url: null, monto: PRECIO_RESPALDO, simulado: true, estado: 'success' } : null,
+    financistas: [],
+    deudaTesoreria: null,
+    enLaInterfaz: true,
+  }
+}
+
+/** GET /api/sesion/:id/orientacion: si está pagada, trae dónde tiene más chance. */
+export function leerOrientacion(pd: Pedido): Promise<Orientacion> {
+  return oRespaldo(
+    'leerOrientacion',
+    () =>
+      conSesion(pd, async (id) => {
+        let o: OrientacionServidor
+        try {
+          o = await api<OrientacionServidor>(`/api/sesion/${id}/orientacion`)
+        } catch (e) {
+          // Un servidor anterior al 06-12 no tiene la ruta (404 de la sesión o de la ruta): se simula aquí.
+          if ((e as { status?: number }).status === 404) return { ...orientacionLocal(), deudaTesoreria: await deudaTesoreria(id) }
+          throw e
+        }
+        return {
+          pagado: o.pagado,
+          precio: o.precio,
+          cobro: o.cobro,
+          financistas: o.contenido?.financistas ?? [],
+          deudaTesoreria: await deudaTesoreria(id),
+          enLaInterfaz: false,
+        }
+      }),
+    async () => orientacionLocal(),
+  )
+}
+
+/**
+ * Crea el cobro de Payku (uno por sesión: apretar dos veces no cobra dos veces). En la demo Payku está
+ * simulado y queda pagado al tiro; con Payku real devuelve la url del pago y la pantalla espera.
+ * Solo se simula aquí si el servidor no tiene la orientación (`enLaInterfaz`): si Payku falla, falla.
+ */
+export async function pagarOrientacion(pd: Pedido, enLaInterfaz: boolean): Promise<{ pagado: boolean; cobro: Cobro | null }> {
+  if (enLaInterfaz) {
+    localStorage.setItem(CLAVE_PAGO_LOCAL, '1')
+    return { pagado: true, cobro: orientacionLocal().cobro }
+  }
+  return conSesion(pd, (id) => api<{ pagado: boolean; cobro: Cobro | null }>(`/api/sesion/${id}/orientacion`, { method: 'POST' }))
+}
+
 // ---------- Voz en vivo con ElevenLabs ----------
 
 /** El cliente de ElevenLabs, igual que en la pantalla de prueba del servidor (sin instalarlo con npm). */
@@ -431,8 +539,8 @@ export interface AvisosLlamada {
 }
 
 /**
- * Conversa en vivo con el agente. El servidor entrega el token solo si el cobro de Payku está pagado
- * (en la demo es simulado). Devuelve null si no hay voz disponible: la pantalla muestra la grabada.
+ * Conversa en vivo con el agente (gratis: lo pagado es la orientación). Devuelve null si no hay voz
+ * disponible: la pantalla muestra la grabada.
  */
 export async function hablarConElAgente(pd: Pedido, avisos: AvisosLlamada): Promise<Llamada | null> {
   const id = await sesion(pd)

@@ -7,12 +7,13 @@ import { useState, type FormEvent, type ReactNode } from 'react'
 import { Link, Navigate, useNavigate } from 'react-router-dom'
 import { Cargando, Logo } from '../componentes/piezas'
 import { Resguardo } from '../componentes/Resguardo'
+import { config } from '../config'
 import { useDemo } from '../estado'
 
 const espera = (ms: number) => new Promise((ok) => setTimeout(ok, ms))
 const CORREOS_PERSONALES = /@(gmail|hotmail|outlook|live|yahoo|icloud)\./i
 
-export function Entrada(p: { etiqueta?: string; titulo: string; puntos: string[]; extra?: ReactNode; otroLado: { a: string; texto: string }; children: ReactNode }) {
+export function Entrada(p: { etiqueta?: string; titulo: string; puntos: string[]; extra?: ReactNode; otroLado?: { a: string; texto: string }; children: ReactNode }) {
   return (
     <div className="entrar">
       <aside className="entrar-lado">
@@ -33,7 +34,7 @@ export function Entrada(p: { etiqueta?: string; titulo: string; puntos: string[]
         </ol>
         {p.extra}
         <div className="entrar-pie">
-          <Link to={p.otroLado.a}>{p.otroLado.texto}</Link>
+          {p.otroLado ? <Link to={p.otroLado.a}>{p.otroLado.texto}</Link> : <span />}
           <span className="entrar-ficticio">Datos ficticios · demo Hack Infra Futuro 2026</span>
         </div>
       </aside>
@@ -48,7 +49,7 @@ export function PymeEntrar() {
   const { estado, cambiar } = useDemo()
   const navegar = useNavigate()
   const [crear, setCrear] = useState(false)
-  const [correo, setCorreo] = useState(estado.correo ?? 'carolina@losaromos.example')
+  const [correo, setCorreo] = useState(estado.correo ?? 'carla@losaromos.example')
   const [clave, setClave] = useState('apta-demo-2026')
   const [entrando, setEntrando] = useState(false)
 
@@ -67,8 +68,8 @@ export function PymeEntrar() {
   return (
     <Entrada
       titulo="Prepárate antes de pedir crédito."
-      puntos={['Juntamos tus datos en un solo lugar.', 'Te decimos si tu pyme está lista y qué le falta.', 'Aclaras las dudas con un agente de voz antes de ir al banco.']}
-      otroLado={{ a: '/banco/entrar', texto: '¿Eres un banco? Entra aquí' }}
+      puntos={['Juntamos tus datos en un solo lugar.', 'Te decimos qué tienes en regla y qué te falta antes de pedir.', 'Si algo no cuadra, lo aclaras gratis con un agente de voz.']}
+      otroLado={config.ladoBanco ? { a: '/banco/entrar', texto: '¿Eres un banco? Entra aquí' } : undefined}
     >
       <form className="entrar-caja" onSubmit={entrar}>
         <div className="aparecer">

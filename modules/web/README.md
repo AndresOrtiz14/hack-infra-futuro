@@ -26,19 +26,26 @@ Desplegado, el servidor de `modules/entrevista` sirve este front ya construido e
 
 **Animaciones**: entrada escalonada de cada tarjeta, cifras que cuentan, barras que crecen, chips que saltan al cambiar de estado, el ✓ del logo que se dibuja, la onda del audio y un resguardo (`Resguardo.tsx`) para que un error nunca deje la pantalla en blanco. Con "reducir movimiento" activado en el sistema, no se anima nada.
 
-Los pasos de arriba (Conectar, Revisión, Mi perfil) se pueden tocar para ir y volver.
+**Dos flujos, uno pagado (06-12, decisión de Danilo).** La entrevista con el agente es gratis y entra solo si los documentos no cuadran entre una fuente y otra. Lo que se paga es la orientación sobre la documentación financiera (`/pyme/orientacion`, paso 4): cómo te ve un banco, lo que tienes en regla, lo que te falta en orden, dónde tienes más chance (los 3 financistas que más calzan, del servidor) y qué documentos llevar. Se paga con Payku por `POST /api/sesion/:id/orientacion` y se lee con `GET` en la misma ruta; en la demo Payku está simulado y queda pagado al tiro. Si el servidor todavía no tiene esa ruta (404), la interfaz simula el pago y no muestra financistas; si Payku falla, no se finge el pago.
+
+**El banco, en pausa (06-12, pedido de Danilo: primero se termina la pyme).** `config.ladoBanco = false` saca las rutas `/banco`, el cambio Pyme/Banco de la barra, el botón "Soy un banco", los enlaces "¿Eres un banco?" y, en Mi perfil, compartir con bancos y los avisos de un banco. Con `true` vuelve todo tal como estaba.
+
+El mapa de las pantallas de la pyme con su flujo está en `docs/hack-modelo-erp/mapa-pantallas-pyme.html` del repo de Danilo (fuera de este repo).
+
+Los pasos de arriba (Conectar, Revisión, Mi perfil, Orientación) se pueden tocar para ir y volver.
 
 | Pantalla | Botón primario → destino | Otros |
 |---|---|---|
-| Portada `/` | Soy una pyme → `/pyme` | Soy un banco → `/banco` |
-| Pyme · entrar `/pyme/entrar` | Entrar (correo y contraseña, simulados) → `/pyme/datos` | ¿Primera vez? Crea tu cuenta · ¿Eres un banco? → `/banco/entrar` |
+| Portada `/` | Empezar → `/pyme` (con el banco prendido: Soy una pyme · Soy un banco) | |
+| Pyme · entrar `/pyme/entrar` | Entrar (correo y contraseña, simulados) → `/pyme/datos` | ¿Primera vez? Crea tu cuenta · (banco prendido) ¿Eres un banco? → `/banco/entrar` |
 | Pyme · tus datos `/pyme/datos` | Seguir (4 pasos: tú, tu empresa, tus ventas, tu pedido) → Conectar mis datos → `/pyme` | ← Atrás · elegir monto ($5 a $25 M, u "Otro" para escribir de $1 a $30 M) y plazo (12, 24 o 36 meses) en "Tu pedido" |
 | 1. Conectar `/pyme` | Revisar mis datos → `/pyme/revision` | Conectar (cada fuente) · Conectar todas · Cambiar lo que pide → `/pyme/datos?paso=3` · ← Inicio |
-| 2. Revisión `/pyme/revision` | Hablar con el agente (voz en vivo con ElevenLabs; si no hay voz, pasa la entrevista grabada) · Ver la entrevista grabada → al terminar: Ver mi perfil → `/pyme/perfil` | Lo que encontramos en cada fuente · Saltar al final · ← 1. Conectar · 3. Mi perfil → |
-| 3. Mi perfil `/pyme/perfil` | Compartir con bancos (consentimiento por fuente en la misma pantalla). Si un banco pidió avanzar: Aceptar | No por ahora · Ver como banco |
-| Banco · entrar `/banco/entrar` | Entrar (correo de trabajo y código de 6 dígitos, simulados) → `/banco` | ¿Eres una pyme? → `/pyme/entrar` |
-| Banco `/banco` | Buscar | Abrir ficha → `/banco/pyme_017` |
-| Ficha `/banco/:id` | Pedir avanzar | Seguir cada semana · Volver |
+| 2. Revisión `/pyme/revision` | Hablar con el agente (voz en vivo con ElevenLabs; si no hay voz, pasa la entrevista grabada) · Ver la entrevista grabada → al terminar: Ver mi perfil → `/pyme/perfil` | Lo que encontramos en cada fuente · Saltar al final · si todo cuadra: Ver mi perfil o Ver la orientación, sin entrevista · ← 1. Conectar · 3. Mi perfil → |
+| 3. Mi perfil `/pyme/perfil` | Ver la orientación → `/pyme/orientacion` | Aclarar estas dudas con el agente · ← 2. Revisión · 4. Orientación → · (banco prendido) Compartir con bancos, Aceptar, No por ahora, Ver como banco |
+| 4. Orientación `/pyme/orientacion` | Pagar con Payku (simulado) → la misma pantalla con la orientación | Aclararlo gratis con el agente → `/pyme/revision` · ← 3. Mi perfil |
+| Banco · entrar `/banco/entrar` (en pausa) | Entrar (correo de trabajo y código de 6 dígitos, simulados) → `/banco` | ¿Eres una pyme? → `/pyme/entrar` |
+| Banco `/banco` (en pausa) | Buscar | Abrir ficha → `/banco/pyme_017` |
+| Ficha `/banco/:id` (en pausa) | Pedir avanzar | Seguir cada semana · Volver |
 
 El estado de la demo (si cada lado entró, qué conectó, si compartió, si el banco pidió avanzar, si aceptó) vive en `localStorage` (`src/estado.tsx`): se puede abrir la pyme y el banco en dos ventanas y cada lado ve lo del otro al instante.
 
@@ -71,7 +78,7 @@ La pantalla de Mi perfil en tres estilos, lado a lado: A · Glassmorphism, B · 
 **Desde el 06-12 la app va con el estilo plano de `docs/diseno`** (`config.tema = 'apta'`), por pedido de Danilo: sin vidrio, sin transparencias y sin el fondo con destellos de color. Andrés había elegido B (neumorphism) con los botones de A (glass). El relieve sigue en `src/tema-neu.css`, ya sin vidrio, y se vuelve a prender con `config.tema = 'neu'`.
 
 ## Preguntas abiertas → `src/config.ts`
-Las 7 preguntas de `docs/financiamiento/flujo-de-inicio-a-fin.md` no las decide la interfaz. Lo que depende de ellas está en `config.ts`: entrevista solo con dudas (P1), mostrar que el agente es pagado (P2), ficha anónima hasta que la pyme acepta (P3), fuentes del guion (P6) y compartir con dudas abiertas (P7).
+Las 7 preguntas de `docs/financiamiento/flujo-de-inicio-a-fin.md` no las decide la interfaz. Lo que depende de ellas está en `config.ts`: entrevista solo con dudas (P1), ficha anónima hasta que la pyme acepta (P3), fuentes del guion (P6) y compartir con dudas abiertas (P7).
 
 ## Verificado (06-12)
 - Con el servidor (`modules/entrevista`, modo grabado): portada → entrar → conectar → revisión con las 4 dudas del analista → «Hablar con el agente» sin voz cae a la grabada → las dudas cambian de estado → Mi perfil con la calificación final → compartir → el banco encuentra a `pyme_017` y abre su ficha. Otro monto crea otra sesión y la entrevista parte de cero. Sin errores en la consola. La voz en vivo se prueba en el despliegue, con la key de ElevenLabs.

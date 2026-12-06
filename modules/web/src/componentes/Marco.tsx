@@ -3,6 +3,7 @@
 // Quien no entró a su lado va a /pyme/entrar o /banco/entrar, y la pyme que no contó sus datos, a /pyme/datos. Excepción: la pyme puede abrir
 // su ficha como la ve el banco ("Ver lo que ve el banco", con state.vistaPrevia).
 import { Link, Navigate, Outlet, useLocation, useNavigate } from 'react-router-dom'
+import { config } from '../config'
 import { useDemo } from '../estado'
 import { Logo } from './piezas'
 import { Resguardo } from './Resguardo'
@@ -29,10 +30,12 @@ export function Marco() {
           <Logo />
         </Link>
         <nav style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
-          <span className="lado">
-            <Link to={pasoPyme} className={lado === 'pyme' ? 'activo' : ''}>Pyme</Link>
-            <Link to="/banco" className={lado === 'banco' ? 'activo' : ''}>Banco</Link>
-          </span>
+          {config.ladoBanco && (
+            <span className="lado">
+              <Link to={pasoPyme} className={lado === 'pyme' ? 'activo' : ''}>Pyme</Link>
+              <Link to="/banco" className={lado === 'banco' ? 'activo' : ''}>Banco</Link>
+            </span>
+          )}
           <button className="btn btn-fantasma" onClick={() => {
               reiniciar()
               navegar('/')

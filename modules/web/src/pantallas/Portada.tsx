@@ -2,6 +2,7 @@
 // Portada: el problema en una línea, 3 cifras con su fuente y la entrada a cada lado.
 import { useNavigate } from 'react-router-dom'
 import { Contador, Logo } from '../componentes/piezas'
+import { config } from '../config'
 
 const CIFRAS = [
   { valor: 1, formato: (n: number) => `${Math.max(1, Math.round(n))} de 2`, texto: 'pymes que piden crédito se cae por llegar con la información desordenada', fuente: 'Gerente de riesgo de un banco grande, dic-2026' },
@@ -18,7 +19,7 @@ export function Portada() {
       </div>
       <h1 className="aparecer" style={{ ['--i' as string]: 1 }}>Tu pyme llega al banco lista para pedir crédito.</h1>
       <p className="bajada aparecer" style={{ ['--i' as string]: 2 }}>
-        Juntamos tus datos reales, aclaramos las dudas con un agente de voz y te decimos qué te falta antes de que el banco te lo pregunte.
+        Juntamos tus datos reales y te decimos qué tienes en regla y qué te falta antes de pedir. Si algo no cuadra, lo aclaras gratis con un agente de voz.
       </p>
       <div className="cifras">
         {CIFRAS.map((c, i) => (
@@ -32,8 +33,14 @@ export function Portada() {
         ))}
       </div>
       <div className="aparecer" style={{ ['--i' as string]: 6, marginTop: 32, display: 'flex', gap: 12, flexWrap: 'wrap' }}>
-        <button className="btn btn-claro" onClick={() => navegar('/pyme')}>Soy una pyme</button>
-        <button className="btn btn-oscuro" onClick={() => navegar('/banco')}>Soy un banco</button>
+        {config.ladoBanco ? (
+          <>
+            <button className="btn btn-claro" onClick={() => navegar('/pyme')}>Soy una pyme</button>
+            <button className="btn btn-oscuro" onClick={() => navegar('/banco')}>Soy un banco</button>
+          </>
+        ) : (
+          <button className="btn btn-primario" onClick={() => navegar('/pyme')}>Empezar</button>
+        )}
       </div>
     </section>
   )

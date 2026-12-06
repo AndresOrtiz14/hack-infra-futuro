@@ -7,8 +7,11 @@ export type CodigoFuente = 'FA' | 'PK' | 'BANCO' | 'VENTAS' | 'ERP' | 'CR' | 'KY
 export const config = {
   /** P1 · ¿La entrevista es solo cuando algo no calza o falta (true) o para todas (false)? */
   entrevistaSoloConDudas: true,
-  /** P2 · ¿Se muestra que aclarar dudas con el agente es pagado? */
-  mostrarAgentePagado: false,
+  /** P2 · Aclarar dudas con el agente es gratis: entra solo si los documentos no cuadran. Lo pagado es la
+   *  orientación sobre la documentación financiera (/pyme/orientacion). Danilo, 06-12. */
+  /** El lado del banco (/banco, compartir el perfil, pedidos de un banco) queda en pausa: primero se termina
+   *  todo lo de la pyme (Danilo, 06-12). Con true vuelve tal como estaba. */
+  ladoBanco: false,
   /** P3 · ¿El banco ve la ficha sin nombre ni RUT hasta que la pyme acepta? */
   fichaAnonimaHastaAceptar: true,
   /** P6 · Fuentes que la pyme conecta, en orden. 'BANCO' (Fintoc) no está en el modelo de Marco: sus datos son de ejemplo. */

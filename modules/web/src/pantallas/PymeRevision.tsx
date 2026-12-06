@@ -13,8 +13,8 @@ import { useDemo } from '../estado'
 import { millones, rangoMeses } from '../formato'
 import { useCargar, useReloj } from '../hooks'
 
-export const PASOS_PYME = ['Conectar', 'Revisión', 'Mi perfil']
-export const RUTAS_PYME = ['/pyme', '/pyme/revision', '/pyme/perfil']
+export const PASOS_PYME = ['Conectar', 'Revisión', 'Mi perfil', 'Orientación']
+export const RUTAS_PYME = ['/pyme', '/pyme/revision', '/pyme/perfil', '/pyme/orientacion']
 
 const TINTA_BARRA: Record<string, string> = {
   FA: 'var(--color-fuente-sii)',
@@ -143,9 +143,12 @@ export function PymeRevision() {
       ) : (
         <div className="aviso aviso-validado aparecer">
           <span>
-            <b>Todo calza.</b> No hace falta hablar con el agente.
+            <b>Todo cuadra.</b> No hace falta hablar con el agente.
           </span>
-          <button className="btn btn-primario" onClick={() => navegar('/pyme/perfil')}>Ver mi perfil</button>
+          <span style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+            <button className="btn btn-secundario" onClick={() => navegar('/pyme/orientacion')}>Ver la orientación</button>
+            <button className="btn btn-primario" onClick={() => navegar('/pyme/perfil')}>Ver mi perfil</button>
+          </span>
         </div>
       )}
 
@@ -245,10 +248,9 @@ function SeccionAgente({ entrevista, dudas, pd, alTerminar }: { entrevista: Entr
     <section style={{ display: 'grid', gap: 16 }}>
       <div className="aparecer" style={{ ['--i' as string]: 3 }}>
         <h2 style={{ fontSize: 'var(--text-xl)' }}>
-          {dudas.length === 1 ? 'Hay 1 cosa' : `Hay ${dudas.length} cosas`} que el banco te va a preguntar{' '}
-          {config.mostrarAgentePagado && <span className="chip chip-abierta" style={{ verticalAlign: 'middle' }}>Plan pagado</span>}
+          {dudas.length === 1 ? 'Hay 1 cosa que no cuadra' : `Hay ${dudas.length} cosas que no cuadran`}
         </h2>
-        <p className="nota">El agente de voz pregunta solo por lo que no calza. Habla con él en vivo (te pide el micrófono) o mira una entrevista grabada.</p>
+        <p className="nota">Algo de tus documentos no cuadra entre una fuente y otra. El agente de voz pregunta solo por eso y no tiene costo. Habla con él en vivo (te pide el micrófono) o mira una entrevista grabada.</p>
       </div>
 
       <Tarjeta i={4}>

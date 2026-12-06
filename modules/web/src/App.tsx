@@ -1,8 +1,10 @@
 // PLANTILLA: pendiente de validación de Danilo.
-// Mapa: / → /pyme/entrar → /pyme/datos → /pyme → /pyme/revision → /pyme/perfil ;  /banco/entrar → /banco → /banco/:id
+// Mapa: / → /pyme/entrar → /pyme/datos → /pyme → /pyme/revision → /pyme/perfil → /pyme/orientacion
+// El banco (/banco/entrar → /banco → /banco/:id) está en pausa: solo existe con config.ladoBanco.
 // Entrar y el onboarding van fuera del Marco (sin barra). El Marco manda ahí a quien no entró o no contó sus datos.
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { Marco } from './componentes/Marco'
+import { config } from './config'
 import { BancoBuscar } from './pantallas/BancoBuscar'
 import { BancoFicha } from './pantallas/BancoFicha'
 import { hayModelo } from './datos'
@@ -12,6 +14,7 @@ import { Estilos } from './pantallas/Estilos'
 import { Mockups } from './pantallas/Mockups'
 import { Portada } from './pantallas/Portada'
 import { PymeConectar } from './pantallas/PymeConectar'
+import { PymeOrientacion } from './pantallas/PymeOrientacion'
 import { PymePerfil } from './pantallas/PymePerfil'
 import { PymeRevision } from './pantallas/PymeRevision'
 
@@ -28,14 +31,15 @@ export function App() {
     <Routes>
       <Route path="pyme/entrar" element={<PymeEntrar />} />
       <Route path="pyme/datos" element={<PymeDatos />} />
-      <Route path="banco/entrar" element={<BancoEntrar />} />
+      {config.ladoBanco && <Route path="banco/entrar" element={<BancoEntrar />} />}
       <Route element={<Marco />}>
         <Route index element={<Portada />} />
         <Route path="pyme" element={<PymeConectar />} />
         <Route path="pyme/revision" element={<PymeRevision />} />
         <Route path="pyme/perfil" element={<PymePerfil />} />
-        <Route path="banco" element={<BancoBuscar />} />
-        <Route path="banco/:id" element={<BancoFicha />} />
+        <Route path="pyme/orientacion" element={<PymeOrientacion />} />
+        {config.ladoBanco && <Route path="banco" element={<BancoBuscar />} />}
+        {config.ladoBanco && <Route path="banco/:id" element={<BancoFicha />} />}
         <Route path="mockups" element={<Mockups />} />
         <Route path="estilos" element={<Estilos />} />
         <Route path="*" element={<Navigate to="/" replace />} />

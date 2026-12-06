@@ -107,8 +107,8 @@ export function PymeDatos() {
   return (
     <Entrada
       titulo="Cuéntanos de tu pyme."
-      puntos={['Lo cruzamos con el SII, tus cobros, tu banco y tu sistema de ventas.', 'Si algo no calza, el agente te pregunta solo por eso.', 'A ningún banco le llega nada hasta que tú decidas compartirlo.']}
-      otroLado={{ a: '/banco/entrar', texto: '¿Eres un banco? Entra aquí' }}
+      puntos={['Lo cruzamos con el SII, tus cobros, tu banco y tu sistema de ventas.', 'Si algo no calza, el agente te pregunta solo por eso.', 'Tus datos no salen de aquí sin tu permiso.']}
+      otroLado={config.ladoBanco ? { a: '/banco/entrar', texto: '¿Eres un banco? Entra aquí' } : undefined}
     >
       <form
         className="entrar-caja"
