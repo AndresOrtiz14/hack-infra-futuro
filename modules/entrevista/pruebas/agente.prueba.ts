@@ -243,16 +243,20 @@ describe('pyme sin Payku (la prueba privada), con cifras inventadas', () => {
 });
 
 describe('financistas', () => {
-  test('filtra por los requisitos públicos: fuera los que no son para micro, los subsidios y los que piden más plazo o monto', () => {
+  test('filtra por los requisitos públicos: fuera los que no son para micro, los subsidios, los que no financian el negocio y los que piden más plazo o monto', () => {
     const lista = cargarFinancistas();
-    assert.equal(lista.length, 24);
+    assert.equal(lista.length, 29);
     const base = { ventasUfAnual: 2_015, ventasMesClp: 7_900_000, antiguedadMeses: 81, inicioActividades: true, tieneBienRaiz: false, valorUf: 39_500 };
     const r = ordenarFinancistas(lista, { ...base, pedido: { monto: 15_000_000, plazoMeses: 24, para: 'horno', destino: 'inversion', cotizacion: false } });
     const ids = r.opciones.map((o) => o.id);
-    for (const fuera of ['itau-pyme', 'cumplo-capital-trabajo', 'bancoestado-pequeno-empresario', 'sercotec-semilla-emprende', 'sercotec-crece', 'bancochile-fogain-transporte']) {
+    for (const fuera of ['itau-pyme', 'bancoestado-pequeno-empresario', 'bancoestado-credito-familia', 'sercotec-semilla-emprende', 'sercotec-crece', 'bancochile-fogain-transporte', 'falabella-credito-fogape']) {
       assert.ok(!ids.includes(fuera), `${fuera} no debería calzar`);
     }
-    assert.equal(r.opciones.length + r.descartados, 24);
+    assert.equal(r.opciones.length + r.descartados, 29);
+    // Sin propiedad y para un horno: primero los que traen garantía del Estado y la vía con menos papeles.
+    assert.deepEqual(ids.slice(0, 3), ['bancochile-fogape', 'bancoestado-credito-comercio-micro', 'bancoestado-fogape']);
+    const be = r.opciones.find((o) => o.id === 'bancoestado-fogape')!;
+    assert.ok(be.ojo.includes('pide tener o abrir una cuenta en BancoEstado'), 'abrir una cuenta pesa menos que ser cliente antiguo');
     const largo = ordenarFinancistas(lista, { ...base, pedido: { monto: 15_000_000, plazoMeses: 100, para: 'horno', destino: 'inversion', cotizacion: false } });
     assert.ok(!largo.opciones.some((o) => o.id === 'bancoestado-credito-comercio-micro'), 'Crédito Comercio llega a 72 meses');
     assert.equal(segmentoDe(2_400), 'micro');
@@ -261,18 +265,20 @@ describe('financistas', () => {
 
   test('cada documento que pide un financista dice cómo conseguirlo si la guía lo tiene; si no, null', () => {
     const guia = cargarGuiaDocumentos();
-    assert.equal(guia.length, 12);
+    assert.equal(guia.length, 30);
+    for (const d of guia) assert.ok(d.en_simple && d.pasos && d.pasos.length > 0, `${d.id} dice en simple cómo conseguirlo`);
     const id = (n: string) => guiaDe(n, guia)?.id ?? null;
     assert.equal(id('Carpeta tributaria al día (secundaria)'), 'carpeta_tributaria_creditos');
-    assert.equal(id('Últimas 2 declaraciones de Renta (F22)'), 'carpeta_tributaria_creditos');
-    assert.equal(id('Declaraciones de IVA (F29)'), 'carpeta_tributaria_creditos');
-    assert.equal(id('Certificado de vigencia de poderes'), 'escritura_vigencia_poderes');
+    assert.equal(id('Últimas 2 declaraciones de Renta (F22)'), 'f22');
+    assert.equal(id('Declaraciones de IVA (F29)'), 'f29');
+    assert.equal(id('Certificado de vigencia de poderes'), 'certificado_vigencia_poderes');
     assert.equal(id('Historial crediticio'), 'informe_deudas_cmf_empresa');
     assert.equal(id('Patente municipal'), 'patente_municipal');
-    assert.equal(id('Cédula de identidad vigente'), null);
-    assert.equal(id('Últimos 2 balances tributarios'), null);
+    assert.equal(id('Cédula de identidad vigente'), 'cedula_identidad');
+    assert.equal(id('Últimos 2 balances tributarios'), 'balance_estado_resultados');
+    assert.equal(id('Certificado de matrimonio'), null, 'si la guía no lo tiene, null: no se inventa');
     const c = guiaDe('Patente municipal', guia);
-    assert.deepEqual(Object.keys(c ?? {}).sort(), ['como_obtenerlo', 'costo', 'documento', 'id', 'quien_lo_emite', 'vigencia']);
+    assert.deepEqual(Object.keys(c ?? {}).sort(), ['como_obtenerlo', 'costo', 'documento', 'en_simple', 'id', 'pasos', 'plazo_entrega', 'quien_lo_emite', 'vigencia']);
   });
 });
 
@@ -324,20 +330,22 @@ describe('servidor: seguridad, entrevista gratis, orientación pagada y token', 
     assert.equal(o.body.pagado, true);
     assert.equal(o.body.contenido.segmento, 'microempresa');
     assert.match(o.body.contenido.aviso, /cada institución decide/);
-    assert.deepEqual(o.body.contenido.financistas.map((f: any) => f.id), ['bancoestado-credito-comercio-micro', 'bancoestado-fogape', 'corfo-credito-mipyme']);
+    assert.deepEqual(o.body.contenido.financistas.map((f: any) => f.id), ['bancochile-fogape', 'bancoestado-credito-comercio-micro', 'bancoestado-fogape']);
     for (const f of o.body.contenido.financistas) for (const k of ['corto', 'tipo', 'porQue', 'ojo', 'documentos', 'canal']) assert.ok(k in f, k);
     // Cada uno con su ficha completa: el banco y todos los requisitos que pide (Danilo, 06-12).
     for (const f of o.body.contenido.financistas) {
-      assert.deepEqual(Object.keys(f.ficha).sort(), ['campos_no_verificados', 'canal', 'documentos', 'fuentes', 'garantias', 'monto_uf_max', 'plazo_meses_max', 'requisitos', 'tiempo_aprobacion', 'verificado']);
+      assert.deepEqual(Object.keys(f.ficha).sort(), ['campos_no_verificados', 'canal', 'costo', 'documentos', 'en_simple', 'fuentes', 'garantias', 'monto_uf_max', 'notas', 'plazo_meses_max', 'requisitos', 'tiempo_aprobacion', 'verificado']);
+      assert.ok(f.ficha.en_simple, `${f.id} se explica en simple`);
+      assert.ok(Array.isArray(f.ficha.notas));
       for (const k of ['otros', 'sin_morosidad', 'antiguedad_meses_min', 'ventas_uf_max', 'inicio_actividades']) assert.ok(k in f.ficha.requisitos, k);
       for (const fu of f.ficha.fuentes) assert.deepEqual(Object.keys(fu).sort(), ['tipo', 'url']);
     }
-    const [comercio, fogape, corfo] = o.body.contenido.financistas;
+    const porId = Object.fromEntries(o.body.contenido.financistas.map((f: any) => [f.id, f]));
+    const comercio = porId['bancoestado-credito-comercio-micro'];
     assert.equal(comercio.ficha.documentos[0].nombre, 'Cédula de identidad vigente');
-    assert.equal(comercio.ficha.documentos[0].como, null);
-    assert.equal(fogape.ficha.documentos, null, 'sin documentos publicados: null, no se inventan');
-    assert.equal(corfo.ficha.documentos[0].como.id, 'carpeta_tributaria_creditos');
-    assert.equal(corfo.ficha.documentos[0].como.quien_lo_emite, 'SII');
+    assert.equal(comercio.ficha.documentos[0].como.id, 'cedula_identidad');
+    assert.match(comercio.ficha.documentos[0].como.quien_lo_emite, /Registro Civil/);
+    assert.ok(comercio.ficha.documentos[0].como.pasos.length > 0);
     const v = await getJson(`/api/sesion/${s.body.id}`);
     assert.equal(v.body.traza.filter((e: any) => e.name === 'payku_crear_cobro').length, 1);
     assert.equal((await getJson('/api/sesion/s_noexiste/orientacion')).status, 404);
