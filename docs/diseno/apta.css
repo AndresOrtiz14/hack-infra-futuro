@@ -1,0 +1,138 @@
+/*
+ * APTA · sistema de diseño (tokens + componentes base)
+ *
+ * Para Tailwind v4, igual que modules/gestion/web. Uso en el front nuevo:
+ *   1. Copiar este archivo a modules/web/src/apta.css
+ *   2. En src/index.css:  @import "tailwindcss";  @import "./apta.css";
+ *   3. Copiar las letras de modules/gestion/web/src/assets/letras/ a modules/web/src/assets/letras/
+ *
+ * Reglas de fondo (detalle en docs/diseno/README.md):
+ *   - Nada bajo 14 px: la usan dueñas de pyme de 50, 60 y 70 años.
+ *   - El verde de la marca NO es el verde de "validada": los estados son del sistema
+ *     (los mismos tres que ya usa HiGestio) y no se mezclan con la marca.
+ *   - Cada dato muestra su fuente. Los números van en tabular-nums.
+ */
+
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url('./assets/letras/plus-jakarta-sans.woff2') format('woff2-variations');
+}
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('./assets/letras/geist.woff2') format('woff2-variations');
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 800;
+  src: url('./assets/letras/jetbrains-mono.woff2') format('woff2-variations');
+}
+
+@theme {
+  /* Marca: verde profundo = "apta, lista". Un solo acento. */
+  --color-marca-950: #062a22;
+  --color-marca-900: #0b3b30;
+  --color-marca-700: #0f5c4a;   /* primario: botones, links, logo */
+  --color-marca-600: #13775f;   /* hover */
+  --color-marca-500: #1a9a7a;
+  --color-marca-100: #dbf1e9;
+  --color-marca-50:  #f0f8f5;
+
+  /* Neutros con una pizca de verde (no grises de navegador) */
+  --color-tinta:        #17211d;  /* texto principal */
+  --color-tinta-suave:  #4b5752;  /* texto de apoyo */
+  --color-tinta-ligera: #6b7671;  /* letra chica, fuentes, fechas (4,6:1 sobre blanco) */
+  --color-linea:        #e2e7e4;
+  --color-fondo:        #f6f8f7;
+  --color-superficie:   #ffffff;
+
+  /* Estados de una duda (son del SISTEMA, no de la marca) */
+  --color-validada:        #15803d;
+  --color-validada-bg:     #f0fdf4;
+  --color-validada-linea:  #bbf7d0;
+  --color-explicada:       #b45309;
+  --color-explicada-bg:    #fffbeb;
+  --color-explicada-linea: #fde68a;
+  --color-abierta:         #dc2626;
+  --color-abierta-bg:      #fef2f2;
+  --color-abierta-linea:   #fecaca;
+
+  /* Una tinta por fuente de datos (cruce de fuentes y chips de fuente) */
+  --color-fuente-declarado: #6b7671;  /* lo que dice la pyme */
+  --color-fuente-sii:       #2457d6;
+  --color-fuente-payku:     #7a3fd1;
+  --color-fuente-banco:     #0e7490;
+  --color-fuente-ventas:    #c2410c;  /* sistema de ventas (HiGestio) */
+
+  /* Trace del agente */
+  --color-trace-bg:    #0f1714;
+  --color-trace-tinta: #d7e3dd;
+  --color-trace-tool:  #6ee7b7;
+
+  /* Letra */
+  --font-titulo: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans:   "Geist", system-ui, sans-serif;
+  --font-mono:   "JetBrains Mono", ui-monospace, monospace;
+
+  /* Escala (nada bajo 14 px) */
+  --text-xs:   0.875rem;  --text-xs--line-height: 1.4;    /* 14 */
+  --text-sm:   0.9375rem; --text-sm--line-height: 1.45;   /* 15 */
+  --text-base: 1rem;      --text-base--line-height: 1.55; /* 16 */
+  --text-lg:   1.125rem;  --text-lg--line-height: 1.5;    /* 18 */
+  --text-xl:   1.375rem;  --text-xl--line-height: 1.35;   /* 22 */
+  --text-2xl:  1.75rem;   --text-2xl--line-height: 1.25;  /* 28 */
+  --text-3xl:  2.25rem;   --text-3xl--line-height: 1.15;  /* 36 */
+  --text-cifra: 4.5rem;   --text-cifra--line-height: 1;   /* 72: cifras de la portada */
+
+  /* Forma */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --shadow-tarjeta: 0 1px 2px rgb(23 33 29 / 0.06), 0 4px 12px rgb(23 33 29 / 0.05);
+}
+
+@layer base {
+  html { font-family: var(--font-sans); color: var(--color-tinta); background: var(--color-fondo); }
+  h1, h2, h3 { font-family: var(--font-titulo); letter-spacing: -0.015em; }
+  .cifra, td, .num { font-variant-numeric: tabular-nums; }
+}
+
+@layer components {
+  /* Botones: uno primario por pantalla */
+  .btn { display:inline-flex; align-items:center; gap:.5rem; min-height:44px; padding:0 1.25rem;
+         border-radius:var(--radius-md); font-weight:600; font-size:var(--text-base); cursor:pointer;
+         border:1px solid transparent; transition:background .15s, border-color .15s; }
+  .btn-primario   { background:var(--color-marca-700); color:#fff; }
+  .btn-primario:hover { background:var(--color-marca-600); }
+  .btn-secundario { background:var(--color-superficie); color:var(--color-marca-700); border-color:var(--color-linea); }
+  .btn-secundario:hover { border-color:var(--color-marca-500); }
+  .btn-fantasma   { background:transparent; color:var(--color-tinta-suave); }
+  .btn:focus-visible { outline:3px solid var(--color-marca-100); outline-offset:2px; }
+  .btn[disabled]  { opacity:.45; cursor:not-allowed; }
+
+  .tarjeta { background:var(--color-superficie); border:1px solid var(--color-linea);
+             border-radius:var(--radius-lg); box-shadow:var(--shadow-tarjeta); padding:1.25rem; }
+
+  /* Chip de estado de una duda */
+  .chip { display:inline-flex; align-items:center; gap:.375rem; padding:.125rem .625rem;
+          border-radius:999px; font-size:var(--text-xs); font-weight:600; border:1px solid; }
+  .chip-validada  { color:var(--color-validada);  background:var(--color-validada-bg);  border-color:var(--color-validada-linea); }
+  .chip-explicada { color:var(--color-explicada); background:var(--color-explicada-bg); border-color:var(--color-explicada-linea); }
+  .chip-abierta   { color:var(--color-abierta);   background:var(--color-abierta-bg);   border-color:var(--color-abierta-linea); }
+
+  /* Chip de fuente: siempre al lado del dato */
+  .fuente { display:inline-flex; align-items:center; gap:.375rem; font-size:var(--text-xs);
+            color:var(--color-tinta-ligera); }
+  .fuente::before { content:""; width:.5rem; height:.5rem; border-radius:2px; background:currentColor; }
+
+  /* Trace del agente */
+  .trace { background:var(--color-trace-bg); color:var(--color-trace-tinta); font-family:var(--font-mono);
+           font-size:var(--text-xs); border-radius:var(--radius-md); padding:1rem; line-height:1.6; }
+}

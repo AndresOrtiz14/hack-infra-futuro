@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apta · sistema de diseño (vista previa)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=JetBrains+Mono:wght@400..700&family=Plus+Jakarta+Sans:wght@500..800&display=swap">
+<style>
+/* Vista previa sin Tailwind: mismos tokens que docs/diseno/apta.css. Abrir el archivo en el navegador. */
+@font-face{font-family:'Plus Jakarta Sans';font-weight:200 800;font-display:swap;src:url('../../modules/gestion/web/src/assets/letras/plus-jakarta-sans.woff2') format('woff2-variations')}
+@font-face{font-family:'Geist';font-weight:100 900;font-display:swap;src:url('../../modules/gestion/web/src/assets/letras/geist.woff2') format('woff2-variations')}
+@font-face{font-family:'JetBrains Mono';font-weight:100 800;font-display:swap;src:url('../../modules/gestion/web/src/assets/letras/jetbrains-mono.woff2') format('woff2-variations')}
+:root{
+  --marca-950:#062a22;--marca-900:#0b3b30;--marca-700:#0f5c4a;--marca-600:#13775f;--marca-500:#1a9a7a;--marca-100:#dbf1e9;--marca-50:#f0f8f5;
+  --tinta:#17211d;--tinta-suave:#4b5752;--tinta-ligera:#6b7671;--linea:#e2e7e4;--fondo:#f6f8f7;--superficie:#fff;
+  --validada:#15803d;--validada-bg:#f0fdf4;--validada-linea:#bbf7d0;
+  --explicada:#b45309;--explicada-bg:#fffbeb;--explicada-linea:#fde68a;
+  --abierta:#dc2626;--abierta-bg:#fef2f2;--abierta-linea:#fecaca;
+  --f-declarado:#6b7671;--f-sii:#2457d6;--f-payku:#7a3fd1;--f-banco:#0e7490;--f-ventas:#c2410c;
+  --trace-bg:#0f1714;--trace-tinta:#d7e3dd;--trace-tool:#6ee7b7;
+  --titulo:"Plus Jakarta Sans",system-ui,sans-serif;--sans:"Geist",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;
+  --r-sm:6px;--r-md:10px;--r-lg:16px;--sombra:0 1px 2px rgb(23 33 29/.06),0 4px 12px rgb(23 33 29/.05);
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--sans);font-size:16px;line-height:1.55;color:var(--tinta);background:var(--fondo)}
+h1,h2,h3{font-family:var(--titulo);letter-spacing:-.015em;margin:0}
+.num{font-variant-numeric:tabular-nums}
+.contenedor{max-width:1120px;margin:0 auto;padding:40px 24px 80px}
+.seccion{margin-top:56px}
+.seccion>h2{font-size:22px;margin-bottom:4px}
+.seccion>p.nota{color:var(--tinta-suave);margin:0 0 20px;font-size:15px}
+.grilla{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+@media (max-width:800px){.g2,.g3,.g4{grid-template-columns:1fr}}
+.tarjeta{background:var(--superficie);border:1px solid var(--linea);border-radius:var(--r-lg);box-shadow:var(--sombra);padding:20px}
+.etiqueta{font-size:14px;color:var(--tinta-ligera);font-weight:500}
+
+/* Logo */
+.logo{display:inline-flex;align-items:center;gap:10px;font-family:var(--titulo);font-weight:800;font-size:28px;color:var(--marca-900);letter-spacing:-.03em}
+.logo-marca{width:36px;height:36px;border-radius:10px;background:var(--marca-700);display:grid;place-items:center}
+
+/* Botones */
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:var(--r-md);font:600 16px var(--sans);cursor:pointer;border:1px solid transparent}
+.btn-primario{background:var(--marca-700);color:#fff}.btn-primario:hover{background:var(--marca-600)}
+.btn-secundario{background:#fff;color:var(--marca-700);border-color:var(--linea)}.btn-secundario:hover{border-color:var(--marca-500)}
+.btn-fantasma{background:transparent;color:var(--tinta-suave)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+
+/* Chips */
+.chip{display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border-radius:999px;font-size:14px;font-weight:600;border:1px solid}
+.chip-validada{color:var(--validada);background:var(--validada-bg);border-color:var(--validada-linea)}
+.chip-explicada{color:var(--explicada);background:var(--explicada-bg);border-color:var(--explicada-linea)}
+.chip-abierta{color:var(--abierta);background:var(--abierta-bg);border-color:var(--abierta-linea)}
+.fuente{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--tinta-ligera)}
+.fuente i{width:8px;height:8px;border-radius:2px;display:inline-block}
+
+/* Portada */
+.portada{background:var(--marca-950);color:#eaf5f0;border-radius:24px;padding:48px;position:relative;overflow:hidden}
+.portada h1{font-size:44px;line-height:1.1;max-width:720px;color:#fff}
+.portada .bajada{font-size:18px;color:#b9d6cb;max-width:620px;margin:16px 0 36px}
+.cifras{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;border-top:1px solid #1d4a3e;padding-top:28px}
+.cifra{font:800 64px/1 var(--titulo);color:#fff;font-variant-numeric:tabular-nums}
+.cifra-txt{color:#b9d6cb;font-size:15px;margin-top:8px}
+.cifra-fuente{color:#7fa596;font-size:14px;margin-top:6px}
+.portada .logo{color:#fff}.portada .logo-marca{background:var(--marca-500)}
+
+/* Pasos */
+.pasos{display:flex;gap:8px;flex-wrap:wrap}
+.paso{display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;font-size:14px;font-weight:600;background:#fff;border:1px solid var(--linea);color:var(--tinta-ligera)}
+.paso b{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:13px;background:var(--linea);color:var(--tinta-suave)}
+.paso.hecho{color:var(--marca-700)}.paso.hecho b{background:var(--marca-100);color:var(--marca-700)}
+.paso.actual{background:var(--marca-700);color:#fff;border-color:var(--marca-700)}.paso.actual b{background:#fff;color:var(--marca-700)}
+
+/* Dato con fuente */
+.dato-valor{font:700 28px/1.2 var(--titulo);font-variant-numeric:tabular-nums;margin:4px 0 8px}
+
+/* Cruce de fuentes */
+.cruce-fila{display:grid;grid-template-columns:150px 1fr 96px;align-items:center;gap:12px;margin:10px 0}
+.cruce-barra{height:14px;border-radius:999px;background:var(--fondo)}
+.cruce-barra span{display:block;height:100%;border-radius:999px}
+.cruce-monto{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.diferencia{margin-top:14px;padding:12px 14px;border-radius:var(--r-md);background:var(--explicada-bg);border:1px solid var(--explicada-linea);color:#7c3a06;font-size:15px}
+
+/* Entrevista */
+.conv{display:flex;flex-direction:column;gap:10px}
+.burbuja{max-width:85%;padding:10px 14px;border-radius:14px;font-size:16px}
+.b-agente{background:var(--marca-50);border:1px solid var(--marca-100);align-self:flex-start;border-bottom-left-radius:4px}
+.b-pyme{background:#fff;border:1px solid var(--linea);align-self:flex-end;border-bottom-right-radius:4px}
+.b-repregunta{background:var(--explicada-bg);border:1px solid var(--explicada-linea)}
+.quien{font-size:14px;font-weight:600;color:var(--tinta-ligera);margin-bottom:2px}
+.audio{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--linea);border-radius:var(--r-md);margin-bottom:14px}
+.onda{flex:1;height:28px;background:repeating-linear-gradient(90deg,var(--marca-500) 0 3px,transparent 3px 7px);mask:linear-gradient(90deg,#000 45%,#0003 45%);border-radius:4px}
+
+/* Trace */
+.trace{background:var(--trace-bg);color:var(--trace-tinta);font:14px/1.7 var(--mono);border-radius:var(--r-md);padding:16px;margin:0}
+.trace .t{color:#6f8a80}.trace .tool{color:var(--trace-tool)}.trace .ok{color:#86efac}.trace .ojo{color:#fcd34d}
+
+/* Puntaje por área */
+.area{margin:14px 0}
+.area-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.area-nombre{font-weight:600}
+.area-pts{font:700 18px var(--titulo);font-variant-numeric:tabular-nums}
+.area-barra{height:10px;border-radius:999px;background:var(--fondo);margin-top:6px}
+.area-barra span{display:block;height:100%;border-radius:999px;background:var(--marca-500)}
+.area-falta{font-size:15px;color:var(--tinta-suave);margin-top:4px}
+
+/* Dudas */
+.duda{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:14px 0;border-top:1px solid var(--linea)}
+.duda:first-child{border-top:0}
+.duda p{margin:2px 0 0;color:var(--tinta-suave);font-size:15px}
+
+/* Banco */
+.buscador{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.campo{min-height:44px;padding:0 14px;border:1px solid var(--linea);border-radius:var(--r-md);background:#fff;font:16px var(--sans);color:var(--tinta);display:flex;align-items:center}
+.tabla{width:100%;border-collapse:collapse;margin-top:14px;font-size:15px}
+.tabla th{text-align:left;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--tinta-ligera);font-weight:600;padding:10px 12px;border-bottom:1px solid var(--linea)}
+.tabla td{padding:12px;border-bottom:1px solid var(--linea);font-variant-numeric:tabular-nums}
+.tabla tr.sel td{background:var(--marca-50)}
+.anon{font-family:var(--mono);font-size:14px;color:var(--tinta-suave)}
+
+.paleta{display:flex;flex-wrap:wrap;gap:12px}
+.muestra{width:120px}.muestra div{height:56px;border-radius:var(--r-md);border:1px solid var(--linea)}
+.muestra small{display:block;font-size:14px;color:var(--tinta-suave);margin-top:6px;line-height:1.3}
+.muestra code{font:13px var(--mono);color:var(--tinta-ligera)}
+</style>
+</head>
+<body>
+<div class="contenedor">
+
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap">
+    <span class="logo"><span class="logo-marca"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>apta</span>
+    <span class="etiqueta">Sistema de diseño · vista previa · tokens en <code>docs/diseno/apta.css</code></span>
+  </div>
+
+  <!-- PORTADA -->
+  <div class="seccion">
+    <h2>Portada</h2><p class="nota">La primera pantalla del demo. Es lo que ve el juez y lo que queda en el link público.</p>
+    <div class="portada">
+      <span class="logo"><span class="logo-marca"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>apta</span>
+      <h1 style="margin-top:28px">Tu pyme llega al banco lista para pedir crédito.</h1>
+      <p class="bajada">Juntamos tus datos reales, aclaramos las dudas con un agente de voz y te decimos qué te falta antes de que el banco te lo pregunte.</p>
+      <div class="cifras">
+        <div><div class="cifra">1 de 2</div><div class="cifra-txt">pymes que piden crédito se cae por llegar con la información desordenada</div><div class="cifra-fuente">Gerente de riesgo de un banco grande, dic-2026</div></div>
+        <div><div class="cifra">5×</div><div class="cifra-txt">más rechazo a una mipyme que a una empresa grande</div><div class="cifra-fuente">ELE-7, Min. Economía</div></div>
+        <div><div class="cifra">53,7%</div><div class="cifra-txt">de los micro que necesitan crédito ni siquiera lo pide</div><div class="cifra-fuente">EME-8 2025, vía Dipres</div></div>
+      </div>
+      <div style="margin-top:32px;display:flex;gap:12px;flex-wrap:wrap">
+        <button class="btn btn-primario" style="background:var(--marca-500)">Soy una pyme</button>
+        <button class="btn btn-secundario" style="background:transparent;color:#eaf5f0;border-color:#2b5a4d">Soy un banco</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PASOS + BOTONES -->
+  <div class="seccion">
+    <h2>Navegación y botones</h2><p class="nota">Una barra de pasos arriba en el lado de la pyme. Un solo botón primario por pantalla; el secundario vuelve o salta.</p>
+    <div class="pasos">
+      <span class="paso hecho"><b>✓</b>Entrar</span>
+      <span class="paso hecho"><b>✓</b>Socios</span>
+      <span class="paso hecho"><b>✓</b>Fuentes</span>
+      <span class="paso actual"><b>4</b>Aclarar dudas</span>
+      <span class="paso"><b>5</b>Mi perfil</span>
+      <span class="paso"><b>6</b>Compartir</span>
+    </div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:20px">
+      <button class="btn btn-primario">Conectar Payku</button>
+      <button class="btn btn-secundario">Ver la entrevista grabada</button>
+      <button class="btn btn-fantasma">Volver</button>
+      <button class="btn btn-primario" disabled>Compartir con bancos</button>
+    </div>
+  </div>
+
+  <!-- DATO CON FUENTE + CHIPS -->
+  <div class="seccion">
+    <h2>Dato con fuente y estado de las dudas</h2><p class="nota">Ningún número aparece sin su fuente y su fecha. Cada duda tiene uno de tres estados.</p>
+    <div class="grilla g4">
+      <div class="tarjeta"><div class="etiqueta">Ventas al mes (SII)</div><div class="dato-valor">$7,9 M</div><span class="fuente"><i style="background:var(--f-sii)"></i>SII · F29 nov-2026</span></div>
+      <div class="tarjeta"><div class="etiqueta">Cobros al mes (Payku)</div><div class="dato-valor">$5,5 M</div><span class="fuente"><i style="background:var(--f-payku)"></i>Payku · prom. 12 meses</span></div>
+      <div class="tarjeta"><div class="etiqueta">Antigüedad</div><div class="dato-valor">6 años</div><span class="fuente"><i style="background:var(--f-sii)"></i>SII · inicio de actividades</span></div>
+      <div class="tarjeta"><div class="etiqueta">Pide</div><div class="dato-valor">$15 M · 24 m</div><span class="fuente"><i style="background:var(--f-declarado)"></i>Declarado por la pyme</span></div>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+      <span class="chip chip-validada">● Validada</span>
+      <span class="chip chip-explicada">● Explicada por la pyme</span>
+      <span class="chip chip-abierta">● Abierta</span>
+    </div>
+  </div>
+
+  <!-- CRUCE -->
+  <div class="seccion">
+    <h2>Cruce de fuentes</h2><p class="nota">Lo que declara la pyme contra lo que dicen sus fuentes. La diferencia se marca en ámbar y es lo que el agente va a preguntar.</p>
+    <div class="tarjeta">
+      <div class="etiqueta">Ventas al mes · Panadería · prom. 12 meses</div>
+      <div class="cruce-fila"><span>Lo que declara</span><div class="cruce-barra"><span style="width:100%;background:var(--f-declarado)"></span></div><span class="cruce-monto">$8,0 M</span></div>
+      <div class="cruce-fila"><span>SII</span><div class="cruce-barra"><span style="width:98.7%;background:var(--f-sii)"></span></div><span class="cruce-monto">$7,9 M</span></div>
+      <div class="cruce-fila"><span>Payku</span><div class="cruce-barra"><span style="width:68.7%;background:var(--f-payku)"></span></div><span class="cruce-monto">$5,5 M</span></div>
+      <div class="cruce-fila"><span>Banco (efectivo)</span><div class="cruce-barra"><span style="width:30%;background:var(--f-banco)"></span></div><span class="cruce-monto">$2,4 M</span></div>
+      <div class="diferencia"><b>Faltan $2,4 M en Payku.</b> Aparecen como depósitos en efectivo en el banco. El agente le pregunta a la pyme de dónde salen.</div>
+    </div>
+  </div>
+
+  <!-- ENTREVISTA + TRACE -->
+  <div class="seccion">
+    <h2>Entrevista de voz y trace</h2><p class="nota">La transcripción a la izquierda; a la derecha, lo que el agente consulta mientras habla. La repregunta va en ámbar.</p>
+    <div class="grilla g2">
+      <div class="tarjeta">
+        <div class="audio"><button class="btn btn-primario" style="min-height:36px;padding:0 14px">▶</button><div class="onda"></div><span class="num etiqueta">1:12 / 3:48</span></div>
+        <div class="conv">
+          <div class="burbuja b-agente"><div class="quien">Agente Apta</div>¿Cuánto vende la panadería en un mes normal?</div>
+          <div class="burbuja b-pyme"><div class="quien">Carla</div>Unos 8 millones al mes.</div>
+          <div class="burbuja b-agente b-repregunta"><div class="quien">Agente Apta · repregunta</div>En tus cobros de Payku veo 5,5 millones al mes. ¿De dónde sale la diferencia?</div>
+          <div class="burbuja b-pyme"><div class="quien">Carla</div>El resto es efectivo; lo deposito todas las semanas.</div>
+        </div>
+      </div>
+      <pre class="trace"><span class="t">01:10.2</span> <span class="tool">leer_cobros_payku</span>(meses=12)
+<span class="t">01:10.9</span> <span class="ok">→ promedio $5.512.300 / mes</span>
+<span class="t">01:11.0</span> <span class="tool">comparar</span>(declarado=8.000.000)
+<span class="t">01:11.0</span> <span class="ojo">→ diferencia $2.487.700 (31%)</span>
+<span class="t">01:11.4</span> <span class="tool">leer_cartola_banco</span>(tipo="efectivo")
+<span class="t">01:12.1</span> <span class="ok">→ depósitos efectivo $2.401.000 / mes</span>
+<span class="t">01:12.2</span> <span class="tool">marcar_duda</span>("ventas", estado="explicada")
+<span class="t">01:30.8</span> <span class="tool">pedir_respaldo</span>("boletas en efectivo")</pre>
+    </div>
+  </div>
+
+  <!-- PERFIL -->
+  <div class="seccion">
+    <h2>Perfil: puntaje por área y dudas</h2><p class="nota">Las áreas siguen los 5 factores que la CMF exige a los bancos. Cada área dice qué le falta, en una línea.</p>
+    <div class="grilla g2">
+      <div class="tarjeta">
+        <div class="area"><div class="area-top"><span class="area-nombre">Comportamiento de pago</span><span class="area-pts">86</span></div><div class="area-barra"><span style="width:86%"></span></div></div>
+        <div class="area"><div class="area-top"><span class="area-nombre">Flujo de caja y capacidad de pago</span><span class="area-pts">72</span></div><div class="area-barra"><span style="width:72%"></span></div><div class="area-falta">Respalda las ventas en efectivo con tus boletas.</div></div>
+        <div class="area"><div class="area-top"><span class="area-nombre">Situación del negocio</span><span class="area-pts">78</span></div><div class="area-barra"><span style="width:78%"></span></div></div>
+        <div class="area"><div class="area-top"><span class="area-nombre">Socios y administración</span><span class="area-pts">64</span></div><div class="area-barra"><span style="width:64%"></span></div><div class="area-falta">El banco va a preguntar por la sanción de un socio con 12%.</div></div>
+        <div class="area"><div class="area-top"><span class="area-nombre">Uso de la plata y garantías</span><span class="area-pts">41</span></div><div class="area-barra"><span style="width:41%;background:var(--abierta)"></span></div><div class="area-falta">Falta la cotización del horno.</div></div>
+      </div>
+      <div class="tarjeta">
+        <div class="duda"><div><b>Ventas: $8 M declarado vs $5,5 M Payku</b><p>Efectivo depositado en el banco; respaldado con boletas.</p></div><span class="chip chip-validada">● Validada</span></div>
+        <div class="duda"><div><b>Socio con sanción (12%)</b><p>No es representante en el SII.</p></div><span class="chip chip-validada">● Validada</span></div>
+        <div class="duda"><div><b>Para qué es la plata</b><p>Un horno industrial; falta la cotización.</p></div><span class="chip chip-abierta">● Abierta</span></div>
+        <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-primario">Compartir con bancos</button><button class="btn btn-secundario">Subir cotización</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BANCO -->
+  <div class="seccion">
+    <h2>Panel del banco</h2><p class="nota">El banco busca pymes que aceptaron compartir y abre su ficha. Sin nombre ni RUT hasta que la pyme acepta (pregunta abierta 3 del flujo de Danilo).</p>
+    <div class="tarjeta">
+      <div class="buscador"><span class="campo">Rubro: Panaderías</span><span class="campo">Región: RM</span><span class="campo">Pide: hasta $20 M</span><button class="btn btn-primario">Buscar</button></div>
+      <table class="tabla">
+        <thead><tr><th>Pyme</th><th>Rubro</th><th>Ventas/mes</th><th>Pide</th><th>Dudas abiertas</th><th></th></tr></thead>
+        <tbody>
+          <tr class="sel"><td class="anon">pyme_017</td><td>Panadería</td><td>$7,9 M</td><td>$15 M · 24 m</td><td><span class="chip chip-abierta">1</span></td><td><button class="btn btn-secundario" style="min-height:36px">Abrir ficha</button></td></tr>
+          <tr><td class="anon">pyme_042</td><td>Panadería</td><td>$4,1 M</td><td>$6 M · 12 m</td><td><span class="chip chip-validada">0</span></td><td><button class="btn btn-secundario" style="min-height:36px">Abrir ficha</button></td></tr>
+          <tr><td class="anon">pyme_108</td><td>Pastelería</td><td>$11,3 M</td><td>$20 M · 36 m</td><td><span class="chip chip-explicada">2</span></td><td><button class="btn btn-secundario" style="min-height:36px">Abrir ficha</button></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- PALETA -->
+  <div class="seccion">
+    <h2>Paleta</h2><p class="nota">Un solo acento de marca. Los estados son del sistema y nunca se usan como decoración.</p>
+    <div class="paleta">
+      <div class="muestra"><div style="background:var(--marca-700)"></div><small>Marca · primario</small><code>#0f5c4a</code></div>
+      <div class="muestra"><div style="background:var(--marca-950)"></div><small>Marca · portada</small><code>#062a22</code></div>
+      <div class="muestra"><div style="background:var(--marca-100)"></div><small>Marca · suave</small><code>#dbf1e9</code></div>
+      <div class="muestra"><div style="background:var(--tinta)"></div><small>Tinta</small><code>#17211d</code></div>
+      <div class="muestra"><div style="background:var(--fondo)"></div><small>Fondo</small><code>#f6f8f7</code></div>
+      <div class="muestra"><div style="background:var(--validada)"></div><small>Validada</small><code>#15803d</code></div>
+      <div class="muestra"><div style="background:var(--explicada)"></div><small>Explicada</small><code>#b45309</code></div>
+      <div class="muestra"><div style="background:var(--abierta)"></div><small>Abierta</small><code>#dc2626</code></div>
+      <div class="muestra"><div style="background:var(--f-sii)"></div><small>Fuente · SII</small><code>#2457d6</code></div>
+      <div class="muestra"><div style="background:var(--f-payku)"></div><small>Fuente · Payku</small><code>#7a3fd1</code></div>
+      <div class="muestra"><div style="background:var(--f-banco)"></div><small>Fuente · banco</small><code>#0e7490</code></div>
+      <div class="muestra"><div style="background:var(--f-ventas)"></div><small>Fuente · ventas</small><code>#c2410c</code></div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
