@@ -13,6 +13,11 @@ import { useCargar } from '../hooks'
 import { PASOS_PYME, RUTAS_PYME } from './PymeRevision'
 
 const plata = (n: number) => `$${entero(n)}`
+/** Lo que dijo la pyme llega en minúscula y sin punto: "con el horno nuevo..." pasa a "Con el horno nuevo...." */
+function frase(t: string): string {
+  const x = t.trim()
+  return x.charAt(0).toUpperCase() + x.slice(1) + (/[.!?]$/.test(x) ? '' : '.')
+}
 
 const LO_QUE_TRAE = [
   { titulo: 'Qué tienes en regla', texto: 'Lo que ya cuadra entre el SII, tus cobros, tu banco y tus ventas.' },
@@ -36,8 +41,28 @@ const CONSEJO_AREA: Record<string, string> = {
   identidad_y_socios: 'Ten al día la carpeta tributaria y los datos de tus socios.',
 }
 
+/** Los códigos de demo/fixtures/requisitos-credito/financistas.json, dichos en simple. */
+const TIPO: Record<string, string> = {
+  banco: 'Banco',
+  banco_fogape: 'Banco con garantía del Estado',
+  cooperativa: 'Cooperativa',
+  crowdlending: 'Préstamo colectivo en línea',
+  factoring: 'Factoring',
+  fintech: 'Financiera en línea',
+  ifnb_corfo: 'Financiera con fondos CORFO',
+  sgr: 'Sociedad de garantía',
+  subsidio: 'Apoyo del Estado',
+}
+const CANAL: Record<string, string> = {
+  ejecutivo: 'con un ejecutivo',
+  online: 'en línea',
+  mixto: 'en línea o con un ejecutivo',
+}
+
 interface Punto {
   titulo: string
+  /** Una duda explicada por la pyme no es lo mismo que una validada con documento. */
+  estado?: 'validada' | 'explicada' | 'abierta'
   detalle?: string
   accion?: { a: string; texto: string }
 }
@@ -45,7 +70,8 @@ interface Punto {
 function enRegla(perfil: Perfil, pyme: Pyme, estado: EstadoDemo, deuda: number | null): Punto[] {
   const p: Punto[] = []
   if (estado.conectadas.length) p.push({ titulo: `Conectaste ${estado.conectadas.length} fuentes`, detalle: estado.conectadas.map((f) => NOMBRE_FUENTE[f]).join(', ') + '.' })
-  for (const d of perfil.dudas.filter((d) => d.estado !== 'abierta')) p.push({ titulo: d.titulo, detalle: d.respuesta ?? 'Aclarado con el agente.' })
+  for (const d of perfil.dudas.filter((d) => d.estado !== 'abierta'))
+    p.push({ titulo: d.titulo, detalle: d.respuesta ? frase(d.respuesta) : 'Aclarado con el agente.', estado: d.estado === 'explicada' ? 'explicada' : 'validada' })
   if (pyme.socios.length && pyme.socios.every((s) => !s.alerta)) p.push({ titulo: 'Tus socios no tienen alertas', detalle: 'Sin sanciones de la CMF.' })
   if (deuda === 0) p.push({ titulo: 'Sin deuda con Tesorería', detalle: 'No tienes deudas sin convenio.' })
   const fuertes = perfil.areas.filter((a) => a.puntaje >= 70)
@@ -71,6 +97,8 @@ function porOrdenar(perfil: Perfil, pyme: Pyme, deuda: number | null): Punto[] {
   return p
 }
 
+const CHIP: Record<NonNullable<Punto['estado']>, string> = { validada: 'En regla', explicada: 'Explicado', abierta: 'Por ordenar' }
+
 function Lista({ puntos, estado, vacio }: { puntos: Punto[]; estado: 'validada' | 'abierta'; vacio: string }) {
   if (!puntos.length) return <p className="nota">{vacio}</p>
   return (
@@ -86,7 +114,7 @@ function Lista({ puntos, estado, vacio }: { puntos: Punto[]; estado: 'validada' 
               </Link>
             )}
           </div>
-          <Chip estado={estado} texto={estado === 'validada' ? 'En regla' : 'Por ordenar'} />
+          <Chip estado={x.estado ?? estado} texto={CHIP[x.estado ?? estado]} />
         </div>
       ))}
     </div>
@@ -97,7 +125,7 @@ function TarjetaFinancista({ f, n }: { f: Financista; n: number }) {
   return (
     <Tarjeta i={n + 4} style={{ display: 'grid', gap: 8, alignContent: 'start' }}>
       <div className="etiqueta">
-        {n + 1} · {f.tipo}
+        {n + 1} · {TIPO[f.tipo] ?? f.tipo}
       </div>
       <b style={{ fontSize: 'var(--text-lg)' }}>{f.corto}</b>
       <ul className="orientacion-lista">
@@ -112,7 +140,7 @@ function TarjetaFinancista({ f, n }: { f: Financista; n: number }) {
           ))}
         </ul>
       )}
-      {f.canal && <span className="fuente-tinta">Cómo pedirlo: {f.canal}</span>}
+      {f.canal && <span className="fuente-tinta">Se pide {CANAL[f.canal] ?? f.canal}</span>}
     </Tarjeta>
   )
 }
