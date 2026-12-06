@@ -14,7 +14,7 @@ npm run build      # tsc + vite build (también corre `npm run fixtures`)
 # en otra terminal, el servidor que da los datos y la voz (vite le pasa /api, /informe y /demo):
 cd modules/entrevista && PUERTO=8791 npm run grabado
 ```
-Desplegado, el servidor de `modules/entrevista` sirve este front ya construido en https://antesala.higestio.com (ver su README, «Desplegado en Dokploy»).
+Desplegado, el servidor de `modules/entrevista` sirve este front ya construido en https://apta.higestio.com (ver su README, «Desplegado en Dokploy»).
 `npm run fixtures` corre el modelo de Marco (`modules/riesgo`, Python 3, solo su punto de entrada) con los datos de prueba de la panadería y deja su salida en `src/fixtures/modelo/`. **No se sube al repo** (el `.gitignore` de la raíz protege las pruebas ciegas de riesgo). Para desplegar, la imagen de build necesita Python 3, o hay que decidir con Marco si estos JSON se pueden subir.
 
 ## Pantallas → botones → destino

@@ -89,7 +89,7 @@
       },
       "traza": [
         {
-          "t": "2026-12-06T10:25:58.508Z",
+          "t": "2026-12-06T10:33:33.872Z",
           "kind": "tool_result",
           "name": "analista",
           "detail": {
@@ -106,18 +106,18 @@
           }
         },
         {
-          "t": "2026-12-06T10:25:58.509Z",
+          "t": "2026-12-06T10:33:33.873Z",
           "kind": "tool_call",
           "name": "cruzar_fuentes",
           "detail": {}
         },
         {
-          "t": "2026-12-06T10:25:58.533Z",
+          "t": "2026-12-06T10:33:33.899Z",
           "kind": "tool_result",
           "name": "cruzar_fuentes",
           "detail": {
             "source": "mock",
-            "ms": 24,
+            "ms": 26,
             "texto": "Panadería Los Aromos SpA. Pide 15 millones de pesos a 24 meses para un segundo horno industrial. Ventas al mes, promedio de 12 meses: declaró 8 millones; SII v…"
           }
         }
@@ -263,14 +263,14 @@
         "estado": "explicada",
         "conQue": "Lo explicó la pyme: con el horno nuevo le venderá pan a dos casinos que ya se lo pidieron.",
         "pendiente": {
-          "id": "p_bb867fee",
+          "id": "p_90f8e00b",
           "titulo": "Un respaldo de cómo vas a pagar la cuota",
           "obligatorio": false
         }
       },
       "traza": [
         {
-          "t": "2026-12-06T10:25:58.533Z",
+          "t": "2026-12-06T10:33:33.899Z",
           "kind": "tool_call",
           "name": "validar_dato",
           "detail": {
@@ -279,12 +279,12 @@
           }
         },
         {
-          "t": "2026-12-06T10:25:58.538Z",
+          "t": "2026-12-06T10:33:33.904Z",
           "kind": "tool_result",
           "name": "validar_dato",
           "detail": {
             "source": "antesala",
-            "ms": 5,
+            "ms": 4,
             "texto": "Duda T10: explicada por la pyme. Tu explicación queda en el perfil; el banco verá que todavía no tiene un documento que la respalde. Gracias, con eso queda cla…"
           }
         }
@@ -298,7 +298,7 @@
           "estado": "explicada",
           "conQue": "Lo explicó la pyme: con el horno nuevo le venderá pan a dos casinos que ya se lo pidieron.",
           "loQueDijo": "con el horno nuevo le venderá pan a dos casinos que ya se lo pidieron",
-          "actualizada": "2026-12-06T10:25:58.533Z",
+          "actualizada": "2026-12-06T10:33:33.900Z",
           "guion": {
             "origen": "modelo",
             "area": "uso_de_fondos_y_capacidad_de_pago",
@@ -410,10 +410,10 @@
           "paraQue": "Por ejemplo, pedidos o contratos nuevos que te deje la inversión. Cierra la duda «capacidad de pago».",
           "obligatorio": false,
           "pedidoPor": "sistema",
-          "id": "p_bb867fee",
+          "id": "p_90f8e00b",
           "estado": "por_subir",
-          "creado": "2026-12-06T10:25:58.534Z",
-          "actualizado": "2026-12-06T10:25:58.534Z",
+          "creado": "2026-12-06T10:33:33.900Z",
+          "actualizado": "2026-12-06T10:33:33.900Z",
           "documento": null,
           "analisis": null,
           "revision": null
@@ -451,14 +451,14 @@
         "estado": "explicada",
         "conQue": "Lo explicó la pyme: diciembre es Navidad por el pan de pascua y septiembre son las fiestas patrias.",
         "pendiente": {
-          "id": "p_ca212212",
+          "id": "p_6c67dd06",
           "titulo": "Cartola del banco o libro de ventas de diciembre de 2025 y septiembre de 2026",
           "obligatorio": false
         }
       },
       "traza": [
         {
-          "t": "2026-12-06T10:25:58.538Z",
+          "t": "2026-12-06T10:33:33.904Z",
           "kind": "tool_call",
           "name": "validar_dato",
           "detail": {
@@ -467,7 +467,7 @@
           }
         },
         {
-          "t": "2026-12-06T10:25:58.538Z",
+          "t": "2026-12-06T10:33:33.904Z",
           "kind": "tool_result",
           "name": "validar_dato",
           "detail": {
@@ -486,7 +486,7 @@
           "estado": "explicada",
           "conQue": "Lo explicó la pyme: con el horno nuevo le venderá pan a dos casinos que ya se lo pidieron.",
           "loQueDijo": "con el horno nuevo le venderá pan a dos casinos que ya se lo pidieron",
-          "actualizada": "2026-12-06T10:25:58.533Z",
+          "actualizada": "2026-12-06T10:33:33.900Z",
           "guion": {
             "origen": "modelo",
             "area": "uso_de_fondos_y_capacidad_de_pago",
@@ -513,7 +513,7 @@
           "estado": "explicada",
           "conQue": "Lo explicó la pyme: diciembre es Navidad por el pan de pascua y septiembre son las fiestas patrias.",
           "loQueDijo": "diciembre es Navidad por el pan de pascua y septiembre son las fiestas patrias",
-          "actualizada": "2026-12-06T10:25:58.538Z",
+          "actualizada": "2026-12-06T10:33:33.904Z",
           "guion": {
             "origen": "modelo",
             "area": "flujo_de_caja",
@@ -598,10 +598,10 @@
           "paraQue": "Por ejemplo, pedidos o contratos nuevos que te deje la inversión. Cierra la duda «capacidad de pago».",
           "obligatorio": false,
           "pedidoPor": "sistema",
-          "id": "p_bb867fee",
+          "id": "p_90f8e00b",
           "estado": "por_subir",
-          "creado": "2026-12-06T10:25:58.534Z",
-          "actualizado": "2026-12-06T10:25:58.534Z",
+          "creado": "2026-12-06T10:33:33.900Z",
+          "actualizado": "2026-12-06T10:33:33.900Z",
           "documento": null,
           "analisis": null,
           "revision": null
@@ -613,10 +613,10 @@
           "paraQue": "Respalda tus ventas de esos meses. Cierra la duda «mes atípico».",
           "obligatorio": false,
           "pedidoPor": "sistema",
-          "id": "p_ca212212",
+          "id": "p_6c67dd06",
           "estado": "por_subir",
-          "creado": "2026-12-06T10:25:58.538Z",
-          "actualizado": "2026-12-06T10:25:58.538Z",
+          "creado": "2026-12-06T10:33:33.904Z",
+          "actualizado": "2026-12-06T10:33:33.904Z",
           "documento": null,
           "analisis": null,
           "revision": null
@@ -660,7 +660,7 @@
       },
       "traza": [
         {
-          "t": "2026-12-06T10:25:58.539Z",
+          "t": "2026-12-06T10:33:33.904Z",
           "kind": "tool_call",
           "name": "validar_dato",
           "detail": {
@@ -669,7 +669,7 @@
           }
         },
         {
-          "t": "2026-12-06T10:25:58.539Z",
+          "t": "2026-12-06T10:33:33.904Z",
           "kind": "tool_call",
           "name": "fapro_representantes",
           "detail": {
@@ -677,7 +677,7 @@
           }
         },
         {
-          "t": "2026-12-06T10:25:58.539Z",
+          "t": "2026-12-06T10:33:33.904Z",
           "kind": "tool_result",
           "name": "fapro_representantes",
           "detail": {
@@ -689,7 +689,7 @@
           }
         },
         {
-          "t": "2026-12-06T10:25:58.539Z",
+          "t": "2026-12-06T10:33:33.905Z",
           "kind": "tool_result",
           "name": "validar_dato",
           "detail": {
@@ -708,7 +708,7 @@
           "estado": "explicada",
           "conQue": "Lo explicó la pyme: con el horno nuevo le venderá pan a dos casinos que ya se lo pidieron.",
           "loQueDijo": "con el horno nuevo le venderá pan a dos casinos que ya se lo pidieron",
-          "actualizada": "2026-12-06T10:25:58.533Z",
+          "actualizada": "2026-12-06T10:33:33.900Z",
           "guion": {
             "origen": "modelo",
             "area": "uso_de_fondos_y_capacidad_de_pago",
@@ -735,7 +735,7 @@
           "estado": "explicada",
           "conQue": "Lo explicó la pyme: diciembre es Navidad por el pan de pascua y septiembre son las fiestas patrias.",
           "loQueDijo": "diciembre es Navidad por el pan de pascua y septiembre son las fiestas patrias",
-          "actualizada": "2026-12-06T10:25:58.538Z",
+          "actualizada": "2026-12-06T10:33:33.904Z",
           "guion": {
             "origen": "modelo",
             "area": "flujo_de_caja",
@@ -765,7 +765,7 @@
           "estado": "validada",
           "conQue": "SII vía Fapro: Inversiones Del Sur Ltda. no figura como representante de la empresa; tiene 12% del capital.",
           "loQueDijo": "solo puso capital, no administra",
-          "actualizada": "2026-12-06T10:25:58.539Z",
+          "actualizada": "2026-12-06T10:33:33.905Z",
           "guion": {
             "origen": "regla",
             "area": "identidad_y_socios",
@@ -820,10 +820,10 @@
           "paraQue": "Por ejemplo, pedidos o contratos nuevos que te deje la inversión. Cierra la duda «capacidad de pago».",
           "obligatorio": false,
           "pedidoPor": "sistema",
-          "id": "p_bb867fee",
+          "id": "p_90f8e00b",
           "estado": "por_subir",
-          "creado": "2026-12-06T10:25:58.534Z",
-          "actualizado": "2026-12-06T10:25:58.534Z",
+          "creado": "2026-12-06T10:33:33.900Z",
+          "actualizado": "2026-12-06T10:33:33.900Z",
           "documento": null,
           "analisis": null,
           "revision": null
@@ -835,10 +835,10 @@
           "paraQue": "Respalda tus ventas de esos meses. Cierra la duda «mes atípico».",
           "obligatorio": false,
           "pedidoPor": "sistema",
-          "id": "p_ca212212",
+          "id": "p_6c67dd06",
           "estado": "por_subir",
-          "creado": "2026-12-06T10:25:58.538Z",
-          "actualizado": "2026-12-06T10:25:58.538Z",
+          "creado": "2026-12-06T10:33:33.904Z",
+          "actualizado": "2026-12-06T10:33:33.904Z",
           "documento": null,
           "analisis": null,
           "revision": null
@@ -876,14 +876,14 @@
         "duda": "R-COTIZACION",
         "estado": "abierta",
         "pendiente": {
-          "id": "p_e396721a",
+          "id": "p_ea16e788",
           "titulo": "Cotización de un segundo horno industrial",
           "obligatorio": true
         }
       },
       "traza": [
         {
-          "t": "2026-12-06T10:25:58.539Z",
+          "t": "2026-12-06T10:33:33.905Z",
           "kind": "tool_call",
           "name": "marcar_duda",
           "detail": {
@@ -893,7 +893,7 @@
           }
         },
         {
-          "t": "2026-12-06T10:25:58.539Z",
+          "t": "2026-12-06T10:33:33.905Z",
           "kind": "tool_result",
           "name": "marcar_duda",
           "detail": {
@@ -912,7 +912,7 @@
           "estado": "explicada",
           "conQue": "Lo explicó la pyme: con el horno nuevo le venderá pan a dos casinos que ya se lo pidieron.",
           "loQueDijo": "con el horno nuevo le venderá pan a dos casinos que ya se lo pidieron",
-          "actualizada": "2026-12-06T10:25:58.533Z",
+          "actualizada": "2026-12-06T10:33:33.900Z",
           "guion": {
             "origen": "modelo",
             "area": "uso_de_fondos_y_capacidad_de_pago",
@@ -939,7 +939,7 @@
           "estado": "explicada",
           "conQue": "Lo explicó la pyme: diciembre es Navidad por el pan de pascua y septiembre son las fiestas patrias.",
           "loQueDijo": "diciembre es Navidad por el pan de pascua y septiembre son las fiestas patrias",
-          "actualizada": "2026-12-06T10:25:58.538Z",
+          "actualizada": "2026-12-06T10:33:33.904Z",
           "guion": {
             "origen": "modelo",
             "area": "flujo_de_caja",
@@ -969,7 +969,7 @@
           "estado": "validada",
           "conQue": "SII vía Fapro: Inversiones Del Sur Ltda. no figura como representante de la empresa; tiene 12% del capital.",
           "loQueDijo": "solo puso capital, no administra",
-          "actualizada": "2026-12-06T10:25:58.539Z",
+          "actualizada": "2026-12-06T10:33:33.905Z",
           "guion": {
             "origen": "regla",
             "area": "identidad_y_socios",
@@ -996,7 +996,7 @@
           "estado": "abierta",
           "conQue": "Falta: la cotización la sube después",
           "loQueDijo": "la cotización la sube después",
-          "actualizada": "2026-12-06T10:25:58.539Z",
+          "actualizada": "2026-12-06T10:33:33.905Z",
           "guion": {
             "origen": "regla",
             "area": "uso_de_fondos_y_capacidad_de_pago",
@@ -1024,10 +1024,10 @@
           "paraQue": "Por ejemplo, pedidos o contratos nuevos que te deje la inversión. Cierra la duda «capacidad de pago».",
           "obligatorio": false,
           "pedidoPor": "sistema",
-          "id": "p_bb867fee",
+          "id": "p_90f8e00b",
           "estado": "por_subir",
-          "creado": "2026-12-06T10:25:58.534Z",
-          "actualizado": "2026-12-06T10:25:58.534Z",
+          "creado": "2026-12-06T10:33:33.900Z",
+          "actualizado": "2026-12-06T10:33:33.900Z",
           "documento": null,
           "analisis": null,
           "revision": null
@@ -1039,10 +1039,10 @@
           "paraQue": "Respalda tus ventas de esos meses. Cierra la duda «mes atípico».",
           "obligatorio": false,
           "pedidoPor": "sistema",
-          "id": "p_ca212212",
+          "id": "p_6c67dd06",
           "estado": "por_subir",
-          "creado": "2026-12-06T10:25:58.538Z",
-          "actualizado": "2026-12-06T10:25:58.538Z",
+          "creado": "2026-12-06T10:33:33.904Z",
+          "actualizado": "2026-12-06T10:33:33.904Z",
           "documento": null,
           "analisis": null,
           "revision": null
@@ -1054,10 +1054,10 @@
           "paraQue": "Muestra en qué vas a usar la plata. Cierra la duda «falta la cotización de la inversión».",
           "obligatorio": true,
           "pedidoPor": "sistema",
-          "id": "p_e396721a",
+          "id": "p_ea16e788",
           "estado": "por_subir",
-          "creado": "2026-12-06T10:25:58.539Z",
-          "actualizado": "2026-12-06T10:25:58.539Z",
+          "creado": "2026-12-06T10:33:33.905Z",
+          "actualizado": "2026-12-06T10:33:33.905Z",
           "documento": null,
           "analisis": null,
           "revision": null
@@ -1139,13 +1139,13 @@
       },
       "traza": [
         {
-          "t": "2026-12-06T10:25:58.539Z",
+          "t": "2026-12-06T10:33:33.905Z",
           "kind": "tool_call",
           "name": "ver_financistas",
           "detail": {}
         },
         {
-          "t": "2026-12-06T10:25:58.541Z",
+          "t": "2026-12-06T10:33:33.907Z",
           "kind": "tool_result",
           "name": "ver_financistas",
           "detail": {
@@ -1164,7 +1164,7 @@
           "estado": "explicada",
           "conQue": "Lo explicó la pyme: con el horno nuevo le venderá pan a dos casinos que ya se lo pidieron.",
           "loQueDijo": "con el horno nuevo le venderá pan a dos casinos que ya se lo pidieron",
-          "actualizada": "2026-12-06T10:25:58.533Z",
+          "actualizada": "2026-12-06T10:33:33.900Z",
           "guion": {
             "origen": "modelo",
             "area": "uso_de_fondos_y_capacidad_de_pago",
@@ -1191,7 +1191,7 @@
           "estado": "explicada",
           "conQue": "Lo explicó la pyme: diciembre es Navidad por el pan de pascua y septiembre son las fiestas patrias.",
           "loQueDijo": "diciembre es Navidad por el pan de pascua y septiembre son las fiestas patrias",
-          "actualizada": "2026-12-06T10:25:58.538Z",
+          "actualizada": "2026-12-06T10:33:33.904Z",
           "guion": {
             "origen": "modelo",
             "area": "flujo_de_caja",
@@ -1221,7 +1221,7 @@
           "estado": "validada",
           "conQue": "SII vía Fapro: Inversiones Del Sur Ltda. no figura como representante de la empresa; tiene 12% del capital.",
           "loQueDijo": "solo puso capital, no administra",
-          "actualizada": "2026-12-06T10:25:58.539Z",
+          "actualizada": "2026-12-06T10:33:33.905Z",
           "guion": {
             "origen": "regla",
             "area": "identidad_y_socios",
@@ -1248,7 +1248,7 @@
           "estado": "abierta",
           "conQue": "Falta: la cotización la sube después",
           "loQueDijo": "la cotización la sube después",
-          "actualizada": "2026-12-06T10:25:58.539Z",
+          "actualizada": "2026-12-06T10:33:33.905Z",
           "guion": {
             "origen": "regla",
             "area": "uso_de_fondos_y_capacidad_de_pago",
@@ -1276,10 +1276,10 @@
           "paraQue": "Por ejemplo, pedidos o contratos nuevos que te deje la inversión. Cierra la duda «capacidad de pago».",
           "obligatorio": false,
           "pedidoPor": "sistema",
-          "id": "p_bb867fee",
+          "id": "p_90f8e00b",
           "estado": "por_subir",
-          "creado": "2026-12-06T10:25:58.534Z",
-          "actualizado": "2026-12-06T10:25:58.534Z",
+          "creado": "2026-12-06T10:33:33.900Z",
+          "actualizado": "2026-12-06T10:33:33.900Z",
           "documento": null,
           "analisis": null,
           "revision": null
@@ -1291,10 +1291,10 @@
           "paraQue": "Respalda tus ventas de esos meses. Cierra la duda «mes atípico».",
           "obligatorio": false,
           "pedidoPor": "sistema",
-          "id": "p_ca212212",
+          "id": "p_6c67dd06",
           "estado": "por_subir",
-          "creado": "2026-12-06T10:25:58.538Z",
-          "actualizado": "2026-12-06T10:25:58.538Z",
+          "creado": "2026-12-06T10:33:33.904Z",
+          "actualizado": "2026-12-06T10:33:33.904Z",
           "documento": null,
           "analisis": null,
           "revision": null
@@ -1306,10 +1306,10 @@
           "paraQue": "Muestra en qué vas a usar la plata. Cierra la duda «falta la cotización de la inversión».",
           "obligatorio": true,
           "pedidoPor": "sistema",
-          "id": "p_e396721a",
+          "id": "p_ea16e788",
           "estado": "por_subir",
-          "creado": "2026-12-06T10:25:58.539Z",
-          "actualizado": "2026-12-06T10:25:58.539Z",
+          "creado": "2026-12-06T10:33:33.905Z",
+          "actualizado": "2026-12-06T10:33:33.905Z",
           "documento": null,
           "analisis": null,
           "revision": null
@@ -1356,7 +1356,7 @@
       "estado": "explicada",
       "conQue": "Lo explicó la pyme: con el horno nuevo le venderá pan a dos casinos que ya se lo pidieron.",
       "loQueDijo": "con el horno nuevo le venderá pan a dos casinos que ya se lo pidieron",
-      "actualizada": "2026-12-06T10:25:58.533Z",
+      "actualizada": "2026-12-06T10:33:33.900Z",
       "guion": {
         "origen": "modelo",
         "area": "uso_de_fondos_y_capacidad_de_pago",
@@ -1383,7 +1383,7 @@
       "estado": "explicada",
       "conQue": "Lo explicó la pyme: diciembre es Navidad por el pan de pascua y septiembre son las fiestas patrias.",
       "loQueDijo": "diciembre es Navidad por el pan de pascua y septiembre son las fiestas patrias",
-      "actualizada": "2026-12-06T10:25:58.538Z",
+      "actualizada": "2026-12-06T10:33:33.904Z",
       "guion": {
         "origen": "modelo",
         "area": "flujo_de_caja",
@@ -1413,7 +1413,7 @@
       "estado": "validada",
       "conQue": "SII vía Fapro: Inversiones Del Sur Ltda. no figura como representante de la empresa; tiene 12% del capital.",
       "loQueDijo": "solo puso capital, no administra",
-      "actualizada": "2026-12-06T10:25:58.539Z",
+      "actualizada": "2026-12-06T10:33:33.905Z",
       "guion": {
         "origen": "regla",
         "area": "identidad_y_socios",
@@ -1440,7 +1440,7 @@
       "estado": "abierta",
       "conQue": "Falta: la cotización la sube después",
       "loQueDijo": "la cotización la sube después",
-      "actualizada": "2026-12-06T10:25:58.539Z",
+      "actualizada": "2026-12-06T10:33:33.905Z",
       "guion": {
         "origen": "regla",
         "area": "uso_de_fondos_y_capacidad_de_pago",
@@ -1468,10 +1468,10 @@
       "paraQue": "Por ejemplo, pedidos o contratos nuevos que te deje la inversión. Cierra la duda «capacidad de pago».",
       "obligatorio": false,
       "pedidoPor": "sistema",
-      "id": "p_bb867fee",
+      "id": "p_90f8e00b",
       "estado": "por_subir",
-      "creado": "2026-12-06T10:25:58.534Z",
-      "actualizado": "2026-12-06T10:25:58.534Z",
+      "creado": "2026-12-06T10:33:33.900Z",
+      "actualizado": "2026-12-06T10:33:33.900Z",
       "documento": null,
       "analisis": null,
       "revision": null
@@ -1483,10 +1483,10 @@
       "paraQue": "Respalda tus ventas de esos meses. Cierra la duda «mes atípico».",
       "obligatorio": false,
       "pedidoPor": "sistema",
-      "id": "p_ca212212",
+      "id": "p_6c67dd06",
       "estado": "por_subir",
-      "creado": "2026-12-06T10:25:58.538Z",
-      "actualizado": "2026-12-06T10:25:58.538Z",
+      "creado": "2026-12-06T10:33:33.904Z",
+      "actualizado": "2026-12-06T10:33:33.904Z",
       "documento": null,
       "analisis": null,
       "revision": null
@@ -1498,10 +1498,10 @@
       "paraQue": "Muestra en qué vas a usar la plata. Cierra la duda «falta la cotización de la inversión».",
       "obligatorio": true,
       "pedidoPor": "sistema",
-      "id": "p_e396721a",
+      "id": "p_ea16e788",
       "estado": "por_subir",
-      "creado": "2026-12-06T10:25:58.539Z",
-      "actualizado": "2026-12-06T10:25:58.539Z",
+      "creado": "2026-12-06T10:33:33.905Z",
+      "actualizado": "2026-12-06T10:33:33.905Z",
       "documento": null,
       "analisis": null,
       "revision": null
@@ -1509,7 +1509,7 @@
   ],
   "traza": [
     {
-      "t": "2026-12-06T10:25:58.508Z",
+      "t": "2026-12-06T10:33:33.872Z",
       "kind": "tool_result",
       "name": "analista",
       "detail": {
@@ -1526,23 +1526,23 @@
       }
     },
     {
-      "t": "2026-12-06T10:25:58.509Z",
+      "t": "2026-12-06T10:33:33.873Z",
       "kind": "tool_call",
       "name": "cruzar_fuentes",
       "detail": {}
     },
     {
-      "t": "2026-12-06T10:25:58.533Z",
+      "t": "2026-12-06T10:33:33.899Z",
       "kind": "tool_result",
       "name": "cruzar_fuentes",
       "detail": {
         "source": "mock",
-        "ms": 24,
+        "ms": 26,
         "texto": "Panadería Los Aromos SpA. Pide 15 millones de pesos a 24 meses para un segundo horno industrial. Ventas al mes, promedio de 12 meses: declaró 8 millones; SII v…"
       }
     },
     {
-      "t": "2026-12-06T10:25:58.533Z",
+      "t": "2026-12-06T10:33:33.899Z",
       "kind": "tool_call",
       "name": "validar_dato",
       "detail": {
@@ -1551,17 +1551,17 @@
       }
     },
     {
-      "t": "2026-12-06T10:25:58.538Z",
+      "t": "2026-12-06T10:33:33.904Z",
       "kind": "tool_result",
       "name": "validar_dato",
       "detail": {
         "source": "antesala",
-        "ms": 5,
+        "ms": 4,
         "texto": "Duda T10: explicada por la pyme. Tu explicación queda en el perfil; el banco verá que todavía no tiene un documento que la respalde. Gracias, con eso queda cla…"
       }
     },
     {
-      "t": "2026-12-06T10:25:58.538Z",
+      "t": "2026-12-06T10:33:33.904Z",
       "kind": "tool_call",
       "name": "validar_dato",
       "detail": {
@@ -1570,7 +1570,7 @@
       }
     },
     {
-      "t": "2026-12-06T10:25:58.538Z",
+      "t": "2026-12-06T10:33:33.904Z",
       "kind": "tool_result",
       "name": "validar_dato",
       "detail": {
@@ -1580,7 +1580,7 @@
       }
     },
     {
-      "t": "2026-12-06T10:25:58.539Z",
+      "t": "2026-12-06T10:33:33.904Z",
       "kind": "tool_call",
       "name": "validar_dato",
       "detail": {
@@ -1589,7 +1589,7 @@
       }
     },
     {
-      "t": "2026-12-06T10:25:58.539Z",
+      "t": "2026-12-06T10:33:33.904Z",
       "kind": "tool_call",
       "name": "fapro_representantes",
       "detail": {
@@ -1597,7 +1597,7 @@
       }
     },
     {
-      "t": "2026-12-06T10:25:58.539Z",
+      "t": "2026-12-06T10:33:33.904Z",
       "kind": "tool_result",
       "name": "fapro_representantes",
       "detail": {
@@ -1609,7 +1609,7 @@
       }
     },
     {
-      "t": "2026-12-06T10:25:58.539Z",
+      "t": "2026-12-06T10:33:33.905Z",
       "kind": "tool_result",
       "name": "validar_dato",
       "detail": {
@@ -1619,7 +1619,7 @@
       }
     },
     {
-      "t": "2026-12-06T10:25:58.539Z",
+      "t": "2026-12-06T10:33:33.905Z",
       "kind": "tool_call",
       "name": "marcar_duda",
       "detail": {
@@ -1629,7 +1629,7 @@
       }
     },
     {
-      "t": "2026-12-06T10:25:58.539Z",
+      "t": "2026-12-06T10:33:33.905Z",
       "kind": "tool_result",
       "name": "marcar_duda",
       "detail": {
@@ -1639,13 +1639,13 @@
       }
     },
     {
-      "t": "2026-12-06T10:25:58.539Z",
+      "t": "2026-12-06T10:33:33.905Z",
       "kind": "tool_call",
       "name": "ver_financistas",
       "detail": {}
     },
     {
-      "t": "2026-12-06T10:25:58.541Z",
+      "t": "2026-12-06T10:33:33.907Z",
       "kind": "tool_result",
       "name": "ver_financistas",
       "detail": {
