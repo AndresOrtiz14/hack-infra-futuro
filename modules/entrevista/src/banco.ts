@@ -7,6 +7,7 @@ import { armarInforme } from './informe.ts';
 import type { Informe } from './informe.ts';
 import { ID_VALIDO, buscarSesion, todasLasSesiones } from './sesiones.ts';
 import type { Sesion } from './sesiones.ts';
+import { manejarCartera } from './banco-cartera.ts';
 
 type Fuente = 'FA' | 'VENTAS' | 'CR';
 const FUENTES: Fuente[] = ['FA', 'VENTAS', 'CR'];
@@ -260,6 +261,8 @@ export async function manejarBanco(req: IncomingMessage, res: ServerResponse, ur
 
   const institucion = institucionDe(req);
   if (!institucion) return json(res, 401, { error: 'Entra con tu correo de la institución.' }), true;
+
+  if (ruta.startsWith('/api/banco/cartera') && manejarCartera(req, res, ruta)) return true; // el panel del Banco Simulado (banco-cartera.ts)
 
   if (metodo === 'GET' && ruta === '/api/banco/pymes') {
     const rubro = sinAcentos(url.searchParams.get('rubro') ?? '');
