@@ -14,6 +14,7 @@ import Anthropic from '@anthropic-ai/sdk';
 import { betaZodOutputFormat } from '@anthropic-ai/sdk/helpers/beta/zod';
 import { z } from 'zod';
 import type { Ruido, TipoDocumento } from './ruido.ts';
+import { modosActuales } from '../../senales/src/base.ts';
 
 export const MODELO_REDACCION = process.env.ANALISTA_MODELO || 'claude-opus-5-5';
 
@@ -223,6 +224,9 @@ export function revisar(c: Contexto, data: unknown, entrada: string): { redaccio
 // ---------- la llamada ----------
 
 function modo(): 'real' | 'grabado' {
+  // Una empresa real (modos de sesión con claude apagado): sus datos no van a Anthropic; sale la plantilla.
+  const deSesion = modosActuales()?.modos.claude;
+  if (deSesion === 'apagado' || deSesion === 'grabado') return 'grabado';
   const m = process.env.MODO_CLAUDE;
   if (m === 'real' || m === 'grabado') return m;
   return process.env.USE_MOCKS === '1' ? 'grabado' : 'real';
