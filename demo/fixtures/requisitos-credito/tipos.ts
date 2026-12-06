@@ -46,6 +46,12 @@ export interface Financista {
   verificado: boolean;
   /** Campos con valor tomado de fuente secundaria o snippet aunque el ítem esté verificado */
   campos_no_verificados: string[];
+  /** Para la dueña de la pyme, en 2 a 4 frases: para quién es, cuánto y a qué plazo, qué pide y cómo se pide. */
+  en_simple?: string;
+  /** Tasa, comisiones o aporte publicados, con fecha. null = no publicado. */
+  costo?: string | null;
+  /** Conflictos entre fuentes, dudas y advertencias de la investigación (no son requisitos). */
+  notas?: string[];
 }
 
 // ---------- checklist.json ----------
@@ -106,7 +112,11 @@ export interface FuenteDocumento {
   contenido: string[];
   puede_pedirlo_un_tercero: string | null;
   otros_tipos?: string[];
-  plazo_entrega?: string;
+  plazo_entrega?: string | null;
+  /** Qué es y para qué lo pide el banco, en 1 o 2 frases. */
+  en_simple?: string;
+  /** Los pasos para conseguirlo, en orden. */
+  pasos?: string[];
   notas?: string[];
   verificado: boolean;
   fuentes: Fuente[];
