@@ -102,7 +102,7 @@ export function BancoFicha() {
         </div>
       )}
 
-      <div style={{ display: 'grid', gap: 16, gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))' }}>
+      <div style={{ display: 'grid', gap: 16, gridTemplateColumns: 'repeat(auto-fit, minmax(min(200px, 100%), 1fr))' }}>
         {ficha.datos.map((d, i) => (
           <Tarjeta key={d.etiqueta} i={i}>
             <div className="etiqueta">{d.etiqueta}</div>
@@ -120,7 +120,7 @@ export function BancoFicha() {
         ))}
       </div>
 
-      <div style={{ display: 'grid', gap: 16, gridTemplateColumns: 'repeat(auto-fit, minmax(360px, 1fr))' }}>
+      <div style={{ display: 'grid', gap: 16, gridTemplateColumns: 'repeat(auto-fit, minmax(min(360px, 100%), 1fr))' }}>
         <Tarjeta i={5}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 12 }}>
             <div className="etiqueta">Puntaje por área</div>

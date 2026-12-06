@@ -14,14 +14,18 @@ npm run build      # tsc + vite build (también corre `npm run fixtures`)
 `npm run fixtures` corre el modelo de Marco (`modules/riesgo`, Python 3, solo su punto de entrada) con los datos de prueba de la panadería y deja su salida en `src/fixtures/modelo/`. **No se sube al repo** (el `.gitignore` de la raíz protege las pruebas ciegas de riesgo). Para desplegar, la imagen de build necesita Python 3, o hay que decidir con Marco si estos JSON se pueden subir.
 
 ## Pantallas → botones → destino
-6 pantallas. Un botón primario por pantalla. Arriba: logo (→ `/`), "Pyme / Banco" y "Reiniciar demo".
+6 pantallas. Un botón primario por pantalla. Arriba: logo (→ `/`), "Pyme / Banco" ("Pyme" lleva al paso en que va la pyme) y "Reiniciar demo".
+
+**La pyme no ve el trace del agente** (pedido de Andrés el 06-12: no quiere ver datos técnicos). El componente `Trace` sigue en `componentes/piezas.tsx` por si el equipo lo quiere en otro lado; el trace del fixture se usa por dentro para cambiar el estado de cada duda mientras suena la entrevista.
+
+**Animaciones**: entrada escalonada de cada tarjeta, cifras que cuentan, barras que crecen, chips que saltan al cambiar de estado, el ✓ del logo que se dibuja, la onda del audio y un resguardo (`Resguardo.tsx`) para que un error nunca deje la pantalla en blanco. Con "reducir movimiento" activado en el sistema, no se anima nada.
 
 | Pantalla | Botón primario → destino | Otros |
 |---|---|---|
 | Portada `/` | Soy una pyme → `/pyme` | Soy un banco → `/banco` |
 | 1. Conectar `/pyme` | Entrar con ClaveÚnica (simulada) → en la misma pantalla: Conectar y revisar → `/pyme/revision` | Probar con alguien que no es representante (no entra) |
 | 2. Revisión `/pyme/revision` | Aclarar con el agente (reproduce la entrevista grabada) → al terminar: Ver mi perfil → `/pyme/perfil` | Saltar al final; sin dudas va directo al perfil |
-| 3. Mi perfil `/pyme/perfil` | Compartir con bancos (consentimiento por fuente en la misma pantalla). Si un banco pidió avanzar: Aceptar | Ver trace · Rechazar |
+| 3. Mi perfil `/pyme/perfil` | Compartir con bancos (consentimiento por fuente en la misma pantalla). Si un banco pidió avanzar: Aceptar | No por ahora · Ver como banco |
 | Banco `/banco` | Buscar | Abrir ficha → `/banco/pyme_017` |
 | Ficha `/banco/:id` | Pedir avanzar | Seguir cada semana · Volver |
 
@@ -45,6 +49,12 @@ Las pantallas solo usan las funciones async de `datos.ts` (`leerPyme`, `leerCruc
 
 ## Preguntas abiertas → `src/config.ts`
 Las 7 preguntas de `docs/financiamiento/flujo-de-inicio-a-fin.md` no las decide la interfaz. Lo que depende de ellas está en `config.ts`: entrevista solo con dudas (P1), mostrar que el agente es pagado (P2), ficha anónima hasta que la pyme acepta (P3), fuentes del guion (P6) y compartir con dudas abiertas (P7).
+
+## Verificado (06-12)
+- `npm run build` sin errores de TypeScript.
+- Flujo completo en el navegador: portada → no representante no entra → representante entra → conecta 3 fuentes → revisión → entrevista (reproducir, saltar, repetir) → perfil → compartir → banco busca → ficha anónima → pedir avanzar → pyme acepta / no por ahora → ficha con nombre. Sin errores en la consola.
+- En todas las pantallas: nada bajo 14 px, ningún botón bajo 44 px, como mucho un primario. Sin desborde en 360 px de ancho.
+- No probado: con audio real de ElevenLabs (`entrevista.json` trae `audio: null`), en Safari y en el despliegue de Dokploy.
 
 ## Para revisar con el equipo
 - Los datos de prueba de Marco **no cuentan la historia del guion**: ventas SII ~$8,8 M (no $7,9 M), Payku sobre el SII de marzo a junio (no $5,5 M con $2,4 M en efectivo), representante Carolina Muñoz Rojas 58% (no Carla Muñoz 55%), y la cuota no alcanza (DSCR 0,80). La interfaz muestra lo que sale del modelo; si manda el guion, se cambian los fixtures de Marco, no la interfaz.

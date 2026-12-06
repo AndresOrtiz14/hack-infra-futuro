@@ -44,7 +44,7 @@ export function PymeRevision() {
         </p>
       </div>
 
-      <div style={{ display: 'grid', gap: 16, gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))' }}>
+      <div style={{ display: 'grid', gap: 16, gridTemplateColumns: 'repeat(auto-fit, minmax(min(340px, 100%), 1fr))' }}>
         <Tarjeta i={1}>
           <div className="etiqueta">Ventas al mes según cada fuente</div>
           {cruce.filas.map((f, i) => (
