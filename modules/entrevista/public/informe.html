@@ -284,17 +284,6 @@ function pintar(inf) {
     con(m, con(el('div', 'tabla'), t));
   }
 
-  // Financistas
-  con(m, titulo('Dónde tiene más chance (guía)'));
-  for (const f of inf.financistas) {
-    m.append(tarjeta('', f.nombre, null,
-      f.porQue.length ? con(el('ul'), ...f.porQue.map((x) => el('li', null, x))) : null,
-      f.ojo.length ? con(el('ul', 'ojo'), ...f.ojo.map((x) => el('li', null, x))) : null,
-      f.documentos.length ? linea('Pide', f.documentos.join(', ')) : null,
-    ));
-  }
-  if (!inf.financistas.length) m.append(el('p', 'vacio', 'Ningún financista calza con este perfil.'));
-
   // Fuentes
   con(m, titulo('De dónde salen los datos'));
   const tf = el('table', 'mono');

@@ -307,6 +307,7 @@ describe('servidor: seguridad, entrevista gratis, orientación pagada y token', 
     const o = await getJson(`/api/sesion/${s.body.id}/orientacion`);
     assert.equal(o.body.pagado, true);
     assert.equal(o.body.contenido.segmento, 'microempresa');
+    assert.match(o.body.contenido.aviso, /cada institución decide/);
     assert.deepEqual(o.body.contenido.financistas.map((f: any) => f.id), ['bancoestado-credito-comercio-micro', 'bancoestado-fogape', 'corfo-credito-mipyme']);
     for (const f of o.body.contenido.financistas) for (const k of ['corto', 'tipo', 'porQue', 'ojo', 'documentos', 'canal']) assert.ok(k in f, k);
     const v = await getJson(`/api/sesion/${s.body.id}`);
@@ -620,7 +621,7 @@ describe('documentos: lo que falta subir, leerlo y el informe', () => {
     assert.deepEqual(inf.body.documentos.map((d: any) => [d.tipo, d.estado, d.leidoCon, d.datos.total_clp]), [['cotizacion', 'revisado', 'grabado', 14_875_000]]);
     assert.deepEqual(inf.body.dudas.find((d: any) => d.id === 'R-COTIZACION').documentos, [pid]);
     assert.ok(inf.body.ventas.series.length >= 3);
-    assert.ok(inf.body.financistas.length > 0 && inf.body.financistas.length <= 3);
+    assert.ok(!('financistas' in inf.body), 'los financistas van solo en la orientación pagada (Danilo, 06-12)');
     assert.ok(inf.body.avisos.some((a: string) => /la toma siempre una persona/.test(a)));
     assert.ok(!/11\.?111\.?111|22\.?222\.?222|77\.?777\.?777/.test(JSON.stringify(inf.body)), 'sin RUT de personas');
     const html = await fetch(`${base}/informe?sesion=${sesion}`);

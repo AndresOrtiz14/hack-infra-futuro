@@ -121,11 +121,15 @@ async function cobrar(s: Sesion): Promise<{ ok: boolean; error?: string }> {
 const vistaCobro = (s: Sesion) =>
   s.cobro ? { id: s.cobro.id, url: s.cobro.url, monto: s.cobro.monto, simulado: s.cobro.simulado, estado: s.cobro.estado } : null;
 
-/** Lo que trae la orientación pagada: los tres financistas que más calzan. La entrevista ya no los ofrece. */
+/** Lo que trae la orientación pagada: los tres financistas que más calzan y el aviso. Ni la entrevista ni el informe los traen. */
 async function orientacionDe(s: Sesion) {
   const d = await datosDe(s);
   const { segmento, opciones } = ordenarFinancistas(cargarFinancistas(), perfilFinancistas(d, s.caso));
-  return { segmento, financistas: opciones.slice(0, 3) };
+  return {
+    segmento,
+    financistas: opciones.slice(0, 3),
+    aviso: 'Es una guía según requisitos públicos: cada institución decide y nadie puede asegurar el crédito. La lista no depende de quién le paga a Apta.',
+  };
 }
 
 /** Pregunta a Payku si se pagó. Con plata no hay respaldo grabado: si Payku falla, no está pagado. */

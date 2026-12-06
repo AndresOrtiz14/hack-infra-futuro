@@ -19,8 +19,8 @@ Con la panadería salen 4 dudas:
 Además:
 
 - La entrevista solo aclara lo que no cuadra; no ofrece financistas (Danilo, 06-12). Con qué banco o financista tiene más chance va en la orientación pagada, con los 24 financistas de `datos/financistas.json` y sus requisitos públicos.
-- Con todo eso se arma el **informe financiero**: las dos calificaciones, las ventas por fuente, las dudas, los documentos leídos, lo que falta y los financistas, cada cifra con su fuente.
-- Hablar con el agente es gratis. Lo que se paga es la orientación sobre la documentación financiera (Danilo, 06-12). `POST /api/sesion/:id/orientacion` crea el cobro de Payku, uno por sesión. `GET /api/sesion/:id/orientacion` entrega `{pagado, precio, cobro, contenido}`, y el contenido (los tres financistas que más calzan) sale solo si está pagado. En la demo y en la prueba privada el cobro es simulado.
+- Con todo eso se arma el **informe financiero**: las dos calificaciones, las ventas por fuente, las dudas, los documentos leídos, y lo que falta, cada cifra con su fuente. Los financistas no van en el informe: van solo en la orientación pagada (Danilo, 06-12).
+- Hablar con el agente es gratis. Lo que se paga es la orientación sobre la documentación financiera (Danilo, 06-12). `POST /api/sesion/:id/orientacion` crea el cobro de Payku, uno por sesión. `GET /api/sesion/:id/orientacion` entrega `{pagado, precio, cobro, contenido}`, y el contenido (`{segmento, financistas, aviso}`: los tres financistas que más calzan y el aviso de que es una guía) sale solo si está pagado. En la demo y en la prueba privada el cobro es simulado.
 
 El agente nunca promete un crédito: la decisión de prestar la toma siempre una persona. Cada cifra que dice sale de una herramienta, y el estado de cada duda lo decide el código, no el modelo.
 
@@ -146,7 +146,7 @@ Si la pyme menciona otro documento que la respalda (un contrato con un cliente g
 
 **La cotización de ejemplo.** `public/demo/cotizacion-horno-ficticia.pdf`: Hornos del Sur Ltda. (ficticia), un horno rotativo por $14.875.000 con IVA, a nombre de la panadería. La pantalla tiene el botón "Usar la cotización de ejemplo" (no aparece en la prueba privada). `npm run cotizacion-demo` la rehace junto con su lectura grabada.
 
-**El informe financiero.** `GET /api/sesion/<id>/informe` lo entrega en JSON (`antesala-informe/1`) y http://localhost:8790/informe?sesion=<id> lo muestra, listo para imprimir o guardar en PDF. Dice si está listo para compartir (o por qué todavía no) y trae lo que revisamos entre las fuentes, la calificación antes y después de la entrevista (con el filtro del modelo y el puntaje por área), el pedido, la empresa, las ventas mes a mes por fuente, las obligaciones con el Estado, los socios, las dudas con su respaldo y de dónde salieron (modelo o regla), los documentos con lo leído y la revisión, lo que falta subir, los 3 financistas que más calzan y de dónde sale cada dato. Ningún texto lo escribe un modelo: las frases salen de las mismas reglas que deciden las dudas.
+**El informe financiero.** `GET /api/sesion/<id>/informe` lo entrega en JSON (`antesala-informe/1`) y http://localhost:8790/informe?sesion=<id> lo muestra, listo para imprimir o guardar en PDF. Dice si está listo para compartir (o por qué todavía no) y trae lo que revisamos entre las fuentes, la calificación antes y después de la entrevista (con el filtro del modelo y el puntaje por área), el pedido, la empresa, las ventas mes a mes por fuente, las obligaciones con el Estado, los socios, las dudas con su respaldo y de dónde salieron (modelo o regla), los documentos con lo leído y la revisión, lo que falta subir y de dónde sale cada dato. No trae financistas: van solo en la orientación pagada. Ningún texto lo escribe un modelo: las frases salen de las mismas reglas que deciden las dudas.
 
 **El respaldo grabado.** Al reproducir la entrevista grabada, la pantalla abre por detrás una sesión que corre las mismas herramientas (`POST /api/sesion/grabada`). Así, al terminar, se puede subir la cotización y ver el informe aunque ElevenLabs no ande. En la prueba privada esa ruta responde 403.
 
@@ -219,7 +219,7 @@ Todas responden 200 con el contrato del equipo, `{ok, data, error, source, ms}`,
 ## Decisiones de Danilo (06-12)
 
 - **LLM:** Claude Sonnet 5.5.
-- **Financistas:** los reales, con aviso ("es una guía; cada institución decide; la lista no depende de quién le paga a Antesala").
+- **Financistas:** los reales, solo en la orientación pagada y con aviso ("es una guía; cada institución decide; la lista no depende de quién le paga a Apta").
 - **Socio con sanción:** termina *validada*, porque la socia no es representante. El tablero de diseño decía *explicada*: hay que alinear el tablero o el pitch.
 - **Dudas personalizadas:** salen del análisis de cada pyme, ya no las 3 fijas. Si todo calza, no se pregunta ni se pide nada.
 - **Precio:** $50.000 por defecto, según `docs/negocio/modelo.md` (UF 1,25 por preparación). Falta que lo confirme.
