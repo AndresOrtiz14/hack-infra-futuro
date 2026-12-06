@@ -54,6 +54,9 @@ Las pantallas solo usan las funciones async de `datos.ts` (`leerPyme`, `leerCruc
 ## Propuestas para elegir: `/mockups`
 Página fuera de la navegación con 11 bloques (íconos, conectar una fuente, conectar todas, monto, cruce, puntaje por área, tarjeta de dato, estado de duda, entrevista, carga y pasos), cada uno con opciones de recursos y efectos distintos (trazo SVG, anillos, interruptor, deslizar, odómetro, radar, medidor, sello, karaoke, esqueleto…). Efectos en `src/pantallas/mockups.css`. Marcada con ★ la que está hoy en la app. Elegidas por Andrés y aplicadas: 1D (pulso al conectar y ícono negro cuando ya está), 2A, 3B (barra en segmentos), 4A con "Otro", 5A, 6A, 7B (odómetro en las tarjetas de datos), 8A, 9D (la frase que suena se escribe letra por letra), 10A, 11A. Los íconos son propios: los logos reales de Payku, Fintoc o el SII necesitan permiso de cada marca.
 
+## Estilos para elegir: `/estilos`
+La pantalla de Mi perfil en tres estilos, lado a lado: A · Glassmorphism, B · Neumorphism, C · Neobrutalismo. Cada uno vive bajo su clase en `src/pantallas/estilos.css` y no toca el resto de la app. Glass y neumorfismo suman transparencias, sombras y un gris de fondo que el sistema de diseño de Apta hoy no tiene: si se elige uno, hay que sumarlo a `docs/diseno` con Danilo.
+
 ## Preguntas abiertas → `src/config.ts`
 Las 7 preguntas de `docs/financiamiento/flujo-de-inicio-a-fin.md` no las decide la interfaz. Lo que depende de ellas está en `config.ts`: entrevista solo con dudas (P1), mostrar que el agente es pagado (P2), ficha anónima hasta que la pyme acepta (P3), fuentes del guion (P6) y compartir con dudas abiertas (P7).
 
