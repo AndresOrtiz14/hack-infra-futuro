@@ -52,7 +52,7 @@ Las pantallas solo usan las funciones async de `datos.ts` (`leerPyme`, `leerCruc
 - **Entrevista**: `entrevista.json` trae `{cuota}`, `{vigentes}`, `{cubre}` y `{cosas}`, que se llenan con el escenario elegido. Si con ese monto una duda no existe (por ejemplo T10 con $10 M a 36 meses), sus turnos se sacan y el resto se corre en el tiempo.
 
 ## Propuestas para elegir: `/mockups`
-Página fuera de la navegación con opciones A, B y C para íconos, lista de conexiones, "conectar todas", elegir el monto, gráfico del cruce, tarjeta de dato, estado de una duda y moverse entre pasos. Marcada con ★ la que está hoy en la app. Los íconos son propios: los logos reales de Payku, Fintoc o el SII necesitan permiso de cada marca.
+Página fuera de la navegación con 11 bloques (íconos, conectar una fuente, conectar todas, monto, cruce, puntaje por área, tarjeta de dato, estado de duda, entrevista, carga y pasos), cada uno con opciones de recursos y efectos distintos (trazo SVG, anillos, interruptor, deslizar, odómetro, radar, medidor, sello, karaoke, esqueleto…). Efectos en `src/pantallas/mockups.css`. Marcada con ★ la que está hoy en la app. Los íconos son propios: los logos reales de Payku, Fintoc o el SII necesitan permiso de cada marca.
 
 ## Preguntas abiertas → `src/config.ts`
 Las 7 preguntas de `docs/financiamiento/flujo-de-inicio-a-fin.md` no las decide la interfaz. Lo que depende de ellas está en `config.ts`: entrevista solo con dudas (P1), mostrar que el agente es pagado (P2), ficha anónima hasta que la pyme acepta (P3), fuentes del guion (P6) y compartir con dudas abiertas (P7).

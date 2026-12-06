@@ -3,7 +3,7 @@
 // su logo). Trazo de 1,75 en currentColor, 24×24.
 import type { CodigoFuente } from '../config'
 
-const TRAZOS: Record<string, string[]> = {
+export const TRAZOS: Record<string, string[]> = {
   // SII: documento con líneas y sello
   FA: ['M7 3h7l4 4v14H7z', 'M14 3v4h4', 'M10 11h5', 'M10 14h5', 'M10 17h3'],
   // Pasarela de pago: tarjeta
