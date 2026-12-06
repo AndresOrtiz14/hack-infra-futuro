@@ -186,9 +186,9 @@ interface Medicion {
 async function pedir(ruta: string, cuerpo?: unknown) {
   const r = await fetchOriginal(`${BASE}${ruta}`, cuerpo === undefined ? undefined : { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(cuerpo) });
   const tipo = r.headers.get('content-type') ?? '';
-  if (tipo.includes('json')) return { status: r.status, body: await r.json(), bytes: 0 };
+  if (tipo.includes('json')) return { status: r.status, body: await r.json(), bytes: 0, crudo: undefined };
   const b = new Uint8Array(await r.arrayBuffer());
-  return { status: r.status, body: null as any, bytes: b.length };
+  return { status: r.status, body: null as any, bytes: b.length, crudo: b };
 }
 
 let versionTerminos = '';
@@ -250,6 +250,8 @@ async function unaPyme(i: number): Promise<Medicion> {
     void o;
     const c = await paso('descargar la carpeta', () => pedir(`/api/sesion/${id}/carpeta?financista=${FINANCISTA}&descargar=1`), (r) => r.status === 200 && r.bytes > 1_000);
     med.bytesCarpeta = c.bytes;
+    // GUARDAR_CARPETA=carpeta/: deja el zip de cada pyme ahí, para revisarlo.
+    if (process.env.GUARDAR_CARPETA && (c as { crudo?: Uint8Array }).crudo) writeFileSync(`${process.env.GUARDAR_CARPETA}/${n.subdominio}.zip`, (c as { crudo?: Uint8Array }).crudo!);
   } catch (e) {
     const x = e as { paso?: string; status?: number; texto?: string; message?: string };
     med.error = { paso: x.paso ?? '?', status: x.status ?? 0, texto: x.texto ?? String(x.message ?? e) };

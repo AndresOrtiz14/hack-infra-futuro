@@ -89,7 +89,7 @@ const FUENTES: Record<string, [string, string]> = {
   fapro_representantes: ['Representantes legales', 'Servicio de Impuestos Internos, vía Fapro'],
   fapro_deuda_tgr: ['Certificado de deuda', 'Tesorería General de la República, vía Fapro'],
   fintoc_movimientos: ['Movimientos de la cuenta', 'Banco del contribuyente, vía Fintoc'],
-  payku_historial_cobros: ['Cobros con tarjeta y transferencia', 'Payku'],
+  payku_historial_cobros: ['Cobros con tarjeta', 'Payku'],
   croma_sanciones_cmf: ['Sanciones de socios', 'Comisión para el Mercado Financiero, vía Croma'],
 };
 /** El nombre legible de una fuente; las que se llaman por socio (croma_acc_1…) van juntas. */
@@ -100,6 +100,9 @@ function fuenteLegible(nombre: string): [string, string] {
 }
 /** Una respuesta grabada (`source: 'mock'`) no es un dato del contribuyente: solo pasa en la sesión de ejemplo. */
 const esGrabada = (x: { source: string }) => x.source === 'mock';
+/** Un negocio de prueba (`source: 'prueba'`): sus cobros y su banco se arman desde sus ventas en HiGestio, y se dice. */
+const esPrueba = (x?: { source: string }) => x?.source === 'prueba';
+const FUENTE_SIMULADA = 'Negocio de prueba: simulado a partir de sus ventas registradas en HiGestio.';
 /** Las dudas T12 dicen que una fuente no se conectó: hablan de la conexión, no de la empresa, y la sección de fuentes ya lo dice. */
 const esDeConexion = (id: string) => /^T12(\b|-)/.test(id);
 const nombreMedio: Record<string, string> = {
@@ -366,10 +369,33 @@ export async function armarTablas(s: Sesion, f: Financista, inf?: Informe): Prom
     tablas.push({
       hoja: 'Banco',
       titulo: 'Movimientos de la cuenta',
-      fuente: 'Cuenta del contribuyente, vía Fintoc.',
+      fuente: esPrueba(d.fuentes.fintoc_movimientos) ? FUENTE_SIMULADA : 'Cuenta del contribuyente, vía Fintoc.',
       columnas,
       filas,
       totales: totalesDe(columnas, filas),
+    });
+  }
+
+  if (c?.payku?.length) {
+    const columnas: Tabla['columnas'] = [
+      { nombre: 'Período', tipo: 'texto', ancho: 18 },
+      { nombre: 'Cobros pagados', tipo: 'numero', ancho: 15 },
+      { nombre: 'Monto cobrado', tipo: 'pesos', ancho: 16 },
+      { nombre: 'Ticket promedio', tipo: 'pesos', ancho: 16 },
+      { nombre: 'Anulados', tipo: 'numero', ancho: 10 },
+    ];
+    const filas = c.payku.map((m) => [mesLargo(m.mes), m.cobros, m.monto, m.cobros ? Math.round(m.monto / m.cobros) : 0, m.anulados]);
+    tablas.push({
+      hoja: 'Payku',
+      titulo: 'Cobros con tarjeta',
+      fuente: esPrueba(d.fuentes.payku_historial_cobros) ? FUENTE_SIMULADA : 'Pasarela de pagos del contribuyente, vía Payku.',
+      columnas,
+      filas,
+      // El ticket promedio no se suma: el total lleva el ticket de todo el período.
+      totales: totalesDe(columnas, filas).map((t, i) => {
+        const cobros = Number(t[1]) || 0;
+        return t.map((x, j) => (j !== 3 ? x : i === 0 ? (cobros ? Math.round(Number(t[2]) / cobros) : null) : null));
+      }),
     });
   }
 
@@ -426,7 +452,7 @@ export async function armarTablas(s: Sesion, f: Financista, inf?: Informe): Prom
   // Lo apagado a propósito (en una empresa real: Payku y el banco) no se consultó: no va, porque parecería una falla.
   // El SII y HiGestio apagados sí van: es el dueño el que no los conectó, y el banco tiene que saberlo.
   const delDueno = (nombre: string) => nombre.startsWith('fapro_') || nombre.startsWith('higestio_');
-  const porAntecedente = new Map<string, { origen: string; ok: boolean; grabado: boolean; sinConectar: boolean }>();
+  const porAntecedente = new Map<string, { origen: string; ok: boolean; grabado: boolean; simulado: boolean; sinConectar: boolean }>();
   for (const [nombre, x] of Object.entries(d.fuentes)) {
     const apagada = !x.ok && x.error === 'no está conectada';
     if (apagada && !delDueno(nombre)) continue;
@@ -436,6 +462,7 @@ export async function armarTablas(s: Sesion, f: Financista, inf?: Informe): Prom
       origen,
       ok: (antes?.ok ?? true) && x.ok,
       grabado: (antes?.grabado ?? false) || (x.ok && esGrabada(x)),
+      simulado: (antes?.simulado ?? false) || (x.ok && esPrueba(x)),
       sinConectar: (antes?.sinConectar ?? false) || apagada,
     });
   }
@@ -450,7 +477,7 @@ export async function armarTablas(s: Sesion, f: Financista, inf?: Informe): Prom
         { nombre: 'Origen', tipo: 'texto', ancho: 50 },
         { nombre: 'Resultado', tipo: 'texto', ancho: 16 },
       ],
-      filas: fuentes.map(([antecedente, x]) => [antecedente, x.origen, x.ok ? (x.grabado ? 'Grabado (demostración)' : 'Obtenido') : x.sinConectar ? 'No conectado por el contribuyente' : 'No disponible']),
+      filas: fuentes.map(([antecedente, x]) => [antecedente, x.origen, x.ok ? (x.grabado ? 'Grabado (demostración)' : x.simulado ? 'Simulado (prueba)' : 'Obtenido') : x.sinConectar ? 'No conectado por el contribuyente' : 'No disponible']),
     });
   }
   return tablas;
