@@ -42,7 +42,8 @@ describe('lo que hace ruido lo decide el código', () => {
     const { expediente } = await armarExpediente('76.543.210-K', PANADERIA);
     const e = (await evaluar(expediente)).data!;
     const ruido = detectarRuido(e, expediente, PANADERIA.declarado);
-    const delModelo = e.faltantes.filter((f) => (f.estado ?? 'abierta') === 'abierta' && f.accionable !== false).map((f) => f.id);
+    // Todo lo abierto y accionable del modelo, menos las áreas sin datos para puntuar ("cobertura"), que no se conversan.
+    const delModelo = e.faltantes.filter((f) => (f.estado ?? 'abierta') === 'abierta' && f.accionable !== false && f.disparador !== 'cobertura').map((f) => f.id);
     assert.deepEqual(ruido.filter((r) => r.origen === 'modelo').map((r) => r.id).sort(), delModelo.sort());
     assert.deepEqual(ruido.filter((r) => r.origen === 'regla').map((r) => r.id).sort(), ['R-COTIZACION', 'R-SANCION-demo-cmf-0001']);
     const sancion = ruido.find((r) => r.id === 'R-SANCION-demo-cmf-0001')!;
