@@ -48,7 +48,7 @@ Cada función devuelve el formato de `shared/CONTRATOS.md`: `{ ok, data, error, 
 |---|---|
 | `src/base.ts` | El resultado y el trace del contrato, los modos, la llamada con respaldo, RUT y meses |
 | `src/http.ts` | fetch con tiempo máximo y un reintento si la API pide esperar (429). Los errores no muestran la query ni los headers |
-| `src/fapro.ts` | `probarCuenta`, `estado`, `socios`, `representantes`, `carpetaTributaria` (unos 20 s), `ventasPorMes`, `boletasMes`, `deudaTgr`, `categoria`. Convierte a `accionistas`, ventas del SII y el resumen de la carpeta |
+| `src/fapro.ts` | `probarCuenta`, `vincularConClave` (enrola una empresa con su Clave SII; sin grabado ni respaldo), `estado`, `socios`, `representantes`, `carpetaTributaria` (unos 20 s), `ventasPorMes`, `boletasMes`, `deudaTgr`, `categoria`. Convierte a `accionistas`, ventas del SII y el resumen de la carpeta |
 | `src/payku.ts` | `historialCobros` (siempre grabado), `listarCobros` (sandbox real), `crearCobro`, `estadoCobro` y `senalesDeCobros` (el `cobros` del contrato) |
 | `src/fintoc.ts` | `crearIntentoDeConexion`, `canjearToken` y `movimientos`. `resumenBanco` calcula entradas, salidas, efectivo y abonos de Payku por mes |
 | `src/croma.ts` | `buscarSanciones` y `sancionesDe` (solo cuenta la que nombra exactamente a la persona o empresa) |
